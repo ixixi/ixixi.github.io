@@ -2,18 +2,18 @@
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const ic=name=>'<svg class="icon" aria-hidden="true"><use href="#i-'+name+'"/></svg>';
 const num=i=>String(i).padStart(2,'0');
-const lang=1; // English. Notes also keep a Japanese translation alongside each paragraph.
-const papers=records.map((r,i)=>{
+const buildPapers=()=>records.map((r,i)=>{
  const root='https://github.com/ixixi/'+r.repo;
  const [title,q,why,result,math]=notes[r.id];
- return {...r,n:num(i+1),root,title:title[lang],q:q[lang],why:why[lang],result:result[lang],math,full:titles[r.id],
+ return {...r,n:num(i+1),root,title:title[lang],q:q[lang],why:why[lang],result:result[lang],math:lang?math:math.replace('　or　','　または　'),full:titles[r.id],
    url:'https://zenodo.org/records/'+r.doi,source:root+'/blob/main/'+r.pdf,
    proof:r.lean.startsWith('https://')?r.lean:root+'/blob/main/'+r.lean,
-   dateStr:new Date(r.date+'T12:00:00Z').toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'}),
-   keywords:[...notes[r.id].flat(),...readingTerms[r.id],titles[r.id],r.repo,r.id,r.doi,'10.5281/zenodo.'+r.doi,groups[r.group][lang]].join(' ').toLowerCase()}
+   dateStr:new Date(r.date+'T12:00:00Z').toLocaleDateString(tr('en-GB','ja-JP'),{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'}),
+   keywords:[...notes[r.id].flat(),...readingTerms[r.id],...readingTerms[r.id].map(k=>lexicon[k][0]),...groups[r.group].slice(0,2),titles[r.id],r.repo,r.id,r.doi,'10.5281/zenodo.'+r.doi,groups[r.group][lang]].join(' ').toLowerCase()}
 });
+let papers=buildPapers();
 const get=id=>papers.find(p=>p.id===id);
-const linked=id=>bridges.filter(([a,b])=>a===id||b===id).map(([a,b,reason])=>[get(a===id?b:a),reason]);
+const linked=id=>bridges.map(([a,b,en],i)=>[a,b,tr(en,connectionsJA[i])]).filter(([a,b])=>a===id||b===id).map(([a,b,reason])=>[get(a===id?b:a),reason]);
 const tag=p=>'<span class="tag" style="--dot:'+groups[p.group][2]+'">'+groups[p.group][lang]+'</span>';
 const anchor=p=>'#paper/'+p.id;
 const bib=p=>'@misc{Odagiri2026'+p.id+',\n  author = {Odagiri, Yuri},\n  title = {{'+p.full+'}},\n  year = {2026},\n  publisher = {Zenodo},\n  note = {Preprint},\n  doi = {10.5281/zenodo.'+p.doi+'},\n  url = {https://doi.org/10.5281/zenodo.'+p.doi+'}\n}';
@@ -25,6 +25,7 @@ const more={
  fields:['Supplement on quadratic extensions','https://github.com/ixixi/quadratic-multiplication-rank/blob/main/paper/supplement.pdf'],
  circuits:['Supplement on bit routing','https://github.com/ixixi/mcc-theory/blob/main/routing/main.pdf']
 };
+languageUI();
 let page=0,chosen='error',filter=-1;
 const mobile=matchMedia('(max-width:720px)');
 function featured(){
@@ -54,7 +55,7 @@ function mapBase(){
  }).join('');
  $('#graph').style.aspectRatio=W+'/'+H;
  $('#graph').innerHTML=svg(s,W,H)+papers.map((p,i)=>{
-   let [x,y]=points[i],a=mapCaptions[p.id];return '<button id="dot-'+p.id+'" data-id="'+p.id+'" aria-label="'+p.title+'" style="--dot:'+groups[p.group][3]+';left:'+x/W*100+'%;top:'+y/H*100+'%"><span>'+p.n+'</span>'+(a?'<em>'+a+'</em>':'')+'</button>'
+   let [x,y]=points[i],a=tr(mapCaptions[p.id],{tt:'軸の順序',tests:'カット',error:'誤差',cycles:'誘導路',mills:'ミルズ数',cantor:'カントール'}[p.id]);return '<button id="dot-'+p.id+'" data-id="'+p.id+'" aria-label="'+p.title+'" style="--dot:'+groups[p.group][3]+';left:'+x/W*100+'%;top:'+y/H*100+'%"><span>'+p.n+'</span>'+(a?'<em>'+a+'</em>':'')+'</button>'
  }).join('');
  const hint=document.createElement('div');
  hint.className='map-hint';hint.hidden=true;
@@ -88,7 +89,7 @@ function selectPaper(){
  $$('#graph button').forEach(b=>{b.classList.toggle('neighbor',near.some(([p])=>p.id===b.dataset.id));b.setAttribute('aria-pressed',b.dataset.id===chosen)});
  $$('#graph path').forEach(s=>s.classList.toggle('lit',s.dataset.nodes.split(' ').includes(chosen)));
  $$('#graphLegend button').forEach((b,i)=>b.setAttribute('aria-pressed',i===p.group));
- $('#selection').innerHTML='<div class="eyebrow" style="color:'+groups[p.group][3]+'">'+p.n+' / '+groups[p.group][lang]+'</div><h3>'+p.title+'</h3><p>'+p.q+'</p><a class="text-link" href="'+anchor(p)+'">Explore paper '+ic('right')+'</a><h4 class="eyebrow">Connected papers</h4><div class="related-map">'+near.map(([x,n])=>'<button data-id="'+x.id+'" title="'+n+'"><span style="color:'+groups[x.group][3]+'">'+x.n+'</span>'+x.title+ic('right')+'</button>').join('')+'</div>';
+ $('#selection').innerHTML='<div class="eyebrow" style="color:'+groups[p.group][3]+'">'+p.n+' / '+groups[p.group][lang]+'</div><h3>'+p.title+'</h3><p>'+p.q+'</p><a class="text-link" href="'+anchor(p)+'">'+tr('Explore paper','論文を読む')+' '+ic('right')+'</a><h4 class="eyebrow">'+tr('Connected papers','関連する論文')+'</h4><div class="related-map">'+near.map(([x,n])=>'<button data-id="'+x.id+'" title="'+n+'"><span style="color:'+groups[x.group][3]+'">'+x.n+'</span>'+x.title+ic('right')+'</button>').join('')+'</div>';
  $$('.related-map button').forEach(b=>b.onclick=()=>{chosen=b.dataset.id;selectPaper();$('#selection .text-link').focus({preventScroll:true})})
 }
 function archive(){
@@ -96,42 +97,46 @@ function archive(){
  let list=papers.filter(p=>(filter===-1||p.group===filter)&&terms.every(s=>p.keywords.includes(s)));
  const sort=$('#order').value;
  list.sort((a,b)=>sort==='az'?a.full.localeCompare(b.full):sort==='group'?a.n-b.n:sort==='date'?b.date.localeCompare(a.date):a.date.localeCompare(b.date));
- $('#count').textContent=list.length+' of '+papers.length+' preprints';
- $('#list').innerHTML=list.map(p=>'<div class="record"><a class="entry" href="'+anchor(p)+'"><span class="index">'+p.n+'</span><div><div class="labels">'+tag(p)+'<span>'+p.dateStr+'</span></div><h3>'+p.full+'</h3><p>'+p.q+'</p></div></a><div class="r-links">'+links(p)+'<a href="'+anchor(p)+'" aria-label="Explore '+p.title+'" class="circle">'+ic('right')+'</a></div></div>').join('')||'<div class="empty">No papers match these filters. <button id="clear">Show all papers</button></div>';
+ $('#count').textContent=tr(list.length+' of '+papers.length+' preprints','全'+papers.length+'本中 '+list.length+'本を表示');
+ $('#list').innerHTML=list.map(p=>'<div class="record"><a class="entry" href="'+anchor(p)+'"><span class="index">'+p.n+'</span><div><div class="labels">'+tag(p)+'<span>'+p.dateStr+'</span></div><h3>'+tr(p.full,p.title)+'</h3>'+(lang?'':'<p class="original" lang="en">'+p.full+'</p>')+'<p>'+p.q+'</p></div></a><div class="r-links">'+links(p)+'<a href="'+anchor(p)+'" aria-label="'+tr('Explore ','論文を読む　')+p.title+'" class="circle">'+ic('right')+'</a></div></div>').join('')||'<div class="empty">'+tr('No papers match these filters.','該当する論文がありません。')+' <button id="clear">'+tr('Show all papers','全論文を表示')+'</button></div>';
  if($('#clear'))$('#clear').onclick=()=>{$('#query').value='';$('#filters button').click()};
  $$('#filters button').forEach((b,i)=>b.setAttribute('aria-pressed',i-1===filter))
 }
-$('#filters').innerHTML=['All topics',...groups.map(g=>g[lang])].map((t,i)=>'<button>'+t+' <span>'+papers.filter(p=>i===0||p.group===i-1).length+'</span></button>').join('');
+function filterButtons(){
+$('#filters').innerHTML=[tr('All topics','すべて'),...groups.map(g=>g[lang])].map((t,i)=>'<button>'+t+' <span>'+papers.filter(p=>i===0||p.group===i-1).length+'</span></button>').join('');
 $$('#filters button').forEach((b,i)=>b.onclick=()=>{filter=i-1;archive()});
+}
+filterButtons();
 $('#query').oninput=archive;$('#order').onchange=archive;
 const dialog=$('#reader'),article=$('article');
 let current='',depth=0,priorFocus;
 function show(id){
+ demoStop();
  const p=get(id);if(!p)return;
  document.title=p.title+' — Yuri Odagiri';
  if(!dialog.open){priorFocus=document.activeElement;dialog.showModal()}
  current=id;
- $('#readerIndex').textContent='Paper '+p.n+' / 26';
+ $('#readerIndex').textContent=tr('Paper ','論文 ')+p.n+' / 26';
  $('#readerBack').hidden=depth<=1;
- article.innerHTML='<div class="labels">'+tag(p)+'<span>'+p.dateStr+' · Preprint</span></div><h2 id="readerTitle">'+p.title+'</h2><p class="original">'+p.full+'</p><p class="question">'+p.q+'</p><p>'+p.why+'</p>'+glossary(p.id)+'<div id="demo"></div><h3>The result</h3><p>'+p.result+'</p><div class="formula">'+p.math+'</div>'+
- (more[id]?'<a class="text-link extra" target="_blank" rel="noopener" href="'+more[id][1]+'">'+more[id][0]+ic('out')+'</a>':'')+
- '<h3>Paper &amp; proofs</h3><p class="by">Yuri Odagiri · Zenodo · <a href="https://doi.org/10.5281/zenodo.'+p.doi+'">10.5281/zenodo.'+p.doi+'</a></p><div class="dialog-links">'+links(p)+'<a class="resource" target="_blank" rel="noopener" href="'+p.url+'">Zenodo '+ic('out')+'</a><a class="resource" target="_blank" rel="noopener" href="'+p.root+'">GitHub '+ic('out')+'</a><button id="cite" class="resource">BibTeX '+ic('copy')+'</button><button id="share" class="resource">Copy link '+ic('copy')+'</button></div><div id="notice" role="status"></div>'+
- '<h3>Follow the connections</h3><div class="related">'+linked(id).map(([x,n])=>'<a href="'+anchor(x)+'"><span class="index" style="color:'+groups[x.group][2]+'">'+x.n+'</span><div><h4>'+x.title+'</h4><p>'+n+'</p></div>'+ic('right')+'</a>').join('')+'</div>';
+ article.innerHTML='<div class="labels">'+tag(p)+'<span>'+p.dateStr+' · '+tr('Preprint','プレプリント')+'</span></div><h2 id="readerTitle">'+p.title+'</h2><p class="original" lang="en">'+p.full+'</p><p class="question">'+p.q+'</p><p>'+p.why+'</p>'+glossary(p.id)+'<div id="demo"></div><h3>'+tr('The result','主な結果')+'</h3><p>'+p.result+'</p><div class="formula">'+p.math+'</div>'+
+ (more[id]?'<a class="text-link extra" target="_blank" rel="noopener" href="'+more[id][1]+'">'+tr(more[id][0],supplementJA[id])+ic('out')+'</a>':'')+
+ '<h3>'+tr('Paper &amp; proofs','論文と証明')+'</h3><p class="by">Yuri Odagiri · Zenodo · <a href="https://doi.org/10.5281/zenodo.'+p.doi+'">10.5281/zenodo.'+p.doi+'</a></p><div class="dialog-links">'+links(p)+'<a class="resource" target="_blank" rel="noopener" href="'+p.url+'">Zenodo '+ic('out')+'</a><a class="resource" target="_blank" rel="noopener" href="'+p.root+'">GitHub '+ic('out')+'</a><button id="cite" class="resource">BibTeX '+ic('copy')+'</button><button id="share" class="resource">'+tr('Copy link','リンクをコピー')+' '+ic('copy')+'</button></div><div id="notice" role="status"></div>'+
+ '<h3>'+tr('Follow the connections','関連論文をたどる')+'</h3><div class="related">'+linked(id).map(([x,n])=>'<a href="'+anchor(x)+'"><span class="index" style="color:'+groups[x.group][2]+'">'+x.n+'</span><div><h4>'+x.title+'</h4><p>'+n+'</p></div>'+ic('right')+'</a>').join('')+'</div>';
  rangeSample($('#demo'),id);
- $('#cite').onclick=()=>copy(bib(p),'BibTeX copied');
- $('#share').onclick=()=>copy(location.href,'Link copied');
+ $('#cite').onclick=()=>copy(bib(p),tr('BibTeX copied','BibTeXをコピーしました'));
+ $('#share').onclick=()=>copy(localLink(),tr('Link copied','リンクをコピーしました'));
  dialog.scrollTop=0;$('#readerClose').focus({preventScroll:true});
 }
 async function copy(value,msg){
  const host=$('#notice');
  try{await navigator.clipboard.writeText(value);host.textContent=msg}
- catch{host.innerHTML='<label>Select and copy<textarea readonly></textarea></label>';let t=host.querySelector('textarea');t.value=value;t.select()}
+ catch{host.innerHTML='<label>'+tr('Select and copy','選択してコピー')+'<textarea readonly></textarea></label>';let t=host.querySelector('textarea');t.value=value;t.select()}
 }
 function route(){
  const id=location.hash.match(/^#paper\/([a-z]+)$/)?.[1];
  if(id&&get(id)){depth=history.state?.depth||0;show(id)}
  else if(dialog.open){
-   dialog.close();current='';document.title='Yuri Odagiri — Mathematics & Computer Science';
+   demoStop();dialog.close();current='';document.title=tr('Yuri Odagiri — Mathematics & Computer Science','Yuri Odagiri — 数学と計算機科学');
    if(priorFocus?.isConnected)priorFocus.focus({preventScroll:true});
  }
 }
@@ -157,7 +162,15 @@ document.addEventListener('click',e=>{
  }
  if($('#nav').classList.contains('show'))toggle(false)
 });
-window.addEventListener('popstate',route);
+window.addEventListener('popstate',()=>{
+  // Hash entries created before a switch keep the currently selected locale.
+  const u=new URL(location.href);
+  if(u.searchParams.get('lang')!==tr('en','ja')){
+    u.searchParams.set('lang',tr('en','ja'));
+    history.replaceState(history.state,'',u)
+  }
+  route()
+});
 window.addEventListener('hashchange',()=>{if(!current||location.hash!=='#paper/'+current)route()});
 function toggle(on){$('#nav').classList.toggle('show',on);$('#menu').setAttribute('aria-expanded',on)}
 $('#menu').onclick=()=>toggle(!$('#nav').classList.contains('show'));
@@ -175,4 +188,32 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{
 }),{rootMargin:'-20% 0px -60% 0px'});
 $$('main section').forEach(e=>observer.observe(e));
 mobile.addEventListener('change',()=>{page=0;featured();mapBase();toggle(false)});
-featured();mapBase();renderTrails();tensorLab();archive();route();
+featured();mapBase();renderTrails();archive();
+const player=startPlayer();route();
+function localLink(){
+ const u=new URL(location.pathname,location.origin);
+ u.hash=location.hash;u.searchParams.set('lang',tr('en','ja'));return u.href
+}
+function switchLocale(code){
+ if(code===tr('en','ja')){saveLanguage(code);if(current)document.title=get(current).title+' — Yuri Odagiri';return}
+ saveLanguage(code);
+ const openTrail=$$('#trails details').findIndex(el=>el.open);
+ const position=dialog.open?dialog.scrollTop:0;
+ const showTerms=!!$('.terms[open]');
+ const previousInputs=$$('#demo input').map(el=>el.value);
+ const visible=$$('main section, #reading, .record, #selection, #trails details').filter(e=>e.getBoundingClientRect().top<130&&e.getBoundingClientRect().bottom>100).pop();
+ const index=visible?.classList.contains('record')?$$('.record').indexOf(visible):-1;
+ const activeStep=$$('#trails details').indexOf(visible);
+ const top=visible?.getBoundingClientRect().top;
+ papers=buildPapers();featured();mapBase();renderTrails();filterButtons();archive();player.localize();
+ if(openTrail>=0)$$('#trails details')[openTrail].open=true;
+ if(dialog.open){
+    show(current);$('.terms').open=showTerms;
+    $$('#demo input').forEach((el,i)=>el.value=previousInputs[i]);
+    $('#demo').oninput();dialog.scrollTop=position
+ }
+ const target=activeStep>=0?$$('#trails details')[activeStep]:index<0?visible:$$('.record')[index];
+ if(target&&!dialog.open)window.scrollBy({top:target.getBoundingClientRect().top-top,behavior:'instant'})
+}
+$$('[data-lang]').forEach(b=>b.onclick=()=>switchLocale(b.dataset.lang));
+

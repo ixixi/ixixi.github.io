@@ -41,8 +41,8 @@ const trails=[
 ];
 function renderTrails(){
  $('#trails').innerHTML=trails.map(([title,steps],i)=>
-  '<details name="trail"><summary><span class="index">'+num(i+1)+'</span><span>'+title+'</span><small>'+steps.length+' papers</small></summary><ol>'+
-  steps.map(([id,why])=>{const p=get(id);return '<li><a href="'+anchor(p)+'" style="--dot:'+groups[p.group][3]+'"><span class="node">'+p.n+'</span><div><h4>'+p.title+'</h4><p>'+why+'</p></div>'+ic('right')+'</a></li>'}).join('')+
+  '<details name="trail"><summary><span class="index">'+num(i+1)+'</span><span>'+tr(title,pathsJA[i][0])+'</span><small>'+steps.length+tr(' papers','本')+'</small></summary><ol>'+
+  steps.map(([id,why],j)=>{const p=get(id);return '<li><a href="'+anchor(p)+'" style="--dot:'+groups[p.group][3]+'"><span class="node">'+p.n+'</span><div><h4>'+p.title+'</h4><p>'+tr(why,pathsJA[i][j+1])+'</p></div>'+ic('right')+'</a></li>'}).join('')+
   '</ol></details>').join('')
 }
 

@@ -51,5 +51,5 @@ const readingTerms={
  products:['Floor','Degree'],returns:['Lacunary'],series:['Floor','Irrationality exponent','Algebraic independence'],cantor:['Cantor set','Irrationality exponent','Algebraic independence']
 };
 function glossary(id){
- return '<details class="terms"><summary>Key terms in plain English</summary><dl>'+readingTerms[id].map(k=>'<dt>'+k+'</dt><dd>'+vocabulary[k]+'</dd>').join('')+'</dl></details>'
+ return '<details class="terms"><summary>'+tr('Key terms in plain English','専門用語をやさしく解説')+'</summary><dl>'+readingTerms[id].map(k=>'<dt>'+tr(k,lexicon[k][0])+'</dt><dd>'+tr(vocabulary[k],lexicon[k][1])+'</dd>').join('')+'</dl></details>'
 }

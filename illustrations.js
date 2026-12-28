@@ -4,7 +4,7 @@ const arr=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
 const path=(d,s=ink,w=1,fill='none',other='')=>'<path d="'+d+'" fill="'+fill+'" stroke="'+s+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round" '+other+'/>';
 const line=(x,y,u,v,c,w,attr)=>path('M'+x+' '+y+'L'+u+' '+v,c,w,'none',attr);
 const disc=(x,y,r,c=ink,s='none',w=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+s+'" stroke-width="'+w+'"/>';
-const label=(x,y,s,c=ink,size=12,extra='')=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="middle" font-size="'+size+'" font-family="Mono,monospace" '+extra+'>'+s+'</text>';
+const label=(x,y,s,c=ink,size=12,extra='')=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="middle" font-size="'+size+'" font-family="Mono, Sans, Hiragino Sans, Yu Gothic, sans-serif" '+extra+'>'+(lang?s:(chartWords[s]||s))+'</text>';
 const poly=(pts,c,w=1,fill,extra)=>path('M'+pts.map(p=>p.join(',')).join('L'),c,w,fill,extra);
 const svg=(s,w=420,h=205,attrs='aria-hidden="true"')=>'<svg viewBox="0 0 '+w+' '+h+'" '+attrs+' xmlns="http://www.w3.org/2000/svg">'+s+'</svg>';
 function figure(id){
@@ -66,66 +66,3 @@ function figure(id){
  return '<div class="art" style="--shade:'+bg+'">'+svg(s)+'<span class="paper-id">'+get(id).n+'</span></div>';
 }
 
-// Orthographic projection of eight cubical cells. Carry the same labels and
-// values through the interpolation into a 2 by 4 matrix. Rank is computed
-// from the actual minors, without a numerical tolerance.
-function tensorLab(){
- const host=$('#cube'),slider=$('#unfold'),btns=$$('#axis button');
- let yaw=.47,pitch=-.405,axis=0,drag,tween;
- const control=document.createElement('button');
- control.className='unfold-btn';$('.range-bounds').after(control);
- const rotate=([x,y,z])=>{
-   let h=Math.cos(yaw)*x+Math.sin(yaw)*z,j=-Math.sin(yaw)*x+Math.cos(yaw)*z;
-   return [h,Math.cos(pitch)*y-Math.sin(pitch)*j,Math.sin(pitch)*y+Math.cos(pitch)*j]
- };
- function draw(){
-   control.textContent=+slider.value>=50?'Fold back':'Unfold';
-   let t=+slider.value/100;t=t*t*(3-2*t);
-   let cells=[],m=[[],[]],extra='',axes=[0,1,2].filter(i=>i!==axis);
-   for(let a=0;a<8;a++){
-     let bits=[a>>2,(a>>1)&1,a&1],row=bits[axis],col=2*bits[axes[0]]+bits[axes[1]];
-     const v=(bits[0]+1)*(1+bits[1]+bits[2]+bits[1]*bits[2]*2);
-     m[row][col]=v;
-     let [X,Y,Z]=rotate(bits.map(b=>(b-.5)*132));
-     let x=290+X*(1-t)+(col-1.5)*110*t,y=194+Y*(1-t)+(row-.5)*103*t;
-     let sides='';
-     const colors=row?['#ffdbbf','#f58b63','#ef6c43']:['#cbe2ef','#84b2ce','#4382a5'];
-     const edge=row?'#ab3716':'#214d69';
-     for(let d=0;d<3;d++){
-       const normal=rotate([0,1,2].map(i=>+(i===d)));
-       const face=[[1,1],[-1,1],[-1,-1],[1,-1]].map(([b,c])=>{
-         let vect=[0,0,0]; vect[d]=Math.sign(normal[2]);vect[(d+1)%3]=b;vect[(d+2)%3]=c;
-         let [u,v]=rotate(vect);
-         return [x+u*36,y+v*36];
-       });
-       face.push(face[0]);sides+=poly(face,edge,1.4,colors[d])
-     }
-     let flat=path('M'+(x-48)+' '+(y-44)+'h96v88h-96Z',edge,1.2,colors[0]);
-     cells.push({x,y,z:Z*(1-t),shape:'<g opacity="'+(1-t)+'">'+sides+'</g><g opacity="'+t+'">'+flat+'</g>',tag:disc(x,y,19,cream,edge,1)+label(x,y+6,v,edge,18)+label(x,y+33,bits.join(''),ink,11,'stroke="'+cream+'" stroke-width="3" paint-order="stroke"')})
-   }
-   cells.sort((a,b)=>a.z-b.z);
-   if(t>.65){
-     extra='<g opacity="'+((t-.65)/.35)+'">'+arr(2,i=>label(42,201+(i-.5)*103,'XYZ'[axis]+'='+i,ink,14))+arr(4,i=>label(290+(i-1.5)*110,79,'XYZ'[axes[0]]+'XYZ'[axes[1]]+'='+i.toString(2).padStart(2,'0'),ink,14))+'</g>';
-   }else{
-     const base=[-234,-139];
-     extra='<g opacity="'+(1-t/.65)+'">'+arr(3,i=>{let u=rotate([0,1,2].map(j=>i===j?48:0));return line(290+base[0],194+base[1],290+base[0]+u[0],194+base[1]+u[1],axis===i?red:ink,1.7)+label(290+base[0]+u[0]*1.38,198+base[1]+u[1]*1.38,'XYZ'[i],axis===i?red:ink,14)})+'</g>'
-   }
-   const rank=m[1].every((v,i)=>v*m[0][0]===m[0][i]*m[1][0])?1:2;
-   host.innerHTML=svg(extra+cells.map(c=>c.shape).join('')+cells.map(c=>c.tag).join(''),580,392);
-   const result='<b>Rank '+rank+'</b> '+(rank===1?'The second row is twice the first. One row determines both.':'The rows are no longer proportional. Both are needed.');
-   if($('#cubeResult').innerHTML!==result)$('#cubeResult').innerHTML=result;
-   host.setAttribute('aria-label','Rotate with arrow keys. Matrix rows are '+m[0].join(', ')+' and '+m[1].join(', ')+'. Small labels show XYZ coordinates.');
- }
- host.tabIndex=0;host.setAttribute('role','img');
- host.onpointerdown=e=>{host.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]};
- host.onpointermove=e=>{if(!drag||+slider.value===100)return; yaw+=(e.clientX-drag[0])*.012;pitch-=(e.clientY-drag[1])*.012;drag=[e.clientX,e.clientY];draw()};
- host.onlostpointercapture=()=>drag=null;
- host.onkeydown=e=>{if(!e.key.startsWith('Arrow'))return;e.preventDefault();yaw+=e.key==='ArrowLeft'?-.16:e.key==='ArrowRight'?.16:0;pitch+=e.key==='ArrowUp'?.16:e.key==='ArrowDown'?-.16:0;draw()};
- slider.oninput=()=>{cancelAnimationFrame(tween);draw()};
- btns.forEach((b,i)=>b.onclick=()=>{axis=i;btns.forEach((el,j)=>el.setAttribute('aria-pressed',i===j));draw()});
- $('#resetCube').onclick=()=>{cancelAnimationFrame(tween);yaw=.47;pitch=-.405;slider.value=0;btns[0].click()};
-
- control.onclick=()=>{cancelAnimationFrame(tween);let from=+slider.value,to=from>=50?0:100,start=performance.now();
- let frame=now=>{let progress=matchMedia('(prefers-reduced-motion:reduce)').matches?1:Math.min(1,(now-start)/880);slider.value=from+(to-from)*progress;draw();if(progress<1)tween=requestAnimationFrame(frame)};tween=requestAnimationFrame(frame)};
- draw();
-}
