@@ -1,3 +1,13 @@
+// Paper 03, TensorFlatteningTests/Construction.lean, exampleCode.
+// Encode each of the 64 axis labels as three pairs of bits. Each of
+// the resulting 15 columns is one bipartition of the axes.
+const cuts64=Array.from({length:64},(_,axis)=>{
+ const a=axis>>4,b=(axis>>2)&3,c=axis&3;
+ const rot=x=>((x&1)<<1)^((x>>1)^(x&1));
+ const digits=[a,c,a^b^c,a^rot(b)^rot(rot(c)),a^rot(rot(b))^rot(c)];
+ return digits.flatMap(x=>[x>>1,x&1,(x>>1)^(x&1)])
+});
+
 // Six narrated, seekable scenes. Position is measured in steps, from 0 to 4.
 function drawLesson(c,index,t,lang,dx=0,dy=0,quiet=false,precision=null){
  const {PI,tau,sin,cos,abs,sqrt,min,max,pow,mint,amber,ice,white,lilac,rose,steel,clamp,mix,smooth,blend,seq,fill,path,ball,glow,text,rotation,firmament}=Studio;
@@ -55,16 +65,16 @@ function drawLesson(c,index,t,lang,dx=0,dy=0,quiet=false,precision=null){
      }
    }else if(step===2){
      const eps=precision??(u<.39?34:33),r=first(eps);
-     const x=q=>67+7.54*q,y=e=>340-(e-.12)*625;
+     const x=q=>67+7.31*q,y=e=>340-(e-.12)*625;
      const e=eps/100;
-     chip('ε = '+e.toFixed(2),128,47,amber,166);
+     chip('ε = '+e.toFixed(2),138,42,amber,160);
      write(say('最小の倍率','Least multiplier'),366,47,22,white);
      chip('q = '+r.q,586,47,mint,169);
      c.fillStyle='#70dfc414';c.fillRect(73,y(e),607,340-y(e));
      for(const v of [.2,.3,.4,.5]){
        seg(72,y(v),680,y(v),dim);write(v.toFixed(1),45,y(v),19,steel)
      }
-     write('E(q)',45,73,19,white);
+     write('E(q)',38,76,18,white);
      seg(72,y(e),680,y(e),amber,2.4);
      for(let i=1;i<=81;i++){
        const h=maxima[i-1],a=i===r.q?mint:h<=e?ice:h>.45?'#6e8798':rose;
@@ -73,8 +83,9 @@ function drawLesson(c,index,t,lang,dx=0,dy=0,quiet=false,precision=null){
        point(x(i),y(h),i===r.q?8:i===4?5:3.45,a,i===r.q||i===4);
      }
      for(let q of [4,16,32,45,60,72,81])write(q,x(q),353,20,q===4||q===45?white:steel,600);
-     write('q',698,353,21,white);
-     write('E(4) = 0.3333…    '+(eps===34?'≤':'>')+'   '+e.toFixed(2),360,403,26,eps===34?mint:rose,650)
+     write('q',696,353,21,white);
+     write('E(4) = 0.3333…  '+(eps===34?'≤':'>')+'  '+e.toFixed(2),eps===34?360:187,404,eps===34?26:22,eps===34?mint:rose,650);
+     if(eps===33)write('E(45) ≈ 0.2442  ≤  0.33',526,404,22,mint,650)
    }else{
      const x=v=>133+(v-.5)*1006,y=r=>325-(r-kappa)*209;
      const left=2+1/vStar,right=left+1;
@@ -129,16 +140,20 @@ function drawLesson(c,index,t,lang,dx=0,dy=0,quiet=false,precision=null){
      if(f>.95&&(h===0||h===1))chip(say('ランク ','Rank ')+(h===1?4:1),360,408,h===1?amber:mint,149);
      else write(say('色は元の添字を表す','Colors track the original indices'),360,408,21,steel)
    }else{
-     write(say('64 軸の全分割','All cuts of 64 axes'),360,46,23,ice,600);
-     write('2⁶³ − 1 = 9,223,372,036,854,775,807',360,101,29,white,600,'center',true);
-     const count=Math.round(15*during(3,3.55));
+     write(say('64 軸の全分割','All cuts of 64 axes'),360,34,22,ice,600);
+     write('2⁶³ − 1 = 9,223,372,036,854,775,807',360,78,27,white,600,'center',true);
+     const count=Math.round(15*during(3,3.51));
      for(let j=0;j<15;j++){
-       const x=101+37*j;
-       for(let i=0;i<6;i++)tile(x,162+i*14,28,10,2,j<count?mint+'c5':'#274054',null);
+       const y=126+13.2*j;
+       if(j===0||j===14)write(j+1,39,y,17,steel,500);
+       for(let i=0;i<64;i++){
+         const x=68+9*i+Math.floor(i/8)*2;
+         tile(x,y,7.5,11,1.3,j<count?(cuts64[i][j]?mint:amber):'#274054',null);
+       }
      }
-     write(say('必要十分な検査数','Minimum number of tests'),360,296,23,ice);
-     write('15',360,355,58,mint,650);
-     write(say('判定する条件　全ての行列のランク ≤ 2','Property to certify     rank ≤ 2 on every cut'),360,415,22,white)
+     write(say('1行が1分割   ・   1列が1軸','One row per cut   ·   One column per axis'),360,349,21,white);
+     write(say('必要十分な検査数    15','Minimum number of tests    15'),360,401,32,mint,600);
+
    }
  }
  if(index===2){

@@ -3,9 +3,10 @@
 // and all subsequent values are smaller. Compare fractions before rounding.
 const ReturnModel=(()=>{
   const maxima=[];
-  function distances(q){
+  function distances(q,num,den){
+    if(!Number.isSafeInteger(q)||q<=0||!(num>den&&den>0))throw RangeError('invalid multiplier or base');
     const row=[];
-    let a=2n,b=3n;
+    let a=BigInt(den),b=BigInt(num);
     for(;;){
       const y=BigInt(q)*a,r=y%b;
       const numerator=r*2n>b?b-r:r;
@@ -15,8 +16,8 @@ const ReturnModel=(()=>{
     }
     return row
   }
-  function at(q){
-    const row=distances(q);
+  function at(q,num=3,den=2){
+    const row=distances(q,num,den);
     return {...row.reduce((a,b)=>a.n*b.d>=b.n*a.d?a:b),q,row}
   }
   const records=[];

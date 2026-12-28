@@ -18,7 +18,7 @@
 <link rel="icon" type="image/svg+xml" href="mark.svg">
 <link rel="preload" href="fonts/fraunces/regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="stylesheet" href="style.css?v=7">
-<link rel="stylesheet" href="exhibit.css?v=7">
+<link rel="stylesheet" href="exhibit.css?v=8">
 <link rel="alternate" hreflang="ja" href="https://ixixi.github.io/?lang=ja">
 <link rel="alternate" hreflang="en" href="https://ixixi.github.io/?lang=en">
 <script src="locale.js?v=7"></script></head>
@@ -53,7 +53,8 @@
 <div class="intro">
 <p class="eyebrow rule" data-ja="数学と計算機科学 · Lean 4">Mathematics &amp; computer science · Lean 4</p>
 <h1 lang="en">Yuri Odagiri</h1>
-<p class="lead" data-ja="一つの数表のランクを保証するには、何通りの行列を調べればよいか。無限個の数を、同じ整数倍でどこまで整数に近づけられるか。26本の論文で扱った問いを、背景から定理、Lean 4 による定式化までたどれます。">How many matrix ranks do we need to check to certify a tensor? How closely can a single multiplier bring infinitely many numbers to integers? Follow the questions behind 26 preprints from their motivation to formal statements in Lean 4.</p>
+<p class="lead" data-ja="2/3 を繰り返し2乗してできる無限列。すべての項を整数から 0.34 以内に収めるには、4倍すれば十分です。許容誤差を 0.33 にすると、なぜ45倍も必要になるのでしょうか。">Start at 2/3 and keep squaring. Multiplying every term by 4 brings the entire infinite sequence within 0.34 of integers. Why does lowering the tolerance to 0.33 require a multiplier of 45?</p>
+<p class="scope" data-ja="数論、テンソル、計算量など、26本の論文で扱った問いを、背景から定理、Lean 4 での定式化までたどれます。">Explore 26 preprints in number theory, tensor methods and complexity, from the motivating questions to formal statements in Lean 4.</p>
 <div class="actions"><a class="primary" href="#figures"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span data-ja="図で定理を読む">Visual guides</span></a><a class="secondary" href="#papers"><span data-ja="全26本の論文">All 26 papers</span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a></div>
 <div class="links"><a href="https://github.com/ixixi">GitHub <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><a href="https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A%22Odagiri%2C%20Yuri%22&amp;l=list&amp;p=1&amp;s=10&amp;sort=bestmatch">Zenodo <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><a href="https://orcid.org/0009-0001-2250-1784">ORCID <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div></div>
 <figure class="sculpture">
@@ -63,10 +64,17 @@
 <div aria-live="polite"><span class="index" id="figCount">01</span> <span id="figName">x = 3/2</span> <i id="figSymbol">T(2, 3)</i></div>
 <button class="icon-btn" id="figNext" aria-label="Next knot" data-ja-label="次の立体"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
 <button class="icon-btn" id="spin" aria-pressed="true" aria-label="Auto-rotate" data-ja-label="自動回転"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg></button></figcaption><div class="rotate-note"><svg class="icon" aria-hidden="true"><use href="#i-rotate"/></svg> <span data-ja="ドラッグで回転 · ダブルクリックでリセット">Drag to rotate · Double-click to reset</span></div><div class="knot-note">
-<a href="#paper/returns"><span data-ja="論文24 · 無限列の同時近似">Paper 24 · Simultaneous approximation</span><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a>
-<p id="knotContext"></p></div></figure></div></div>
+<div class="caption-nav"><a href="#paper/returns"><span data-ja="論文24 · 無限列の同時近似">Paper 24 · Simultaneous approximation</span><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a>
+<button id="traceToggle" aria-expanded="false" aria-controls="traceBox"></button></div>
+<p id="knotContext"></p>
+<div id="traceBox" hidden>
+<div class="trace-controls"><button id="tracePlay" class="media-btn"></button><strong id="traceValue"></strong>
+<input id="traceQ" type="range" min="1" max="9" value="1" step="1" aria-label="Integer multiplier q" data-ja-label="整数の倍率 q"></div>
+<div class="trace-eval" id="traceProducts"></div>
+<p id="traceInsight"></p>
+</div></div></figure></div></div>
 <section id="figures" class="wrap sect" aria-labelledby="labTitle">
-<div class="sec-top"><div class="section-title"><h2 id="labTitle" data-ja="図で読む定理">Visual guides to the theorems</h2></div>
+<div class="sec-top"><div class="section-title"><h2 id="labTitle" data-ja="図で読む定理">Visual guides to theorems</h2></div>
 <p class="lab-help" data-ja="自動再生します。下の番号を押すと、その場面で止まります。">Watch it play or pick a numbered step to pause there.</p></div>
 <div class="cinema">
 <div id="choices" role="group" aria-label="Choose a mathematical topic" data-ja-label="テーマを選ぶ"></div>
@@ -87,6 +95,7 @@
 <div class="lab-links"><a id="takeMe" class="text-link" href="#paper/returns"><span data-ja="論文と定式化を読む">Paper and formal statement</span><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a>
 <button id="shareLesson" class="icon-btn"></button><span role="status" id="shared"></span></div></div></div>
 </div>
+<div class="argument" id="guideReason"></div>
 <div id="guideEnd">
 <div><h3 data-ja="定理から分かること">What the theorem tells us</h3>
 <p id="guideResult"></p><p id="moreMath"></p></div>
@@ -126,11 +135,11 @@
 <script src="terms.js?v=7"></script>
 <script src="trails.js?v=7"></script>
 <script src="illustrations.js?v=7"></script>
-<script src="returns.js?v=7"></script>
+<script src="returns.js?v=8"></script>
 <script src="examples.js?v=7"></script>
-<script src="studio.js?v=7"></script>
-<script src="projection.js?v=7"></script>
-<script src="lessons.js?v=7"></script>
-<script src="player.js?v=7"></script>
-<script src="app.js?v=7"></script>
+<script src="studio.js?v=8"></script>
+<script src="projection.js?v=8"></script>
+<script src="lessons.js?v=8"></script>
+<script src="player.js?v=8"></script>
+<script src="app.js?v=8"></script>
 </body></html>

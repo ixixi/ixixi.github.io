@@ -8,9 +8,11 @@ The DOI links identify editions archived on Zenodo. GitHub links follow the curr
 
 ## A route through paper 24
 
-[Simultaneous approximation](https://ixixi.github.io/?lang=en#paper/returns) concerns one positive integer q multiplying an infinite sequence. The opening curve shows just the first two products when the exponent ratio is two. Use q/x² and q/x as angles in turns on a torus. If x = a/b in lowest terms, letting q vary continuously from 0 to a²/b traces T(b,a). The number-theoretic question tests integer q across the entire sequence.
+[Simultaneous approximation](https://ixixi.github.io/?lang=en#paper/returns) concerns one positive integer q multiplying an infinite sequence. The opening curve shows just the first two products when the exponent ratio is two. Use q/x² and q/x as angles in turns on a torus. If x = a/b in lowest terms, letting q vary continuously from 0 to a²/b traces T(b,a). Select **Trace integer q** to see the integer samples, the first two products and the largest distance across the entire sequence.
 
 [Compare two tolerances](https://ixixi.github.io/?lang=en&guide=returns&step=3#figures) for x = 3/2. A decrease from 0.34 to 0.33 moves the first admissible multiplier from 4 to 45. The check uses exact fractions. Once a product is at most 1/2 the remaining distances decrease, so the maximum is determined by a finite prefix. The last frame plots the phase limit in Theorem 1.1.
+
+[Matrix cuts](https://ixixi.github.io/?lang=en&guide=tests&step=4#figures) shows the 15 explicit tests from [exampleCode](https://github.com/ixixi/tensor-flattening-tests/blob/main/TensorFlatteningTests/Construction.lean#L33). The display transposes the array so one row represents one test. The checks verify pair separation for the entire construction.
 
 ## Navigation
 

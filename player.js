@@ -15,6 +15,8 @@ function startPlayer(){
  let hVisible=false,lVisible=false,moving=!reduce.matches,running=!reduce.matches;
  let shape=0,seconds=0,rx=0,ry=0,lesson=0,at=reduce.matches?.51:0,ux=0,uy=0;
  let painted=-1,rate=1,frame=0,previous=0,last=0,grain=true,dirty=true,hDirty=true;
+ const trace=$('#traceBox'),qInput=$('#traceQ'),qPlay=$('#tracePlay'),qToggle=$('#traceToggle');
+ let tracing=false,sampling=false,hold=0;
  const frameTime=10,cinema=$('.cinema'),expand=$('#expand'),share=$('#shareLesson');
  let noticeTimer,chapter,buttonNodes=[];
  // A native dialog provides a keyboard-operable large view in embedded browsers
@@ -56,7 +58,7 @@ function startPlayer(){
  }
  function guidance(){
    const hint=running?
-    tr('Four steps, then a pause. Select a step to hold it.','全4場面を自動再生します。番号を選ぶとそこで止まります。'):
+    tr('Select a step to pause the animation.','全4場面を自動再生。番号を選ぶと止まります。'):
     tr('Paused. Press play or choose a step.','停止中。再生するか、場面を選んでください。');
    if($('.lab-help').textContent!==hint)$('.lab-help').textContent=hint
  }
@@ -114,14 +116,54 @@ function startPlayer(){
     const caption=$('#knotContext');
     if(caption.dataset.shape!==shape+'-'+lang){
       caption.dataset.shape=shape+'-'+lang;
+      const span=numerator**2+'/'+denominator;
       caption.textContent=tr(
-        'The first two products give two angles on a torus. As q varies continuously, q/x² makes '+denominator+' turns around the central hole and q/x makes '+numerator+' around the tube. The paper tests integer q across the entire sequence.',
-        '列の最初の2項をトーラスの二つの角度で表した結び目です。q を連続に動かすと、q/x² は中央の穴の周りを'+denominator+'周、q/x は管の断面を'+numerator+'周します。論文では整数 q で列の全項を調べます。')
+        'The first two terms of q/x, q/x², q/x⁴, … give angles on a torus, one turn per unit. As q runs from 0 to '+span+', q/x² winds '+denominator+' times around the hole and q/x winds '+numerator+' times around the tube. This is T('+denominator+', '+numerator+').',
+        'q/x, q/x², q/x⁴, … の初めの2項を、1を1周としてトーラス上の角度で表します。q が 0 から '+span+' まで連続的に動くと、q/x² は中心の穴の周りを'+denominator+'周、q/x は管の断面を'+numerator+'周します。これが T('+denominator+', '+numerator+') です。')
     }
+    qToggle.textContent=tracing?tr('Back to knot','結び目に戻る'):tr('Trace integer q','整数 q をたどる');
+    qToggle.setAttribute('aria-expanded',tracing);
+    trace.hidden=!tracing;
+    if(tracing)sampleValue();
     const b=$('#spin');b.setAttribute('aria-pressed',moving);
     b.title=moving?tr('Pause rotation','回転を止める'):tr('Rotate automatically','自動回転');
     b.setAttribute('aria-label',b.title)
  }
+ // A sample always represents an integer q. Continuous rotation is independent.
+ function sampleValue(){
+    const [a,b]=Studio.bases[shape];
+    qInput.max=a*a;
+    const q=Number(qInput.value),last=q===a*a;
+    const r=ReturnModel.at(q,a,b);
+    const n=r.row.findIndex(v=>v.d*r.n===r.d*v.n)+1;
+    const fraction=(u,v)=>{
+       let i=u,j=v;while(j)[i,j]=[j,i%j];
+       return String(u/i)+(v===i?'':'/'+(v/i))
+    };
+    $('#traceValue').textContent='q = '+q;
+    $('#traceProducts').textContent='q/x = '+fraction(q*b,a)+'　　q/x² = '+fraction(q*b*b,a*a);
+    $('#traceInsight').textContent=tr(
+       (last?'Both are integers. The point returns to the origin. ':'The gold point marks q. The ring marks the start. ')+'Across all terms, the largest distance to an integer is '+r.error.toFixed(4)+'… at term '+n+'.',
+       (last?'初めの2項が整数になり、点は出発点に戻ります。':'金色の点が q の位置、輪が出発点です。')+'列全体で整数から最も離れるのは第'+n+'項で、距離は約'+r.error.toFixed(4)+'です。');
+    qPlay.title=sampling?tr('Pause at this integer','ここで止める'):tr('Play the sequence of integers','整数を順に表示');
+    qPlay.setAttribute('aria-label',qPlay.title);
+    qPlay.innerHTML=ic(sampling?'pause':'play');
+ }
+ function resetTrace(){
+    hold=0;
+    qInput.max=Studio.bases[shape][0]**2;
+    sampling=tracing&&!reduce.matches;
+    qInput.value=sampling?1:qInput.max
+ }
+ qToggle.onclick=()=>{
+   tracing=!tracing;resetTrace();caption();resume();
+   if(tracing&&trace.getBoundingClientRect().bottom>innerHeight-4)trace.scrollIntoView({block:'end'})
+ };
+ qInput.oninput=()=>{sampling=false;hold=0;sampleValue();resume()};
+ qPlay.onclick=()=>{
+   if(!sampling&&qInput.value===qInput.max)qInput.value=1;
+   sampling=!sampling;hold=0;sampleValue();resume()
+ };
  function status(){
    const b=$('#playing');b.innerHTML=ic(running?'pause':'play');
    b.title=running?tr('Pause','一時停止'):tr('Play','再生');b.setAttribute('aria-label',b.title);
@@ -171,9 +213,10 @@ function startPlayer(){
    $('#sceneName').textContent=m.title[lang];
    $('#labNo').textContent=tr('Paper ','論文 ')+paper.n+' · '+groups[paper.group][lang];
    $('#setupText').textContent=m.setup[lang];
-   $('#guideFormula').innerHTML=m.formula.replace(/　+/g,'<wbr>　');
+   $('#guideFormula').innerHTML=m.formula.split(/　+/).map(x=>'<span>'+x+'</span>').join('');
    $('#figureKey').textContent=m.key[lang];
-   $('#guideResult').textContent=m.result[lang];
+   $('#guideReason').innerHTML=reasoning(lesson);
+   $('#guideResult').innerHTML=m.result[lang];
    $('#moreMath').hidden=!m.detail;
    $('#moreMath').textContent=m.detail?.[lang]||'';
    $('#guideLean').href=paper.statement;
@@ -182,7 +225,10 @@ function startPlayer(){
    $('#takeMe').href='#paper/'+m.id;
    $('.jump').innerHTML=m.steps.map((n,j)=>'<button title="'+n[lang]+'" aria-label="'+(j+1)+' · '+m.cues[lang][j]+' · '+n[lang]+'"><span>'+num(j+1)+'</span> '+m.cues[lang][j]+'</button>').join('');
    buttonNodes=$$('.jump button');
-   buttonNodes.forEach((b,j)=>b.onclick=()=>chooseStep(j));
+   buttonNodes.forEach((b,j)=>b.onclick=()=>{
+     chooseStep(j);
+     if(!large()&&screen.getBoundingClientRect().top<72)screen.scrollIntoView({block:'start'})
+   });
    status();update(true);redraw()
  }
  function localize(){
@@ -196,11 +242,19 @@ function startPlayer(){
    frame=0;
    const d=previous?Math.min(.5,(ms-previous)/1000):0;previous=ms;
    if(document.hidden||$('#reader').open)return;
-   if(hVisible&&!large()&&(moving||hDirty)){
+   if(hVisible&&!large()&&(moving||hDirty||sampling)){
+     if(sampling){
+       hold+=d;
+       if(hold>=1.85){
+         hold=0;qInput.value=Number(qInput.value)+1;hDirty=true;
+         if(qInput.value===qInput.max)sampling=false;
+         sampleValue()
+       }
+     }
      if(moving)seconds+=d;
-     if(hDirty||ms-last>=33){
+     if(hDirty||(moving&&ms-last>=33)){
        const start=performance.now();
-       Studio.sculpture(art,hero.clientWidth,hero.clientHeight,seconds,shape,rx,ry,grain);
+       Studio.sculpture(art,hero.clientWidth,hero.clientHeight,seconds,shape,rx,ry,grain,tracing?Number(qInput.value):null);
        if(performance.now()-start>40&&seconds>.08)grain=false;
        hDirty=false;last=ms
      }
@@ -213,7 +267,7 @@ function startPlayer(){
      else update();
      dirty=false
    }
-   if((lVisible&&running)||(hVisible&&!large()&&moving))redraw();
+   if((lVisible&&running)||(hVisible&&!large()&&(moving||sampling)))redraw();
    else previous=0
  }
  function resume(){previous=0;dirty=hDirty=true;redraw()}
@@ -228,8 +282,8 @@ function startPlayer(){
  res.observe(hero);res.observe(screen);
  document.addEventListener('visibilitychange',resume);
  $('#reader').addEventListener('close',resume);
- reduce.addEventListener('change',()=>{guidance();if(reduce.matches){moving=running=false;caption();status()}});
- function next(d){shape=(shape+d+3)%3;rx=ry=seconds=0;caption();resume()}
+ reduce.addEventListener('change',()=>{guidance();if(reduce.matches){moving=running=sampling=false;caption();status()}});
+ function next(d){shape=(shape+d+3)%3;rx=ry=seconds=0;resetTrace();caption();resume()}
  $('#spin').onclick=()=>{moving=!moving;caption();resume()};
  $('#figPrev').onclick=()=>next(-1);$('#figNext').onclick=()=>next(1);
  hero.ondblclick=()=>next(0);
@@ -240,7 +294,7 @@ function startPlayer(){
  const bind=(el,isHero)=>{
    let start;
    function move(dx,dy){
-     if(isHero){moving=false;rx+=dx;ry-=dy;caption()}
+     if(isHero){const refresh=moving||sampling;moving=sampling=false;rx+=dx;ry-=dy;if(refresh)caption()}
      else{running=false;ux+=dx;uy-=dy;status();update()}
      resume()
    }

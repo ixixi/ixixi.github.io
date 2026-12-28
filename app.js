@@ -137,6 +137,11 @@ function show(id){
    poster.className='film';poster.href=lessonUrl(id);
    poster.innerHTML='<canvas width="360" height="224" aria-hidden="true"></canvas><div><span>'+ic('play')+tr('Visual guide · 4 steps','図で読む · 全4場面')+'</span><strong>'+m.title[lang]+'</strong></div>'+ic('right');
    $('#demo').before(poster);
+   if(id==='returns'||id==='tests'){
+     const argument=document.createElement('div');
+     argument.className='argument';argument.innerHTML=reasoning(film);
+     $('#demo').after(argument)
+   }
    const ctx=poster.querySelector('canvas').getContext('2d');
    ctx.scale(.5,.5);drawLesson(ctx,film,[2.77,2.7,1.48,2.6,2.9,2.12][film],lang);
    poster.onclick=e=>{

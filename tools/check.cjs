@@ -28,12 +28,27 @@ for(let p of papers){
  assert(p.decl&&p.scope&&notes[p.id][5].length===2);
 }
 for(let m of lessons)for(let field of ['tab','title','setup','key','result'])assert(m[field].every(Boolean)&&m[field].length===2);
-for(const [a,b] of Studio.bases)assert(Math.abs((a*a/b)/(a/b)**2-b)<1e-10);
+for(const [a,b] of Studio.bases){
+ assert(Math.abs((a*a/b)/(a/b)**2-b)<1e-10);
+ for(let q=1;q<=a*a;q++){
+   const r=ReturnModel.at(q,a,b);
+   assert.equal(r.row[0].n===0n&&r.row[1].n===0n,q===a*a);
+   assert(r.error>0&&r.error<=.5);
+ }
+}
 for(let h=2;h<=45;h++){
  const q=ReturnModel.first(h).q;
  assert(ReturnModel.maxima[q-1]<=h/100);
  assert(ReturnModel.maxima.slice(0,q-1).every(x=>x>h/100));
 }
+// Every two pairs of distinct axes are both split by at least one cut.
+assert(cuts64.length===64&&cuts64.every(row=>row.length===15));
+const masks=cuts64.map(r=>r.reduce((v,b)=>2*v+b,0));
+const splits=new Set();
+for(let i=0;i<64;i++)for(let j=0;j<i;j++)splits.add(masks[i]^masks[j]);
+for(let a of splits)for(let b of splits)assert(a&b);
+assert.deepStrictEqual([9,18,27,36,45].map(q=>ReturnModel.at(q).error.toFixed(4)),['0.3512','0.4444','0.3333','0.4047','0.2442']);
+for(lang of [0,1])for(let i=0;i<lessons.length;i++)assert(!/undefined|NaN/.test(reasoning(i)));
 let tests=0; const digits=s=>!/(NaN|undefined|Infinity)/.test(s);
 for(lang of [0,1]){
  papers=buildPapers();

@@ -69,7 +69,7 @@ const Studio=(()=>{
  }
  // Painter's algorithm on short tube segments, lit by a cool key and a warm rim.
  // Dynamic wire coordinates follow the curve, with particles advected along it.
- function sculpture(c,w,h,t,index=0,dx=0,dy=0,fine=true){
+ function sculpture(c,w,h,t,index=0,dx=0,dy=0,fine=true,sample=null){
   const s=min(w,h),x=w*.5,y=h*.5,scale=s*.138;
   const n=fine?226:150,m=fine?54:38;
   c.clearRect(0,0,w,h);
@@ -91,6 +91,38 @@ const Studio=(()=>{
   const mx=centers.map(p=>p[0]),my=centers.map(p=>p[1]);
   const cx=(max(...mx)+min(...mx))*.5,cy=(max(...my)+min(...my))*.5;
   const project=p=>[(p[0]-cx)*scale,(p[1]-cy)*scale,p[2]];
+  if(sample!==null){
+    // The angles are full turns, reduced modulo 1 only in the drawing.
+    // One period in q is a²/b. On the integer lattice the period is a².
+    const [a,b]=bases[index],curve=models[index][0];
+    const P=(u,v)=>{const r=2.03+1.06*cos(v);return project(turn([r*cos(u),r*sin(u),1.06*sin(v)]))};
+    for(let j=0;j<20;j++)path(c,seq(89,k=>P(tau*j/20,tau*k/88)),'#799bae6b',.85);
+    for(let j=0;j<16;j++)path(c,seq(143,k=>P(tau*k/142,tau*j/16)),'#799bae48',.8);
+    const steps=320;
+    const nodes=seq(steps+1,i=>project(turn(curve(tau*i/steps))));
+    c.lineJoin=c.lineCap='round';
+    path(c,nodes,'#39e2f033',9);
+    for(const i of seq(steps,i=>i).sort((i,j)=>nodes[i][2]-nodes[j][2])){
+      const w=clamp(.54+nodes[i][2]*.16);
+      const seg=[nodes[i],nodes[i+1]];
+      path(c,seg,'#06131f',4.7+w*2);
+      path(c,seg,'rgba(108,245,222,'+(.52+.48*w)+')',1.8+1.9*w)
+    }
+    const pointAt=q=>project(turn(curve(tau*((q*b)%(a*a))/(a*a))));
+    for(let q=1;q<=a*a;q++){
+      const [u,v]=pointAt(q);ball(c,u,v,5,'#06131f');ball(c,u,v,3.2,white);
+      if(q===a*a){c.beginPath();c.arc(u,v,9,0,tau);c.strokeStyle=amber;c.lineWidth=1.8;c.stroke()}
+    }
+    const [u,v]=pointAt(sample);
+    glow(c,u,v,24,'#ffcd6c',.84);
+    ball(c,u,v,8,'#121b2c');ball(c,u,v,5.7,amber);
+    let sx=u>0?1:-1,sy=v>0?-1:1;
+    const tx=max(-w/2+32,min(w/2-32,u+sx*42)),ty=v+sy*32;
+    path(c,[[u,v],[tx,ty]],amber,1.6);
+    c.beginPath();c.roundRect(tx-29,ty-12,58,24,6);fill(c,amber);
+    text(c,'q = '+sample,tx,ty+1,13,'#091823',600);
+    c.restore();return
+  }
   const transformed=rings.map(([,P])=>P.map(([a,b,f])=>[project(turn(a)),turn(b),f]));
   const order=seq(n,i=>i).sort((a,b)=>(centers[a][2]+centers[(a+1)%n][2])-(centers[b][2]+centers[(b+1)%n][2]));
   for(let i of order){
