@@ -1,10 +1,11 @@
 // Keep time only while an illustration is on screen. Each scene is a pure
 // function of its time, so scrubbing, reduced motion, and language changes agree.
 // URLs use a stable paper identifier. A step in the URL freezes the chosen view.
-function lessonUrl(id,step){
+function lessonUrl(id,step,epsilon){
   const u=new URL(location.pathname,location.origin);
   u.searchParams.set('lang',tr('en','ja'));u.searchParams.set('guide',id);
   if(step)u.searchParams.set('step',step);
+  if(id==='returns'&&step===3&&epsilon)u.searchParams.set('epsilon',epsilon);
   u.hash='figures';
   return u.href
 }
@@ -72,7 +73,8 @@ function startPlayer(){
     if(i<0||location.hash!=='#figures')return false;
     select(i);
     const s=Number(params.get('step'));
-    if(Number.isInteger(s)&&s>=1&&s<=4)chooseStep(s-1);
+    if(i===0&&s===3&&params.get('epsilon')==='0.34')seek(2.17);
+    else if(Number.isInteger(s)&&s>=1&&s<=4)chooseStep(s-1);
     return true
  }
  function showStage(){
@@ -81,7 +83,7 @@ function startPlayer(){
      cinema.scrollIntoView({block:'start'})
  }
  share.onclick=async()=>{
-    const url=lessonUrl(lessons[lesson].id,running?null:painted+1);
+    const url=lessonUrl(lessons[lesson].id,running?null:painted+1,at<2.39?'0.34':'0.33');
     const notice=$('#shared');
     clearTimeout(noticeTimer);
     try{

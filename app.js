@@ -13,7 +13,13 @@ const buildPapers=()=>records.map((r,i)=>{
    dateStr:new Date(r.date+'T12:00:00Z').toLocaleDateString(tr('en-GB','ja-JP'),{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'}),
    keywords:[f.key,...f.scope,...notes[r.id].flat(),...readingTerms[r.id],...readingTerms[r.id].map(k=>lexicon[k][0]),...groups[r.group].slice(0,2),titles[r.id],r.repo,r.id,r.doi,'10.5281/zenodo.'+r.doi,groups[r.group][lang]].join(' ').toLowerCase()}
 });
-let papers=buildPapers();
+// GitHub Pages may serve a cached document with more recent scripts.
+// Avoid binding the guide to an older document. Retry just once, preserving
+// the shared paper, locale, guide, and step.
+const compatible=!!($('#guideReason')&&$('#traceToggle')&&
+ typeof formalization!=='undefined'&&typeof reasoning==='function'&&
+ typeof ReturnModel!=='undefined'&&typeof rangeSample==='function');
+let papers=compatible?buildPapers():[];
 const get=id=>papers.find(p=>p.id===id);
 const linked=id=>bridges.map(([a,b,en],i)=>[a,b,tr(en,connectionsJA[i])]).filter(([a,b])=>a===id||b===id).map(([a,b,reason])=>[get(a===id?b:a),reason]);
 const tag=p=>'<span class="tag" style="--dot:'+groups[p.group][2]+'">'+groups[p.group][lang]+'</span>';
@@ -28,6 +34,23 @@ const more={
  circuits:['Supplement on bit routing','https://github.com/ixixi/mcc-theory/blob/main/routing/main.pdf']
 };
 languageUI();
+if(compatible)startPortfolio();
+else {
+ const destination=new URL(location.href);
+ if(destination.searchParams.get('edition')!=='9'){
+   destination.searchParams.set('edition','9');
+   location.replace(destination.href)
+ }else{
+   const status=document.createElement('p');
+   status.setAttribute('role','alert');
+   status.textContent=tr('Some diagrams could not load. ','一部の図を読み込めませんでした。');
+   const a=document.createElement('a');
+   a.href='./publications.html?lang='+tr('en','ja');
+   a.textContent=tr('Open the bibliography','論文一覧を開く');
+   status.append(a);$('.intro').append(status)
+ }
+}
+function startPortfolio(){
 let page=0,chosen='error',filter=-1;
 const mobile=matchMedia('(max-width:720px)');
 function featured(){
@@ -252,3 +275,4 @@ function switchLocale(code){
 }
 $$('[data-lang]').forEach(b=>b.onclick=()=>switchLocale(b.dataset.lang));
 
+}

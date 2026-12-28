@@ -18,7 +18,7 @@ The DOI links identify editions archived on Zenodo. GitHub links follow the curr
 
 The first visit defaults to English. The language switch in the header, the paper reader and the print page remembers your preference. An explicit `?lang=ja` or `?lang=en` takes priority. The original publication titles and BibTeX are preserved.
 
-Each visual guide plays four steps while in view and then holds the conclusion. Use the numbered steps to pause, or scrub the time control. With focus on the diagram, Space toggles playback and the arrows switch steps. Drag to rotate the opening knot or the hypercube projection. The expand control uses native full screen where supported and a full-window dialog elsewhere. The link button shares the guide or the selected step when paused. With reduced motion enabled the guide starts paused.
+Each visual guide plays four steps while in view and then holds the conclusion. Use the numbered steps to pause, or scrub the time control. With focus on the diagram, Space toggles playback and the arrows switch steps. Drag to rotate the opening knot or the hypercube projection. The expand control uses native full screen where supported and a full-window dialog elsewhere. The link button shares the guide or the selected step when paused, including the selected tolerance in the [two-precision comparison](https://ixixi.github.io/?lang=en&guide=returns&step=3&epsilon=0.34#figures). With reduced motion enabled the guide starts paused.
 
 ## Run and maintain
 

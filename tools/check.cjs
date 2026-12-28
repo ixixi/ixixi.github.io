@@ -2,6 +2,18 @@ const fs=require("fs"),assert=require('assert'),vm=require("vm")
 const path=require('node:path');
 process.chdir(path.join(__dirname, '..'));
 const src=f=>fs.readFileSync(f,"utf8");
+// A stale HTML document must refresh only once, keeping shared state.
+let redirected;
+const stale=vm.createContext({
+  URL,document:{querySelector:()=>null},languageUI(){},
+  location:{href:'https://ixixi.github.io/?lang=ja&guide=returns&step=3#figures',replace:u=>redirected=u}
+});
+vm.runInContext(src('app.js'),stale);
+assert.equal(redirected,'https://ixixi.github.io/?lang=ja&guide=returns&step=3&edition=9#figures');
+const linkContext=vm.createContext({URL,tr:(en,ja)=>ja,location:new URL(redirected)});
+vm.runInContext(src('player.js'),linkContext);
+assert.equal(linkContext.lessonUrl('returns',3,'0.34'),'https://ixixi.github.io/?lang=ja&guide=returns&step=3&epsilon=0.34#figures');
+assert.equal(linkContext.lessonUrl('tt',3,'0.34'),'https://ixixi.github.io/?lang=ja&guide=tt&step=3#figures');
 const prep=src("app.js").split("languageUI();")[0];
 const context=vm.createContext({console,assert,readTemplate:()=>src('tools/list.tpl'),window:{},document:{querySelector:()=>({})},write:(path,str)=>fs.writeFileSync(path,str)});
 vm.runInContext(['returns.js','locale.js','catalog.js','notebook.js','translations.js','terms.js','trails.js','illustrations.js','examples.js','studio.js','lessons.js','projection.js'].map(src).join('\n')+'\n'+prep,context);
