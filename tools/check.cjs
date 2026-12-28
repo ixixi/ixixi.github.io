@@ -24,7 +24,12 @@ for(let p of papers){
  },querySelectorAll(){return this.vals},querySelector(q){return q==='.readout'?this.result:this.fig},fig:{},result:{}};
  rangeSample(host,p.id);
  assert(host.oninput,p.id);
- for(let inp of host.vals)for(let i=inp.min;i<=inp.max+.0001;i+=inp.step){inp.value=Number(i.toFixed(5));host.oninput();tests++;assert(digits(host.fig.innerHTML+host.result.innerHTML),p.id)}
+ for(let inp of host.vals)for(let i=inp.min;i<=inp.max+.0001;i+=inp.step){inp.value=Number(i.toFixed(5));host.oninput();tests++;
+ if(p.id==='tests' && (i===64||i===65)) {
+   assert(host.result.innerHTML.includes(i===64?'15 tests · exact':'16–33 tests'));
+   assert(host.fig.innerHTML.includes(i===64?'9,223,372,036,854,775,807':'18,446,744,073,709,551,615'));
+ }
+ assert(digits(host.fig.innerHTML+host.result.innerHTML),p.id)}
  assert(linked(p.id).length>0,p.id);
  for(let [other,reason] of linked(p.id))assert(other&&reason);
  assert(readingTerms[p.id].length>0&&digits(glossary(p.id)),p.id);

@@ -55,10 +55,22 @@ function rangeSample(host,id){
  case 'circuits':return demo('Trade code size for arithmetic','Both programs need prefix sums. Share a nine-instruction sequence by doing one extra subtraction. Change the cost of a gate relative to one written instruction.',[range('Gate cost',1,10,1)],c=>{
    let v=[8*c+20,9*c+14];return [bars(v,v[0]<v[1]?0:1,['Local plan','Shared code']),'<b>'+v.join(' vs. ')+'</b> '+(c===6?'A tie.':c<6?'Sharing wins.':'Fewer operations win.')+' Six saved instructions pay for one more gate.']
  });
- case 'tests':return demo('How many ways to cut?','Choose the number of axes, each of dimension at least two. Each orange stripe represents one cut in the general constructive upper bound. The exact minimum is known at 64.',[range('Axes',4,65,64)],d=>{
-   const m=Math.ceil(Math.log2(d)),l=m+Math.ceil(Math.log2(d-2))-1,h=5*m-2;
-   let s=label(242,52,(2n**BigInt(d-1)-1n).toLocaleString('en-US'),ink,24)+label(242,75,'nontrivial cuts',ink,13)+arr(h,i=>line(36+i*410/(h-1),110,36+i*410/(h-1),152,red,6))+label(242,187,h+' tests suffice by the general bound',red,13);
-   return [s,'<b>'+l+' to '+h+' tests</b> by general bounds. '+(d===64?'A sharper theorem gives exactly 15 here.':d===65?'At least 16 are needed here.':'A separate construction uses at most 15 for d ≤ 64.')]
+ // Binary axes, g = 0. Small-count table (Prop. 7.2) and Theorems 1.3–1.4.
+ case 'tests':return demo('How many ways to cut?','Take axes of size two. Solid stripes count the tests required by the lower bound. Outlined stripes show the gap up to a sufficient count. Move from 64 to 65 axes.',[range('Axes',4,65,64)],d=>{
+   const m=Math.ceil(Math.log2(d)),exact=d<=8?[2,4,4,6,6][d-4]:d===64?15:null;
+   const low=exact??(d===65?16:Math.max(6,m+Math.ceil(Math.log2(d-2))-1));
+   const high=exact??(d===65?5*m-2:Math.min(15,5*m-2));
+   const width=Math.min(25,402/high);
+   const cuts=(2n**BigInt(d-1)-1n).toLocaleString('en-US');
+   const count=exact?exact+' tests · exact minimum':low+'–'+high+' tests · bounds on the minimum';
+   const s=label(242,49,cuts,ink,24)+label(242,73,'nontrivial cuts',ink,13)+
+    arr(high,i=>{const x=242+(i-(high-1)/2)*width;return line(x,105,x,147,red,8)+(i>=low?line(x,105,x,147,cream,5):'')})+
+    label(242,188,count,red,15);
+   const msg=d===64?'Fifteen well-chosen cuts certify all the others. Fourteen cannot suffice.':
+    d===65?'One more axis rules out every list of fifteen tests. The general construction uses 33.':
+    d<=8?'These are the exact counts for binary axes. Larger axis sizes can change the answer.':
+    'A list of fifteen always suffices through 64 axes. The two ends of this range are lower and upper bounds.';
+   return [s,'<b>'+count+'.</b> '+msg]
  });
  case 'gaps':return demo('See the first gap','At d = q + 2 axes, filled circles are attainable ranks. White circles are missing. Change the field size q.',[range('Field size q',2,5,3)],q=>[dots(seq(2*q+3,i=>i),v=>v<=q+2?ink:v===2*q+2?red:cream,7),'<b>'+q+' elements · '+(q+2)+' axes.</b> The maximum jumps from the continuous range 0–'+(q+2)+' to '+(2*q+2)+'.']);
  case 'fields':return demo('Do enough directions exist?','In a finite field extension, an optimal formula needs one projective direction per term. A line over a field with q elements has q+1 directions.',[range('Inputs n',2,6,3),range('Degree d',2,5,3),range('Field index',1,10,4)],(n,d,a)=>{
