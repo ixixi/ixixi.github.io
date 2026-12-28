@@ -195,7 +195,7 @@ function findPaper(){
 }
 $('#searchTop').onclick=findPaper;
 document.addEventListener('keydown',e=>{
- if(dialog.open)return;
+ if(dialog.open||$('.theater[open]')||document.fullscreenElement)return;
  if(e.key==='Escape')toggle(false);
  if((e.key==='/'||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'))&&!['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)){e.preventDefault();findPaper()}
 });

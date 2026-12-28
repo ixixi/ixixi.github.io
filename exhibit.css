@@ -271,6 +271,10 @@ html:lang(ja) .entry p:not(.original){line-height:1.8}
 #expand svg{width:19px}
 #labNo{line-height:1.4}
 html:lang(ja) #sceneName{text-wrap:pretty}
+#sceneName span{display:inline-block}
+dialog.theater{margin:0;padding:0;width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;inset:0;border:0;border-radius:0;background:var(--night);overflow:hidden;animation:none}
+.theater>.cinema{margin:0;width:100%;height:100%}
+.theater::backdrop{background:var(--night);backdrop-filter:none}
 .notes-now{min-height:158px;margin:17px 0 16px;padding-top:17px}
 .film{background:radial-gradient(circle at 20% 80%,#163749,#081a29 56%);color:#fbfbf7;border-radius:10px;display:grid;align-items:center;grid-template-columns:25% minmax(0,1fr) 25px;gap:3.8%;margin:25px 0 0;padding:9px 19px 9px 6px}
 .film canvas{width:100%;max-height:120px}
@@ -345,31 +349,31 @@ html:lang(ja) .film strong{font:600 16px/1.5 var(--sans)}
  .explain-area{padding-block:22px}
  .notes-now{margin:13px 0;padding-top:14px;min-height:138px}
 }
-.cinema:fullscreen{padding:max(10px,2vh) 2vw;overflow:auto;border-radius:0;background:#08141f;display:flex;flex-direction:column;justify-content:safe center}
-.cinema:fullscreen #choices{flex:none}
-.cinema:fullscreen .showcase{width:100%;grid-template-columns:minmax(0,2.4fr) minmax(345px,1fr);min-height:0;flex:1}
-.cinema:fullscreen #screen{width:100%;max-width:calc((100dvh - 170px) * 1.607);min-width:0;flex-shrink:0}
-.cinema:fullscreen .explain-area{justify-content:center;overflow-y:auto}
-.cinema:fullscreen .jump{margin-top:clamp(4px,3vh,42px)}
-.cinema:fullscreen .notes-now{min-height:160px}
+.cinema:is(:fullscreen,.theater > *){padding:max(10px,2vh) 2vw;overflow:auto;border-radius:0;background:#08141f;display:flex;flex-direction:column;justify-content:safe center}
+.cinema:is(:fullscreen,.theater > *) #choices{flex:none}
+.cinema:is(:fullscreen,.theater > *) .showcase{width:100%;grid-template-columns:minmax(0,2.4fr) minmax(345px,1fr);min-height:0;flex:1}
+.cinema:is(:fullscreen,.theater > *) #screen{width:100%;max-width:calc((100dvh - 170px) * 1.607);min-width:0;flex-shrink:0}
+.cinema:is(:fullscreen,.theater > *) .explain-area{justify-content:center;overflow-y:auto}
+.cinema:is(:fullscreen,.theater > *) .jump{margin-top:clamp(4px,3vh,42px)}
+.cinema:is(:fullscreen,.theater > *) .notes-now{min-height:160px}
 @media(max-width:790px){
- .cinema:fullscreen .showcase{flex:none}
- .cinema:fullscreen .jump{margin:0}
- .cinema:fullscreen .notes-now{min-height:110px}
- .cinema:fullscreen #screen{max-width:min(650px,calc((100dvh - 422px)*1.607));min-width:min(265px,100%)}
+ .cinema:is(:fullscreen,.theater > *) .showcase{flex:none}
+ .cinema:is(:fullscreen,.theater > *) .jump{margin:0}
+ .cinema:is(:fullscreen,.theater > *) .notes-now{min-height:110px}
+ .cinema:is(:fullscreen,.theater > *) #screen{max-width:min(650px,calc((100dvh - 422px)*1.607));min-width:min(265px,100%)}
 }
 @media(orientation:landscape) and (max-height:550px){
- .cinema:fullscreen{padding:0;display:block}
- .cinema:fullscreen #choices{grid-template-columns:repeat(6,1fr)}
- .cinema:fullscreen #choices button{font-size:11px;padding:8px 1px}
- .cinema:fullscreen .showcase{display:grid;grid-template-columns:1.8fr minmax(210px,1fr);height:calc(100dvh - 36px)}
- .cinema:fullscreen #screen{max-width:calc((100dvh - 105px)*1.607);min-width:0}
- .cinema:fullscreen .explain-area{display:block;padding:12px}
- .cinema:fullscreen :is(#sceneName,#stepName){font-size:15px;line-height:1.32}
- .cinema:fullscreen #narration{font-size:13px}
- .cinema:fullscreen #labNo{display:none}
- .cinema:fullscreen .notes-now{margin:7px 0;padding:0;border:none;min-height:0}
- .cinema:fullscreen .jump{display:grid;grid-template-columns:repeat(2,1fr);gap:4px}
- .cinema:fullscreen .jump button{flex-direction:row;gap:4px;font-size:11px;min-height:30px;height:30px}
- .cinema:fullscreen .lab-links{margin:6px 0}
+ .cinema:is(:fullscreen,.theater > *){padding:0;display:block}
+ .cinema:is(:fullscreen,.theater > *) #choices{grid-template-columns:repeat(6,1fr)}
+ .cinema:is(:fullscreen,.theater > *) #choices button{font-size:11px;padding:8px 1px}
+ .cinema:is(:fullscreen,.theater > *) .showcase{display:grid;grid-template-columns:1.8fr minmax(210px,1fr);height:calc(100dvh - 36px)}
+ .cinema:is(:fullscreen,.theater > *) #screen{max-width:calc((100dvh - 105px)*1.607);min-width:0}
+ .cinema:is(:fullscreen,.theater > *) .explain-area{display:block;padding:12px}
+ .cinema:is(:fullscreen,.theater > *) :is(#sceneName,#stepName){font-size:15px;line-height:1.32}
+ .cinema:is(:fullscreen,.theater > *) #narration{font-size:13px}
+ .cinema:is(:fullscreen,.theater > *) #labNo{display:none}
+ .cinema:is(:fullscreen,.theater > *) .notes-now{margin:7px 0;padding:0;border:none;min-height:0}
+ .cinema:is(:fullscreen,.theater > *) .jump{display:grid;grid-template-columns:repeat(2,1fr);gap:4px}
+ .cinema:is(:fullscreen,.theater > *) .jump button{flex-direction:row;gap:4px;font-size:11px;min-height:30px;height:30px}
+ .cinema:is(:fullscreen,.theater > *) .lab-links{margin:6px 0}
 }

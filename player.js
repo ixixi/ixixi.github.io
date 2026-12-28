@@ -17,22 +17,48 @@ function startPlayer(){
  let painted=-1,rate=1,frame=0,previous=0,last=0,grain=true,dirty=true,hDirty=true;
  const frameTime=6.5,cinema=$('.cinema'),expand=$('#expand'),share=$('#shareLesson');
  let noticeTimer,chapter,buttonNodes=[];
+ // A native dialog provides a keyboard-operable large view in embedded browsers
+ // and on mobile devices that do not support full-screen canvas containers.
+ const theater=document.createElement('dialog');
+ theater.className='theater';
+ theater.setAttribute('aria-labelledby','sceneName');
+ stage.append(theater);
+ const slot=document.createElement('div');
+ slot.hidden=true;cinema.before(slot);
+ let canFullscreen=!!(document.fullscreenEnabled&&cinema.requestFullscreen);
+ const large=()=>theater.open||document.fullscreenElement===cinema;
+ function windowView(){
+   slot.style.height=cinema.getBoundingClientRect().height+'px';
+   slot.hidden=false;theater.append(cinema);theater.showModal();
+   fullscreenLabel();expand.focus({preventScroll:true});resume()
+ }
+ function exitWindow(){
+    if(theater.open)theater.close();
+    if(cinema.parentNode!==theater)return;
+    slot.after(cinema);slot.hidden=true;fullscreenLabel();resume()
+ }
+ theater.onclose=exitWindow;
+ function exitLarge(){
+    if(theater.open)exitWindow();
+    else if(document.fullscreenElement===cinema)document.exitFullscreen().catch(()=>{})
+ }
  function shareLabel(){
    const text=running?tr('Copy experiment link','実験のリンクをコピー'):tr('Copy link to this step','この場面のリンクをコピー');
    share.title=text;share.setAttribute('aria-label',text);
    share.innerHTML=ic('link');
  }
  function fullscreenLabel(){
-   const active=!!document.fullscreenElement;
-   expand.hidden=!document.fullscreenEnabled;
+   const active=large();
+   expand.hidden=false;
    expand.title=active?tr('Exit full screen','全画面を解除'):tr('Full screen','全画面表示');
    expand.setAttribute('aria-label',expand.title);
    expand.innerHTML=ic(active?'collapse':'expand')
  }
  function guidance(){
-   $('.lab-help').textContent=reduce.matches?
-    tr('Press play or choose a step to see a still frame.','再生ボタンで開始。下の番号で場面を選べます。'):
-    tr('Watch it play or pick a labeled step to pause there.','自動再生します。下の場面名を押すと、そこで止まります。')
+   const hint=running?
+    tr('Playing automatically. Pick a step to pause.','自動再生中。場面を選ぶと止まります。'):
+    tr('Paused. Press play or choose a step.','停止中。再生するか、場面を選んでください。');
+   if($('.lab-help').textContent!==hint)$('.lab-help').textContent=hint
  }
  function chooseStep(j){
    seek(j+[lesson===4?.77:.54,.67,lesson===3?.87:.60,.82][j])
@@ -48,7 +74,7 @@ function startPlayer(){
  }
  function showStage(){
    const rect=cinema.getBoundingClientRect();
-   if(!document.fullscreenElement && rect.bottom>innerHeight-8&&rect.top>92)
+   if(!large() && rect.bottom>innerHeight-8&&rect.top>92)
      cinema.scrollIntoView({block:'start'})
  }
  share.onclick=async()=>{
@@ -66,11 +92,13 @@ function startPlayer(){
     noticeTimer=setTimeout(()=>{notice.textContent='';shareLabel()},4300)
  };
  expand.onclick=async()=>{
-   if(document.fullscreenElement)await document.exitFullscreen();
-   else try{await cinema.requestFullscreen()}catch{expand.hidden=true}
+   if(large()){exitLarge();return}
+   if(!canFullscreen){windowView();return}
+   try{await cinema.requestFullscreen()}catch{canFullscreen=false;windowView()}
  };
  document.addEventListener('fullscreenchange',()=>{fullscreenLabel();resume()});
- $('#takeMe').addEventListener('click',()=>{if(document.fullscreenElement)document.exitFullscreen()});
+ $('#takeMe').addEventListener('click',exitLarge);
+ window.addEventListener('popstate',exitLarge);
  function fit(canvas,ctx,scene){
    const r=Math.min(window.devicePixelRatio||1,2),w=canvas.clientWidth,h=canvas.clientHeight;
    if(!w||!h)return;
@@ -91,7 +119,7 @@ function startPlayer(){
    $('#speed').textContent=rate+'×';
    $('#speed').title=tr('Playback speed','再生速度')+' '+rate+'×';
    $('#speed').setAttribute('aria-label',$('#speed').title);
-   shareLabel();
+   shareLabel();guidance();
  }
  function redraw(){
    if(!frame&&!document.hidden)frame=requestAnimationFrame(loop);
@@ -120,7 +148,16 @@ function startPlayer(){
    if(reset){at=reduce.matches?.5:0;ux=uy=0;running=!reduce.matches}
    const m=lessons[lesson];
    $$('#choices button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
-   $('#sceneName').textContent=m.title[lang];$('#labNo').textContent=tr('Experiment','実験')+' '+num(i+1)+' / 06';
+   const heading=$('#sceneName');
+   heading.textContent=m.title[lang];
+   if(!lang){
+      const first=['同じ8個の数。','順番だけで、','コイン投げで','近道を作らず、','3乗すると','全部の針が'][i];
+      if(heading.textContent.startsWith(first)){
+        const phrase=document.createElement('span');phrase.textContent=heading.textContent.slice(first.length);
+        heading.replaceChildren(first,phrase)
+      }
+   }
+   $('#labNo').textContent=tr('Experiment','実験')+' '+num(i+1)+' / 06';
    $('#takeMe').href='#paper/'+m.id;
    $('.jump').innerHTML=m.steps.map((n,j)=>'<button title="'+n[lang]+'" aria-label="'+(j+1)+' · '+m.cues[lang][j]+' · '+n[lang]+'"><span>'+num(j+1)+'</span> '+m.cues[lang][j]+'</button>').join('');
    buttonNodes=$$('.jump button');
@@ -138,7 +175,7 @@ function startPlayer(){
    frame=0;
    const d=previous?Math.min(.5,(ms-previous)/1000):0;previous=ms;
    if(document.hidden||$('#reader').open)return;
-   if(hVisible&&(moving||hDirty)){
+   if(hVisible&&!large()&&(moving||hDirty)){
      if(moving)seconds+=d;
      if(hDirty||ms-last>=33){
        const start=performance.now();
@@ -156,7 +193,7 @@ function startPlayer(){
      else update();
      dirty=false
    }
-   if((lVisible&&running)||(hVisible&&moving))redraw();
+   if((lVisible&&running)||(hVisible&&!large()&&moving))redraw();
    else previous=0
  }
  function resume(){previous=0;dirty=hDirty=true;redraw()}
