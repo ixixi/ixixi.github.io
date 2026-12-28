@@ -1,30 +1,33 @@
 # Yuri Odagiri · Mathematics & computer science
 
-[English](https://ixixi.github.io/?lang=en) · [日本語](https://ixixi.github.io/?lang=ja) · [Animated lab](https://ixixi.github.io/?lang=en#experiment) · [Reading paths](https://ixixi.github.io/?lang=en#reading) · [Bibliography](https://ixixi.github.io/publications.html)
+[English](https://ixixi.github.io/?lang=en) · [日本語](https://ixixi.github.io/?lang=ja) · [Visual guides](https://ixixi.github.io/?lang=en#figures) · [Reading paths](https://ixixi.github.io/?lang=en#reading) · [Bibliography](https://ixixi.github.io/publications.html)
 
-Twenty-six preprints across five subjects. Each paper has an explanation, a glossary, a small experiment, a result and links to its sources. The six featured papers and reading paths are editorial choices. Connections on the map can be about ideas or techniques, and need not be citation links.
+The portfolio collects 26 preprints in five subjects. Each entry explains the setting, motivation, result and scope of a Lean 4 formalization. Follow the declaration name to the corresponding Lean source. The six featured papers and reading paths are editorial choices. Edges on the map indicate shared questions or techniques.
 
-The DOI links identify the editions archived on Zenodo. GitHub links follow the current manuscripts and formalizations. The corresponding repositories describe the scope of each Lean development. The experiments illustrate selected mathematical ideas. The papers contain the precise assumptions and proofs.
+The DOI links identify editions archived on Zenodo. GitHub links follow the current manuscripts and formalizations. When a source file changes, check the line references in the formalization records. The repositories give assumptions and build instructions.
 
-## Using the site
+## A route through paper 24
 
-The language switch in the navigation bar, the reader and the print page uses a saved browser preference. A `?lang=ja` or `?lang=en` link always opens in that language. The first visit defaults to English. Original publication titles and BibTeX are preserved.
+[Simultaneous approximation](https://ixixi.github.io/?lang=en#paper/returns) concerns one positive integer q multiplying an infinite sequence. The opening curve shows just the first two products when the exponent ratio is two. Use q/x² and q/x as angles in turns on a torus. If x = a/b in lowest terms, letting q vary continuously from 0 to a²/b traces T(b,a). The number-theoretic question tests integer q across the entire sequence.
 
-Six short lessons play in sequence while the lab is visible. Choose a topic, select any numbered step, or scrub to inspect a transition. On the canvas, Space toggles playback and the left and right arrows switch steps. Drag the cube or the projection of the hypercube to rotate it. The expand control uses full-screen playback where supported and a window-filling dialog elsewhere. The link button shares the lesson, or the selected step when paused. Each of the six associated papers links back to its lesson. With reduced motion enabled, the player starts paused. The individual paper experiments also provide manual controls and a button that plays a sequence of examples.
+[Compare two tolerances](https://ixixi.github.io/?lang=en&guide=returns&step=3#figures) for x = 3/2. A decrease from 0.34 to 0.33 moves the first admissible multiplier from 4 to 45. The check uses exact fractions. Once a product is at most 1/2 the remaining distances decrease, so the maximum is determined by a finite prefix. The last frame plots the phase limit in Theorem 1.1.
 
-A lesson link can include a paper identifier, such as [Mills numbers](https://ixixi.github.io/?lang=en&lab=mills#experiment). Append an optional step from 1 to 4 before the fragment to start paused, as in [the 42-term calculation](https://ixixi.github.io/?lang=ja&lab=error&step=4#experiment).
+## Navigation
+
+The first visit defaults to English. The language switch in the header, the paper reader and the print page remembers your preference. An explicit `?lang=ja` or `?lang=en` takes priority. The original publication titles and BibTeX are preserved.
+
+Each visual guide plays four steps while in view and then holds the conclusion. Use the numbered steps to pause, or scrub the time control. With focus on the diagram, Space toggles playback and the arrows switch steps. Drag to rotate the opening knot or the hypercube projection. The expand control uses native full screen where supported and a full-window dialog elsewhere. The link button shares the guide or the selected step when paused. With reduced motion enabled the guide starts paused.
 
 ## Run and maintain
 
-Serve the root of the repository with any static web server, for example `python3 -m http.server 8000`. GitHub Pages serves `main` directly. No build service or runtime dependencies are required.
+Serve the repository root with a static web server such as `python3 -m http.server 8000`. GitHub Pages serves `main` directly.
 
-- `catalog.js` holds stable identifiers, bibliographic data and source paths. `notebook.js` contains the paired Japanese and English notes, subject labels, formulas, the six featured IDs, and the 36 connections.
-- `locale.js` manages language selection. `translations.js` contains Japanese definitions, reading paths, connections and experiment labels. Additional bilingual text lives alongside the relevant markup, drawings and calculation outputs.
-- `lessons.js` contains the 24 narrated steps. `studio.js` draws the parametric knots and supplies drawing primitives. `projection.js` renders six seekable scenes. `player.js` handles time, visibility and interaction.
-- `illustrations.js` draws the selected-paper illustrations. `labs.js` provides the 26 small experiments. `terms.js` and `trails.js` associate papers with vocabulary and reading sequences.
-- `app.js` handles navigation, the graph, full-text search across both languages, and citations. If adding papers, also update the graph coordinates, the reader, the displayed totals and the collection-size tests.
-- Run `node tools/check.cjs` after changes and commit regenerated `odagiri.bib` and `publications.html` with the sources. The script checks graph connectivity, reading coverage, slider outputs and animation calculations in both languages. It does not run Lean. The print page template is in `tools/list.tpl`.
-- Open `tools/viewports.html` locally to review mobile and tablet layouts.
+- `catalog.js` holds identifiers, bibliographic data and source paths. `notebook.js` holds bilingual notes, formulas, Lean references, subject labels, featured IDs and 36 thematic connections.
+- `locale.js` manages language selection. `translations.js` supplies Japanese definitions, connections and worked examples. Other translations accompany their markup or graphics.
+- `lessons.js` holds the text for six guides. `returns.js` computes exact returns and the limiting function. `studio.js` draws the parametric knots. `projection.js` renders the six scenes and `player.js` handles controls and timing.
+- `illustrations.js` draws the selected-paper illustrations. `examples.js` supplies 26 worked examples. `terms.js` and `trails.js` connect papers to vocabulary and reading sequences.
+- `app.js` handles the reader, navigation, graph, bilingual search and citations.
+- Run `node tools/check.cjs` and commit regenerated `odagiri.bib` and `publications.html` with the sources. The checks cover connectedness, reading paths, source link structure, computed minima, slider outputs and storyboard calculations. Lean builds live in the paper repositories.
+- The print page template is `tools/list.tpl`. Open `tools/viewports.html` locally to review mobile and tablet layouts.
 
 Fraunces, DM Sans and DM Mono are served locally under the SIL Open Font License. See each family directory in `fonts/`.
-

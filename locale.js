@@ -1,4 +1,8 @@
 'use strict';
+// Retain incoming links saved before the visual guides were introduced.
+if(typeof location!=='undefined'&&location.hash==='#experiment'){
+  history.replaceState(history.state,'',location.pathname+location.search+'#figures')
+}
 // A shared URL has priority over a saved choice. First visits default to English.
 function initialLanguage(){
   try{

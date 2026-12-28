@@ -32,11 +32,14 @@ const Studio=(()=>{
    const a=cos(y),b=sin(y),d=cos(x),e=sin(x),f=cos(z),g=sin(z);
    return ([u,v,w])=>{let X=u*a+w*b,Z=w*a-u*b,Y=v*d-Z*e;return [X*f-Y*g,Y*f+X*g,Z*d+v*e]}
  };
- const models=[
-   [t=>[sin(t)+2*sin(2*t),cos(t)-2*cos(2*t),1.14*sin(3*t)],.61],
-   [t=>[(2+cos(2*t))*cos(3*t),(2+cos(2*t))*sin(3*t),1.12*sin(4*t)],.435],
-   [t=>[(2.15+.84*cos(5*t))*cos(2*t),(2.15+.84*cos(5*t))*sin(2*t),.91*sin(5*t)],.44]
- ];
+ // q varies from 0 to a²/b, so the two arguments q/x² and q/x
+ // complete b and a turns respectively. The centerline is the torus curve.
+ const bases=[[3,2,.505],[4,3,.36],[5,2,.401]];
+ const models=bases.map(([a,b,r])=>[t=>{
+   const theta=b*t, phi=a*t;
+   const radius=2.03+1.06*cos(phi);
+   return [radius*cos(theta),radius*sin(theta),1.06*sin(phi)]
+ },r]);
  const cross=([a,b,c],[d,e,f])=>[b*f-c*e,c*d-a*f,a*e-b*d];
  const norm=p=>{const r=Math.hypot(...p);return p.map(x=>x/r)};
  const geometry=new Map();
@@ -126,5 +129,5 @@ const Studio=(()=>{
   }
   c.restore()
  }
- return {PI,tau,sin,cos,abs,sqrt,min,max,pow,mint,amber,ice,white,lilac,rose,steel,clamp,mix,smooth,blend,seq,fill,path,ball,glow,text,rotation,firmament,sculpture}
+ return {bases,PI,tau,sin,cos,abs,sqrt,min,max,pow,mint,amber,ice,white,lilac,rose,steel,clamp,mix,smooth,blend,seq,fill,path,ball,glow,text,rotation,firmament,sculpture}
 })();

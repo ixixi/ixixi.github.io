@@ -35,7 +35,9 @@ const vocabulary={
  'Gauge':'A rule that assigns a cost to each covering interval according to its length. The Hausdorff measure considers efficient covers by arbitrarily short intervals.',
  'Fourier dimension':'A measure of how well waves of high frequency cancel when averaged against a suitable distribution of mass on the set.',
  'Congruence':'Two integers are congruent modulo a third when their difference is a multiple of it. For example, 17 and 5 agree modulo 12.',
- 'Lacunary':'A sequence with large gaps. Here the powers grow so quickly that each new period is a fixed power of the previous period.',
+ 'Distance to an integer':'The smallest distance to any integer. It is zero at an integer and at most 1/2 everywhere. For example, 8/3 is 1/3 away from 3.',
+ 'Limit point':'A number approached along some sequence of increasing precisions t tending to infinity. Different choices of that sequence can yield different limits.',
+ 'Lacunary':'Here the exponents have a fixed ratio g ≥ 2. For g = 2 they are 1, 2, 4, 8, … . The gaps between these consecutive exponents grow without bound.',
  'Irrationality exponent':'For an irrational x, ask how large μ can be while |x − p/q| &lt; 1/q<sup>μ</sup> holds for infinitely many fractions. Their least upper bound measures how closely fractions can approach x.',
  'Algebraic independence':'Choose any finite list of distinct elements of the set. No nonzero polynomial in those variables with coefficients in the specified field evaluates to zero.',
  'Cantor set':'A nonempty compact set with no isolated points and no nontrivial connected pieces. The classical example is built by repeatedly deleting the open middle third of every remaining interval.'
@@ -48,8 +50,8 @@ const readingTerms={
  joint:['Cut','Rank','Frobenius error'],cycles:['Boolean lattice','Induced path','Clique cover'],arrays:['Permutation','Finite field'],
  signs:['Integer lift','Rank','Boolean lattice'],degree:['Degree','Finite difference'],floors:['Floor','Composite'],pisot:['Pisot number','Floor','Composite'],
  mills:['Mills number','Floor'],fourier:['Mills number','Gauge','Fourier dimension'],transfer:['Floor','Congruence'],
- products:['Floor','Degree'],returns:['Lacunary'],series:['Floor','Irrationality exponent','Algebraic independence'],cantor:['Cantor set','Irrationality exponent','Algebraic independence']
+ products:['Floor','Degree'],returns:['Lacunary','Distance to an integer','Limit point'],series:['Floor','Irrationality exponent','Algebraic independence'],cantor:['Cantor set','Irrationality exponent','Algebraic independence']
 };
 function glossary(id){
- return '<details class="terms"><summary>'+tr('Key terms in plain English','専門用語をやさしく解説')+'</summary><dl>'+readingTerms[id].map(k=>'<dt>'+tr(k,lexicon[k][0])+'</dt><dd>'+tr(vocabulary[k],lexicon[k][1])+'</dd>').join('')+'</dl></details>'
+ return '<details class="terms"><summary>'+tr('Definitions of key terms','用語の定義')+'</summary><dl>'+readingTerms[id].map(k=>'<dt>'+tr(k,lexicon[k][0])+'</dt><dd>'+tr(vocabulary[k],lexicon[k][1])+'</dd>').join('')+'</dl></details>'
 }

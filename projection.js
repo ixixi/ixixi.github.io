@@ -1,5 +1,5 @@
 // Six narrated, seekable scenes. Position is measured in steps, from 0 to 4.
-function drawLesson(c,index,t,lang,dx=0,dy=0,quiet=false){
+function drawLesson(c,index,t,lang,dx=0,dy=0,quiet=false,precision=null){
  const {PI,tau,sin,cos,abs,sqrt,min,max,pow,mint,amber,ice,white,lilac,rose,steel,clamp,mix,smooth,blend,seq,fill,path,ball,glow,text,rotation,firmament}=Studio;
  const say=(jp,en)=>lang?en:jp;
  const write=(s,x,y,sz=20,col=white,weight=500,align='center',mono=false)=>text(c,s,x,y,sz,col,weight,align,mono);
@@ -21,68 +21,129 @@ function drawLesson(c,index,t,lang,dx=0,dy=0,quiet=false){
    ball(c,x,y,r,col);ball(c,x-r*.18,y-r*.25,r*.5,'#ffffff58')
  }
  if(index===0){
-   const f=during(.65,1.11)-during(1.89,2.31)+during(2.75,3.18);
-   const a=t>=2.335?1:0;
-   const b=1-f;
-   const yaw=(.46+dx+(quiet?0:.076*sin(t*5.1)))*b,pitch=(-.45+dy+.07*cos(5*t))*b;
-   const rotate=rotation(yaw,pitch);
-   const cells=[],rows=[[],[]];
-   for(let i=0;i<8;i++){
-     let x=i>>2,y=(i>>1)&1,z=i&1;
-     let row=a?y:x,col=(a?x:y)*2+z;
-     let value=(1+x)*(1+y+z+2*y*z);rows[row][col]=value;
-     let [X,Y,Z]=rotate([x-.5,y-.5,z-.5].map((v,j)=>v*(146+((a===j)?26*sin(PI*f):0))));
-     let cx=360+X*b+(col-1.5)*127*f,cy=214+6*f+Y*b+(row-.5)*120*f;
-     const tone=row?amber:mint, edge=row?'#ffa85f':'#6eeed7';
-     const hot=col===1&&a&&t>3.2;
-     if(f>.02&&f<.98){
-       let p=rotation(.5+dx,-.45+dy)([x-.5,y-.5,z-.5].map(v=>146*v));
-       seg(360+p[0],214+p[1],cx,cy,tone+'58',1.4);
+   const {at,first,maxima,kappa,vStar,phase}=ReturnModel;
+   // q/x^(2^i) falls rapidly. The final visible distance bounds the whole tail.
+   if(step<2){
+     const q=step?4:9,d=at(q),epsilon=.34,x=v=>212+v*900;
+     const hue=d.error>epsilon?rose:mint;
+     chip('q = '+q,110,42,white,136);
+     write('E('+q+') = '+d.error.toFixed(4)+'…',354,44,26,hue,600);
+     write('ε = 0.34',600,43,22,amber,600);
+     const right=x(epsilon);
+     c.fillStyle='#70dfc412';c.fillRect(212,100,right-212,243);
+     for(let a=0;a<=5;a++){
+       const xx=x(a/10);seg(xx,100,xx,343,dim,1);
+       write((a/10).toFixed(1),xx,84,18,steel)
      }
-     cells.push({z:Z*b,paint(){
-       for(let d of [0,1,2]){
-         let N=rotate([+(d===0),+(d===1),+(d===2)]);
-         if(abs(N[2])<.0001)continue;
-         const face=[[1,1],[-1,1],[-1,-1],[1,-1]].map(([u,v])=>{
-           let V=[0,0,0];V[d]=Math.sign(N[2]);V[(d+1)%3]=u;V[(d+2)%3]=v;
-           let [U,VV]=rotate([V[0]*(38+17*f),V[1]*(38+10*f),V[2]*38*b]);return [cx+U,cy+VV]
-         });
-         let grad=c.createLinearGradient(cx-56,cy-64,cx+48,cy+61);
-         grad.addColorStop(0,row?['#904421','#d58c46','#a75926'][d]:['#04505f','#288f95','#087783'][d]);
-         grad.addColorStop(1,row?'#371d1b':'#061c2e');
-         stroke(face,hot?white:edge,hot?2.9:1.35,grad);
-         stroke(face.map(P=>blend(P,[cx,cy],.10)),tone+'3f',.8);
-       }
-     },tag(){
-       if(hot)glow(c,cx,cy,48,tone,.34);
-       ball(c,cx,cy,22,'#071620dd');c.beginPath();c.arc(cx,cy,22,0,tau);c.strokeStyle=tone+'99';c.lineWidth=1.2;c.stroke();
-       write(value,cx,cy+1,27,white,650);
-     }});
-   }
-   cells.sort((a,b)=>a.z-b.z);
-   for(const v of cells)v.paint();for(const v of cells)v.tag();
-   const rank=rows[1].every((n,i)=>n*rows[0][0]===rows[0][i]*rows[1][0])?1:2;
-   if(f>.94){
-     for(let i=0;i<2;i++)write('XY'[a]+' = '+i,63,160+120*i,20,i?amber:mint,600);
-     for(let i=0;i<4;i++){
-       const x=360+(i-1.5)*127;
-       const good=rows[1][i]===rows[0][i]*2;
-       write(good?'× 2':'× 2.5',x,344,21,good?mint:amber,600)
-     }
-     chip(say('ランク ','Rank ')+rank,360,60,rank===1?mint:amber,166);
-     write(rank===1?'1 × 2 = 2      2 × 2 = 4      5 × 2 = 10':'2 × 2 = 4   ≠   5',360,403,25,white,550)
-   }else{
-     const view=rotation(yaw,pitch);
-     ['X','Y','Z'].forEach((k,i)=>{
-       let [x,y]=view(seq(3,j=>i===j?58:0));seg(65,67,65+x,67+y,i===a?amber:steel,2);
-       write(k,65+1.35*x,67+1.35*y,19,i===a?amber:white,600)
+     c.setLineDash([4,4]);seg(right,100,right,348,amber,2.3);c.setLineDash([]);
+     d.row.forEach(({error},i)=>{
+       const y=127+i*61,end=x(error),h=error>epsilon?rose:mint;
+       write('‖'+q+'·(2/3)'+['¹','²','⁴','⁸','¹⁶'][i]+'‖',103,y,23,white,500);
+       const p=step?1:during(.12*i,.12*i+.22);
+       seg(212,y,662,y,'#a6d3f019',6);
+       seg(212,y,x(error*p),y,h+'55',15);seg(212,y,x(error*p),y,h,4);
+       point(x(error*p),y,6,h);
+       if(p>.9)write(error===0?'0':error.toFixed(3),end+15,y,20,h,600,'left')
      });
-     write(a?say('上下に分ける','Split top to bottom'):say('左右に分ける','Split left to right'),360,426,21,white,550)
+     if(step===0){
+       write(say('最初の2項は整数でも、4項目で許容誤差を超える','Both initial terms are integers. Entry four exceeds ε.'),360,395,21,white,500)
+     }else{
+       for(let j=0;j<4;j++){
+         const x=114+165*j;write('q = '+(j+1),x,382,19,steel);
+         write(maxima[j].toFixed(4),x,414,23,j<3?rose:mint,600)
+       }
+     }
+   }else if(step===2){
+     const eps=precision??(u<.39?34:33),r=first(eps);
+     const x=q=>67+7.54*q,y=e=>340-(e-.12)*625;
+     const e=eps/100;
+     chip('ε = '+e.toFixed(2),128,47,amber,166);
+     write(say('最小の倍率','Least multiplier'),366,47,22,white);
+     chip('q = '+r.q,586,47,mint,169);
+     c.fillStyle='#70dfc414';c.fillRect(73,y(e),607,340-y(e));
+     for(const v of [.2,.3,.4,.5]){
+       seg(72,y(v),680,y(v),dim);write(v.toFixed(1),45,y(v),19,steel)
+     }
+     write('E(q)',45,73,19,white);
+     seg(72,y(e),680,y(e),amber,2.4);
+     for(let i=1;i<=81;i++){
+       const h=maxima[i-1],a=i===r.q?mint:h<=e?ice:h>.45?'#6e8798':rose;
+       if(i>1)seg(x(i-1),y(maxima[i-2]),x(i),y(h),'#7790a030');
+       if(i===r.q)seg(x(i),y(h),x(i),340,a,2);
+       point(x(i),y(h),i===r.q?8:i===4?5:3.45,a,i===r.q||i===4);
+     }
+     for(let q of [4,16,32,45,60,72,81])write(q,x(q),353,20,q===4||q===45?white:steel,600);
+     write('q',698,353,21,white);
+     write('E(4) = 0.3333…    '+(eps===34?'≤':'>')+'   '+e.toFixed(2),360,403,26,eps===34?mint:rose,650)
+   }else{
+     const x=v=>133+(v-.5)*1006,y=r=>325-(r-kappa)*209;
+     const left=2+1/vStar,right=left+1;
+     write(say('定理 1.1    精度の列に沿った極限','Theorem 1.1    Limit along a sequence of precisions'),360,33,21,ice,550);
+     write('lim  log R(tⱼ) / tⱼ                tⱼ = v · 2ʲ log 3',360,73,25,white,550);
+     for(let val of [kappa,4,kappa+1]){seg(133,y(val),643,y(val),dim,1);write(val.toFixed(3),82,y(val),21,steel)}
+     c.setLineDash([4,5]);seg(x(vStar),y(left),x(vStar),y(right),amber,1.7);c.setLineDash([]);
+     const curve=(a,b,delta,color)=>{const p=seq(70,j=>{const v=mix(a,b,j/69);return [x(v),y(2+1/v+delta)]});stroke(p,color+'28',13);stroke(p,color,3.6)};
+     curve(.5,vStar,0,mint);curve(vStar,1,1,ice);
+     for(const [v,z,tone,open] of [[.5,4,mint,1],[vStar,left,mint,0],[vStar,right,ice,1],[1,4,ice,0]]){
+       ball(c,x(v),y(z),7,tone);if(open)ball(c,x(v),y(z),4.8,'#0d1c2b')
+     }
+     const v=.5+.5*(.01+.99*smooth(u));
+     point(x(v),y(phase(v)),7,white);
+     for(const w of [.5,vStar,.8,1])write(w===vStar?'v* ≈ 0.651':w.toFixed(1),x(w),355,20,w===vStar?amber:steel,550);
+     write('v',679,354,21,white);
+     write(say('集積値の区間','Limit points')+'    [3.536…, 4.536…]',360,409,24,mint,600)
    }
  }
  if(index===1){
+   const names=['0000','0011','1100','1111'],cols=[mint,amber,ice,lilac];
+   const pos=(i,j)=>[255+70*i,141+65*j];
+   const f=during(.55,1.15),h=during(1.95,2.45);
+   if(step<3){
+     const changed=t>=2.13;
+     write(step===0?'T(i, j, k, l) = [i = j] · [k = l]':changed?'ik   |   jl':'ij   |   kl',360,40,27,white,600);
+     const words=['00','01','10','11'];
+     c.globalAlpha=f;
+     for(let i=0;i<4;i++){
+       write(words[i],pos(i,0)[0],88,20,steel,600);
+       write(words[i],190,pos(0,i)[1],20,steel,600);
+       for(let j=0;j<4;j++){
+          const [x,y]=pos(i,j);tile(x,y,63,56,7,'#10293d','#426072');write('0',x,y,24,steel)
+       }
+     }
+     c.globalAlpha=1;
+     if(f>.6)write(changed?'ik':'ij',189,86,21,amber,600);
+     if(f>.6)write(changed?'jl':'kl',547,88,21,amber,600);
+     for(let n=0;n<4;n++){
+       let i=n>>1,j=n%2,sx=230+j*260,sy=160+i*145,end=blend(pos(3*j,3*i),pos(n,n),h);
+       const [a,b]=blend([sx,sy],end,f);
+       if(h>.02&&h<.98)seg(...pos(3*j,3*i),a,b,cols[n]+'99',2);
+       tile(a,b,mix(203,63,f),mix(110,56,f),9,'#0c2737',cols[n],2);
+       glow(c,a,b,45,cols[n],.15);
+       if(f<.36)write(names[n],a,b-23,24,cols[n],600,'center',true);
+       write('1',a,b+20*(1-f),32,cols[n],650);
+     }
+     if(f>.93&&h<.02){
+       for(const j of [0,3]){const [,y]=pos(0,j);seg(514,y,534,y,mint,2);seg(534,y,534,238,mint,1.7)}
+       write('=',553,238,36,mint,600)
+     }
+     if(f>.95&&(h===0||h===1))chip(say('ランク ','Rank ')+(h===1?4:1),360,408,h===1?amber:mint,149);
+     else write(say('色は元の添字を表す','Colors track the original indices'),360,408,21,steel)
+   }else{
+     write(say('64 軸の全分割','All cuts of 64 axes'),360,46,23,ice,600);
+     write('2⁶³ − 1 = 9,223,372,036,854,775,807',360,101,29,white,600,'center',true);
+     const count=Math.round(15*during(3,3.55));
+     for(let j=0;j<15;j++){
+       const x=101+37*j;
+       for(let i=0;i<6;i++)tile(x,162+i*14,28,10,2,j<count?mint+'c5':'#274054',null);
+     }
+     write(say('必要十分な検査数','Minimum number of tests'),360,296,23,ice);
+     write('15',360,355,58,mint,650);
+     write(say('判定する条件　全ての行列のランク ≤ 2','Property to certify     rank ≤ 2 on every cut'),360,415,22,white)
+   }
+ }
+ if(index===2){
    const words=['ABCABC','AABBCC'],f=during(2.04,2.65),old=[0,2,4,1,3,5];
-   const k=t<1.96?Math.round(3*during(.09,.95)):t<2.67?0:Math.min(5,1+Math.floor(5*during(2.71,3.7)));
+   const k=t<2?Math.round(3*during(.09,.95)):t<2.67?0:Math.min(5,1+Math.floor(5*during(2.71,3.7)));
    const xpos=i=>90+108*i;
    const pts=old.map((goal,i)=>[xpos(mix(i,goal,f)),235+sin(f*PI)*(i-goal)*30]);
    const hues=[mint,amber,lilac];
@@ -98,9 +159,9 @@ function drawLesson(c,index,t,lang,dx=0,dy=0,quiet=false){
      const color=hues[i%3];tile(x,y,70,72,15,'#102537',color,1.8);
      write('ABCABC'[i],x,y,32,color,600)
    });
-   if(t<1.96||t>=2.67){
+   if(t<2||t>=2.67){
      const x=xpos(k)-54; c.setLineDash([6,6]);seg(x,55,x,295,white,1.8);c.setLineDash([]);point(x,55,4,white);
-     write(say('読み取り位置','Cut'),max(66,x),30,19,white,600)
+     write(say('分割位置','Cut'),max(66,x),30,19,white,600)
    }else{
      write(words[0],235,52,25,ice,500,'center',true);
      seg(314,52,406,52,mint,2.4);stroke([[396,43],[406,52],[396,61]],mint,2.4);
@@ -109,9 +170,9 @@ function drawLesson(c,index,t,lang,dx=0,dy=0,quiet=false){
    const size=2**hits;
    for(let j=0;j<8;j++){let x=360+(j-3.5)*70;tile(x,342,60,41,8,j<size?'#1c484f':'#101e2b',j<size?mint:dim);
      if(j<size)write(hits?j.toString(2).padStart(hits,'0'):'–',x,343,20,mint,600,'center',!!hits)}
-   write(say('線をまたぐペア '+hits+'組　·　記憶 '+size+'通り',hits+' open '+(hits===1?'pair':'pairs')+'    ·    '+size+' memory '+(size===1?'state':'states')),360,403,24,white,550)
+   write(say('またぐペア '+hits+'組　·　ランク '+size,hits+' split '+(hits===1?'pair':'pairs')+'    ·    rank '+size),360,403,24,white,550)
  }
- if(index===2){
+ if(index===3){
    const k=Math.round(32+9*during(.99,2.1)+during(2.88,3.07));
    const P=binTail(64,k),e=sqrt(P),x=i=>61+i*9.5;
    const grad=c.createLinearGradient(0,159,0,348);
@@ -127,8 +188,8 @@ function drawLesson(c,index,t,lang,dx=0,dy=0,quiet=false){
    const cut=x(k)-4.8;
    seg(cut,131,cut,348,white,1.6);point(cut,345,4,amber);
    chip('k = '+k,cut,129,white,114);
-   write(say('表の回数','Number of heads'),360,412,20,steel);
-   write(say('表が '+k+' 回以上','At least '+k+' heads'),182,38,19,amber,550);
+   write(say('二項係数の添字 j','Binomial index j'),360,412,20,steel);
+   write(say('重みの和　j ≥ '+k,'Total weight   j ≥ '+k),182,38,19,amber,550);
    write((P*100).toFixed(3)+'%',182,81,36,amber,600,'center',true);
    seg(307,67,413,67,ice,1.7);
    stroke([[405,60],[413,67],[405,74]],ice,1.7);
@@ -149,7 +210,7 @@ function drawLesson(c,index,t,lang,dx=0,dy=0,quiet=false){
    }
  }
 
- if(index===3){
+ if(index===4){
    const toRing=during(1.2,1.91);
    const r=rotation(.48+t*.43+dx,.34+.25*sin(t*2)+dy);
    const route=[1,3,2,6,4,12,8,9],rot=t*.61;
@@ -189,7 +250,26 @@ function drawLesson(c,index,t,lang,dx=0,dy=0,quiet=false){
      write(step===3?say('近道　0本','0 shortcuts'):say('進んだ辺　'+Math.floor(progress)+'本',Math.floor(progress)+' / 8 edges'),360,244,27,amber,650);
    }else chip(say('点 16　辺 32','16 vertices · 32 edges'),360,416,white,260)
  }
- if(index===4){
+ if(index===5){
+   if(step===3){
+     write(say('全てのミルズ数を保つ非定数の実解析関数','Nonconstant analytic maps preserving all Mills numbers'),360,48,22,ice,600);
+     const cols=[mint,ice,lilac,amber];
+     for(let j=0;j<4;j++){
+       const y=114+65*j,shift=['x','x³','x⁹','x²⁷'][j];
+       write(shift,90,y,27,white,600);
+       seg(133,y,188,y,steel,1.5);
+       stroke([[177,y-5],[188,y],[177,y+5]],steel,1.5);
+       for(let i=0;i<4;i++){
+          const x=243+i*111,m=i+j,col=cols[m%4];
+          c.globalAlpha=.23+.77*during(3+j*.11,3.21+j*.11);
+          tile(x,y,95,48,10,'#10283a',col+'bb',1.4);
+          write('p'+'₁₂₃₄₅₆₇'[m],x,y,25,col,600);
+       }
+       c.globalAlpha=1;write('…',668,y,24,steel)
+     }
+     write('f(x) = x^(3ᵏ)       k = 0, 1, 2, …',360,396,25,mint,550);
+     c.restore();return
+   }
    const roots=[11,13,17,19,23],far=[1361,1367,1373,1381,1399];
    const val=1.30638;
    if(t<1){
@@ -254,34 +334,7 @@ function drawLesson(c,index,t,lang,dx=0,dy=0,quiet=false){
    }else if(step===2){
      write('x²⁷ = 1361.05952…',164,313,21,amber,600);
      write(say('2 を飛ばす　　11 → 1361 → …','Skip 2      11 → 1361 → …'),360,406,23,white,550)
-   }else{
-     write('⌊x⁸¹⌋ = 2,521,339,684',175,314,23,rose,600);
-     write(say('偶数なので、ここで途切れます','An even number ends this run.'),360,406,23,rose,550)
    }
- }
- if(index===5){
-   const time=2*during(0,.9)+2*during(.94,1.4)+12*during(1.84,2.43)+240*during(2.87,3.49);
-   const periods=[2,4,16,256];
-   const count=periods.filter(p=>abs(Math.round(time/p)-time/p)<1e-8).length;
-   write(say('時刻 ','Time  ')+(Number.isInteger(time)?time:time.toFixed(2)),360,43,29,white,600);
-   periods.forEach((p,i)=>{
-     const x=107+i*169,y=208;
-     const a=time/p*tau-PI/2,hit=abs(Math.round(time/p)-time/p)<1e-8;
-     const col=hit?mint:[ice,lilac,rose,amber][i],pos=(a,r)=>[x+cos(a)*r,y+sin(a)*r];
-     glow(c,x,y,105,col,.20);
-     for(let j of [79,72,60,50]){
-       c.beginPath();c.arc(x,y,j,0,tau);c.strokeStyle=col+(j===72?'b9':'48');c.lineWidth=1.1;c.stroke()
-     }
-     for(let j=0;j<60;j++){let q=j*tau/60;stroke([pos(q,j%5===0?59:65),pos(q,69)],col,j%5===0?1.7:.6)}
-     for(let j=0;j<22;j++){
-       const alpha=(22-j)/22;c.globalAlpha=alpha*.55;stroke([pos(a-.068*j,53),pos(a-.068*(j+1),53)],col,3.5)
-     }
-     c.globalAlpha=1;stroke([pos(a,-11),pos(a,53)],col,3);point(...pos(a,53),5,col);ball(c,x,y,4,white);
-     point(x,y-74,5.2,hit?mint:steel);
-     write(say('周期 ','Period ')+p,x,319,21,col,600)
-   });
-   chip(say('真上に揃った針　'+count+' / 4',count+' / 4 at the top'),360,392,mint,292);
  }
  c.restore()
 }
-

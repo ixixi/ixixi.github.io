@@ -1,4 +1,4 @@
-// Small experiments use exact integer arithmetic where rounding changes the example.
+// Worked examples use exact integer arithmetic where rounding changes the example.
 function binTail(d,k){
   let mass=2**(1-d),s=0;for(let i=0;i<d;i++){if(i>=k)s+=mass;mass*= (d-1-i)/(i+1)}return s
 }
@@ -22,10 +22,10 @@ function rangeSample(host,id){
  const range=(key,lo,hi,v,step=1)=>[key,lo,hi,v,step];
  function demo(title,intro,controls,render){
    if(!lang){
-     const [name,body,...labels]=experimentsJA[id];title=name;intro=body;
+     const [name,body,...labels]=figuresJA[id];title=name;intro=body;
      controls.forEach((c,i)=>c[0]=labels[i])
    }
-   host.innerHTML='<p class="eyebrow rule">'+tr('Try it','試してみる')+'</p><h3>'+title+'</h3><p>'+intro+'</p><div class="demoGraph"></div><div class="demo-actions"><button id="previewDemo" type="button"></button><button id="resetDemo" type="button">'+tr('Reset','初期値に戻す')+'</button></div><div class="demoInputs">'+controls.map(([k,lo,hi,v,step],i)=>'<label>'+k+'<input type="range" min="'+lo+'" max="'+hi+'" step="'+step+'" value="'+v+'"><output>'+v+'</output></label>').join('')+'</div><div class="readout" role="status"></div>';
+   host.innerHTML='<p class="eyebrow rule">'+tr('Worked example','具体例を図で読む')+'</p><h3>'+title+'</h3><p>'+intro+'</p><div class="demoGraph"></div><div class="demo-actions"><button id="previewDemo" type="button"></button><button id="resetDemo" type="button">'+tr('Reset','初期値に戻す')+'</button></div><div class="demoInputs">'+controls.map(([k,lo,hi,v,step],i)=>'<label>'+k+'<input type="range" min="'+lo+'" max="'+hi+'" step="'+step+'" value="'+v+'"><output>'+v+'</output></label>').join('')+'</div><div class="readout" role="status"></div>';
    const update=()=>{
      const args=[...host.querySelectorAll('input')].map(el=>{el.nextElementSibling.textContent=el.value;return +el.value});
      const [s,result]=render(...args);
@@ -46,7 +46,7 @@ function rangeSample(host,id){
    }).join('')
  };
  switch(id){
- case 'tt':return demo('How much must you remember?','Each letter occurs twice. Its two bits must agree. Every pair split by the orange cut doubles the number of possible memories. Try three orders of the same six bits.',[range('Order',1,3,3),range('Cut after',1,5,3)],(n,k)=>{
+ case 'tt':return demo('Cut rank for paired indices','Each letter occurs twice. Its two bits must agree. Every pair split by the orange cut doubles the number of independent rows. Try three orders of the same six bits.',[range('Order',1,3,3),range('Cut after',1,5,3)],(n,k)=>{
    let word=['AABBCC','ABABCC','ABCABC'][n-1],s='',positions=i=>52+76*i;
    const open=j=>[...'ABC'].filter(c=>word.indexOf(c)<j&&word.lastIndexOf(c)>=j).length;
    for(let c of 'ABC'){
@@ -115,7 +115,7 @@ function rangeSample(host,id){
    let pos=i=>[242+173*Math.cos(Math.PI*i/n),109+89*Math.sin(Math.PI*i/n)];
    return [poly(seq(2*n+1,pos),red,2.5)+arr(2*n,i=>{let [x,y]=pos(i);return disc(x,y,16,i%2?ink:cream,ink,1)+label(x,y+4,i%2?Math.ceil(i/2)+','+(Math.ceil(i/2)%n+1):i/2+1,i%2?cream:ink,11)}),tr('<b>'+2*n+' vertices.</b> This small example illustrates the rule. The challenge is to visit a positive fraction of a middle level.','<b>頂点は'+2*n+'個。</b>　この例は小さな輪です。論文の課題は中央の層の一定割合を通る道を作ることです。')]
  });
- case 'arrays':return demo('Stack permutation boards','Set q = 5. Place six dots on a diagonal, then add cyclic shifts. These examples have disjoint supports, a special case of at most two coincidences.',[range('Boards',1,6,3)],n=>{
+ case 'arrays':return demo('Union of permutation graphs','Set q = 5. Place six dots on a diagonal, then add cyclic shifts. These examples have disjoint supports, a special case of at most two coincidences.',[range('Boards',1,6,3)],n=>{
    let s=arr(36,i=>{let x=i%6,y=Math.floor(i/6),c=(x-y+6)%6;return disc(162+x*32,28+y*32,11,c>=n?cream:c===n-1?red:ink,pale,.7)});
    return example(s,tr('These '+n+' boards occupy '+6*n+' cells. The last board adds the dots in orange.',n+'枚で'+6*n+'マスを使います。最後の盤面で加わった点が橙色です。'))
  });
@@ -154,9 +154,17 @@ function rangeSample(host,id){
    let den=1n,v=seq(6,i=>{let n=3n**BigInt(i+1),a=3n**n/2n**n,r=Number(100000000n*a/(den*den))/1e8;den*=a;return r});
    return example(plot(v,k-1,[1,2,3,4,5,6]),tr('Stage '+k+' gives '+fmt(v[k-1])+'. Rounded for display. Integer arithmetic keeps the very large numerator and denominator exact.','第'+k+'段階の比は'+fmt(v[k-1])+'です。分子と分母には整数演算を使い、表示用に丸めています。'))
  });
- case 'returns':return demo('Wait for the hands to align','The first three periods for x = 2 and g = 2 are 2, 4 and 16. Set an integer time. Orange shows each hand relative to its starting position at the top.',[range('Time',1,32,13)],t=>{
-   let s=[2,4,16].map((v,i)=>{let x=92+i*150,a=2*Math.PI*t/v;return disc(x,94,56,cream,ink,1)+arr(v,j=>disc(x+51*Math.sin(2*Math.PI*j/v),94-51*Math.cos(2*Math.PI*j/v),2,ink))+line(x,94,x+46*Math.sin(a),94-46*Math.cos(a),red,3)+disc(x,94,4,red)+label(x,182,tr('Period ','周期 ')+v)}).join('');
-   return example(s,tr(t%16===0?'The first three hands align. The next hand has period 256.':'The first three realign every 16 steps. The theorem controls infinitely many hands.',t%16===0?'最初の3本が揃いました。次の針の周期は256です。':'最初の3本は16ステップごとに揃います。定理では無限本の針を扱います。'))
+ case 'returns':return demo('How tolerance changes the first return','For x = 3/2 and g = 2 find the first positive q satisfying every constraint. Compare 0.34 with 0.33. Bars give the distances to the nearest integer. The vertical line marks the tolerance.',[range('Tolerance ε',.02,.45,.34,.01)],eps=>{
+   const h=Math.round(100*eps),r=ReturnModel.first(h),X=d=>109+d*580;
+   const H=162/r.row.length;
+   let s=label(243,20,'q = '+r.q+'     E(q) ≈ '+r.error.toFixed(5),ink,15);
+   const peak=r.error;
+   r.row.forEach(({error},j)=>{
+     const y=27+(j+.5)*H,color=peak===error?red:teal;
+     s+=label(51,y+4,'i = '+j,ink,13)+line(109,y,399,y,'#d5dcda',2)+line(109,y,X(error),y,color,6)+disc(X(error),y,4,color)+label(445,y+4,Number(error.toFixed(5)),color,12)
+   });
+   s+=line(X(eps),27,X(eps),188,ink,1.4,'stroke-dasharray="4 3"')+label(X(eps),206,'ε = '+eps,ink,13);
+   return [s,tr('<b>Least q = '+r.q+'.</b> The maximum occurs at i = '+r.row.findIndex(d=>d.error===peak)+'. Every smaller q fails. The last row is at or below 1/2 before rounding, so all later distances decrease.','<b>最小の q は '+r.q+'。</b>　最大誤差は i = '+r.row.findIndex(d=>d.error===peak)+' で生じます。より小さな正整数はすべて条件を外れます。最終行では丸める前の値が 1/2 以下なので、以降の距離は減り続けます。')]
  });
  case 'series':return demo('Keep every m-th term','Here the nonzero indices are m, 2m, 3m, … . The ratio in the theorem tends to 3ᵐ − 1. Move the spacing to change the exponent.',[range('Spacing m',1,5,2)],m=>[dots(seq(30,i=>i+1),x=>x%m?cream:red,10),tr('<b>Exponent '+(3**m-1)+'.</b> Orange positions are retained. This periodic choice is one of many possible supports.','<b>無理数度は'+(3**m-1)+'。</b>　橙色の位置だけを残しています。周期的な配置は多くの選び方の一例です。')]);
  case 'cantor':return demo('Change the exponent of every sum','Choose the finite exponent τ for the construction. The two individual exponents stay fixed. The difference remains a Liouville number.',[range('Exponent τ',2,20,8,.5)],t=>{
@@ -176,14 +184,14 @@ function demoPlayback(host,id,controls,draw){
     tt:[[3,1],[3,2],[3,3],[2,3],[1,3],[1,4]],circuits:[1,4,6,7,10],
     tests:[4,8,32,63,64,65],error:[15,32,40,41,42,49,64],nodes:[-.52,-.30,0,.30,.52],
     fields:[[3,3,2],[3,3,4],[3,3,5],[5,4,5],[5,4,10]],digits:[2,64,65,128,129,192],
-    symmetry:[2,5,6,7,8,10],returns:[1,2,4,8,12,16,32],signs:[7,8,9,10,11,12],
+    symmetry:[2,5,6,7,8,10],returns:[.45,.40,.34,.33,.24,.22,.16,.09,.08],signs:[7,8,9,10,11,12],
     mills:[0,1,2,3],series:[1,2,3,4,5],floors:[1,2,3]
   };
   const [,lo,hi,v,step]=controls[0],count=Math.min(7,Math.round((hi-lo)/step)+1);
   const examples=stories[id]||seq(count,i=>Number((lo+Math.round((hi-lo)/step*i/(count-1))*step).toFixed(5)));
   let interval=0,i=0;
   function caption(){
-    play.innerHTML=ic(interval?'pause':'play')+ (interval?tr('Pause','一時停止'):tr('Play example','変化を再生'));
+    play.innerHTML=ic(interval?'pause':'play')+ (interval?tr('Pause','一時停止'):tr('Animate values','値の変化を再生'));
     play.setAttribute('aria-pressed',!!interval)
   }
   function stop(){clearInterval(interval);interval=0;caption()}
@@ -193,7 +201,7 @@ function demoPlayback(host,id,controls,draw){
     if(!host.isConnected||!host.closest('dialog[open]')){stop();return}
     put(examples[i++]);if(i>=examples.length){i=0;stop()}
   }
-  play.onclick=()=>{if(interval){stop();return}interval=setInterval(advance,1800);caption();advance()};
+  play.onclick=()=>{if(interval){stop();return}interval=setInterval(advance,2800);caption();advance()};
   reset.onclick=()=>{stop();i=0;put(controls.map(a=>a[3]))};
   host.oninput=()=>{stop();i=0;draw()};
   host.addEventListener('pointerdown',e=>{if(e.target.matches('input'))stop()});

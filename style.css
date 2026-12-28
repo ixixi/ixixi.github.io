@@ -145,7 +145,7 @@ header .head{height:65px}nav{display:none;position:absolute;top:65px;left:0;back
 .related-map button{display:grid;text-align:left;grid-template-columns:23px 1fr 18px;align-items:center;gap:9px;font-size:14px;color:#c8d2da;padding:11px 0;width:100%;border-top:1px solid #364450}
 .related-map button span{font:12px var(--mono)}
 .related-map svg{width:16px}
-#experiment{border-top:none}
+#figures{border-top:none}
 .lab{display:grid;grid-template-columns:1.3fr 1fr;gap:5%;align-items:center}
 .labview{border:1px solid var(--line);background:radial-gradient(#acb6b770 1px,transparent 1px) 0 0/19px 19px,linear-gradient(140deg,#f6f6f1,#ecf0ee);border-radius:9px;overflow:hidden}
 #cube{touch-action:pan-y;user-select:none}

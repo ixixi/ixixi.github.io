@@ -4,12 +4,14 @@ const ic=name=>'<svg class="icon" aria-hidden="true"><use href="#i-'+name+'"/></
 const num=i=>String(i).padStart(2,'0');
 const buildPapers=()=>records.map((r,i)=>{
  const root='https://github.com/ixixi/'+r.repo;
- const [title,q,why,result,math]=notes[r.id];
+ const [title,q,why,result,math,value]=notes[r.id],f=formalization[r.id];
+ const proof=r.lean.startsWith('https://')?r.lean:root+'/blob/main/'+r.lean;
  return {...r,n:num(i+1),root,title:title[lang],q:q[lang],why:why[lang],result:result[lang],math:lang?math:math.replace('　or　','　または　'),full:titles[r.id],
    url:'https://zenodo.org/records/'+r.doi,source:root+'/blob/main/'+r.pdf,
-   proof:r.lean.startsWith('https://')?r.lean:root+'/blob/main/'+r.lean,
+   proof,decl:f.key,statement:(f.file?root+'/blob/main/'+f.file:proof)+'#L'+f.line,
+   scope:f.scope[lang],value:value[lang],
    dateStr:new Date(r.date+'T12:00:00Z').toLocaleDateString(tr('en-GB','ja-JP'),{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'}),
-   keywords:[...notes[r.id].flat(),...readingTerms[r.id],...readingTerms[r.id].map(k=>lexicon[k][0]),...groups[r.group].slice(0,2),titles[r.id],r.repo,r.id,r.doi,'10.5281/zenodo.'+r.doi,groups[r.group][lang]].join(' ').toLowerCase()}
+   keywords:[f.key,...f.scope,...notes[r.id].flat(),...readingTerms[r.id],...readingTerms[r.id].map(k=>lexicon[k][0]),...groups[r.group].slice(0,2),titles[r.id],r.repo,r.id,r.doi,'10.5281/zenodo.'+r.doi,groups[r.group][lang]].join(' ').toLowerCase()}
 });
 let papers=buildPapers();
 const get=id=>papers.find(p=>p.id===id);
@@ -17,7 +19,7 @@ const linked=id=>bridges.map(([a,b,en],i)=>[a,b,tr(en,connectionsJA[i])]).filter
 const tag=p=>'<span class="tag" style="--dot:'+groups[p.group][2]+'">'+groups[p.group][lang]+'</span>';
 const anchor=p=>'#paper/'+p.id;
 const bib=p=>'@misc{Odagiri2026'+p.id+',\n  author = {Odagiri, Yuri},\n  title = {{'+p.full+'}},\n  year = {2026},\n  publisher = {Zenodo},\n  note = {Preprint},\n  doi = {10.5281/zenodo.'+p.doi+'},\n  url = {https://doi.org/10.5281/zenodo.'+p.doi+'}\n}';
-const links=p=>'<a class="resource" href="'+p.source+'" target="_blank" rel="noopener">PDF '+ic('out')+'</a><a class="resource" href="'+p.proof+'" target="_blank" rel="noopener">Lean 4 '+ic('out')+'</a>';
+const links=p=>'<a class="resource" href="'+p.source+'" target="_blank" rel="noopener">PDF '+ic('out')+'</a><a class="resource" href="'+p.statement+'" target="_blank" rel="noopener">Lean 4 '+ic('out')+'</a>';
 const more={
  floors:['Watch the animated proof','https://ixixi.github.io/rational-floor-certificates/en/one-step/'],
  cycles:['Bo Ning’s original questions · §6','https://arxiv.org/pdf/2608.11132#page=14'],
@@ -89,7 +91,7 @@ function selectPaper(){
  $$('#graph button').forEach(b=>{b.classList.toggle('neighbor',near.some(([p])=>p.id===b.dataset.id));b.setAttribute('aria-pressed',b.dataset.id===chosen)});
  $$('#graph path').forEach(s=>s.classList.toggle('lit',s.dataset.nodes.split(' ').includes(chosen)));
  $$('#graphLegend button').forEach((b,i)=>b.setAttribute('aria-pressed',i===p.group));
- $('#selection').innerHTML='<div class="eyebrow" style="color:'+groups[p.group][3]+'">'+p.n+' / '+groups[p.group][lang]+'</div><h3>'+p.title+'</h3><p>'+p.q+'</p><a class="text-link" href="'+anchor(p)+'">'+tr('Explore paper','論文を読む')+' '+ic('right')+'</a><h4 class="eyebrow">'+tr('Connected papers','関連する論文')+'</h4><div class="related-map">'+near.map(([x,n])=>'<button data-id="'+x.id+'" title="'+n+'"><span style="color:'+groups[x.group][3]+'">'+x.n+'</span>'+x.title+ic('right')+'</button>').join('')+'</div>';
+ $('#selection').innerHTML='<div class="eyebrow" style="color:'+groups[p.group][3]+'">'+p.n+' / '+groups[p.group][lang]+'</div><h3>'+p.title+'</h3><p>'+p.q+'</p><a class="text-link" href="'+anchor(p)+'">'+tr('Explore paper','論文を読む')+' '+ic('right')+'</a><h4 class="eyebrow">'+tr('Connected papers','関連する論文')+'</h4><div class="related-map">'+near.map(([x,n])=>'<button data-id="'+x.id+'" title="'+n+'"><span style="color:'+groups[x.group][3]+'">'+x.n+'</span>'+'<span class="linked-name">'+x.title+'<small>'+n+'</small></span>'+ic('right')+'</button>').join('')+'</div>';
  $$('.related-map button').forEach(b=>b.onclick=()=>{chosen=b.dataset.id;selectPaper();$('#selection .text-link').focus({preventScroll:true})})
 }
 function archive(){
@@ -118,7 +120,14 @@ function show(id){
  current=id;
  $('#readerIndex').textContent=tr('Paper ','論文 ')+p.n+' / 26';
  $('#readerBack').hidden=depth<=1;
- article.innerHTML='<div class="labels">'+tag(p)+'<span>'+p.dateStr+' · '+tr('Preprint','プレプリント')+'</span></div><h2 id="readerTitle">'+p.title+'</h2><p class="original" lang="en">'+p.full+'</p><p class="question">'+p.q+'</p><p>'+p.why+'</p>'+glossary(p.id)+'<div id="demo"></div><h3>'+tr('The result','主な結果')+'</h3><p>'+p.result+'</p><div class="formula">'+p.math+'</div>'+
+ article.innerHTML='<div class="labels">'+tag(p)+'<span>'+p.dateStr+' · '+tr('Preprint','プレプリント')+'</span></div><h2 id="readerTitle">'+p.title+'</h2><p class="original" lang="en">'+p.full+'</p><p class="question">'+p.q+'</p>'+
+ '<h3>'+tr('The setting','前提と定義')+'</h3><p>'+p.why+'</p>'+glossary(p.id)+
+ '<h3>'+tr('Why this matters','この問いの背景')+'</h3><p>'+p.value+'</p>'+
+ '<h3>'+tr('The result','主な結果')+'</h3><p>'+p.result+'</p><div class="formula">'+p.math+'</div>'+
+ '<div class="formal"><h3>'+tr('Formal statement in Lean 4','Lean 4 による定式化')+'</h3>'+
+ '<a class="declaration" target="_blank" rel="noopener" href="'+p.statement+'"><code>'+p.decl+'</code>'+ic('out')+'</a>'+
+ '<p>'+p.scope+'</p>'+(p.statement.startsWith(p.proof+'#')?'':'<a class="proof-index" href="'+p.proof+'" target="_blank" rel="noopener">'+tr('Related source','関連資料')+' '+ic('out')+'</a>')+'</div>'+
+ '<div id="demo"></div>'+
  (more[id]?'<a class="text-link extra" target="_blank" rel="noopener" href="'+more[id][1]+'">'+tr(more[id][0],supplementJA[id])+ic('out')+'</a>':'')+
  '<h3>'+tr('Paper &amp; proofs','論文と証明')+'</h3><p class="by">Yuri Odagiri · Zenodo · <a href="https://doi.org/10.5281/zenodo.'+p.doi+'">10.5281/zenodo.'+p.doi+'</a></p><div class="dialog-links">'+links(p)+'<a class="resource" target="_blank" rel="noopener" href="'+p.url+'">Zenodo '+ic('out')+'</a><a class="resource" target="_blank" rel="noopener" href="'+p.root+'">GitHub '+ic('out')+'</a><button id="cite" class="resource">BibTeX '+ic('copy')+'</button><button id="share" class="resource">'+tr('Copy link','リンクをコピー')+' '+ic('copy')+'</button></div><div id="notice" role="status"></div>'+
  '<h3>'+tr('Follow the connections','関連論文をたどる')+'</h3><div class="related">'+linked(id).map(([x,n])=>'<a href="'+anchor(x)+'"><span class="index" style="color:'+groups[x.group][2]+'">'+x.n+'</span><div><h4>'+x.title+'</h4><p>'+n+'</p></div>'+ic('right')+'</a>').join('')+'</div>';
@@ -126,15 +135,15 @@ function show(id){
  if(film!==-1){
    const m=lessons[film],poster=document.createElement('a');
    poster.className='film';poster.href=lessonUrl(id);
-   poster.innerHTML='<canvas width="360" height="224" aria-hidden="true"></canvas><div><span>'+ic('play')+tr('Watch the lab · 26s','動く実験を見る · 26秒')+'</span><strong>'+m.title[lang]+'</strong></div>'+ic('right');
+   poster.innerHTML='<canvas width="360" height="224" aria-hidden="true"></canvas><div><span>'+ic('play')+tr('Visual guide · 4 steps','図で読む · 全4場面')+'</span><strong>'+m.title[lang]+'</strong></div>'+ic('right');
    $('#demo').before(poster);
    const ctx=poster.querySelector('canvas').getContext('2d');
-   ctx.scale(.5,.5);drawLesson(ctx,film,[.34,1.25,2.7,2.85,2.12,1.53][film],lang);
+   ctx.scale(.5,.5);drawLesson(ctx,film,[2.77,2.7,1.48,2.6,2.9,2.12][film],lang);
    poster.onclick=e=>{
       if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
       e.preventDefault();
       history.pushState(null,'',poster.href);route();player.fromLink();
-      $('#experiment').scrollIntoView({behavior:'instant'});$('#playing').focus({preventScroll:true})
+      $('#figures').scrollIntoView({behavior:'instant'});$('#playing').focus({preventScroll:true})
    }
  }
  rangeSample($('#demo'),id);

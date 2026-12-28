@@ -3,19 +3,19 @@
 // URLs use a stable paper identifier. A step in the URL freezes the chosen view.
 function lessonUrl(id,step){
   const u=new URL(location.pathname,location.origin);
-  u.searchParams.set('lang',tr('en','ja'));u.searchParams.set('lab',id);
+  u.searchParams.set('lang',tr('en','ja'));u.searchParams.set('guide',id);
   if(step)u.searchParams.set('step',step);
-  u.hash='experiment';
+  u.hash='figures';
   return u.href
 }
 function startPlayer(){
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
- const hero=$('#knot'),screen=$('#screen'),stage=$('#experiment'),bar=$('#timeline');
+ const hero=$('#knot'),screen=$('#screen'),stage=$('#figures'),bar=$('#timeline');
  const art=hero.getContext('2d'),projector=screen.getContext('2d');
  let hVisible=false,lVisible=false,moving=!reduce.matches,running=!reduce.matches;
  let shape=0,seconds=0,rx=0,ry=0,lesson=0,at=reduce.matches?.51:0,ux=0,uy=0;
  let painted=-1,rate=1,frame=0,previous=0,last=0,grain=true,dirty=true,hDirty=true;
- const frameTime=6.5,cinema=$('.cinema'),expand=$('#expand'),share=$('#shareLesson');
+ const frameTime=10,cinema=$('.cinema'),expand=$('#expand'),share=$('#shareLesson');
  let noticeTimer,chapter,buttonNodes=[];
  // A native dialog provides a keyboard-operable large view in embedded browsers
  // and on mobile devices that do not support full-screen canvas containers.
@@ -43,7 +43,7 @@ function startPlayer(){
     else if(document.fullscreenElement===cinema)document.exitFullscreen().catch(()=>{})
  }
  function shareLabel(){
-   const text=running?tr('Copy experiment link','実験のリンクをコピー'):tr('Copy link to this step','この場面のリンクをコピー');
+   const text=running?tr('Copy guide link','図解のリンクをコピー'):tr('Copy link to this step','この場面のリンクをコピー');
    share.title=text;share.setAttribute('aria-label',text);
    share.innerHTML=ic('link');
  }
@@ -56,17 +56,18 @@ function startPlayer(){
  }
  function guidance(){
    const hint=running?
-    tr('Playing automatically. Pick a step to pause.','自動再生中。場面を選ぶと止まります。'):
+    tr('Four steps, then a pause. Select a step to hold it.','全4場面を自動再生します。番号を選ぶとそこで止まります。'):
     tr('Paused. Press play or choose a step.','停止中。再生するか、場面を選んでください。');
    if($('.lab-help').textContent!==hint)$('.lab-help').textContent=hint
  }
  function chooseStep(j){
-   seek(j+[lesson===4?.77:.54,.67,lesson===3?.87:.60,.82][j])
+   const poses=[[.86,1.65,2.77,3.78],[.32,1.60,2.73,3.80],[.52,1.54,2.61,3.91],[.78,1.57,2.52,3.83],[.43,1.92,2.91,3.84],[.78,1.65,2.9,3.91]];
+   seek(poses[lesson][j])
  }
  function fromLink(){
     const params=new URLSearchParams(location.search);
-    const i=lessons.findIndex(m=>m.id===params.get('lab'));
-    if(i<0||location.hash!=='#experiment')return false;
+    const i=lessons.findIndex(m=>m.id===(params.get('guide')||params.get('lab')));
+    if(i<0||location.hash!=='#figures')return false;
     select(i);
     const s=Number(params.get('step'));
     if(Number.isInteger(s)&&s>=1&&s<=4)chooseStep(s-1);
@@ -106,9 +107,17 @@ function startPlayer(){
    ctx.setTransform(canvas.width/(scene?720:w),0,0,canvas.height/(scene?448:h),0,0)
  }
  function caption(){
-    const labels=[['三つ葉結び目','Trefoil knot','T(2, 3)'],['8の字結び目','Figure-eight knot','4₁'],['五葉結び目','Cinquefoil knot','T(2, 5)']];
+    const [numerator,denominator]=Studio.bases[shape];
     $('#figCount').textContent=num(shape+1);
-    $('#figName').textContent=labels[shape][lang];$('#figSymbol').textContent=labels[shape][2];
+    $('#figName').textContent='x = '+numerator+'/'+denominator;
+    $('#figSymbol').textContent='T('+denominator+', '+numerator+')';
+    const caption=$('#knotContext');
+    if(caption.dataset.shape!==shape+'-'+lang){
+      caption.dataset.shape=shape+'-'+lang;
+      caption.textContent=tr(
+        'The first two products give two angles on a torus. As q varies continuously, q/x² makes '+denominator+' turns around the central hole and q/x makes '+numerator+' around the tube. The paper tests integer q across the entire sequence.',
+        '列の最初の2項をトーラスの二つの角度で表した結び目です。q を連続に動かすと、q/x² は中央の穴の周りを'+denominator+'周、q/x は管の断面を'+numerator+'周します。論文では整数 q で列の全項を調べます。')
+    }
     const b=$('#spin');b.setAttribute('aria-pressed',moving);
     b.title=moving?tr('Pause rotation','回転を止める'):tr('Rotate automatically','自動回転');
     b.setAttribute('aria-label',b.title)
@@ -135,7 +144,17 @@ function startPlayer(){
      $('#screen').setAttribute('aria-label',m.title[lang]+' '+note[lang]+' '+note[lang+2]);
      bar.setAttribute('aria-valuetext',(n+1)+' / 4 · '+note[lang]);
    }
-   const canTurn=(lesson===0&&(at<.65||(at>2.30&&at<2.76)))||(lesson===3&&at<1.4);
+   const canTurn=lesson===4&&at<1.4;
+   const comparing=lesson===0&&n===2;
+   const precision=$('#precision');
+   if(precision.hidden===comparing)precision.hidden=!comparing;
+   if(comparing){
+     const active=at<2.39?0:1;
+     if(precision.dataset.active!==String(active)){
+       precision.dataset.active=active;
+       Array.from(precision.children).forEach((b,i)=>b.setAttribute('aria-pressed',i===active))
+     }
+   }
    $('#gesture').hidden=!canTurn;screen.classList.toggle('canTurn',canTurn);
    if(chapter)chapter.style.setProperty('--portion',running?((at-n)*100)+'%':'100%');
    bar.value=Math.round(at*1000);bar.style.setProperty('--played',at*25+'%');
@@ -148,16 +167,18 @@ function startPlayer(){
    if(reset){at=reduce.matches?.5:0;ux=uy=0;running=!reduce.matches}
    const m=lessons[lesson];
    $$('#choices button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
-   const heading=$('#sceneName');
-   heading.textContent=m.title[lang];
-   if(!lang){
-      const first=['同じ8個の数。','順番だけで、','コイン投げで','近道を作らず、','3乗すると','全部の針が'][i];
-      if(heading.textContent.startsWith(first)){
-        const phrase=document.createElement('span');phrase.textContent=heading.textContent.slice(first.length);
-        heading.replaceChildren(first,phrase)
-      }
-   }
-   $('#labNo').textContent=tr('Experiment','実験')+' '+num(i+1)+' / 06';
+   const paper=get(m.id);
+   $('#sceneName').textContent=m.title[lang];
+   $('#labNo').textContent=tr('Paper ','論文 ')+paper.n+' · '+groups[paper.group][lang];
+   $('#setupText').textContent=m.setup[lang];
+   $('#guideFormula').innerHTML=m.formula.replace(/　+/g,'<wbr>　');
+   $('#figureKey').textContent=m.key[lang];
+   $('#guideResult').textContent=m.result[lang];
+   $('#moreMath').hidden=!m.detail;
+   $('#moreMath').textContent=m.detail?.[lang]||'';
+   $('#guideLean').href=paper.statement;
+   $('#guideLean').title=paper.decl;
+   $('#nextGuide').innerHTML=tr('Next · ','次の図 · ')+lessons[(lesson+1)%lessons.length].tab[lang]+' '+ic('right');
    $('#takeMe').href='#paper/'+m.id;
    $('.jump').innerHTML=m.steps.map((n,j)=>'<button title="'+n[lang]+'" aria-label="'+(j+1)+' · '+m.cues[lang][j]+' · '+n[lang]+'"><span>'+num(j+1)+'</span> '+m.cues[lang][j]+'</button>').join('');
    buttonNodes=$$('.jump button');
@@ -187,8 +208,7 @@ function startPlayer(){
    if(lVisible&&(running||dirty)){
      if(running)at+=d*rate/frameTime;
      if(at>=4&&running){
-       if(reduce.matches){running=false;at=4;status();update()}
-       else select((lesson+1)%lessons.length);
+       running=false;at=4;status();update()
      }
      else update();
      dirty=false
@@ -233,13 +253,15 @@ function startPlayer(){
    el.onkeydown=e=>{
      if(e.key===' '||e.key==='Enter'){e.preventDefault();if(isHero)$('#spin').click();else toggle();return}
      if(!e.key.startsWith('Arrow'))return;e.preventDefault();
-     if(!isHero){seek(Math.min(3,Math.max(0,Math.floor(at)+(['ArrowLeft','ArrowUp'].includes(e.key)?-1:1)))+.60);return}
+     if(!isHero){chooseStep(Math.min(3,Math.max(0,Math.min(3,Math.floor(at))+(['ArrowLeft','ArrowUp'].includes(e.key)?-1:1))));return}
      move(e.key==='ArrowRight'?.2:e.key==='ArrowLeft'?-.2:0,e.key==='ArrowDown'?.2:e.key==='ArrowUp'?-.2:0)
    }
  };
  bind(hero,true);bind(screen,false);
  screen.ondblclick=()=>{if(screen.classList.contains('canTurn')){ux=uy=0;update()}};
- $('.primary').addEventListener('click',()=>{if(!running){if(at>=4)at=0;running=true;status();resume()}});
+ $('#nextGuide').onclick=()=>{select((lesson+1)%lessons.length);cinema.scrollIntoView({block:'start'})};
+ $$('#precision button').forEach((b,i)=>b.onclick=()=>seek(i?2.77:2.17));
+ $('.primary').addEventListener('click',()=>select(0));
  fit(hero,art,false);fit(screen,projector,true);localize();resume();
  return {localize,select,fromLink}
 }

@@ -4,13 +4,13 @@ process.chdir(path.join(__dirname, '..'));
 const src=f=>fs.readFileSync(f,"utf8");
 const prep=src("app.js").split("languageUI();")[0];
 const context=vm.createContext({console,assert,readTemplate:()=>src('tools/list.tpl'),window:{},document:{querySelector:()=>({})},write:(path,str)=>fs.writeFileSync(path,str)});
-vm.runInContext(['locale.js','catalog.js','notebook.js','translations.js','terms.js','trails.js','illustrations.js','labs.js','studio.js','lessons.js','projection.js'].map(src).join('\n')+'\n'+prep,context);
+vm.runInContext(['returns.js','locale.js','catalog.js','notebook.js','translations.js','terms.js','trails.js','illustrations.js','examples.js','studio.js','lessons.js','projection.js'].map(src).join('\n')+'\n'+prep,context);
 vm.runInContext(`
 assert.equal(new Set(papers.map(p=>p.doi)).size,26)
 assert.equal(new Set(papers.map(p=>p.id)).size,papers.length);
 assert.equal(new Set(bridges.map(([a,b])=>[a,b].sort().join('/'))).size,bridges.length);
-assert.deepStrictEqual(trails.flatMap(([,steps])=>steps.map(([id])=>id)).sort(),papers.map(p=>p.id).sort());
-for(let [,steps] of trails) for(let i=1;i<steps.length;i++) {
+assert.deepStrictEqual(trails.flatMap(([,,steps])=>steps.map(([id])=>id)).sort(),papers.map(p=>p.id).sort());
+for(let [,,steps] of trails) for(let i=1;i<steps.length;i++) {
  assert(linked(steps[i-1][0]).some(([p])=>p.id===steps[i][0]),steps[i][0]);
 }
 const seen = new Set([papers[0].id]);
@@ -19,6 +19,21 @@ assert.equal(seen.size,papers.length,'All papers must be reachable from the firs
 assert.equal(Object.keys(lexicon).length,Object.keys(vocabulary).length);
 assert.equal(bridges.length,connectionsJA.length);
 assert(lessons.every(m=>get(m.id)&&m.cues.every(row=>row.length===4)&&m.steps.length===4&&m.steps.every(s=>s.length===4)));
+assert.equal(lessons.length,6);
+assert.deepEqual([45,40,34,33,24,22,16,2].map(h=>ReturnModel.first(h).q),[1,2,4,45,72,81,567,6561]);
+assert.equal(ReturnModel.at(9).row[3].n,256n*9n);
+assert(Math.abs(ReturnModel.phase(ReturnModel.vStar)-ReturnModel.kappa)<1e-9);
+for(let p of papers){
+ assert(p.statement.startsWith('https://github.com/ixixi/')&&p.statement.includes('/blob/main/')&&/[.]lean#L[1-9][0-9]*$/.test(p.statement),p.statement);
+ assert(p.decl&&p.scope&&notes[p.id][5].length===2);
+}
+for(let m of lessons)for(let field of ['tab','title','setup','key','result'])assert(m[field].every(Boolean)&&m[field].length===2);
+for(const [a,b] of Studio.bases)assert(Math.abs((a*a/b)/(a/b)**2-b)<1e-10);
+for(let h=2;h<=45;h++){
+ const q=ReturnModel.first(h).q;
+ assert(ReturnModel.maxima[q-1]<=h/100);
+ assert(ReturnModel.maxima.slice(0,q-1).every(x=>x>h/100));
+}
 let tests=0; const digits=s=>!/(NaN|undefined|Infinity)/.test(s);
 for(lang of [0,1]){
  papers=buildPapers();
@@ -29,7 +44,7 @@ for(lang of [0,1]){
  },querySelectorAll(){return this.vals},querySelector(q){return q==='.readout'?this.result:this.fig},fig:{},result:{}};
  rangeSample(host,p.id);
  assert(host.oninput,p.id);
- assert(experimentsJA[p.id].length===host.vals.length+2);
+ assert(figuresJA[p.id].length===host.vals.length+2);
  assert(lang||/[一-龯]/.test(host.result.innerHTML),p.id);
  assert(lang||!/[A-Za-z]{6,}/.test(host.result.innerHTML.replace(/<[^>]+>/g,'')),p.id);
  for(let inp of host.vals)for(let i=inp.min;i<=inp.max+.0001;i+=inp.step){inp.value=Number(i.toFixed(5));host.oninput();tests++;
@@ -64,7 +79,7 @@ const dual=(en,ja)=>'<span class="en">'+en+'</span><span class="ja">'+ja+'</span
 lang=0;const japanese=buildPapers();lang=1;
 const body=groups.map((g,i)=>'<section><h2>'+dual(g[1],g[0])+'</h2>'+papers.filter(p=>p.group===i).map(p=>{
  const j=japanese[Number(p.n)-1];
- return '<article><h3><a class="paper" href="./'+anchor(p)+'"><span class="ja">'+j.title+'</span><span lang="en">'+p.full+'</span></a></h3><p>'+dual(p.dateStr,j.dateStr)+' · <a href="'+p.url+'">10.5281/zenodo.'+p.doi+'</a> · <a href="'+p.source+'">PDF</a> · <a href="'+p.proof+'">Lean 4</a> · <a href="'+p.root+'">GitHub</a></p></article>'
+ return '<article><h3><a class="paper" href="./'+anchor(p)+'"><span class="ja">'+j.title+'</span><span lang="en">'+p.full+'</span></a></h3><p>'+dual(p.dateStr,j.dateStr)+' · <a href="'+p.url+'">10.5281/zenodo.'+p.doi+'</a> · <a href="'+p.source+'">PDF</a> · <a href="'+p.statement+'">Lean 4</a> · <a href="'+p.root+'">GitHub</a></p></article>'
 }).join('')+'</section>').join('\\n');
 const list=readTemplate().replace('<!--bibliography-->',body);
 write('publications.html',list);
