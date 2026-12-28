@@ -1,5 +1,13 @@
 // Keep time only while an illustration is on screen. Each scene is a pure
 // function of its time, so scrubbing, reduced motion, and language changes agree.
+// URLs use a stable paper identifier. A step in the URL freezes the chosen view.
+function lessonUrl(id,step){
+  const u=new URL(location.pathname,location.origin);
+  u.searchParams.set('lang',tr('en','ja'));u.searchParams.set('lab',id);
+  if(step)u.searchParams.set('step',step);
+  u.hash='experiment';
+  return u.href
+}
 function startPlayer(){
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  const hero=$('#knot'),screen=$('#screen'),stage=$('#experiment'),bar=$('#timeline');
@@ -7,7 +15,62 @@ function startPlayer(){
  let hVisible=false,lVisible=false,moving=!reduce.matches,running=!reduce.matches;
  let shape=0,seconds=0,rx=0,ry=0,lesson=0,at=reduce.matches?.51:0,ux=0,uy=0;
  let painted=-1,rate=1,frame=0,previous=0,last=0,grain=true,dirty=true,hDirty=true;
- const frameTime=6.5;
+ const frameTime=6.5,cinema=$('.cinema'),expand=$('#expand'),share=$('#shareLesson');
+ let noticeTimer,chapter,buttonNodes=[];
+ function shareLabel(){
+   const text=running?tr('Copy experiment link','実験のリンクをコピー'):tr('Copy link to this step','この場面のリンクをコピー');
+   share.title=text;share.setAttribute('aria-label',text);
+   share.innerHTML=ic('link');
+ }
+ function fullscreenLabel(){
+   const active=!!document.fullscreenElement;
+   expand.hidden=!document.fullscreenEnabled;
+   expand.title=active?tr('Exit full screen','全画面を解除'):tr('Full screen','全画面表示');
+   expand.setAttribute('aria-label',expand.title);
+   expand.innerHTML=ic(active?'collapse':'expand')
+ }
+ function guidance(){
+   $('.lab-help').textContent=reduce.matches?
+    tr('Press play or choose a step to see a still frame.','再生ボタンで開始。下の番号で場面を選べます。'):
+    tr('Watch it play or pick a labeled step to pause there.','自動再生します。下の場面名を押すと、そこで止まります。')
+ }
+ function chooseStep(j){
+   seek(j+[lesson===4?.77:.54,.67,lesson===3?.87:.60,.82][j])
+ }
+ function fromLink(){
+    const params=new URLSearchParams(location.search);
+    const i=lessons.findIndex(m=>m.id===params.get('lab'));
+    if(i<0||location.hash!=='#experiment')return false;
+    select(i);
+    const s=Number(params.get('step'));
+    if(Number.isInteger(s)&&s>=1&&s<=4)chooseStep(s-1);
+    return true
+ }
+ function showStage(){
+   const rect=cinema.getBoundingClientRect();
+   if(!document.fullscreenElement && rect.bottom>innerHeight-8&&rect.top>92)
+     cinema.scrollIntoView({block:'start'})
+ }
+ share.onclick=async()=>{
+    const url=lessonUrl(lessons[lesson].id,running?null:painted+1);
+    const notice=$('#shared');
+    clearTimeout(noticeTimer);
+    try{
+      await navigator.clipboard.writeText(url);
+      notice.textContent=tr('Link copied','リンクをコピーしました');share.innerHTML=ic('check')
+    }catch{
+      notice.innerHTML='<input type="text" readonly>';
+      const field=notice.querySelector('input');field.value=url;
+      field.setAttribute('aria-label',share.title);field.select()
+    }
+    noticeTimer=setTimeout(()=>{notice.textContent='';shareLabel()},4300)
+ };
+ expand.onclick=async()=>{
+   if(document.fullscreenElement)await document.exitFullscreen();
+   else try{await cinema.requestFullscreen()}catch{expand.hidden=true}
+ };
+ document.addEventListener('fullscreenchange',()=>{fullscreenLabel();resume()});
+ $('#takeMe').addEventListener('click',()=>{if(document.fullscreenElement)document.exitFullscreen()});
  function fit(canvas,ctx,scene){
    const r=Math.min(window.devicePixelRatio||1,2),w=canvas.clientWidth,h=canvas.clientHeight;
    if(!w||!h)return;
@@ -27,6 +90,8 @@ function startPlayer(){
    b.title=running?tr('Pause','一時停止'):tr('Play','再生');b.setAttribute('aria-label',b.title);
    $('#speed').textContent=rate+'×';
    $('#speed').title=tr('Playback speed','再生速度')+' '+rate+'×';
+   $('#speed').setAttribute('aria-label',$('#speed').title);
+   shareLabel();
  }
  function redraw(){
    if(!frame&&!document.hidden)frame=requestAnimationFrame(loop);
@@ -37,12 +102,14 @@ function startPlayer(){
      painted=n;
      $('#stepName').textContent=note[lang];
      $('#narration').textContent=note[lang+2];
-     $$('.jump button').forEach((b,j)=>b.setAttribute('aria-pressed',j===n));
+     buttonNodes.forEach((b,j)=>b.setAttribute('aria-pressed',j===n));
+     chapter=buttonNodes[n];
      $('#screen').setAttribute('aria-label',m.title[lang]+' '+note[lang]+' '+note[lang+2]);
      bar.setAttribute('aria-valuetext',(n+1)+' / 4 · '+note[lang]);
    }
    const canTurn=(lesson===0&&(at<.65||(at>2.30&&at<2.76)))||(lesson===3&&at<1.4);
    $('#gesture').hidden=!canTurn;screen.classList.toggle('canTurn',canTurn);
+   if(chapter)chapter.style.setProperty('--portion',running?((at-n)*100)+'%':'100%');
    bar.value=Math.round(at*1000);bar.style.setProperty('--played',at*25+'%');
    const label=num(Math.floor(at*frameTime))+' / '+num(frameTime*4)+'s';
    if($('#timing').textContent!==label)$('#timing').textContent=label;
@@ -55,20 +122,21 @@ function startPlayer(){
    $$('#choices button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
    $('#sceneName').textContent=m.title[lang];$('#labNo').textContent=tr('Experiment','実験')+' '+num(i+1)+' / 06';
    $('#takeMe').href='#paper/'+m.id;
-   $('.jump').innerHTML=m.steps.map((n,j)=>'<button title="'+n[lang]+'" aria-label="'+(j+1)+' · '+n[lang]+'">'+num(j+1)+'</button>').join('');
-   $$('.jump button').forEach((b,j)=>b.onclick=()=>seek(j+[.54,.67,.60,.82][j]));
+   $('.jump').innerHTML=m.steps.map((n,j)=>'<button title="'+n[lang]+'" aria-label="'+(j+1)+' · '+m.cues[lang][j]+' · '+n[lang]+'"><span>'+num(j+1)+'</span> '+m.cues[lang][j]+'</button>').join('');
+   buttonNodes=$$('.jump button');
+   buttonNodes.forEach((b,j)=>b.onclick=()=>chooseStep(j));
    status();update(true);redraw()
  }
  function localize(){
-   caption();
-   $('#choices').innerHTML=lessons.map((m,i)=>'<button><span>'+num(i+1)+'</span>'+m.tab[lang]+'</button>').join('');
-   $$('#choices button').forEach((b,i)=>b.onclick=()=>select(i));
+   caption();guidance();fullscreenLabel();
+   $('#choices').innerHTML=lessons.map((m,i)=>'<button><span>'+num(i+1)+'</span> '+m.tab[lang]+'</button>').join('');
+   $$('#choices button').forEach((b,i)=>b.onclick=()=>{select(i);showStage()});
    select(lesson,false)
  }
  function seek(v){at=Studio.clamp(v/4)*4;running=false;status();update();redraw()}
  function loop(ms){
    frame=0;
-   const d=previous?Math.min(.12,(ms-previous)/1000):0;previous=ms;
+   const d=previous?Math.min(.5,(ms-previous)/1000):0;previous=ms;
    if(document.hidden||$('#reader').open)return;
    if(hVisible&&(moving||hDirty)){
      if(moving)seconds+=d;
@@ -81,7 +149,10 @@ function startPlayer(){
    }
    if(lVisible&&(running||dirty)){
      if(running)at+=d*rate/frameTime;
-     if(at>=4&&running)select((lesson+1)%lessons.length);
+     if(at>=4&&running){
+       if(reduce.matches){running=false;at=4;status();update()}
+       else select((lesson+1)%lessons.length);
+     }
      else update();
      dirty=false
    }
@@ -100,7 +171,7 @@ function startPlayer(){
  res.observe(hero);res.observe(screen);
  document.addEventListener('visibilitychange',resume);
  $('#reader').addEventListener('close',resume);
- reduce.addEventListener('change',()=>{if(reduce.matches){moving=running=false;caption();status()}});
+ reduce.addEventListener('change',()=>{guidance();if(reduce.matches){moving=running=false;caption();status()}});
  function next(d){shape=(shape+d+3)%3;rx=ry=seconds=0;caption();resume()}
  $('#spin').onclick=()=>{moving=!moving;caption();resume()};
  $('#figPrev').onclick=()=>next(-1);$('#figNext').onclick=()=>next(1);
@@ -130,6 +201,8 @@ function startPlayer(){
    }
  };
  bind(hero,true);bind(screen,false);
+ screen.ondblclick=()=>{if(screen.classList.contains('canTurn')){ux=uy=0;update()}};
+ $('.primary').addEventListener('click',()=>{if(!running){if(at>=4)at=0;running=true;status();resume()}});
  fit(hero,art,false);fit(screen,projector,true);localize();resume();
- return {localize,select}
+ return {localize,select,fromLink}
 }

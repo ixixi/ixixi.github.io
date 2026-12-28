@@ -1,25 +1,30 @@
-# Yuri Odagiri · Mathematical research
+# Yuri Odagiri · Mathematics & computer science
 
-[Portfolio](https://ixixi.github.io/) · [Research map](https://ixixi.github.io/#atlas) · [Interactive lab](https://ixixi.github.io/#experiment) · [Bibliography](https://ixixi.github.io/publications.html)
+[English](https://ixixi.github.io/?lang=en) · [日本語](https://ixixi.github.io/?lang=ja) · [Animated lab](https://ixixi.github.io/?lang=en#experiment) · [Reading paths](https://ixixi.github.io/?lang=en#reading) · [Bibliography](https://ixixi.github.io/publications.html)
 
-The site presents 26 preprints, grouped by subject. Each reading page opens with a question and a short explanation, then offers an experiment, a statement of the result, source links and related reading. The six featured papers provide different ways into the collection. Connections are editorial observations about related problems, techniques or examples. They do not imply citation, dependence or priority.
+Twenty-six preprints across five subjects. Each paper has an explanation, a glossary, a small experiment, a result and links to its sources. The six featured papers and reading paths are editorial choices. Connections on the map can be about ideas or techniques, and need not be citation links.
 
-The DOI links identify the archived editions on Zenodo. GitHub links follow the current manuscripts, code and notes on formalization. The scope of each Lean development is documented in the corresponding source repository. Small experiments illustrate selected ideas and do not replace the arguments in the papers.
+The DOI links identify the editions archived on Zenodo. GitHub links follow the current manuscripts and formalizations. The corresponding repositories describe the scope of each Lean development. The experiments illustrate selected mathematical ideas. The papers contain the precise assumptions and proofs.
 
-## Run locally
+## Using the site
 
-Serve this directory with any static web server. For example, run `python3 -m http.server 8000` and open [localhost](http://localhost:8000/). There are no build steps or third-party runtime dependencies. GitHub Pages serves the root of `main` directly.
+The language switch in the navigation bar, the reader and the print page uses a saved browser preference. A `?lang=ja` or `?lang=en` link always opens in that language. The first visit defaults to English. Original publication titles and BibTeX are preserved.
 
-## Maintain the collection
+Six short lessons play in sequence while the lab is visible. Choose a topic, select any numbered step, or scrub to inspect a transition. On the canvas, Space toggles playback and the left and right arrows switch steps. Drag the cube or the projection of the hypercube to rotate it. The expand control appears when browser full-screen playback is available. The link button shares the lesson, or the selected step when paused. Each of the six associated papers links back to its lesson. With reduced motion enabled, the player starts paused. The individual paper experiments also provide manual controls and a button that plays a sequence of examples.
 
-- `catalog.js` holds stable identifiers, archival dates, DOI suffixes, full titles and source paths. A link such as [#paper/tt](https://ixixi.github.io/#paper/tt) uses the identifier.
-- `notebook.js` contains topic labels, the featured selection, per-paper explanations, formulas and the undirected edges of the map. Each connection has a short explanation. `terms.js` maps each paper to a small glossary. The six reading paths in `trails.js` visit all 26 papers exactly once across the collection.
-- `illustrations.js` draws the six card illustrations and the 3D tensor. `labs.js` implements the small experiments. `knot.js` draws the interactive frontispiece with WebGL 2 or Canvas 2D.
-- `app.js` handles navigation, the map layouts, search and citations. Keep the order of the coordinate lists in sync with the catalog. If the number of papers changes, update displayed counts and the collection-size assertion.
-- The public interface is English. The first four fields of each reading note contain Japanese and English variants in that order. The English text occupies index 1. Some interface translations are stored in `data-ja` and `data-ja-label`. The lab, navigation, glossary and connection text would also need localization before adding a public Japanese switch.
-- Run `node tools/check.cjs` after content changes. This checks the graph, the identifiers and experiment outputs, then regenerates `odagiri.bib` and `publications.html`. Commit these generated files with their sources. Open [the viewport preview](tools/viewports.html) locally to check the responsive layout. The script checks interface invariants only. It does not run any Lean builds.
+A lesson link can include a paper identifier, such as [Mills numbers](https://ixixi.github.io/?lang=en&lab=mills#experiment). Append an optional step from 1 to 4 before the fragment to start paused, as in [the 42-term calculation](https://ixixi.github.io/?lang=ja&lab=error&step=4#experiment).
 
-## Typography
+## Run and maintain
 
-Fraunces, DM Sans and DM Mono are served locally. Their SIL Open Font License texts are included in their respective directories under `fonts/`.
+Serve the root of the repository with any static web server, for example `python3 -m http.server 8000`. GitHub Pages serves `main` directly. No build service or runtime dependencies are required.
+
+- `catalog.js` holds stable identifiers, bibliographic data and source paths. `notebook.js` contains the paired Japanese and English notes, subject labels, formulas, the six featured IDs, and the 36 connections.
+- `locale.js` manages language selection. `translations.js` contains Japanese definitions, reading paths, connections and experiment labels. Additional bilingual text lives alongside the relevant markup, drawings and calculation outputs.
+- `lessons.js` contains the 24 narrated steps. `studio.js` draws the parametric knots and supplies drawing primitives. `projection.js` renders six seekable scenes. `player.js` handles time, visibility and interaction.
+- `illustrations.js` draws the selected-paper illustrations. `labs.js` provides the 26 small experiments. `terms.js` and `trails.js` associate papers with vocabulary and reading sequences.
+- `app.js` handles navigation, the graph, full-text search across both languages, and citations. If adding papers, also update the graph coordinates, the reader, the displayed totals and the collection-size tests.
+- Run `node tools/check.cjs` after changes and commit regenerated `odagiri.bib` and `publications.html` with the sources. The script checks graph connectivity, reading coverage, slider outputs and animation calculations in both languages. It does not run Lean. The print page template is in `tools/list.tpl`.
+- Open `tools/viewports.html` locally to review mobile and tablet layouts.
+
+Fraunces, DM Sans and DM Mono are served locally under the SIL Open Font License. See each family directory in `fonts/`.
 

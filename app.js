@@ -122,6 +122,21 @@ function show(id){
  (more[id]?'<a class="text-link extra" target="_blank" rel="noopener" href="'+more[id][1]+'">'+tr(more[id][0],supplementJA[id])+ic('out')+'</a>':'')+
  '<h3>'+tr('Paper &amp; proofs','論文と証明')+'</h3><p class="by">Yuri Odagiri · Zenodo · <a href="https://doi.org/10.5281/zenodo.'+p.doi+'">10.5281/zenodo.'+p.doi+'</a></p><div class="dialog-links">'+links(p)+'<a class="resource" target="_blank" rel="noopener" href="'+p.url+'">Zenodo '+ic('out')+'</a><a class="resource" target="_blank" rel="noopener" href="'+p.root+'">GitHub '+ic('out')+'</a><button id="cite" class="resource">BibTeX '+ic('copy')+'</button><button id="share" class="resource">'+tr('Copy link','リンクをコピー')+' '+ic('copy')+'</button></div><div id="notice" role="status"></div>'+
  '<h3>'+tr('Follow the connections','関連論文をたどる')+'</h3><div class="related">'+linked(id).map(([x,n])=>'<a href="'+anchor(x)+'"><span class="index" style="color:'+groups[x.group][2]+'">'+x.n+'</span><div><h4>'+x.title+'</h4><p>'+n+'</p></div>'+ic('right')+'</a>').join('')+'</div>';
+ const film=lessons.findIndex(m=>m.id===id);
+ if(film!==-1){
+   const m=lessons[film],poster=document.createElement('a');
+   poster.className='film';poster.href=lessonUrl(id);
+   poster.innerHTML='<canvas width="360" height="224" aria-hidden="true"></canvas><div><span>'+ic('play')+tr('Watch the lab · 26s','動く実験を見る · 26秒')+'</span><strong>'+m.title[lang]+'</strong></div>'+ic('right');
+   $('#demo').before(poster);
+   const ctx=poster.querySelector('canvas').getContext('2d');
+   ctx.scale(.5,.5);drawLesson(ctx,film,[.34,1.25,2.7,2.85,2.12,1.53][film],lang);
+   poster.onclick=e=>{
+      if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+      e.preventDefault();
+      history.pushState(null,'',poster.href);route();player.fromLink();
+      $('#experiment').scrollIntoView({behavior:'instant'});$('#playing').focus({preventScroll:true})
+   }
+ }
  rangeSample($('#demo'),id);
  $('#cite').onclick=()=>copy(bib(p),tr('BibTeX copied','BibTeXをコピーしました'));
  $('#share').onclick=()=>copy(localLink(),tr('Link copied','リンクをコピーしました'));
@@ -135,7 +150,8 @@ async function copy(value,msg){
 function route(){
  const id=location.hash.match(/^#paper\/([a-z]+)$/)?.[1];
  if(id&&get(id)){depth=history.state?.depth||0;show(id)}
- else if(dialog.open){
+ else {
+   if(!dialog.open)return;
    demoStop();dialog.close();current='';document.title=tr('Yuri Odagiri — Mathematics & Computer Science','Yuri Odagiri — 数学と計算機科学');
    if(priorFocus?.isConnected)priorFocus.focus({preventScroll:true});
  }
@@ -169,7 +185,7 @@ window.addEventListener('popstate',()=>{
     u.searchParams.set('lang',tr('en','ja'));
     history.replaceState(history.state,'',u)
   }
-  route()
+  const fromReader=!!current;route();if(!fromReader)player.fromLink()
 });
 window.addEventListener('hashchange',()=>{if(!current||location.hash!=='#paper/'+current)route()});
 function toggle(on){$('#nav').classList.toggle('show',on);$('#menu').setAttribute('aria-expanded',on)}
@@ -189,14 +205,13 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{
 $$('main section').forEach(e=>observer.observe(e));
 mobile.addEventListener('change',()=>{page=0;featured();mapBase();toggle(false)});
 featured();mapBase();renderTrails();archive();
-const player=startPlayer();route();
+const player=startPlayer();route();player.fromLink();
 function localLink(){
  const u=new URL(location.pathname,location.origin);
  u.hash=location.hash;u.searchParams.set('lang',tr('en','ja'));return u.href
 }
 function switchLocale(code){
  if(code===tr('en','ja')){saveLanguage(code);if(current)document.title=get(current).title+' — Yuri Odagiri';return}
- saveLanguage(code);
  const openTrail=$$('#trails details').findIndex(el=>el.open);
  const position=dialog.open?dialog.scrollTop:0;
  const showTerms=!!$('.terms[open]');
@@ -205,15 +220,21 @@ function switchLocale(code){
  const index=visible?.classList.contains('record')?$$('.record').indexOf(visible):-1;
  const activeStep=$$('#trails details').indexOf(visible);
  const top=visible?.getBoundingClientRect().top;
+ const focusBefore=document.activeElement;
+ saveLanguage(code);
  papers=buildPapers();featured();mapBase();renderTrails();filterButtons();archive();player.localize();
  if(openTrail>=0)$$('#trails details')[openTrail].open=true;
  if(dialog.open){
     show(current);$('.terms').open=showTerms;
     $$('#demo input').forEach((el,i)=>el.value=previousInputs[i]);
-    $('#demo').oninput();dialog.scrollTop=position
+    $('#demo').oninput();dialog.scrollTop=position;
+    if(focusBefore?.isConnected)focusBefore.focus({preventScroll:true})
  }
  const target=activeStep>=0?$$('#trails details')[activeStep]:index<0?visible:$$('.record')[index];
- if(target&&!dialog.open)window.scrollBy({top:target.getBoundingClientRect().top-top,behavior:'instant'})
+ if(target&&!dialog.open){
+   const delta=target.getBoundingClientRect().top-top;
+   if(Math.abs(delta)>1)window.scrollBy({top:delta,behavior:'instant'})
+ }
 }
 $$('[data-lang]').forEach(b=>b.onclick=()=>switchLocale(b.dataset.lang));
 

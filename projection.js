@@ -31,13 +31,13 @@ function drawLesson(c,index,t,lang,dx=0,dy=0,quiet=false){
      let x=i>>2,y=(i>>1)&1,z=i&1;
      let row=a?y:x,col=(a?x:y)*2+z;
      let value=(1+x)*(1+y+z+2*y*z);rows[row][col]=value;
-     let [X,Y,Z]=rotate([x-.5,y-.5,z-.5].map((v,j)=>v*(155+((a===j)?30*sin(PI*f):0))));
-     let cx=360+X*b+(col-1.5)*127*f,cy=220+Y*b+(row-.5)*120*f;
+     let [X,Y,Z]=rotate([x-.5,y-.5,z-.5].map((v,j)=>v*(146+((a===j)?26*sin(PI*f):0))));
+     let cx=360+X*b+(col-1.5)*127*f,cy=214+6*f+Y*b+(row-.5)*120*f;
      const tone=row?amber:mint, edge=row?'#ffa85f':'#6eeed7';
      const hot=col===1&&a&&t>3.2;
      if(f>.02&&f<.98){
-       let p=rotation(.5,-.45)([x-.5,y-.5,z-.5].map(v=>172*v));
-       seg(360+p[0],220+p[1],cx,cy,tone+'58',1.4);
+       let p=rotation(.5+dx,-.45+dy)([x-.5,y-.5,z-.5].map(v=>146*v));
+       seg(360+p[0],214+p[1],cx,cy,tone+'58',1.4);
      }
      cells.push({z:Z*b,paint(){
        for(let d of [0,1,2]){
@@ -45,7 +45,7 @@ function drawLesson(c,index,t,lang,dx=0,dy=0,quiet=false){
          if(abs(N[2])<.0001)continue;
          const face=[[1,1],[-1,1],[-1,-1],[1,-1]].map(([u,v])=>{
            let V=[0,0,0];V[d]=Math.sign(N[2]);V[(d+1)%3]=u;V[(d+2)%3]=v;
-           let [U,VV]=rotate([V[0]*(41+14*f),V[1]*(41+7*f),V[2]*41*b]);return [cx+U,cy+VV]
+           let [U,VV]=rotate([V[0]*(38+17*f),V[1]*(38+10*f),V[2]*38*b]);return [cx+U,cy+VV]
          });
          let grad=c.createLinearGradient(cx-56,cy-64,cx+48,cy+61);
          grad.addColorStop(0,row?['#904421','#d58c46','#a75926'][d]:['#04505f','#288f95','#087783'][d]);
@@ -82,7 +82,7 @@ function drawLesson(c,index,t,lang,dx=0,dy=0,quiet=false){
  }
  if(index===1){
    const words=['ABCABC','AABBCC'],f=during(2.04,2.65),old=[0,2,4,1,3,5];
-   const k=t<1.91?Math.round(3*during(.09,.95)):t<2.7?0:Math.min(5,1+Math.floor(5*during(2.72,3.7)));
+   const k=t<1.96?Math.round(3*during(.09,.95)):t<2.67?0:Math.min(5,1+Math.floor(5*during(2.71,3.7)));
    const xpos=i=>90+108*i;
    const pts=old.map((goal,i)=>[xpos(mix(i,goal,f)),235+sin(f*PI)*(i-goal)*30]);
    const hues=[mint,amber,lilac];
@@ -98,13 +98,17 @@ function drawLesson(c,index,t,lang,dx=0,dy=0,quiet=false){
      const color=hues[i%3];tile(x,y,70,72,15,'#102537',color,1.8);
      write('ABCABC'[i],x,y,32,color,600)
    });
-   if(t<=1.91||t>2.7){
+   if(t<1.96||t>=2.67){
      const x=xpos(k)-54; c.setLineDash([6,6]);seg(x,55,x,295,white,1.8);c.setLineDash([]);point(x,55,4,white);
      write(say('読み取り位置','Cut'),max(66,x),30,19,white,600)
-   }else write(words[0]+'   →   '+words[1],360,52,25,ice,500,'center',true);
+   }else{
+     write(words[0],235,52,25,ice,500,'center',true);
+     seg(314,52,406,52,mint,2.4);stroke([[396,43],[406,52],[396,61]],mint,2.4);
+     write(words[1],485,52,25,ice,500,'center',true);
+   }
    const size=2**hits;
    for(let j=0;j<8;j++){let x=360+(j-3.5)*70;tile(x,342,60,41,8,j<size?'#1c484f':'#101e2b',j<size?mint:dim);
-     if(j<size)write(hits?j.toString(2).padStart(hits,'0'):'∅',x,343,20,mint,600,'center',true)}
+     if(j<size)write(hits?j.toString(2).padStart(hits,'0'):'–',x,343,20,mint,600,'center',!!hits)}
    write(say('線をまたぐペア '+hits+'組　·　記憶 '+size+'通り',hits+' open '+(hits===1?'pair':'pairs')+'    ·    '+size+' memory '+(size===1?'state':'states')),360,403,24,white,550)
  }
  if(index===2){
@@ -126,10 +130,18 @@ function drawLesson(c,index,t,lang,dx=0,dy=0,quiet=false){
    write(say('表の回数','Number of heads'),360,412,20,steel);
    write(say('表が '+k+' 回以上','At least '+k+' heads'),182,38,19,amber,550);
    write((P*100).toFixed(3)+'%',182,81,36,amber,600,'center',true);
-   write('√',353,73,41,steel);seg(380,23,380,103,dim);
+   seg(307,67,413,67,ice,1.7);
+   stroke([[405,60],[413,67],[405,74]],ice,1.7);
+   write(say('平方根','Square root'),360,40,18,ice,550);
+   point(311+96*((t*1.2)%1),67,3.3,amber);
    write(say('相対誤差の下限','Relative error floor'),534,38,19,white,550);
    write((e*100).toFixed(2)+'%',534,81,38,e<.1?mint:white,600,'center',true);
    if(step>=2){
+     // The 41st bar leaves the gold tail when k moves from 41 to 42.
+     const ax=x(41),ay=345-(binTail(64,41)-binTail(64,42))*1850;
+     stroke([[ax,ay-2],[ax+36,ay-24],[ax+48,ay-24]],k===41?amber:mint,1.4);
+     point(ax,ay,4,k===41?amber:mint);
+     write('41',ax+64,ay-24,20,k===41?amber:mint,600);
      write('k = 41',544,182,18,steel);write('k = 42',544,242,18,steel);
      const p=i=>(100*sqrt(binTail(64,i))).toFixed(2)+'%';
      write(p(41)+' > 10%',544,208,21,k===41?amber:steel,650);
@@ -179,8 +191,31 @@ function drawLesson(c,index,t,lang,dx=0,dy=0,quiet=false){
  }
  if(index===4){
    const roots=[11,13,17,19,23],far=[1361,1367,1373,1381,1399];
+   const val=1.30638;
+   if(t<1){
+     // This finite decimal generates three prime floors, then an even floor.
+     const a=during(.06,.46),b=during(.40,.57);
+     write('x = '+val,360,58,30,ice,600);
+     const w=v=>87+(v-1)*273;
+     for(let j=0;j<2;j++){
+       const x=w(j+1);
+       tile(x+136.5,238,273,74,0,j?'#4c362a':'#12333f',j?amber+'93':mint+'88',1.5);
+       write(say('整数部分 ','Floor ')+(1+j),x+136.5,238,23,j?amber:mint,600);
+     }
+     for(let i=0;i<=20;i++){
+       const x=87+i*27.3;
+       seg(x,277,x,i%10===0?302:288,steel,i%10===0?2:1.3);
+       if(i%10===0)write(1+i/10,x,325,24,white,650)
+     }
+     let P=w(mix(val,val**3,a)),tone=a<.5?mint:amber;
+     seg(P,170,P,278,tone,2.6);
+     point(P,184,7,tone);
+     write(a<.01?'x':a<1?'× '+val+'²':'x³ = '+(val**3).toFixed(7).slice(0,-1)+'…',P,137,25,tone,650);
+     if(b>.01){c.globalAlpha=b;chip(say('2 は素数','2 is prime'),360,394,amber,181);c.globalAlpha=1}
+     c.restore();return
+   }
    const levels=[{x:72,v:['x']},{x:232,v:[2]},{x:427,v:roots},{x:627,v:far}];
-   const rise=during(.12,.61),r=during(.83,1.28),q=during(1.62,2.09),jump=during(2.21,2.82);
+   const rise=1,r=during(.91,1.33),q=during(1.62,2.09),jump=during(2.21,2.82);
    const loc=(j,i)=>[levels[j].x,j<2?213:95+60*i];
    const alpha=[1-jump,1,r,q];
    for(let j=1;j<=3;j++){
@@ -213,7 +248,16 @@ function drawLesson(c,index,t,lang,dx=0,dy=0,quiet=false){
      seg(231,158,231,185,mint,2);
      write('x  →  x³',76,214,24,mint,600);c.globalAlpha=1
    }
-   write([say('2 ≤ x³ < 3','2 ≤ x³ < 3'),say('候補は 8 以上 27 未満','Candidates from 8 up to 27, excluding 27'),say('出発点を x³ に移す','Shift the input to x³'),say('2 を飛ばす　　11 → 1361 → …','Skip 2      11 → 1361 → …')][step],360,406,23,white,550)
+   if(step===1){
+     write('x⁹ = 11.08219…',164,313,21,amber,600);
+     write(say('次の候補は 8 以上 27 未満の素数','The next prime must lie in [8, 27).'),360,406,23,white,550)
+   }else if(step===2){
+     write('x²⁷ = 1361.05952…',164,313,21,amber,600);
+     write(say('2 を飛ばす　　11 → 1361 → …','Skip 2      11 → 1361 → …'),360,406,23,white,550)
+   }else{
+     write('⌊x⁸¹⌋ = 2,521,339,684',175,314,23,rose,600);
+     write(say('偶数なので、ここで途切れます','An even number ends this run.'),360,406,23,rose,550)
+   }
  }
  if(index===5){
    const time=2*during(0,.9)+2*during(.94,1.4)+12*during(1.84,2.43)+240*during(2.87,3.49);

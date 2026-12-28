@@ -253,3 +253,123 @@ html:lang(ja) .entry p:not(.original){line-height:1.8}
 }
 @media(prefers-reduced-motion:reduce){#graph path.lit{animation:none;stroke-dasharray:none}}
 
+
+/* Four named positions double as a visible chapter progress meter. */
+.jump{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.jump button{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;gap:10px;padding:6px 11px;color:#cedbe5;background:#0d2031;border-color:#405767;font:500 14px var(--sans);white-space:nowrap;min-height:39px}
+.jump button span{font:11px var(--mono);opacity:.75}
+.jump button[aria-pressed=true]{color:#ffe3bc;background:#4b362b;border-color:var(--honey)}
+.jump button[aria-pressed=true]::before{content:"";position:absolute;inset:0 auto 0 0;background:#ffc78c2d;z-index:-1;width:var(--portion,0)}
+.jump button[aria-pressed=true]::after{content:"";position:absolute;left:0;bottom:0;width:var(--portion,0);height:2px;background:#ffcc94}
+.lab-links{position:relative;margin:17px 0 -6px;display:flex;align-items:center;justify-content:space-between;gap:9px}
+#takeMe{margin:0}
+#shareLesson{color:#aeccdc;border:1px solid #415769;border-radius:100%;height:34px;width:34px}
+#shareLesson svg{width:17px}
+#shareLesson:hover{background:#1e424e;color:var(--sea)}
+#shared:not(:empty){position:absolute;bottom:40px;right:0;max-width:100%;border-radius:6px;background:#e2fbf7;color:#153240;padding:8px 13px;box-shadow:0 4px 15px #0004;font-size:13px}
+#shared input{border:none;padding:4px;background:white;max-width:100%}
+#expand svg{width:19px}
+#labNo{line-height:1.4}
+html:lang(ja) #sceneName{text-wrap:pretty}
+.notes-now{min-height:158px;margin:17px 0 16px;padding-top:17px}
+.film{background:radial-gradient(circle at 20% 80%,#163749,#081a29 56%);color:#fbfbf7;border-radius:10px;display:grid;align-items:center;grid-template-columns:25% minmax(0,1fr) 25px;gap:3.8%;margin:25px 0 0;padding:9px 19px 9px 6px}
+.film canvas{width:100%;max-height:120px}
+.film span{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--sea)}
+.film span svg{width:13px;fill:currentColor}
+.film strong{display:block;margin:5px 0 0;line-height:1.38;font:500 19px/1.35 var(--serif);text-wrap:pretty}
+html:lang(ja) .film strong{font:600 16px/1.5 var(--sans)}
+.film:hover{color:var(--sea)}
+.film:hover>svg{transform:translateX(4px)}
+.film+#demo{margin-top:17px}
+@media(max-width:1110px){
+  #timing{display:none}
+  .notes-now{min-height:140px}
+  .jump button{font-size:13px;padding-inline:8px;gap:7px}
+}
+@media(max-width:935px){
+ .notes-now{min-height:138px;margin:12px 0;padding-top:11px}
+ .lab-links{margin-top:11px}
+}
+@media(max-width:790px){
+ .jump{grid-template-columns:repeat(4,minmax(0,1fr));grid-column:1/-1;grid-row:2}
+ .jump button{justify-content:center}
+ .lab-links{grid-column:1/-1;grid-row:3;margin:0}
+ .explain-area{row-gap:12px}
+ .notes-now{border:0;margin:0;padding:0;min-height:111px}
+ #takeMe{align-self:center}
+ .film{grid-template-columns:29% minmax(0,1fr) 18px;padding:10px 10px 10px 0}
+ .film>svg{width:16px}
+ .film strong,html:lang(ja) .film strong{font-size:15px}
+ .film span{gap:4px;font-size:12px}
+}
+@media(max-width:720px){
+ .jump{gap:5px}
+ .jump button{height:45px;flex-direction:column;gap:0;font-size:12px;line-height:1.5;padding-inline:0}
+ .jump button span{font-size:10px}
+ .lab-links{margin-top:9px}
+ #takeMe{font-size:13px}
+ .notes-now{min-height:101px}
+ .explain-area{padding:15px 16px;row-gap:0}
+ .viewport{padding-top:10px}
+ #experiment{padding-top:23px}
+ #experiment .sec-top{margin-bottom:12px}
+ #sceneName{font-size:21px;margin:0 0 7px}
+ #narration,html:lang(ja) #narration{line-height:1.52;margin-top:5px}
+ .lab-help{font-size:13px}
+ .cinema{scroll-margin-top:6px}
+ #choices button{padding-block:11px}
+ .transport{gap:4px;padding:6px 9px}
+ #timeline{margin-inline:4px}
+ .transport #speed{font-size:12px;width:37px}
+}
+@media(max-width:375px),(max-width:720px) and (max-height:745px){
+ #experiment{padding-top:16px;scroll-margin-top:-5px}
+ #experiment .sec-top{margin-bottom:9px}
+ #experiment h2{font-size:24px}
+ .lab-help{font-size:12px;margin-top:2px}
+ .explain-area{padding:11px 12px}
+ #sceneName{font-size:19px}
+ html:lang(ja) #sceneName{font-size:16px}
+ .jump button{font-size:11px}
+ .jump{gap:4px}
+ .notes-now{min-height:94px}
+ #narration,html:lang(ja) #narration{font-size:13px;margin-top:4px;line-height:1.48}
+ #choices button{padding-block:10px}
+ .transport .media-btn{width:32px}
+ #expand{width:30px}
+}
+@media(min-width:936px) and (max-height:820px){
+ #experiment{padding-top:25px}
+ #experiment .sec-top{margin-bottom:14px}
+ #screen{max-width:clamp(480px,calc(142svh - 410px),820px)}
+ .explain-area{padding-block:22px}
+ .notes-now{margin:13px 0;padding-top:14px;min-height:138px}
+}
+.cinema:fullscreen{padding:max(10px,2vh) 2vw;overflow:auto;border-radius:0;background:#08141f;display:flex;flex-direction:column;justify-content:safe center}
+.cinema:fullscreen #choices{flex:none}
+.cinema:fullscreen .showcase{width:100%;grid-template-columns:minmax(0,2.4fr) minmax(345px,1fr);min-height:0;flex:1}
+.cinema:fullscreen #screen{width:100%;max-width:calc((100dvh - 170px) * 1.607);min-width:0;flex-shrink:0}
+.cinema:fullscreen .explain-area{justify-content:center;overflow-y:auto}
+.cinema:fullscreen .jump{margin-top:clamp(4px,3vh,42px)}
+.cinema:fullscreen .notes-now{min-height:160px}
+@media(max-width:790px){
+ .cinema:fullscreen .showcase{flex:none}
+ .cinema:fullscreen .jump{margin:0}
+ .cinema:fullscreen .notes-now{min-height:110px}
+ .cinema:fullscreen #screen{max-width:min(650px,calc((100dvh - 422px)*1.607));min-width:min(265px,100%)}
+}
+@media(orientation:landscape) and (max-height:550px){
+ .cinema:fullscreen{padding:0;display:block}
+ .cinema:fullscreen #choices{grid-template-columns:repeat(6,1fr)}
+ .cinema:fullscreen #choices button{font-size:11px;padding:8px 1px}
+ .cinema:fullscreen .showcase{display:grid;grid-template-columns:1.8fr minmax(210px,1fr);height:calc(100dvh - 36px)}
+ .cinema:fullscreen #screen{max-width:calc((100dvh - 105px)*1.607);min-width:0}
+ .cinema:fullscreen .explain-area{display:block;padding:12px}
+ .cinema:fullscreen :is(#sceneName,#stepName){font-size:15px;line-height:1.32}
+ .cinema:fullscreen #narration{font-size:13px}
+ .cinema:fullscreen #labNo{display:none}
+ .cinema:fullscreen .notes-now{margin:7px 0;padding:0;border:none;min-height:0}
+ .cinema:fullscreen .jump{display:grid;grid-template-columns:repeat(2,1fr);gap:4px}
+ .cinema:fullscreen .jump button{flex-direction:row;gap:4px;font-size:11px;min-height:30px;height:30px}
+ .cinema:fullscreen .lab-links{margin:6px 0}
+}

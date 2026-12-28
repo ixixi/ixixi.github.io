@@ -126,7 +126,7 @@ mills:[
 ['ミルズ数を保つ解析関数の完全分類','The rigidity of Mills numbers'],
 ['繰り返し3乗しても整数部分がずっと素数になる数。その性質を保つ変換は何通りあるでしょう。','Which transformations preserve numbers that keep giving prime integer parts under repeated cubing?'],
 ['ミルズ数を一度3乗すると、素数列の先頭を一つ読み飛ばしたことになります。では、別の計算でミルズ数を必ず作れるでしょうか。べき級数で局所的に表せる実解析関数に限って、この問いに答えます。','Cubing a Mills number simply skips the first prime in its sequence. Can another operation always produce a Mills number? The paper asks this for real analytic functions, which locally admit convergent power series.'],
-['すべての n ≥ 1 で ⌊xᶜⁿ⌋ が素数となる x > 1 の集合を W꜀ とします。c > 1 で、区間 (1,∞) 全体で実解析的な非定数の自己写像は x ↦ xᶜ の反復に限られます。複数入力でも混合はできません。個別の数の無理数性は別の問いです。','Let W(c) consist of x > 1 with prime integer part of x raised to cⁿ at every n ≥ 1. For c > 1 the nonconstant maps analytic on (1,∞) carrying W(c) into itself are precisely iterates of x ↦ xᶜ. Several inputs cannot be mixed. Irrationality of individual points is a separate question.'],
+['c > 1 を固定します。すべての n ≥ 1 で x の cⁿ 乗の整数部分が素数となる x > 1 の集合を W(c) とします。区間 (1,∞) 全体で実解析的で、W(c) の各点を W(c) に移す非定数関数は、x ↦ xᶜ の反復に限られます。複数入力でも混合はできません。個別の数の無理数性は別の問いです。','Let W(c) consist of x > 1 with prime integer part of x raised to cⁿ at every n ≥ 1. For c > 1 the nonconstant maps analytic on (1,∞) carrying W(c) into itself are precisely iterates of x ↦ xᶜ. Several inputs cannot be mixed. Irrationality of individual points is a separate question.'],
 'c = 3　⇒　f(x) = x<sup>3ᵏ</sup>　 (k = 0, 1, …)'],
 fourier:[
 ['ミルズ数の逆数の集まりを測る','Measuring reciprocals of Mills numbers'],

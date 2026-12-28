@@ -11,17 +11,17 @@
 <meta property="og:title" content="Yuri Odagiri — Mathematical Research">
 <meta property="og:description" content="26 papers in mathematics and computer science. Explore the connections, experiment with tensors and inspect the Lean proofs.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://ixixi.github.io/">
-<meta property="og:image" content="https://ixixi.github.io/cover.png">
+<meta property="og:image" content="https://ixixi.github.io/cover.png?v=5">
 <meta property="og:image:alt" content="An engraved trefoil knot with the name Yuri Odagiri">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="mark.svg">
 <link rel="preload" href="fonts/fraunces/regular.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="style.css?v=4">
-<link rel="stylesheet" href="exhibit.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="exhibit.css?v=5">
 <link rel="alternate" hreflang="ja" href="https://ixixi.github.io/?lang=ja">
 <link rel="alternate" hreflang="en" href="https://ixixi.github.io/?lang=en">
-<script src="locale.js?v=4"></script></head>
+<script src="locale.js?v=5"></script></head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
 <symbol id="i-left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
@@ -37,6 +37,9 @@
 <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
 <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M7 2h8l5 5v15H5V2h2m7 0v6h6M9 13h6m-6 4h4"/></symbol>
 <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M19 9c1 .5 3 1.9 3 3.5 0 3-4.5 5.5-10 5.5-5.4 0-10-2.5-10-5.5C2 9.3 6.3 7 12 7h2m-4-4 4 4-4 4"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M8 20H3v-5m18 0v5h-5"/></symbol>
+<symbol id="i-collapse" viewBox="0 0 24 24"><path d="M3 9h5V4m8 0v5h5M8 20v-5H3m18 0h-5v5"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14l4-4m-6 1-3 3a4.2 4.2 0 0 0 6 6l3-3M10 7l3-3a4.2 4.2 0 0 1 6 6l-3 3"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M8 4l8 8-8 8"/></symbol></svg>
 <a class="skip" href="#main"><span data-ja="本文へ">Skip to content</span></a>
@@ -50,7 +53,7 @@
 <div class="intro">
 <p class="eyebrow rule" data-ja="数学と計算機科学">Mathematics &amp; computer science</p>
 <h1 lang="en">Yuri Odagiri</h1>
-<p class="lead" data-ja="数字の並べ方を変えるだけで、必要な記憶をどこまで減らせるか。数を何度も3乗しても、整数部分がずっと素数になるのはなぜか。26本の論文を、動く図から読み解きます。">How much can the order of data change the memory we need? What keeps primes appearing in a sequence of powers? Explore 26 papers through moving diagrams.</p>
+<p class="lead" data-ja="数字の並べ方を変えるだけで、必要な記憶をどこまで減らせるか。何度3乗しても整数部分が素数になる数には、どんな規則があるのか。26本の論文を、動く図から読み解きます。">How much can the order of data change the memory we need? What keeps primes appearing in a sequence of powers? Explore 26 papers through moving diagrams.</p>
 <div class="actions"><a class="primary" href="#experiment"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span data-ja="動く実験を見る">Watch the lab</span></a><a class="secondary" href="#papers"><span data-ja="全26本の論文">All 26 papers</span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a></div>
 <div class="links"><a href="https://github.com/ixixi">GitHub <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><a href="https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A%22Odagiri%2C%20Yuri%22&amp;l=list&amp;p=1&amp;s=10&amp;sort=bestmatch">Zenodo <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><a href="https://orcid.org/0009-0001-2250-1784">ORCID <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div></div>
 <figure class="sculpture">
@@ -62,7 +65,7 @@
 <button class="icon-btn" id="spin" aria-pressed="true" aria-label="Auto-rotate" data-ja-label="自動回転"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg></button></figcaption><div class="rotate-note"><svg class="icon" aria-hidden="true"><use href="#i-rotate"/></svg> <span data-ja="ドラッグで回転 · ダブルクリックでリセット">Drag to rotate · Double-click to reset</span></div></figure></div></div>
 <section id="experiment" class="wrap sect" aria-labelledby="labTitle">
 <div class="sec-top"><div class="section-title"><h2 id="labTitle" data-ja="動く数学実験室">Interactive lab</h2></div>
-<p class="lab-help" data-ja="自動で進みます。見たい実験や場面を選ぶこともできます。">Watch it play, or choose an experiment and a step.</p></div>
+<p class="lab-help" data-ja="自動再生します。下の番号を押すと、その場面で止まります。">Watch it play or pick a numbered step to pause there.</p></div>
 <div class="cinema">
 <div id="choices" role="group" aria-label="Choose an experiment" data-ja-label="実験を選ぶ"></div>
 <div class="showcase">
@@ -71,13 +74,14 @@
 <div id="gesture"><svg class="icon" aria-hidden="true"><use href="#i-rotate"/></svg><span data-ja="ドラッグで回転">Drag to rotate</span></div>
 <div class="transport"><button id="playing" class="media-btn"></button><button id="restart" class="media-btn" aria-label="Replay from the start" data-ja-label="最初から再生"><svg viewBox="0 0 24 24" class="icon" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 6m-2-6V5m0 6h6"/></svg></button>
 <input type="range" id="timeline" min="0" max="4000" step="1" value="0" aria-label="Animation timeline" data-ja-label="実験の再生位置"><span id="timing"></span>
-<button id="speed" class="media-btn" aria-label="Playback speed" data-ja-label="再生速度">1×</button></div>
+<button id="speed" class="media-btn" aria-label="Playback speed" data-ja-label="再生速度">1×</button><button class="media-btn" id="expand" hidden></button></div>
 </div>
 <div class="explain-area">
 <div class="lab-title-wrap"><div id="labNo" class="eyebrow"></div><h3 id="sceneName"></h3></div>
 <div class="notes-now" aria-live="polite"><div id="stepName"></div><p id="narration"></p></div>
 <div class="jump" role="group" aria-label="Jump to a step" data-ja-label="場面を選ぶ"></div>
-<a id="takeMe" class="text-link" href="#paper/tests"><span data-ja="この実験の論文を読む">Explore the paper</span><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></div></div>
+<div class="lab-links"><a id="takeMe" class="text-link" href="#paper/tests"><span data-ja="この実験の論文を読む">Explore the paper</span><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a>
+<button id="shareLesson" class="icon-btn"></button><span role="status" id="shared"></span></div></div></div>
 </div></section>
 <section class="wrap sect featured" id="selected">
 <div class="sec-top"><div class="section-title"><h2><span data-ja="代表論文">Selected papers</span></h2></div><div class="paging"><span class="counter" id="counter">01 — 03 / 06</span><button class="circle" id="back" aria-label="Previous selection" data-ja-label="前の代表論文"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button><button class="circle" id="next" aria-label="Next selection" data-ja-label="次の代表論文"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button></div></div>
@@ -106,16 +110,16 @@
 </main>
 <footer class="wrap"><small>© 2026 Yuri Odagiri</small><a href="#top"><span data-ja="ページの先頭へ">Back to top</span> <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a></footer>
 <dialog id="reader" aria-labelledby="readerTitle"><div class="reader-head"><button class="icon-btn" id="readerBack" aria-label="Back to previous paper" data-ja-label="前の論文に戻る"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button><span class="eyebrow" id="readerIndex"></span><div class="language" role="group" aria-label="Language" data-ja-label="言語"><button data-lang="en" lang="en">EN</button><button data-lang="ja" lang="ja">日本語</button></div><button class="circle" id="readerClose" aria-label="Close" data-ja-label="閉じる"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div><article></article></dialog>
-<script src="catalog.js?v=4"></script>
-<script src="notebook.js?v=4"></script>
-<script src="translations.js?v=4"></script>
-<script src="terms.js?v=4"></script>
-<script src="trails.js?v=4"></script>
-<script src="illustrations.js?v=4"></script>
-<script src="labs.js?v=4"></script>
-<script src="studio.js?v=4"></script>
-<script src="projection.js?v=4"></script>
-<script src="lessons.js?v=4"></script>
-<script src="player.js?v=4"></script>
-<script src="app.js?v=4"></script>
+<script src="catalog.js?v=5"></script>
+<script src="notebook.js?v=5"></script>
+<script src="translations.js?v=5"></script>
+<script src="terms.js?v=5"></script>
+<script src="trails.js?v=5"></script>
+<script src="illustrations.js?v=5"></script>
+<script src="labs.js?v=5"></script>
+<script src="studio.js?v=5"></script>
+<script src="projection.js?v=5"></script>
+<script src="lessons.js?v=5"></script>
+<script src="player.js?v=5"></script>
+<script src="app.js?v=5"></script>
 </body></html>

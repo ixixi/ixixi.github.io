@@ -18,7 +18,7 @@ for(const id of seen)for(const [p] of linked(id))seen.add(p.id);
 assert.equal(seen.size,papers.length,'All papers must be reachable from the first paper.');
 assert.equal(Object.keys(lexicon).length,Object.keys(vocabulary).length);
 assert.equal(bridges.length,connectionsJA.length);
-assert(lessons.every(m=>get(m.id)&&m.steps.length===4&&m.steps.every(s=>s.length===4)));
+assert(lessons.every(m=>get(m.id)&&m.cues.every(row=>row.length===4)&&m.steps.length===4&&m.steps.every(s=>s.length===4)));
 let tests=0; const digits=s=>!/(NaN|undefined|Infinity)/.test(s);
 for(lang of [0,1]){
  papers=buildPapers();
