@@ -10,7 +10,7 @@ const papers=records.map((r,i)=>{
    url:'https://zenodo.org/records/'+r.doi,source:root+'/blob/main/'+r.pdf,
    proof:r.lean.startsWith('https://')?r.lean:root+'/blob/main/'+r.lean,
    dateStr:new Date(r.date+'T12:00:00Z').toLocaleDateString('en-GB',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'}),
-   keywords:[...notes[r.id].flat(),titles[r.id],r.repo,r.id,r.doi,'10.5281/zenodo.'+r.doi,groups[r.group][lang]].join(' ').toLowerCase()}
+   keywords:[...notes[r.id].flat(),...readingTerms[r.id],titles[r.id],r.repo,r.id,r.doi,'10.5281/zenodo.'+r.doi,groups[r.group][lang]].join(' ').toLowerCase()}
 });
 const get=id=>papers.find(p=>p.id===id);
 const linked=id=>bridges.filter(([a,b])=>a===id||b===id).map(([a,b,reason])=>[get(a===id?b:a),reason]);
@@ -41,7 +41,7 @@ $('#features').addEventListener('touchend',e=>{
  const t=e.changedTouches[0];if(!touch||!mobile.matches)return;
  if(Math.abs(t.clientX-touch.clientX)>65&&Math.abs(t.clientY-touch.clientY)<40)$(t.clientX>touch.clientX?'#back':'#next').click()
 },{passive:true});
-const posWide=[[114,71],[39,137],[205,192],[307,119],[366,57],[254,258],[141,214],[229,73],[174,348],[57,397],[148,463],[307,435],[51,265],[540,81],[444,145],[480,235],[567,198],[661,140],[746,210],[708,299],[617,396],[568,289],[485,340],[411,420],[504,473],[691,472]];
+const posWide=[[114,71],[39,137],[205,192],[312,146],[366,57],[280,263],[103,222],[229,73],[174,348],[57,397],[148,463],[307,435],[51,265],[540,81],[444,145],[480,235],[567,198],[661,140],[746,210],[708,299],[617,396],[568,289],[485,340],[411,420],[504,473],[691,472]];
 const posNarrow=[[58,53],[42,130],[138,141],[205,110],[220,42],[140,206],[69,221],[131,58],[111,309],[29,305],[42,390],[99,461],[173,259],[325,54],[279,133],[264,217],[333,194],[327,276],[342,360],[292,421],[300,499],[229,339],[184,398],[134,537],[205,486],[249,560]];
 const mapCaptions={tt:'Axis order',tests:'Cuts',error:'Error',cycles:'Paths',mills:'Mills',cantor:'Cantor'};
 function mapBase(){
@@ -54,11 +54,30 @@ function mapBase(){
  }).join('');
  $('#graph').style.aspectRatio=W+'/'+H;
  $('#graph').innerHTML=svg(s,W,H)+papers.map((p,i)=>{
-   let [x,y]=points[i],a=mapCaptions[p.id];return '<button id="dot-'+p.id+'" data-id="'+p.id+'" aria-label="'+p.title+'" title="'+p.title+'" style="--dot:'+groups[p.group][3]+';left:'+x/W*100+'%;top:'+y/H*100+'%"><span>'+p.n+'</span>'+(a?'<em>'+a+'</em>':'')+'</button>'
+   let [x,y]=points[i],a=mapCaptions[p.id];return '<button id="dot-'+p.id+'" data-id="'+p.id+'" aria-label="'+p.title+'" style="--dot:'+groups[p.group][3]+';left:'+x/W*100+'%;top:'+y/H*100+'%"><span>'+p.n+'</span>'+(a?'<em>'+a+'</em>':'')+'</button>'
  }).join('');
- $$('#graph button').forEach(btn=>btn.onclick=()=>{chosen=btn.dataset.id;selectPaper();
+ const hint=document.createElement('div');
+ hint.className='map-hint';hint.hidden=true;
+ hint.setAttribute('aria-hidden','true');
+ $('#graph').append(hint);
+ const hideHint=()=>{hint.hidden=true};
+ function explain(btn){
+   const p=get(btn.dataset.id),reason=linked(chosen).find(([x])=>x===p)?.[1];
+   hint.innerHTML='<strong>'+p.title+'</strong>'+(reason?'<span>'+reason+'</span>':'');
+   hint.hidden=false;
+   const x=Math.max(0,Math.min(btn.offsetLeft-hint.offsetWidth/2,$('#graph').clientWidth-hint.offsetWidth));
+   const y=btn.offsetTop-hint.offsetHeight-29;
+   hint.style.left=x+'px';hint.style.top=(y<0?btn.offsetTop+34:y)+'px'
+ }
+ $$('#graph button').forEach(btn=>{
+    btn.onpointerenter=e=>{if(e.pointerType==='mouse')explain(btn)};
+    btn.onfocus=()=>{if(btn.matches(':focus-visible'))explain(btn)};
+    btn.onblur=btn.onpointerleave=hideHint;
+    btn.onkeydown=e=>{if(e.key==='Escape')hideHint()};
+    btn.onclick=()=>{hideHint();chosen=btn.dataset.id;selectPaper();
    if(mobile.matches && $('#selection').getBoundingClientRect().top>innerHeight-195)
      $('#selection').scrollIntoView({block:'start'});
+   };
  });
  $('#graphLegend').innerHTML=groups.map((g,i)=>'<button style="--dot:'+g[3]+'" data-group="'+i+'">'+g[lang]+'</button>').join('');
  $$('#graphLegend button').forEach(btn=>btn.onclick=()=>{let pool=papers.filter(p=>p.group===Number(btn.dataset.group));chosen=pool[(pool.indexOf(get(chosen))+1)%pool.length].id;selectPaper()});
@@ -94,7 +113,7 @@ function show(id){
  current=id;
  $('#readerIndex').textContent='Paper '+p.n+' / 26';
  $('#readerBack').hidden=depth<=1;
- article.innerHTML='<div class="labels">'+tag(p)+'<span>'+p.dateStr+' · Preprint</span></div><h2 id="readerTitle">'+p.title+'</h2><p class="original">'+p.full+'</p><p class="question">'+p.q+'</p><p>'+p.why+'</p><div id="demo"></div><h3>The result</h3><p>'+p.result+'</p><div class="formula">'+p.math+'</div>'+
+ article.innerHTML='<div class="labels">'+tag(p)+'<span>'+p.dateStr+' · Preprint</span></div><h2 id="readerTitle">'+p.title+'</h2><p class="original">'+p.full+'</p><p class="question">'+p.q+'</p><p>'+p.why+'</p>'+glossary(p.id)+'<div id="demo"></div><h3>The result</h3><p>'+p.result+'</p><div class="formula">'+p.math+'</div>'+
  (more[id]?'<a class="text-link extra" target="_blank" rel="noopener" href="'+more[id][1]+'">'+more[id][0]+ic('out')+'</a>':'')+
  '<h3>Paper &amp; proofs</h3><p class="by">Yuri Odagiri · Zenodo · <a href="https://doi.org/10.5281/zenodo.'+p.doi+'">10.5281/zenodo.'+p.doi+'</a></p><div class="dialog-links">'+links(p)+'<a class="resource" target="_blank" rel="noopener" href="'+p.url+'">Zenodo '+ic('out')+'</a><a class="resource" target="_blank" rel="noopener" href="'+p.root+'">GitHub '+ic('out')+'</a><button id="cite" class="resource">BibTeX '+ic('copy')+'</button><button id="share" class="resource">Copy link '+ic('copy')+'</button></div><div id="notice" role="status"></div>'+
  '<h3>Follow the connections</h3><div class="related">'+linked(id).map(([x,n])=>'<a href="'+anchor(x)+'"><span class="index" style="color:'+groups[x.group][2]+'">'+x.n+'</span><div><h4>'+x.title+'</h4><p>'+n+'</p></div>'+ic('right')+'</a>').join('')+'</div>';
@@ -156,4 +175,4 @@ const observer=new IntersectionObserver(entries=>entries.forEach(e=>{
 }),{rootMargin:'-20% 0px -60% 0px'});
 $$('main section').forEach(e=>observer.observe(e));
 mobile.addEventListener('change',()=>{page=0;featured();mapBase();toggle(false)});
-featured();mapBase();tensorLab();archive();route();
+featured();mapBase();renderTrails();tensorLab();archive();route();

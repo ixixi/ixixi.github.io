@@ -131,7 +131,7 @@ header .head{height:65px}nav{display:none;position:absolute;top:65px;left:0;back
 #graph path{fill:none;stroke:#96acbb;opacity:.34;stroke-width:1.3;transition:stroke .4s,opacity .4s}
 #graph path.lit{stroke:#ffb99a;opacity:.95;stroke-width:2}
 #graph button{width:42px;height:42px;position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;z-index:2}
-#graph span{display:grid;place-items:center;width:30px;height:30px;background:#172431;color:var(--dot);border:1px solid currentColor;border-radius:50%;font:12px var(--mono);transition:transform .22s,box-shadow .22s}
+#graph button span{display:grid;place-items:center;width:30px;height:30px;background:#172431;color:var(--dot);border:1px solid currentColor;border-radius:50%;font:12px var(--mono);transition:transform .22s,box-shadow .22s}
 #graph em{position:absolute;top:94%;font:12px Sans,sans-serif;color:white;background:#172431dd;padding:0 4px;white-space:nowrap}
 #graph .neighbor span,#graph button:is([aria-pressed=true],:hover) span{background:var(--dot);color:#152331;border-color:transparent}
 #graph button:is([aria-pressed=true],:hover) span{transform:scale(1.26);box-shadow:0 0 0 3px #172431,0 0 0 4px var(--dot),0 0 28px var(--dot)}
@@ -235,7 +235,7 @@ output{color:var(--accent);text-align:right;font:14px var(--mono)}
 @media(max-width:1080px){
 .atlas-grid{grid-template-columns:1.75fr 1fr;gap:1%}
 #selection{padding:12px 0 12px 18px}
-#graph span{width:24px;height:24px;font-size:10px}
+#graph button span{width:24px;height:24px;font-size:10px}
 #graph button{width:32px;height:32px}
 #graph em{font-size:10px}
 #selection h3,.lab h3{font-size:26px}
@@ -253,7 +253,7 @@ output{color:var(--accent);text-align:right;font:14px var(--mono)}
 }
 @media(max-width:720px){
 #graph{max-width:400px}.legend{gap:7px 16px;margin:16px 0 12px}.legend button{font-size:12px}
-#graph button{width:38px;height:38px}#graph span{width:28px;height:28px;font-size:12px}
+#graph button{width:38px;height:38px}#graph button span{width:28px;height:28px;font-size:12px}
 #graph em{font-size:11px}.atlas-grid{gap:33px}.related-map{display:block}
 #selection{padding-bottom:0}.dark .sect{padding-bottom:36px}
 .record{flex-direction:column;align-items:stretch;gap:12px;padding:22px 0}.entry{gap:10px}.entry h3{font-size:21px}.r-links{padding-left:27px;gap:24px}
@@ -269,4 +269,82 @@ dialog{max-height:95dvh;width:97vw;padding-bottom:15px}.reader-head{padding:10px
 .formula{font-size:18px}.resource{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+
+.terms{margin:19px 0 0;color:#38414b}
+.terms summary{display:flex;align-items:center;gap:10px;list-style:none;cursor:pointer;font-weight:bold;color:var(--accent);font-size:15px}
+.terms summary::-webkit-details-marker{display:none}
+.terms summary::before{content:"+";width:21px;height:21px;display:grid;place-items:center;border-radius:50%;border:1px solid currentColor;font:16px/1 var(--mono)}
+.terms[open] summary::before{content:"−"}
+.terms dl{padding-left:29px;font-size:15px}
+.terms dt{color:var(--ink);font-weight:bold;margin-top:.9rem}
+.terms dd{margin:2px 0 0}
+#selection{scroll-margin-top:10px}
+@media(max-width:920px){
+ .lab{display:flex;flex-direction:column;align-items:stretch;gap:20px}
+ .labtext{display:contents}.labintro{order:-1}.labintro h3{margin:10px 0}
+ .labcontrols{max-width:670px;width:100%;margin:auto}
+ .axisrow{margin-top:0}
+}
+@media(max-width:880px){
+ :lang(en) .card-body h3{font-size:22px}
+}
+@media(max-width:430px){
+ .actions{gap:9px;flex-wrap:nowrap}
+ .actions a{font-size:13px;gap:7px;white-space:nowrap;padding:0 12px}
+ .actions svg{width:16px}
+ .labcaption{font-size:12px;padding:9px 12px}
+}
+@media(max-width:385px){
+ .actions a{font-size:12px;gap:6px;padding:0 10px}
+ .tag{letter-spacing:0}
+}
+@media(max-width:355px){
+ .word-all,.actions .secondary svg{display:none}
+ .actions a{padding:0 8px}
+ .actions{gap:7px}
+ figcaption{font-size:12px;gap:2px}
+ .head{gap:5px}.extras{gap:3px}.gh-icon{padding-left:9px}
+ :lang(en) h2{font-size:26px}
+ .terms dl{padding-left:0}
+}
+
+
+/* Guided routes across the map */
+.paths-link{color:#ffad8e;white-space:nowrap}
+.paths-link:hover{color:white}
+#reading{border-top:1px solid #354653;margin-top:45px;padding-top:48px;scroll-margin-top:6px}
+#reading h3{font:36px/1.2 var(--serif);letter-spacing:-.03em;margin-bottom:15px}
+#trails{margin-top:30px}
+#trails details{border-block-start:1px solid #354653}
+#trails details:last-child{border-block-end:1px solid #354653}
+#trails summary{display:grid;grid-template-columns:38px 1fr auto 24px;align-items:center;gap:16px;list-style:none;padding:21px 0;font:23px/1.36 var(--serif);letter-spacing:-.015em;cursor:pointer}
+#trails summary::-webkit-details-marker{display:none}
+#trails summary::after{content:"+";text-align:right;font:22px var(--mono)}
+#trails details[open] summary::after{content:"−"}
+#trails summary:hover,#trails details[open] summary,#trails .index,#trails a:hover{color:#ffad8e}
+#trails summary small{font:13px var(--mono);color:#c8d2da}
+#trails ol{list-style:none;margin:0 0 22px;padding:0 0 0 55px;max-width:880px}
+#trails li{position:relative}
+#trails li:not(:last-child)::before{content:"";position:absolute;left:15px;top:26px;border-left:1px dashed #758b9d;height:100%}
+#trails a{display:grid;grid-template-columns:32px 1fr 22px;gap:20px;align-items:start;padding:14px 0}
+#trails .node{display:grid;place-items:center;position:relative;background:var(--dot);color:#172431;width:31px;height:31px;font:13px var(--mono);border-radius:50%}
+#trails p{font-size:15px;color:#c8d2da;line-height:1.56;margin-top:4px}
+#trails svg{margin-top:6px}
+@media(max-width:720px){
+ #reading{margin-top:30px;padding-top:31px}
+ #reading h3{font-size:28px}
+ .paths-link{font-size:13px;gap:4px}.paths-link svg{width:15px}
+ #trails summary{font-size:19px;grid-template-columns:24px 1fr 20px;gap:8px;padding:18px 0}
+ #trails small{display:none}
+ #trails ol{padding-left:0}
+ #trails a{gap:11px;grid-template-columns:32px 1fr 16px}
+ #trails p{font-size:14px}#trails svg{width:16px}
+}
+@media(max-width:355px){#atlas .sec-top{align-items:flex-start;flex-direction:column;gap:7px}}
+
+
+.map-hint{position:absolute;z-index:4;pointer-events:none;color:var(--ink);background:#faf9f5;border:1px solid white;border-radius:6px;padding:11px 14px;font-size:14px;line-height:1.45;max-width:min(255px,100%);box-shadow:0 12px 32px #060e1866}
+.map-hint span{display:block;margin-top:4px;font-size:13px;color:#44515c}
+@media(min-width:921px){#graph{align-self:start;margin-top:28px}}
 

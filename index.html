@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="mark.svg">
 <link rel="preload" href="fonts/fraunces/regular.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
@@ -48,7 +48,7 @@
 <p class="eyebrow rule">Mathematical Research</p>
 <h1>Yuri Odagiri</h1>
 <p class="lead"><span data-ja="テンソルの分解から素数の並びまで。">I study the mathematics of structure and computation, </span><span data-ja="複雑な構造を、どこまで少ない情報で表せるのか。">from tensor decompositions to patterns in prime numbers.</span></p>
-<div class="actions"><a class="primary" href="#papers"><span data-ja="全26本の論文を見る">Explore all 26 papers</span> <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a><a class="secondary" href="#atlas"><svg class="icon" aria-hidden="true"><use href="#i-net"/></svg><span data-ja="研究マップ">Research map</span></a></div>
+<div class="actions"><a class="primary" href="#papers"><span data-ja="全26本の論文を見る">Explore <span class="word-all">all </span>26 papers</span> <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a><a class="secondary" href="#atlas"><svg class="icon" aria-hidden="true"><use href="#i-net"/></svg><span data-ja="研究マップ">Research map</span></a></div>
 <div class="links"><a href="https://github.com/ixixi">GitHub <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><a href="https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A%22Odagiri%2C%20Yuri%22&amp;l=list&amp;p=1&amp;s=10&amp;sort=bestmatch">Zenodo <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><a href="https://orcid.org/0009-0001-2250-1784">ORCID <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div></div>
 <figure class="sculpture">
 <div class="plate">
@@ -62,22 +62,24 @@
 <div class="sec-top"><div class="section-title"><h2><span data-ja="代表論文">Selected papers</span></h2><span class="eyebrow">SELECTED PAPERS</span></div><div class="paging"><span class="counter" id="counter">01 — 03 / 06</span><button class="circle" id="back" aria-label="Previous selection" data-ja-label="前の代表論文"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button><button class="circle" id="next" aria-label="Next selection" data-ja-label="次の代表論文"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button></div></div>
 <div id="features" class="features" aria-live="polite"></div></section>
 <section id="atlas" class="dark"><div class="wrap sect">
-<div class="sec-top"><div class="section-title"><h2><span data-ja="研究マップ">Research map</span></h2><span class="eyebrow">RESEARCH MAP</span></div></div>
+<div class="sec-top"><div class="section-title"><h2><span data-ja="研究マップ">Research map</span></h2><span class="eyebrow">RESEARCH MAP</span></div><a class="text-link paths-link" href="#reading">Reading paths <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a></div>
 <p class="explain"><span data-ja="ひとつの点が一本の論文です。点を選ぶと、テーマや手法を共有する論文が浮かび上がります。">Each dot is a paper. Select one to follow a shared idea or technique across fields.</span></p>
 <div id="graphLegend" class="legend"></div><div class="atlas-grid"><div id="graph"></div><div id="selection" aria-live="polite"></div></div>
+<div id="reading"><h3>Reading paths</h3><p class="explain">Choose a question. Each path suggests an order for reading the papers behind it.</p>
+<div id="trails"></div></div>
 </div></section>
 <section class="wrap sect" id="experiment">
 <div class="sec-top"><div class="section-title"><h2><span data-ja="実験室">Interactive lab</span></h2><span class="eyebrow">INTERACTIVE LAB</span></div></div>
 <div class="lab">
 <div class="labview"><div id="cube"></div><div class="labcaption"><svg class="icon" aria-hidden="true"><use href="#i-rotate"/></svg> <span data-ja="ドラッグで回転">Drag to rotate</span> <button id="resetCube"><span data-ja="初期位置に戻す">Reset view</span></button></div></div>
-<div class="labtext"><div class="eyebrow rule">Tensor flattening</div>
+<div class="labtext"><div class="labintro"><div class="eyebrow rule">Tensor flattening</div>
 <h3><span data-ja="切り方で、何が変わる？">What changes when you cut a tensor?</span></h3>
-<p><span data-ja="立体の中の8個の数を、2行4列の表に並べ直します。行にする軸を選んでから、スライダーで立体を開いてみてください。">Arrange the eight entries of a cube in two rows and four columns. Choose the axis that labels the rows, then unfold the cube.</span></p>
+<p><span data-ja="立体の中の8個の数を、2行4列の表に並べ直します。行にする軸を選んでから、スライダーで立体を開いてみてください。">Arrange the eight entries of a cube in two rows and four columns. Choose the axis that labels the rows, then unfold the cube.</span></p></div><div class="labcontrols">
 <div class="axisrow"><span><span data-ja="行にする軸">Row axis</span></span><div class="switch" id="axis"><button aria-pressed="true">X</button><button aria-pressed="false">Y</button><button aria-pressed="false">Z</button></div></div>
 <label class="range-bounds" for="unfold"><span><span data-ja="立体">Cube</span></span><span><span data-ja="行列">Matrix</span></span></label>
 <input id="unfold" type="range" value="0" min="0" max="100" aria-label="Unfold into a matrix" data-ja-label="立体を行列に開く">
 <div class="result" id="cubeResult" aria-live="polite"></div>
-<a href="#paper/tests" class="text-link"><span data-ja="切り方を減らす研究を読む">Read about testing fewer cuts</span> <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></div>
+<a href="#paper/tests" class="text-link"><span data-ja="切り方を減らす研究を読む">Read about testing fewer cuts</span> <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></div></div>
 </div></section>
 <section id="papers" class="sect wrap">
 <div class="sec-top"><div class="section-title"><h2><span data-ja="論文一覧">Publications</span></h2><span class="eyebrow">ALL PAPERS</span></div><a href="odagiri.bib" class="text-link" download>BibTeX <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a></div>
@@ -96,5 +98,5 @@
 </main>
 <footer class="wrap"><small>© 2026 Yuri Odagiri</small><a href="#top"><span data-ja="ページの先頭へ">Back to top</span> <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a></footer>
 <dialog id="reader" aria-labelledby="readerTitle"><div class="reader-head"><button class="icon-btn" id="readerBack" aria-label="Back to previous paper" data-ja-label="前の論文に戻る"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button><span class="eyebrow" id="readerIndex"></span><button class="circle" id="readerClose" aria-label="Close" data-ja-label="閉じる"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div><article></article></dialog>
-<script src="knot.js"></script><script src="catalog.js"></script><script src="notebook.js"></script><script src="illustrations.js"></script><script src="labs.js"></script><script src="app.js"></script>
+<script src="knot.js"></script><script src="catalog.js"></script><script src="notebook.js"></script><script src="illustrations.js?v=2"></script><script src="labs.js"></script><script src="trails.js"></script><script src="terms.js"></script><script src="app.js?v=2"></script>
 </body></html>
