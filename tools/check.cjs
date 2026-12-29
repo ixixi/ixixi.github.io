@@ -9,14 +9,14 @@ const stale=vm.createContext({
   location:{href:'https://ixixi.github.io/?lang=ja&guide=returns&step=3#figures',replace:u=>redirected=u}
 });
 vm.runInContext(src('app.js'),stale);
-assert.equal(redirected,'https://ixixi.github.io/?lang=ja&guide=returns&step=3&edition=15#figures');
+assert.equal(redirected,'https://ixixi.github.io/?lang=ja&guide=returns&step=3&edition=16#figures');
 const linkContext=vm.createContext({URL,tr:(en,ja)=>ja,location:new URL(redirected)});
 vm.runInContext(src('player.js'),linkContext);
 assert.equal(linkContext.lessonUrl('returns',6,'0.34'),'https://ixixi.github.io/?lang=ja&guide=returns&scene=6&epsilon=0.34#figures');
 assert.equal(linkContext.lessonUrl('tt',3,'0.34'),'https://ixixi.github.io/?lang=ja&guide=tt&scene=3#figures');
 const prep=src("app.js").split("languageUI();")[0];
 const context=vm.createContext({console,assert,readTemplate:()=>src('tools/list.tpl'),window:{},document:{compatMode:'CSS1Compat',querySelector:()=>({})},write:(path,str)=>fs.writeFileSync(path,str)});
-vm.runInContext(['math/temml.min.js','typeset.js','ink.js','tensor.js','atlas.js','comparisons.js','scope.js','returns.js','locale.js','catalog.js','notebook.js','translations.js','terms.js','trails.js','illustrations.js','examples.js','studio.js','lessons.js','projection.js','sequence.js'].map(src).join('\n')+'\n'+prep,context);
+vm.runInContext(['math/temml.min.js','typeset.js','ink.js','tensor.js','atlas.js','comparisons.js','scope.js','returns.js','locale.js','catalog.js','notebook.js','translations.js','terms.js','trails.js','illustrations.js','examples.js','studio.js','forms.js','gallery.js','lessons.js','projection.js','sequence.js'].map(src).join('\n')+'\n'+prep,context);
 vm.runInContext(`
 assert.equal(new Set(papers.map(p=>p.doi)).size,26)
 assert.equal(new Set(papers.map(p=>p.id)).size,papers.length);
@@ -163,6 +163,71 @@ const mathLabels=new Set();MathInk.place=(c,val)=>{if(MathInk.markup(val))mathLa
 const gradient={addColorStop:verify};
 const c=new Proxy({createRadialGradient:()=>gradient,createLinearGradient:()=>gradient},{get:(obj,k)=>obj[k]||verify});
 c.measureText=()=>({width:140});let frames=0;
+// Keep opening views in sync with their paper, parameter choices and captions.
+assert.equal(ResearchGallery.ids.length,6);
+for(const id of ResearchGallery.ids){
+  assert(ResearchAtlas.names[id]&&get(id));
+  const options=ResearchGallery.choices(id);
+  assert.equal(new Set(options).size,3);
+  for(const k of [0,1,2]){
+    for(const code of [0,1]){
+      lang=code;
+      const data=ResearchGallery.describe(id,k);
+      assert(data.kind&&data.title&&data.control);
+      assert(!data.text.includes('undefined')&&!data.text.includes('論文24'));
+      assert(mathText(data.text).includes('<math'));
+      assert.equal(data.buttons.length,3);
+      for(const tex of [data.symbol,...data.buttons])assert(formula(tex).includes('<math'))
+    }
+    for(const fine of [false,true]){
+      if(id==='returns')Studio.sculpture(c,500,375,8,k,.23,-.53,fine);
+      else Forms.draw(c,500,375,8,id,k,.23,-.53,fine)
+    }
+  }
+}
+for(const n of Forms.params.cycles){
+  const {nodes,edges,loop}=Forms.cube(n);
+  assert.equal(nodes.length,2**n);assert.equal(edges.length,n*2**(n-1));
+  assert.equal(new Set(loop).size,n*2);
+  const inside=new Set(loop);
+  const adjacent=edges.filter(([a,b])=>inside.has(a)&&inside.has(b));
+  assert.equal(adjacent.length,loop.length);
+  loop.forEach((a,i)=>{
+    const b=loop[(i+1)%loop.length];
+    assert(adjacent.some(([x,y])=>x===Math.min(a,b)&&y===Math.max(a,b)))
+  })
+}
+for(const [k,word] of Forms.params.tt.entries()){
+  const paths=Forms.states(word);
+  assert.deepStrictEqual(paths.map(s=>s.width),[1,...TensorStudy.costs(word).profile,1]);
+  assert.equal(Math.max(...paths.map(s=>s.width)),[8,4,2][k]);
+  for(const stage of paths){
+    assert.equal(new Set(stage.routes).size,stage.width);
+    assert.equal(stage.routes.length,8);
+    assert(stage.routes.every(i=>i>=0&&i<stage.width))
+  }
+}
+for(let n=1;n<=27;n++){
+  const [x,y]=Forms.conjugate(n),[u,v]=Forms.conjugate(n,-1);
+  assert(Math.abs(Forms.alpha**(-n/2)-Math.hypot(x,y))<1e-12&&x===u&&y===-v);
+  const trace=Forms.alpha**n+x+u;
+  assert(Math.abs(trace-Math.round(trace))<1e-8)
+}
+for(const d of Forms.params.error)for(let i=0;i<d*2;i++){
+  const z=Forms.harmonicPoint(d,1,Math.PI*i/d)[2];
+  assert(Math.abs(z-(-1)**i)<1e-9)
+}
+for(const a of Forms.params.nodes){
+  const {xs,rows}=Forms.sections(a,false);
+  assert(Math.abs(xs.reduce((n,x)=>n+x*x,0)-1)<1e-12);
+  const slopes=xs.map(x=>xs.filter(y=>x!==y).reduce((v,y)=>v*Math.abs(x-y),1));
+  assert(Math.abs(Math.min(...slopes)-(1-3*a*a)/2)<1e-12);
+  for(const {rings,level} of rows){
+    assert(rings.length>=1);
+    for(const ring of rings)for(const [x,y] of ring)assert(Math.abs(Forms.magnitude2(xs,x,y)-level**2)<1e-7)
+  }
+}
+console.log('6 models, 18 settings, 36 bilingual captions and geometry checked');
 for(const locale of [0,1])for(let i=0;i<lessons.length;i++)for(let j=0;j<=120;j++){
  drawScene(c,i,j/10,locale);
  frames++

@@ -117,19 +117,19 @@ function startPlayer(){
    canvas.width=width;canvas.height=height;
    ctx.setTransform(canvas.width/(scene?720:w),0,0,canvas.height/(scene?448:h),0,0)
  }
+ function resetView(){rx=ry=seconds=0;resume()}
+ const gallery=ResearchGallery.mount(fresh=>{
+    shape=gallery.variant;grain=true;
+    if(fresh)tracing=sampling=false;
+    if(gallery.id==='returns')resetTrace();
+    resetView();caption()
+ },()=>{
+    tracing=sampling=false;moving=true;caption();resume()
+ },resetView);
+ shape=gallery.variant;
  function caption(){
-    const [numerator,denominator]=Studio.bases[shape];
-    $('#figCount').textContent=num(shape+1);
-    $('#figName').innerHTML=formula('x='+numerator+'/'+denominator);
-    $('#figSymbol').innerHTML=formula('T('+denominator+','+numerator+')');
-    const caption=$('#knotContext');
-    if(caption.dataset.shape!==shape+'-'+lang){
-      caption.dataset.shape=shape+'-'+lang;
-      const span=numerator**2+'/'+denominator;
-      caption.innerHTML=mathText(tr(
-        'Paper 24 studies how close a single integer multiplier $q$ can bring the entire sequence $1/x,1/x^2,1/x^4,\\ldots$ to integers. This knot shows only the first two terms. As $q$ moves continuously from $0$ to $'+span+'$, the angle $q/x^2$ winds '+denominator+' times around the central hole and $q/x$ winds '+numerator+' times around the tube. These counts give $T('+denominator+','+numerator+')$. The integer samples below show the error that remains in later terms.',
-        '論文24は、無限列 $1/x,1/x^2,1/x^4,\\ldots$ の全項に同じ正整数 $q$ を掛け、どこまで同時に整数へ近づけられるかを調べます。図は初めの2項だけを取り出したものです。$q$ を $0$ から $'+span+'$ まで連続に動かすと、$q/x^2$ が中心の穴の周りを'+denominator+'周、$q/x$ が管の断面を'+numerator+'周します。この周回数が $T('+denominator+','+numerator+')$ です。整数の位置をたどると、後の項で残る誤差も読めます。'))
-    }
+    gallery.caption();
+    qToggle.hidden=gallery.id!=='returns';
     qToggle.innerHTML=tracing?tr('Back to knot','結び目に戻る'):mathText(tr('Trace integer $q$','整数 $q$ をたどる'));
     qToggle.setAttribute('aria-expanded',tracing);
     trace.hidden=!tracing;
@@ -165,7 +165,7 @@ function startPlayer(){
     qInput.value=sampling?1:qInput.max
  }
  qToggle.onclick=()=>{
-   tracing=!tracing;resetTrace();caption();resume();
+   gallery.stop();tracing=!tracing;resetTrace();caption();resume();
    if(tracing&&trace.getBoundingClientRect().bottom>innerHeight-4)trace.scrollIntoView({block:'end'})
  };
  qInput.oninput=()=>{sampling=false;hold=0;sampleValue();resume()};
@@ -227,7 +227,7 @@ function startPlayer(){
    $$('#choices button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
    const paper=get(m.id);
    $('#guideTitle').textContent=m.title[lang];
-   $('#labNo').textContent=tr('Paper ','論文 ')+paper.n+' · '+groups[paper.group][lang];
+   $('#labNo').textContent=groups[paper.group][lang]+' · '+ResearchAtlas.names[paper.id][lang];
    $('#setupText').innerHTML=mathText(m.setup[lang]);
    $('#figureKey').innerHTML=mathText(m.key[lang]);
    const foundation=$('#foundation'),study=$('#study');
@@ -265,7 +265,7 @@ function startPlayer(){
  }
  function localize(){
    caption();guidance();fullscreenLabel();
-   $('#choices').innerHTML=lessons.map((m,i)=>'<button><span>'+num(i+1)+'</span> '+m.tab[lang]+'</button>').join('');
+   $('#choices').innerHTML=lessons.map((m,i)=>'<button>'+m.tab[lang]+'</button>').join('');
    $$('#choices button').forEach((b,i)=>b.onclick=()=>{select(i);showStage()});
    select(lesson,false)
  }
@@ -283,15 +283,18 @@ function startPlayer(){
          sampleValue()
        }
      }
-     if(moving)seconds+=d;
+     if(moving){gallery.tick(d);seconds+=d}
      if(hDirty||(moving&&ms-last>=33)){
        const start=performance.now();
-       MathInk.frame(art,()=>Studio.sculpture(art,hero.clientWidth,hero.clientHeight,seconds,shape,rx,ry,grain,tracing?Number(qInput.value):null));
+       const w=hero.clientWidth,h=hero.clientHeight;
+       MathInk.frame(art,()=>gallery.id==='returns'?
+         Studio.sculpture(art,w,h,seconds,shape,rx,ry,grain,tracing?Number(qInput.value):null):
+         Forms.draw(art,w,h,seconds,gallery.id,shape,rx,ry,grain));
        if(performance.now()-start>40&&seconds>.08)grain=false;
        hDirty=false;last=ms
      }
    }
-   if(lVisible&&(running||dirty)){
+   if(!gallery.zoomed&&lVisible&&(running||dirty)){
      if(running)at+=d*rate/frameTime;
      if(at>=12&&running){
        running=false;at=12;status();update()
@@ -299,7 +302,7 @@ function startPlayer(){
      else update();
      dirty=false
    }
-   if((lVisible&&running)||(hVisible&&!large()&&(moving||sampling)))redraw();
+   if((!gallery.zoomed&&lVisible&&running)||(hVisible&&!large()&&(moving||sampling)))redraw();
    else previous=0
  }
  function resume(){previous=0;dirty=hDirty=true;redraw()}
@@ -314,11 +317,9 @@ function startPlayer(){
  res.observe(hero);res.observe(screen);
  document.addEventListener('visibilitychange',resume);
  $('#reader').addEventListener('close',resume);
- reduce.addEventListener('change',()=>{guidance();if(reduce.matches){moving=running=sampling=false;caption();status()}});
- function next(d){shape=(shape+d+3)%3;rx=ry=seconds=0;resetTrace();caption();resume()}
- $('#spin').onclick=()=>{moving=!moving;caption();resume()};
- $('#figPrev').onclick=()=>next(-1);$('#figNext').onclick=()=>next(1);
- hero.ondblclick=()=>next(0);
+ reduce.addEventListener('change',()=>{guidance();if(reduce.matches){gallery.stop();moving=running=sampling=false;caption();status()}});
+ $('#spin').onclick=()=>{gallery.stop();moving=!moving;caption();resume()};
+ hero.ondblclick=()=>{gallery.stop();resetView()};
  const toggle=()=>{running=!running;if(at>=12)at=0;status();resume()};
  $('#playing').onclick=toggle;$('#restart').onclick=()=>{at=ux=uy=0;running=true;status();resume()};
  $('#speed').onclick=()=>{rate=rate===1?1.5:rate===1.5?2:rate===2?.5:1;status()};
@@ -326,7 +327,7 @@ function startPlayer(){
  const bind=(el,isHero)=>{
    let start;
    function move(dx,dy){
-     if(isHero){const refresh=moving||sampling;moving=sampling=false;rx+=dx;ry-=dy;if(refresh)caption()}
+     if(isHero){gallery.stop();const refresh=moving||sampling;moving=sampling=false;rx+=dx;ry-=dy;if(refresh)caption()}
      else{running=false;ux+=dx;uy-=dy;status();update()}
      resume()
    }
@@ -348,7 +349,7 @@ function startPlayer(){
  $('#textGuide').ontoggle=()=>{if($('#textGuide').open&&running){running=false;status()}};
  $('#nextGuide').onclick=()=>{select((lesson+1)%lessons.length);cinema.scrollIntoView({block:'start'})};
  $$('#precision button').forEach((b,i)=>b.onclick=()=>seek(i?5.77:5.17));
- $('.primary').addEventListener('click',()=>select(0));
+ $('.primary').addEventListener('click',()=>select(Math.max(0,lessons.findIndex(m=>m.id===gallery.id))));
  fit(hero,art,false);fit(screen,projector,true);localize();resume();
  return {localize,select,fromLink}
 }

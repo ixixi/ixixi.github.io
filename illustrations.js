@@ -63,6 +63,6 @@ function figure(id){
    function row(x,w,j){return path('M'+x+' '+(23+j*23)+'h'+w,j<2?ink:red,8)+(j<6?row(x,w/3,j+1)+row(x+w*2/3,w/3,j+1):'')}
    s=row(58,304,0)
  }
- return '<div class="art" style="--shade:'+bg+'">'+svg(s)+'<span class="paper-id">'+get(id).n+'</span></div>';
+ return '<div class="art" style="--shade:'+bg+'">'+svg(s)+'</div>';
 }
 

@@ -1,4 +1,4 @@
-// Paper 24, x = 3/2 and g = 2. For q ≤ 6561 we can compute the supremum
+// Simultaneous returns, x = 3/2 and g = 2. For q ≤ 6561 we can compute the supremum
 // exactly. After the first q·(2/3)^(2^i) ≤ 1/2, distance equals the value,
 // and all subsequent values are smaller. Compare fractions before rounding.
 const ReturnModel=(()=>{

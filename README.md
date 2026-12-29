@@ -6,7 +6,11 @@ The portfolio collects 26 preprints in five subjects. Each entry explains the se
 
 The DOI links identify editions archived on Zenodo. GitHub links follow the current manuscripts and formalizations. When a source file changes, check the line references in the formalization records. The repositories give assumptions and build instructions.
 
-## A route through paper 24
+## Research in 3D
+
+Select a preview, use the arrows, or start the tour. A view links to its corresponding paper by subject. Share a view with the query parameter `view` set to `returns`, `error`, `cycles`, `pisot`, `tt` or `nodes`. For each study, three settings vary one feature of the example. Drag to change perspective and use the expand icon for a closer look.
+
+## Simultaneous approximation on a torus
 
 [Simultaneous approximation](https://ixixi.github.io/?lang=en#paper/returns) concerns one positive integer q multiplying an infinite sequence. The opening curve shows just the first two products when the exponent ratio is two. Use q/x² and q/x as angles in turns on a torus. If x = a/b in lowest terms, letting q vary continuously from 0 to a²/b traces T(b,a). Select **Trace integer q** to see the integer samples, the first two products and the largest distance across the entire sequence.
 

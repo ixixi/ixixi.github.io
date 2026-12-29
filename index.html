@@ -11,21 +11,22 @@
 <meta property="og:title" content="Yuri Odagiri — Mathematical Research">
 <meta property="og:description" content="From a mathematical question to its formal statement in Lean 4. Visual guides and reading paths across 26 preprints.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://ixixi.github.io/">
-<meta property="og:image" content="https://ixixi.github.io/cover.png?v=15">
+<meta property="og:image" content="https://ixixi.github.io/cover.png?v=16">
 <meta property="og:image:alt" content="An engraved trefoil knot with the name Yuri Odagiri">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="mark.svg">
 <link rel="preload" href="fonts/fraunces/regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="math/latinmodernmath.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="math/temml.css?v=15">
-<link rel="stylesheet" href="style.css?v=15">
-<link rel="stylesheet" href="exhibit.css?v=15">
-<link rel="stylesheet" href="reading.css?v=15">
-<link rel="stylesheet" href="guide.css?v=15">
+<link rel="stylesheet" href="math/temml.css?v=16">
+<link rel="stylesheet" href="style.css?v=16">
+<link rel="stylesheet" href="exhibit.css?v=16">
+<link rel="stylesheet" href="reading.css?v=16">
+<link rel="stylesheet" href="guide.css?v=16">
+<link rel="stylesheet" href="showroom.css?v=16">
 <link rel="alternate" hreflang="ja" href="https://ixixi.github.io/?lang=ja">
 <link rel="alternate" hreflang="en" href="https://ixixi.github.io/?lang=en">
-<script src="locale.js?v=15"></script></head>
+<script src="locale.js?v=16"></script></head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
 <symbol id="i-left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
@@ -60,23 +61,38 @@
 <p class="lead" data-ja="数論、テンソル、組合せ論の研究と、Lean 4 による定理の形式化。">Research in number theory, tensors and combinatorics, with formalizations in Lean 4.</p>
 <p class="scope" data-ja="26本の論文で、数列の近似、テンソルの表現に必要な項数、有限集合の組合せ構造を調べています。各論文では研究の背景、定理の仮定と結論、形式化した命題をあわせて読めます。">These 26 preprints study how accurately sequences can be approximated, what it costs to represent tensors, and how finite sets fit together. Each article connects the mathematical setting to a result and its formal statement.</p>
 <div class="actions"><a class="primary" href="#figures"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span data-ja="図で定理を読む">Visual guides</span></a><a class="secondary" href="#papers"><span data-ja="全26本の論文">All 26 papers</span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a></div>
-<div class="links"><a href="https://github.com/ixixi">GitHub <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><a href="https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A%22Odagiri%2C%20Yuri%22&amp;l=list&amp;p=1&amp;s=10&amp;sort=bestmatch">Zenodo <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><a href="https://orcid.org/0009-0001-2250-1784">ORCID <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div></div>
+<div class="links"><a href="https://github.com/ixixi">GitHub <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><a href="https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A%22Odagiri%2C%20Yuri%22&amp;l=list&amp;p=1&amp;s=10&amp;sort=bestmatch">Zenodo <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><a href="https://orcid.org/0009-0001-2250-1784">ORCID <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div>
+<div id="gallery">
+<div class="gallery-head"><h2 id="galleryTitle" data-ja="研究を立体で見る">Research in 3D</h2>
+<button id="tour" aria-pressed="false"></button></div>
+<div id="artList" role="group" aria-labelledby="galleryTitle"></div></div></div>
 <figure class="sculpture">
+<div class="art-view">
 <div class="plate">
-<canvas width="850" height="740" id="knot" tabindex="0" aria-label="3D knot. Drag or use arrow keys to rotate. Double-click to reset." data-ja-label="結び目の立体図。ドラッグか矢印キーで回転、ダブルクリックで初期位置へ"></canvas></div>
-<figcaption><button class="icon-btn" id="figPrev" aria-label="Previous knot" data-ja-label="前の立体"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button>
-<div aria-live="polite"><span class="index" id="figCount">01</span> <span id="figName">x = 3/2</span> <i id="figSymbol">T(2, 3)</i></div>
-<button class="icon-btn" id="figNext" aria-label="Next knot" data-ja-label="次の立体"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
-<button class="icon-btn" id="spin" aria-pressed="true" aria-label="Auto-rotate" data-ja-label="自動回転"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg></button></figcaption><div class="rotate-note"><svg class="icon" aria-hidden="true"><use href="#i-rotate"/></svg> <span data-ja="ドラッグで回転 · ダブルクリックでリセット">Drag to rotate · Double-click to reset</span></div><div class="knot-note">
-<div class="caption-nav"><a href="#paper/returns"><span data-ja="論文24 · 同時近似の対象（最初の2項）">Paper 24 · Two coordinates of the sequence</span><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a>
-<button id="traceToggle" aria-expanded="false" aria-controls="traceBox"></button></div>
+<canvas width="850" height="740" id="knot" tabindex="0" aria-describedby="knotContext"></canvas>
+<div class="art-tools">
+<button class="icon-btn" id="spin" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg></button>
+<button class="icon-btn" id="homeView" aria-label="Reset view" data-ja-label="視点を戻す"><svg class="icon" aria-hidden="true"><use href="#i-rotate"/></svg></button>
+<button class="icon-btn" id="artExpand" aria-haspopup="dialog"></button></div>
+<button class="icon-btn" id="figPrev" aria-label="Previous study" data-ja-label="前の研究へ"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button>
+<button class="icon-btn" id="figNext" aria-label="Next study" data-ja-label="次の研究へ"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+<span class="art-hint" data-ja="ドラッグで回転">Drag to rotate</span>
+</div>
+<div class="art-title" aria-live="polite" aria-atomic="true"><span id="artKind"></span><span id="figName"></span></div>
+<div id="figSymbol"></div>
+<div id="artParams" role="group"><button></button><button></button><button></button></div>
+</div>
+<figcaption class="knot-note">
 <p id="knotContext"></p>
+<div class="caption-nav"><a id="paperPointer" href="#paper/returns"></a>
+<button id="traceToggle" aria-expanded="false" aria-controls="traceBox"></button></div>
 <div id="traceBox" hidden>
 <div class="trace-controls"><button id="tracePlay" class="media-btn"></button><strong id="traceValue"></strong>
 <input id="traceQ" type="range" min="1" max="9" value="1" step="1" aria-label="Integer multiplier q" data-ja-label="整数の倍率 q"></div>
 <div class="trace-eval" id="traceProducts"></div>
 <p id="traceInsight"></p>
-</div></div></figure></div></div>
+</div></figcaption></figure></div></div>
+<dialog id="artZoom" aria-labelledby="figName"></dialog>
 <section id="figures" class="wrap sect" aria-labelledby="labTitle">
 <div class="sec-top"><div class="section-title"><h2 id="labTitle" data-ja="図で読む定理">Visual guides to theorems</h2></div>
 <p class="lab-help" data-ja="自動再生します。下の番号を押すと、その場面で止まります。">Watch it play or pick a numbered step to pause there.</p></div>
@@ -109,7 +125,7 @@
 <div><a id="guideLean" class="text-link" target="_blank" rel="noopener"><span data-ja="Lean 4 の定式化">Statement in Lean 4</span><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a>
 <button id="nextGuide" class="text-link"></button></div></div></section>
 <section class="wrap sect featured" id="selected">
-<div class="sec-top"><div class="section-title"><h2><span data-ja="代表論文">Selected papers</span></h2></div><div class="paging"><span class="counter" id="counter">01 — 03 / 06</span><button class="circle" id="back" aria-label="Previous selection" data-ja-label="前の代表論文"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button><button class="circle" id="next" aria-label="Next selection" data-ja-label="次の代表論文"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button></div></div>
+<div class="sec-top"><div class="section-title"><h2><span data-ja="代表論文">Selected papers</span></h2></div><div class="paging"><span class="counter" id="counter"></span><button class="circle" id="back" aria-label="Previous selection" data-ja-label="前の代表論文"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button><button class="circle" id="next" aria-label="Next selection" data-ja-label="次の代表論文"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button></div></div>
 <p class="selection-intro" data-ja="26本のうち、具体例で定理の意味を追える6本を選びました。各論文には、前提、結果、Lean 4 で扱った範囲をまとめています。">Six starting points with worked examples. Each entry explains the problem, its significance, the result and the scope of the Lean 4 development.</p>
 <div id="features" class="features" aria-live="polite"></div></section>
 <section id="atlas" class="dark"><div class="wrap sect">
@@ -136,25 +152,27 @@
 </main>
 <footer class="wrap"><small>© 2026 Yuri Odagiri</small><a href="#top"><span data-ja="ページの先頭へ">Back to top</span> <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a></footer>
 <dialog id="reader" aria-labelledby="readerTitle"><div class="reader-head"><button class="icon-btn" id="readerBack" aria-label="Back to previous paper" data-ja-label="前の論文に戻る"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button><span class="eyebrow" id="readerIndex"></span><div class="language" role="group" aria-label="Language" data-ja-label="言語"><button data-lang="en" lang="en">EN</button><button data-lang="ja" lang="ja">日本語</button></div><button class="circle" id="readerClose" aria-label="Close" data-ja-label="閉じる"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div><article></article></dialog>
-<script src="math/temml.min.js?v=15"></script>
-<script src="typeset.js?v=15"></script>
-<script src="ink.js?v=15"></script>
-<script src="scope.js?v=15"></script>
-<script src="catalog.js?v=15"></script>
-<script src="notebook.js?v=15"></script>
-<script src="translations.js?v=15"></script>
-<script src="terms.js?v=15"></script>
-<script src="trails.js?v=15"></script>
-<script src="illustrations.js?v=15"></script>
-<script src="returns.js?v=15"></script>
-<script src="comparisons.js?v=15"></script>
-<script src="examples.js?v=15"></script>
-<script src="studio.js?v=15"></script>
-<script src="projection.js?v=15"></script>
-<script src="lessons.js?v=15"></script>
-<script src="sequence.js?v=15"></script>
-<script src="tensor.js?v=15"></script>
-<script src="atlas.js?v=15"></script>
-<script src="player.js?v=15"></script>
-<script src="app.js?v=15"></script>
+<script src="math/temml.min.js?v=16"></script>
+<script src="typeset.js?v=16"></script>
+<script src="ink.js?v=16"></script>
+<script src="scope.js?v=16"></script>
+<script src="catalog.js?v=16"></script>
+<script src="notebook.js?v=16"></script>
+<script src="translations.js?v=16"></script>
+<script src="terms.js?v=16"></script>
+<script src="trails.js?v=16"></script>
+<script src="illustrations.js?v=16"></script>
+<script src="returns.js?v=16"></script>
+<script src="comparisons.js?v=16"></script>
+<script src="examples.js?v=16"></script>
+<script src="studio.js?v=16"></script>
+<script src="projection.js?v=16"></script>
+<script src="lessons.js?v=16"></script>
+<script src="sequence.js?v=16"></script>
+<script src="tensor.js?v=16"></script>
+<script src="atlas.js?v=16"></script>
+<script src="forms.js?v=16"></script>
+<script src="gallery.js?v=16"></script>
+<script src="player.js?v=16"></script>
+<script src="app.js?v=16"></script>
 </body></html>

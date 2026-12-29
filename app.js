@@ -16,7 +16,7 @@ const buildPapers=()=>records.map((r,i)=>{
 // GitHub Pages may serve a cached document with more recent scripts.
 // Avoid binding the guide to an older document. Retry just once, preserving
 // the shared paper, locale, guide, and step.
-const compatible=!!($('#equation')&&$('#guideReason')&&$('#traceToggle')&&
+const compatible=!!($('#artList')&&typeof Forms!=='undefined'&&typeof ResearchGallery!=='undefined'&&$('#equation')&&$('#guideReason')&&$('#traceToggle')&&
  typeof ResearchAtlas!=='undefined'&&typeof TensorStudy!=='undefined'&&typeof comparisons!=='undefined'&&typeof MathInk!=='undefined'&&typeof temml!=='undefined'&&typeof drawScene==='function'&&typeof formalization!=='undefined'&&typeof reasoning==='function'&&
  typeof ReturnModel!=='undefined'&&typeof rangeSample==='function');
 let papers=compatible?buildPapers():[];
@@ -37,8 +37,8 @@ languageUI();
 if(compatible)startPortfolio();
 else {
  const destination=new URL(location.href);
- if(destination.searchParams.get('edition')!=='15'){
-   destination.searchParams.set('edition','15');
+ if(destination.searchParams.get('edition')!=='16'){
+   destination.searchParams.set('edition','16');
    location.replace(destination.href)
  }else{
    const status=document.createElement('p');
@@ -57,7 +57,8 @@ function featured(){
  let n=mobile.matches?1:3;
  page=(page+picks.length)%picks.length;
  let links=seq(n,i=>get(picks[(page+i)%6]));
- $('#counter').textContent=num(page+1)+(n>1?' — '+num(page+n):'')+' / 06';
+ $('#counter').innerHTML=picks.map((id,i)=>'<i class="'+(links.some(p=>p.id===id)?'active':'')+'"></i>').join('');
+ $('#counter').setAttribute('aria-label',links.map(p=>p.title).join(' · '));
  $('#features').innerHTML=links.map(p=>'<a class="card" href="'+anchor(p)+'">'+figure(p.id)+'<div class="plate-caption">'+plates[p.id][lang]+'</div><div class="card-body">'+tag(p)+'<h3>'+p.title+'</h3><p>'+prose(p.q)+'</p><div class="card-bottom"><span>'+p.dateStr+'</span>'+ic('right')+'</div></div></a>').join('');
 }
 $('#next').onclick=()=>{page+=mobile.matches?1:3;featured()};
@@ -74,7 +75,7 @@ function archive(){
  const sort=$('#order').value;
  list.sort((a,b)=>sort==='az'?a.full.localeCompare(b.full):sort==='group'?a.n-b.n:sort==='date'?b.date.localeCompare(a.date):a.date.localeCompare(b.date));
  $('#count').textContent=tr(list.length+' of '+papers.length+' preprints','全'+papers.length+'本中 '+list.length+'本を表示');
- $('#list').innerHTML=list.map(p=>'<div class="record"><a class="entry" href="'+anchor(p)+'"><span class="index">'+p.n+'</span><div><div class="labels">'+tag(p)+'<span>'+p.dateStr+'</span></div><h3>'+tr(p.full,p.title)+'</h3>'+(lang?'':'<p class="original" lang="en">'+p.full+'</p>')+'<p>'+prose(p.q)+'</p></div></a><div class="r-links">'+links(p)+'<a href="'+anchor(p)+'" aria-label="'+tr('Explore ','論文を読む　')+p.title+'" class="circle">'+ic('right')+'</a></div></div>').join('')||'<div class="empty">'+tr('No papers match these filters.','該当する論文がありません。')+' <button id="clear">'+tr('Show all papers','全論文を表示')+'</button></div>';
+ $('#list').innerHTML=list.map(p=>'<div class="record"><a class="entry" href="'+anchor(p)+'"><div><div class="labels">'+tag(p)+'<span>'+p.dateStr+'</span></div><h3>'+tr(p.full,p.title)+'</h3>'+(lang?'':'<p class="original" lang="en">'+p.full+'</p>')+'<p>'+prose(p.q)+'</p></div></a><div class="r-links">'+links(p)+'<a href="'+anchor(p)+'" aria-label="'+tr('Explore ','論文を読む　')+p.title+'" class="circle">'+ic('right')+'</a></div></div>').join('')||'<div class="empty">'+tr('No papers match these filters.','該当する論文がありません。')+' <button id="clear">'+tr('Show all papers','全論文を表示')+'</button></div>';
  if($('#clear'))$('#clear').onclick=()=>{$('#query').value='';$('#filters button').click()};
  $$('#filters button').forEach((b,i)=>b.setAttribute('aria-pressed',i-1===filter))
 }
@@ -94,7 +95,7 @@ function show(id){
  document.title=p.title+' — Yuri Odagiri';
  if(!dialog.open){priorFocus=document.activeElement;dialog.showModal()}
  current=id;
- $('#readerIndex').textContent=tr('Paper ','論文 ')+p.n+' / 26';
+ $('#readerIndex').textContent=ResearchAtlas.names[id][lang];
  $('#readerBack').hidden=depth<=1;
  article.innerHTML='<div class="labels">'+tag(p)+'<span>'+p.dateStr+' · '+tr('Preprint','プレプリント')+'</span></div><h2 id="readerTitle">'+p.title+'</h2><p class="original" lang="en">'+p.full+'</p><p class="question">'+prose(p.q)+'</p>'+
  (id==='tt'?'<div class="reader-study"></div>':'<h3>'+tr('The setting','前提と定義')+'</h3><p>'+prose(p.why)+'</p><p>'+mathText(comparisons[id].context[lang])+'</p>')+glossary(p.id)+
@@ -106,7 +107,7 @@ function show(id){
  '<div id="demo"></div>'+figureMeaning(p.id)+
  (more[id]?'<a class="text-link extra" target="_blank" rel="noopener" href="'+more[id][1]+'">'+tr(more[id][0],supplementJA[id])+ic('out')+'</a>':'')+
  '<h3>'+tr('Paper &amp; proofs','論文と証明')+'</h3><p class="by">Yuri Odagiri · Zenodo · <a href="https://doi.org/10.5281/zenodo.'+p.doi+'">10.5281/zenodo.'+p.doi+'</a></p><div class="dialog-links">'+links(p)+'<a class="resource" target="_blank" rel="noopener" href="'+p.url+'">Zenodo '+ic('out')+'</a><a class="resource" target="_blank" rel="noopener" href="'+p.root+'">GitHub '+ic('out')+'</a><button id="cite" class="resource">BibTeX '+ic('copy')+'</button><button id="share" class="resource">'+tr('Copy link','リンクをコピー')+' '+ic('copy')+'</button></div><div id="notice" role="status"></div>'+
- '<h3>'+tr('Follow the connections','関連論文をたどる')+'</h3><div class="related">'+linked(id).map(([x,n])=>'<a href="'+anchor(x)+'"><span class="index" style="color:'+groups[x.group][2]+'">'+x.n+'</span><div><h4>'+x.title+'</h4><p>'+prose(n)+'</p></div>'+ic('right')+'</a>').join('')+'</div>';
+ '<h3>'+tr('Follow the connections','関連論文をたどる')+'</h3><div class="related">'+linked(id).map(([x,n])=>'<a href="'+anchor(x)+'"><div><h4>'+x.title+'</h4><p>'+prose(n)+'</p></div>'+ic('right')+'</a>').join('')+'</div>';
  const film=lessons.findIndex(m=>m.id===id);
  if(film!==-1){
    const m=lessons[film],poster=document.createElement('a');
@@ -188,7 +189,7 @@ function findPaper(){
 }
 $('#searchTop').onclick=findPaper;
 document.addEventListener('keydown',e=>{
- if(dialog.open||$('.theater[open]')||document.fullscreenElement)return;
+ if(dialog.open||$('#artZoom').open||$('.theater[open]')||document.fullscreenElement)return;
  if(e.key==='Escape')toggle(false);
  if((e.key==='/'||((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'))&&!['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)){e.preventDefault();findPaper()}
 });

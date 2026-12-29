@@ -1,4 +1,4 @@
-// Paper 03, TensorFlatteningTests/Construction.lean, exampleCode.
+// Minimal flattening tests, TensorFlatteningTests/Construction.lean, exampleCode.
 // Encode each of the 64 axis labels as three pairs of bits. Each of
 // the resulting 15 columns is one bipartition of the axes.
 const cuts64=Array.from({length:64},(_,axis)=>{

@@ -1,0 +1,164 @@
+/* Keep the six choices visible while the model and its parameters change. */
+.hero{grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:3.2%;padding-block:22px 33px;align-items:center}
+.hero .intro,.sculpture{min-width:0}
+.hero .intro{padding:12px 0}
+.hero h1{font-size:clamp(60px,6.95vw,106px);margin-block:18px 21px}
+.hero .actions{margin:25px 0 19px}
+.hero .intro .lead,.hero .intro .scope{max-width:96%}
+.hero .intro .scope{max-width:min(96%,30em)}
+#gallery{margin-top:clamp(24px,3.1vw,48px);border-top:1px solid #a6cfe32b;padding-top:14px}
+.gallery-head,#tour{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.gallery-head{margin-bottom:11px}
+#galleryTitle{font:500 18px/1.45 var(--serif);letter-spacing:-.01em;color:#e2edf2}
+html:lang(ja) #galleryTitle{font:500 15px/1.45 var(--sans);letter-spacing:.055em}
+#tour{color:#96b4c9;font-size:13px;min-height:30px;padding-inline:8px 0}
+#tour svg{width:14px;height:14px;stroke-width:1.8}
+#tour:is(:hover,[aria-pressed=true]){color:var(--sea)}
+#artList{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(4px,.5vw,8px)}
+#artList button{position:relative;border:1px solid #90bad634;border-radius:9px;overflow:hidden;background:linear-gradient(145deg,#17304582,#0e1f304a);display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-width:0;padding:6px 0 9px;color:#b2c9d9;font-size:clamp(11px,.9vw,13px);font-weight:500}
+#artList button span{margin-top:5px;line-height:1.25;letter-spacing:0}
+#artList canvas{pointer-events:none;width:100%;height:auto;aspect-ratio:166/130;transition:transform .4s}
+#artList button:hover{transform:translateY(-2px);color:white;border-color:#8caac6b0}
+#artList button:hover canvas{transform:scale(1.08)}
+#artList button[aria-pressed=true]{color:#b6fff3;border-color:var(--sea);background:linear-gradient(155deg,#1e4c57b5,#0e2737d1);box-shadow:0 0 19px #4bffff0f,inset 0 0 18px #67ffe916}
+#artList button[aria-pressed=true]::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:#67fbea;transform-origin:left;transform:scaleX(var(--elapsed,0))}
+#gallery :focus-visible,.art-view :focus-visible,.knot-note :focus-visible{outline-color:#f5cb8c;outline-offset:2px}
+.sculpture{margin:0 auto;align-self:start;max-width:700px}
+.art-view{isolation:isolate;width:100%;position:relative}
+.art-view .plate{aspect-ratio:1.43;max-height:clamp(315px,47vh,475px);margin:0 auto}
+.plate #knot{width:100%;height:100%;inset:0;transform:none;position:absolute}
+.art-tools{position:absolute;right:0;top:2px;display:flex;align-items:center;gap:5px}
+.art-view .icon-btn,.art-view #spin{width:34px;height:34px;color:#aac8d8;border-radius:50%;background:#091b29a3;backdrop-filter:blur(5px);border:1px solid #add2ee36}
+.art-view #spin{position:static}
+.art-view .icon-btn svg{height:17px;width:17px}
+.art-view :is(#figPrev,#figNext){position:absolute;top:50%;transform:translateY(-50%);height:40px;width:40px}
+.art-view #figPrev{left:0}
+.art-view #figNext{right:0}
+.art-view :is(.icon-btn,#spin):hover{border-color:var(--sea);color:var(--sea);background:#123243de}
+.art-hint{position:absolute;bottom:4px;right:0;color:#94aec4;font:12px/1.45 var(--sans);pointer-events:none}
+.art-title{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:5px 12px;margin:12px 0 4px;text-align:center}
+.art-title #figName{color:#eff6fb;margin:0;font:400 clamp(20px,1.75vw,25px)/1.3 var(--serif);letter-spacing:-.018em}
+html:lang(ja) .art-title #figName{font:500 clamp(17px,1.45vw,22px)/1.4 var(--sans);letter-spacing:.035em}
+#artKind{color:#85d5d5;font:12px/1.4 var(--sans);border-right:1px solid #bad6e057;padding-right:12px}
+#artKind:lang(en){text-transform:uppercase;font:11px/1.4 var(--mono);letter-spacing:.085em}
+.art-view #figSymbol,.sculpture .art-view #figSymbol{display:flex;justify-content:center;align-items:center;min-height:39px;margin:0;color:var(--honey);font:normal 18px/1.3 var(--serif);white-space:nowrap}
+#artParams{display:flex;justify-content:center;align-items:stretch;gap:6px;margin:5px auto 0;max-width:100%}
+#artParams button{flex:0 1 auto;display:grid;place-items:center;min-width:72px;min-height:38px;border-radius:8px;padding:4px 14px;background:#122a3bc9;color:#c8d7e4;border:1px solid #839fb440;line-height:1.1}
+#artParams math{font-size:17px}
+#artParams button:is(:hover,[aria-pressed=true]){background:#17505963;border-color:#76dbdaba;color:#94f4e6}
+.sculpture figcaption.knot-note{display:block;text-align:left;height:auto;border:0;padding:0;margin:15px auto 0;max-width:40rem;color:#bed1df}
+#knotContext,html:lang(ja) #knotContext{line-height:1.7;font-size:14px;text-wrap:pretty;letter-spacing:0}
+.knot-note .caption-nav{margin:10px 0 0;min-height:33px;gap:6px}
+.knot-note .caption-nav a{font-size:14px;margin-bottom:0;min-height:30px}
+#traceToggle[hidden]{display:none}
+#artZoom{background:radial-gradient(ellipse at center,#102f43,#07131e 80%);position:fixed;inset:0;padding:12px max(14px,3vw) max(12px,env(safe-area-inset-bottom));margin:0;max-width:100vw;width:100vw;max-height:100dvh;height:100dvh;border:0;border-radius:0;color:#e5f1fa}
+#artZoom::backdrop{background:#08141f}
+#artZoom[open]{display:grid;align-items:center;justify-items:center}
+#artZoom .plate{height:min(100dvh - 178px,115vw);min-height:160px;aspect-ratio:auto;max-height:none}
+#artZoom .art-view{max-width:min(100%,170dvh)}
+#artZoom #knot{touch-action:none}
+#artZoom .art-tools{gap:8px}
+#artZoom .icon-btn{width:40px;height:40px}
+#artZoom .art-hint{display:none}
+#readerIndex{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;letter-spacing:0;text-transform:none;font:14px/1.45 var(--sans)}
+#labNo{letter-spacing:.03em;font-size:12px}
+#counter{display:flex;gap:4px}
+#counter i{width:5px;height:5px;border-radius:6px;background:#c5cfcc}
+#counter i.active{background:#1d5357}
+#trails .node svg{width:16px;height:16px}
+.record .r-links{padding-left:0}
+@media(min-width:1051px){
+ .hero .intro{align-self:start;margin-top:clamp(22px,3.8vh,44px)}
+ .hero .intro .lead{max-width:min(93%,29em)}
+ .sculpture .knot-note{min-height:212px}
+}
+@media(max-width:1050px){
+ .hero{gap:3%;grid-template-columns:minmax(0,45fr) minmax(0,55fr)}
+ .hero .intro .scope{max-width:100%}
+ .hero h1{font-size:7.05vw}
+ .hero .actions a{font-size:14px;padding-inline:13px}
+ #artList{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ #artList button{padding:3px 0 7px;font-size:12px}
+ #artList canvas{width:min(100%,81px)}
+ #artList button span{margin-top:0}
+ #gallery{margin-top:23px;padding-top:8px}
+ .gallery-head{margin-bottom:6px}
+ .art-view .plate{aspect-ratio:1.18;max-height:378px}
+ .art-view :is(#figPrev,#figNext){width:34px;height:34px}
+ .art-hint{font-size:11px}
+ .sculpture .art-title{margin-top:11px}
+ #artParams button{padding:5px 10px}
+ #artParams math{font-size:16px}
+}
+@media(min-width:721px) and (max-width:870px){
+ .hero{align-items:start;gap:4%}
+ .hero .actions{margin:20px 0 16px;gap:7px}
+ .hero .actions a{padding-inline:9px;font-size:13px;gap:6px}
+ .art-title{flex-direction:column}
+ #artKind{padding:0;border:0}
+ .art-view .plate{aspect-ratio:1.07}
+ .art-tools{right:0;top:0}
+ .art-view .icon-btn,.art-view #spin{width:32px;height:32px}
+ .art-hint{display:none}
+ #artParams button{padding-inline:8px}
+}
+@media(max-width:720px){
+ .hero{display:flex;flex-direction:column;align-items:stretch;gap:0;padding-block:23px 28px}
+ .hero .intro{display:contents}
+ .hero h1{font-size:min(13.7vw,75px);margin:10px 0}
+ .hero .intro .lead,.hero .intro .lead:lang(ja){max-width:none;font-size:15px;line-height:1.55}
+ .hero .intro :is(.scope,.actions,.links){order:4}
+ #gallery{order:1;margin:15px 0 0;padding:6px 0 0}
+ .gallery-head{margin-bottom:6px}
+ #galleryTitle,html:lang(ja) #galleryTitle{font-size:14px}
+ #tour{font-size:12px}
+ #artList{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+ #artList canvas{width:100%}
+ #artList button{padding:3px 0 7px;border-radius:7px;font-size:clamp(9px,2.64vw,12px)}
+ #artList button span{margin-top:4px;letter-spacing:-.025em}
+ #artList button[data-art=error]:lang(en){font-size:clamp(8px,2.42vw,12px)}
+ .hero .sculpture{order:2;margin:13px auto 0;max-width:540px}
+ .art-view .plate{aspect-ratio:1.21;max-height:390px}
+ .art-tools{gap:4px}
+ .art-view :is(#figPrev,#figNext){width:32px;height:34px}
+ .art-view .icon-btn,.art-view #spin{width:32px;height:32px}
+ .art-view .icon-btn svg{width:15px;height:15px}
+ .art-hint{font-size:10.5px}
+ .art-title{margin:11px auto 0;gap:4px 8px}
+ #artKind{font-size:11px;padding-right:8px}
+ #artKind:lang(en){font-size:10px}
+ .art-title #figName,html:lang(ja) .art-title #figName{font-size:clamp(16px,4.4vw,20px);letter-spacing:0}
+ .art-view #figSymbol,.sculpture .art-view #figSymbol{font-size:16px;min-height:35px}
+ #artParams button{padding:4px 10px;min-height:40px}
+ .sculpture figcaption.knot-note{margin:12px 0 0;padding-bottom:18px;border-bottom:1px solid #b1cde12b}
+ .knot-note .caption-nav a{font-size:13.5px}
+ #knotContext,html:lang(ja) #knotContext{font-size:13.5px;line-height:1.78}
+ .hero .intro .scope{margin:20px 0 0}
+ .hero .actions{margin:16px 0}
+ #readerIndex{font-size:12px}
+}
+@media(max-width:379px){
+ #artParams button{padding-inline:7px;min-width:65px}
+ #artParams math{font-size:14px}
+ .art-title{gap:3px 7px}
+ #artKind:lang(en){font-size:9px}
+ .art-tools{gap:3px}
+ .art-hint{font-size:10px}
+ .art-view #figPrev{left:-6px}
+ .art-view #figNext{right:-6px}
+ .hero .actions a{padding-inline:10px;font-size:13px}
+}
+@media(max-height:480px) and (orientation:landscape){
+ #artZoom .art-view{max-width:none;display:grid;grid-template-columns:64% 36%;align-items:center}
+ #artZoom .plate{height:calc(100dvh - 28px);grid-row:1/4}
+ #artZoom .art-title{align-self:end;flex-direction:column}
+ #artZoom #artKind{border:0;padding:0}
+ #artZoom #figSymbol{font-size:15px}
+ #artZoom #artParams{align-self:start;flex-wrap:wrap}
+ #artZoom #artParams button{min-width:48px;padding:4px 5px}
+ #artZoom #artParams math{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){
+ #artList button:hover,#artList button:hover canvas{transform:none}
+ #artList canvas{transition:none}
+}

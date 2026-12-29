@@ -1,0 +1,194 @@
+// The opening views show a mathematical object, projection or example.
+// The linked paper reader carries the hypotheses and the theorem.
+const ResearchGallery=(()=>{
+ const labels={
+   returns:['結び目','Knot'],error:['調和曲面','Harmonic'],cycles:['誘導閉路','Cycle'],
+   pisot:['ピゾ数','Pisot'],tt:['TTの幅','TT width'],nodes:['根の配置','Roots']
+ };
+ const ids=Object.keys(labels);
+ const choices=id=>id==='returns'?Studio.bases.map(([a,b])=>a+'/'+b):Forms.params[id].map(String);
+ function describe(id,k){
+   const object=tr('Object of study','研究対象'),example=tr('Worked example','具体例');
+   const settings=choices(id);
+   if(id==='returns'){
+     const [a,b]=Studio.bases[k],turns='T('+b+','+a+')',end='\\tfrac{'+a*a+'}{'+b+'}';
+     return {
+       kind:tr('Projection','2項への射影'),title:tr('Simultaneous returns on a torus','同時近似とトーラス結び目'),
+       symbol:turns+'\\qquad (q/x^2,\\ q/x)\\bmod 1',
+       control:tr('Base of the sequence','数列の底'),buttons:Studio.bases.map(([p,r])=>'x=\\frac{'+p+'}{'+r+'}'),
+       text:tr(
+        'How close can one positive integer $q$ bring every term of $q/x,q/x^2,q/x^4,\\ldots$ to an integer? Take the first two terms as angles, measured in turns. As $q$ moves continuously from $0$ to $'+end+'$, the curve winds $'+b+'$ times around the central hole and $'+a+'$ times around the tube. These counts give $'+turns+'$. Trace integer samples to see the error in the full sequence.',
+        '同じ正整数 $q$ を使って、$q/x,q/x^2,q/x^4,\\ldots$ の全項をどこまで整数に近づけられるかを調べます。図では初めの2項の小数部分を、1周を単位とする角度に取ります。$q$ を $0$ から $'+end+'$ まで連続に動かすと、$q/x^2$ が中央の穴の周りを $'+b+'$ 周、$q/x$ が管の断面を $'+a+'$ 周します。この周回数が $'+turns+'$ です。整数の位置をたどると、後の項に残る誤差も読めます。')
+     }
+   }
+   const value=Forms.params[id][k];
+   if(id==='error')return {
+     kind:object,title:tr('A harmonic tensor on the disk','調和テンソルの描く曲面'),
+     symbol:'\\operatorname{Re}(x+iy)^{'+value+'}=r^{'+value+'}\\cos('+value+'\\theta)',
+     control:tr('Tensor order','テンソルの階数'),buttons:settings.map(d=>'d='+d),
+     text:tr(
+      'A tensor of order $d$ takes $d$ vectors as inputs. Give this harmonic tensor the same vector $(x,y)$ in every slot and plot its output as height. The gold line follows a radius. Around the unit circle the sign alternates, with $'+value+'$ peaks and $'+value+'$ troughs. This is the tensor being approximated. The paper determines the smallest possible error when using a limited sum of rank-one tensors.',
+      '$d$ 個のベクトルを受け取る調和テンソルに、同じベクトル $(x,y)$ を $d$ 回入れ、その値を高さにしました。金の線は円板の半径に沿った断面です。外周では正負が交互に現れ、山と谷がそれぞれ $'+value+'$ 個できます。この曲面は近似したい対象を表します。論文では、ランク1のテンソルを足し合わせる項数を制限したとき、誤差をどこまで小さくできるかを求めました。')
+   };
+   if(id==='cycles')return {
+     kind:example,title:tr('An induced cycle in a Boolean lattice','ブール格子の誘導閉路'),
+     symbol:'\\{i\\}\\to\\{i,i+1\\}\\to\\{i+1\\}',
+     control:tr('Size of the ground set','全体集合の要素数'),buttons:settings.map(n=>'n='+n),
+     text:tr(
+      'Each blue point represents one of the $2^{'+value+'}='+2**value+'$ subsets of a set with $'+value+'$ elements. An edge adds or removes one element. The gold path follows the pattern above, wrapping back to $1$ after $'+value+'$. Each selected pair contains only its two neighboring singletons. No edge joins nonconsecutive vertices, so the cycle of length $'+value*2+'$ is induced. The paper constructs long induced paths in much larger lattices.',
+      '$'+value+'$ 元集合の部分集合は $2^{'+value+'}='+2**value+'$ 個あります。各点は部分集合を表し、要素を一つ加えると移れる点同士を辺で結びます。金色の線は上の規則を繰り返し、$'+value+'$ の次を $1$ として一周します。選んだ2元集合に含まれる1元集合は両隣だけです。したがって長さ $'+value*2+'$ の閉路に近道となる辺がなく、誘導閉路になります。論文では大きな格子の中に長い誘導路を構成します。')
+   };
+   if(id==='pisot')return {
+     kind:example,title:tr('Powers of conjugate roots','ピゾ数の共役のべき'),
+     symbol:'\\alpha^n+2\\operatorname{Re}(z^n)\\in\\mathbb{Z}',
+     control:tr('Largest exponent shown','表示する指数の上限'),buttons:settings.map(n=>'n\\le '+n),
+     text:tr(
+      'The equation $x^3=x+1$ has a real root $\\alpha>1$ and two complex roots $z,\\bar z$. The marked points show $z^n,\\bar z^n$ at height $n$. The spirals connect the samples. Their distance from the axis is $\\alpha^{-n/2}$, which tends to zero. The sum above is an integer, so $\\alpha^n$ approaches integers. The sign of the small correction determines on which side it lies, a distinction that matters when taking the floor.',
+      '$x^3=x+1$ の実根を $\\alpha>1$、残る2根を $z,\\bar z$ とします。高さ $n$ の点が複素平面上の $z^n,\\bar z^n$ で、らせんは点を追うための補助線です。中心軸からの距離 $\\alpha^{-n/2}$ はゼロに近づきます。上の和は整数なので、$\\alpha^n$ も整数に近づきます。整数のどちら側に来るかは微小な補正項の符号で決まり、これが整数部分を取るときに効いてきます。')
+   };
+   if(id==='tt'){
+     const dims=Forms.states(value).slice(1,-1).map(row=>row.width);
+     const width=Math.max(...dims);
+     return {
+       kind:example,title:tr('The width of a tensor train','テンソルトレインの幅'),
+       symbol:'(r_1,\\ldots,r_5)=('+dims.join(',')+')',
+       control:tr('Order of the six indices','6つの添字の順序'),buttons:settings.map(w=>'\\mathsf{'+w+'}'),
+       text:tr(
+        'Six binary indices form three pairs. The tensor is $1$ if both bits in every pair agree and $0$ otherwise. Each colored strand traces one of the eight nonzero entries. Read the letters from left to right. A pair seen just once needs one bit of memory. With $s$ such pairs there are $2^s$ distinct states, the dots at that cut. Their count is the exact TT rank. Change the order to see the maximum rank, now $'+width+'$, change for the same tensor.',
+        '6個の二値添字を同じ文字で対にし、3組とも値が一致したときだけ成分が $1$ になるテンソルを考えます。8本の光の線は8個の非零成分です。左から添字を読むと、対の片方だけ読んだ組の値を覚えておく必要があります。そうした組が $s$ 個なら状態は $2^s$ 通り。各断面の点の数がこの例のTTランクです。順序を選び直すと、同じテンソルでも最大ランクが今の $'+width+'$ から変わります。')
+     }
+   }
+   const slope=+( (1-3*value*value)/2 ).toFixed(4);
+   return {
+     kind:example,title:tr('Root spacing and slope','根の間隔と導関数'),
+     symbol:'\\omega(z)=(z-a)(z^2-b^2)',
+     control:tr('Position of the middle root','中央の根の位置'),buttons:settings.map(a=>'a='+a),
+     text:tr(
+      'The three gold points are the real roots $-b,a,b$. Move $a$ while keeping $2b^2+a^2=1$. The curves trace equal heights of $|\\omega(z)|$ above the complex plane. Near each root the slope is $|\\omega^{\\prime}|$ there, so a wider opening means a smaller slope. Here the smallest slope is $|\\omega^{\\prime}(a)|='+slope+'$. The paper asks which arrangement makes this minimum as large as possible.',
+      '金の点は3個の実根 $-b,a,b$ です。根の二乗和 $2b^2+a^2=1$ を保ちながら中央の根 $a$ を動かします。曲線は複素平面上で高さ $|\\omega(z)|$ が等しい点を結んだものです。各根の近くでの傾きはそこでの導関数の絶対値なので、底の開きが広いほど傾きは小さくなります。今の最小値は $|\\omega^{\\prime}(a)|='+slope+'$。論文ではこの最小値を最大にする根の配置を求めました。')
+   }
+ }
+
+
+ function mount(onChange,onTour,onReset){
+   const zoom=$('#artZoom'),view=$('.art-view'),expand=$('#artExpand');
+   const list=$('#artList'),tour=$('#tour');
+   const current=new Map(ids.map(key=>[key,0]));
+   let id=ids[0],touring=false,elapsed=0,rendered='';
+   function read(){
+     const url=new URL(location.href),raw=url.searchParams.get('view');
+     id=ids.includes(raw)?raw:ids[0];
+     current.set(id,Math.max(0,choices(id).indexOf(url.searchParams.get('variant'))))
+   }
+   read();
+   function write(){
+     const url=new URL(location.href);
+     url.searchParams.set('view',id);
+     if(current.get(id))url.searchParams.set('variant',choices(id)[current.get(id)]);
+     else url.searchParams.delete('variant');
+     history.replaceState(history.state,'',url)
+   }
+   function controls(){
+     tour.setAttribute('aria-pressed',touring);
+     tour.innerHTML=ic(touring?'pause':'play')+ (touring?tr('Stop tour','巡回を止める'):tr('Auto tour','自動で巡る'));
+     expand.innerHTML=ic(zoom.open?'collapse':'expand');
+     expand.title=zoom.open?tr('Exit enlarged view','元のサイズに戻す'):tr('Enlarge model','立体を拡大');
+     expand.setAttribute('aria-label',expand.title);
+     for(const btn of $$('.art-view [aria-label]'))btn.title=btn.getAttribute('aria-label')
+   }
+   function stop(){
+     if(!touring)return;
+     elapsed=0;touring=false;controls();
+     list.style.removeProperty('--elapsed')
+   }
+   function select(next,key,auto=false){
+     if(!auto)stop();
+     if(id===next&&key===current.get(id))return;
+     const fresh=id!==next;
+     id=next;current.set(id,key);
+     write();onChange(fresh);
+     if(fresh&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+       $('#knot').animate([{opacity:.2},{opacity:1}],{duration:380,easing:'ease-out'})
+     }
+   }
+   function skip(delta,auto=false){
+      const next=ids[(ids.indexOf(id)+delta+ids.length)%ids.length];
+      select(next,current.get(next),auto)
+   }
+   function tick(delta){
+     if(!touring)return;
+     elapsed+=delta;
+     if(elapsed>=18){elapsed=0;skip(1,true)}
+     list.style.setProperty('--elapsed',elapsed/18)
+   }
+   list.innerHTML=ids.map(name=>'<button data-art="'+name+'"><canvas width="166" height="130" aria-hidden="true"></canvas><span></span></button>').join('');
+   const tabs=Array.from(list.children),params=$$('#artParams button');
+   tabs.forEach((button,i)=>{
+     const name=ids[i];
+     button.onclick=()=>select(name,current.get(name));
+     button.onkeydown=e=>{
+       if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+       e.preventDefault();
+       const target=tabs[(i+ids.length+(e.key==='ArrowLeft'?-1:1))%ids.length];
+       target.focus({preventScroll:true});target.click()
+     };
+     // Thumbnails are snapshots. Only the selected study runs an animation.
+     const c=button.querySelector('canvas').getContext('2d');
+     if(name==='returns')Studio.sculpture(c,166,130,0,0,0,0,false);
+     else Forms.draw(c,166,130,0,name,0,0,0,false,true)
+   });
+   params.forEach((btn,k)=>{btn.dataset.variant=k;btn.onclick=()=>select(id,k)});
+   tour.onclick=()=>{
+     if(touring){stop();return}
+     touring=true;elapsed=0;controls();onTour()
+   };
+   $('#figPrev').onclick=()=>skip(-1);$('#figNext').onclick=()=>skip(1);
+   $('#homeView').onclick=()=>{stop();onReset()};
+   // Keep the document's scroll position while the same canvas is enlarged.
+   const slot=document.createElement('div');
+   slot.hidden=true;view.before(slot);
+   expand.onclick=()=>{
+     if(zoom.open){zoom.close();return}
+     slot.style.height=view.offsetHeight+'px';slot.hidden=false;
+     zoom.append(view);zoom.showModal();controls();expand.focus({preventScroll:true})
+   };
+   zoom.onclose=()=>{
+     slot.after(view);slot.hidden=true;controls();expand.focus({preventScroll:true})
+   };
+   window.addEventListener('popstate',()=>{
+     if(zoom.open)zoom.close();
+     const old=id,variant=current.get(id);
+     read();
+     if(old!==id||variant!==current.get(id)){stop();onChange(old!==id)}
+   });
+   function caption(){
+     const k=current.get(id),key=[id,k,lang].join('-');
+     if(key===rendered)return;
+     rendered=key;
+     tabs.forEach((btn,i)=>{
+       const name=ids[i];
+       btn.querySelector('span').textContent=labels[name][lang];
+       btn.title=ResearchAtlas.names[name][lang];
+       btn.setAttribute('aria-label',labels[name][lang]+' · '+btn.title);
+       btn.setAttribute('aria-pressed',name===id)
+     });
+     const item=describe(id,k);
+     $('#artKind').textContent=item.kind;
+     $('#figName').textContent=item.title;
+     $('#figSymbol').innerHTML=formula(item.symbol);
+     $('#artParams').setAttribute('aria-label',item.control);
+     $('#knot').setAttribute('aria-label',item.title+tr('. Drag or use arrow keys to rotate. Double-click to reset.','。ドラッグか矢印キーで回転、ダブルクリックで視点を戻す'));
+     $('#knotContext').innerHTML=mathText(item.text);
+     const paper=$('#paperPointer');
+     paper.href='#paper/'+id;
+     paper.innerHTML=tr('Read paper · ','論文を読む · ')+ResearchAtlas.names[id][lang]+ic('right');
+     params.forEach((b,i)=>{
+       b.innerHTML=formula(item.buttons[i]);
+       b.setAttribute('aria-pressed',i===k)
+     });
+     controls()
+   }
+   return {get id(){return id},get variant(){return current.get(id)},get zoomed(){return zoom.open},caption,tick,stop}
+ }
+ return {ids,choices,describe,mount}
+})();
