@@ -148,3 +148,43 @@ html:lang(ja) .inquiry .w-heading h2{font:600 clamp(22px,1.78vw,31px)/1.53 var(-
 }
 @media(prefers-reduced-motion:reduce){.inquiry button{transition:none}}
 
+
+/* The exact matrix unrolled at the selected tensor cut. */
+.inquiry .w-tools .unfold{height:146px;display:grid;gap:2px;background:#102b40;border:8px solid #102b40;border-radius:6px}
+.inquiry .w-tools .unfold .wc{background:#1a3a50;min-height:0;border-radius:1px}
+.inquiry .w-tools .u5{gap:1px;height:184px}
+.inquiry .unfold .pattern-0{background:#69e3c6!important}
+.inquiry .unfold .pattern-1{background:#ffcc8b!important}
+.inquiry .unfold .pattern-2{background:#8faffc!important}
+.inquiry .unfold .pattern-3{background:#ff9183!important}
+.inquiry .unfold .pattern-4{background:#d2b5ff!important}
+.inquiry .unfold .pattern-5{background:#47d3f4!important}
+.inquiry .unfold .pattern-6{background:#ffc4e3!important}
+.inquiry .unfold .pattern-7{background:#cdc968!important}
+.inquiry .w-shell{scroll-margin-top:16px}
+.inquiry .w-strip .cancel,.inquiry .w-bands .cancel{background:repeating-linear-gradient(-50deg,#275f64 0 3px,#1a454b 3px 8px);color:#b8fff1}
+.inquiry .w-strip .rose,.inquiry .w-bands .rose{background:#903d44;color:#fff4e9}
+.inquiry .w-board .w-bandline{display:flex;gap:1px;width:100%;align-items:center}
+.inquiry .w-bandline i{flex:1;height:9px;background:#78a2c5;border-radius:1px}
+.inquiry .w-bandline .absent{background:#0a202b;border:1px solid #52948e}
+.inquiry .w-bandline .bad{background:#ff887b}
+.inquiry .w-bandline .here{box-shadow:0 0 0 1.5px #fcffeb}
+.inquiry .w-bandline i:nth-child(6),.inquiry .w-bandline i:nth-child(18){margin-right:4px}
+.inquiry[data-figure=cantor] .w-tools fieldset:first-child button{padding:7px 10px;font-size:16px}
+.inquiry[data-figure=cantor] .w-board{gap:10px}
+.inquiry .w-tools .w-tap:has(math){flex-direction:row;flex-wrap:wrap;gap:.4em}
+.inquiry .w-tools .w-tap math{max-width:100%}
+@media(min-width:946px){
+ .inquiry[data-figure=cantor] .w-board{padding-block:23px}
+ .inquiry[data-figure=cantor] .w-strip :is(.wc,.w-tap){min-height:clamp(25px,4.7cqi,32px)}
+ .inquiry[data-figure=cantor] .w-strip.w-index .wc{min-height:18px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .inquiry .w-board .changed,.inquiry .w-reading h3{animation:expose .5s ease-out}
+ @keyframes expose{0%{filter:brightness(1.78)}100%{filter:brightness(1)}}
+}
+@media(max-width:680px){
+ .inquiry .w-route:has(button:nth-child(5)) button:nth-child(n+3){flex-basis:33%}
+ .inquiry[data-figure=cantor] .w-tools fieldset:first-child button{font-size:14px;padding-inline:9px}
+}
+

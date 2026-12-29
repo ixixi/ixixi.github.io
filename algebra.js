@@ -15,6 +15,13 @@ add('tt',()=>[
 ],[[[0,3],'全ペアを分断','All split'],[[1,3],'一組を閉じる','Close one pair'],[[2,3],'全て隣接','All adjacent']],([id,cut])=>{
  enumerate();const w=orders[id],r=trainRanks[id],width=Math.max(...r),hist=[2,4,8].map(v=>trainRanks.filter(a=>Math.max(...a)===v).length);
  const x=i=>52+79*i,edge=x(cut-.5);
+ const {rows,cols,values,distinct}=TensorStudy.slice(w,cut),storage=TensorStudy.costs(w).slots;
+ const body=grid(cols,values.map(row=>{
+  const k=distinct.indexOf(row.join(''));
+  return row.map(v=>cell('',v?'bit pattern-'+k:'')).join('')
+ }).join(''),'unfold u'+cut);
+ const preview=label(t('今の分割の行列　色つきのマスが1','Current matrix · filled cells are ones'))+body+
+ note(t('同じ模様の行を同じ色にしました。異なる非零の行は1の位置が重ならないので、互いに独立です。','Equal rows share a color. Distinct nonzero rows occupy disjoint columns, so they are linearly independent.'));
  const g=fig(['A','B','C'].map((l,i)=>{
   const a=w.indexOf(l),b=w.lastIndexOf(l),k=[sea,gold,blue][i];
   return path('M'+x(a)+' 128C'+x(a)+' '+(5+29*i)+' '+x(b)+' '+(5+29*i)+' '+x(b)+' 128',k,3)+
@@ -22,13 +29,13 @@ add('tt',()=>[
  }).join('')+L(edge,14,edge,169,rose,2,'5 4'),177);
  const swap=A(5,i=>{
   const a=[...w];[a[i],a[i+1]]=[a[i+1],a[i]];
-  return tap(0,orders.indexOf(a.join('')),false,'⇄','swap',t((i+1)+'番目と隣を交換','Swap positions '+(i+1)+' and '+(i+2)))
+  return a[i]===a[i+1]?cell('·','mute'):tap(0,orders.indexOf(a.join('')),false,'⇄','swap',t((i+1)+'番目と隣を交換','Swap positions '+(i+1)+' and '+(i+2)))
  });
  return [g+grid(5,swap)+label(t('行列ランクを選ぶと切れ目が移動します','Choose a rank to move the dashed cut'))+grid(5,r.map((v,i)=>tap(1,i+1,cut===i+1,F(v),v===width?'gold':'')).join(''))+note(t('全90順序のうち、幅が $2,4,8$ となる順序の数','Counts among all 90 arrangements at widths $2,4,8$'))+
  grid(3,hist.map((n,i)=>cell(F('w='+2**(i+1))+'<b>'+F(n)+'</b>',width===2**(i+1)?'sea':'')).join('')),
- choose(0,id,t('配置を選ぶか、図の矢印で編集','Select an order or edit the diagram'),['$ABCABC$','$ABABCC$','$AABBCC$']),
+ choose(0,id,t('配置を選ぶか、図の矢印で編集','Select an order or edit the diagram'),['$ABCABC$','$ABABCC$','$AABBCC$'])+preview,
  t('この切れ目はランク','Rank at cut: ')+' $'+r[cut-1]+'$ · '+t('全体の幅','width')+' $'+width+'$',
- t('今の切れ目をまたぐ弧は $'+Math.log2(r[cut-1])+'$ 本です。幅を決めるのは全ての切れ目での最大値です。中央で一組を閉じても、隣の切れ目が最大のままなら幅は下がりません。','The cut crosses $'+Math.log2(r[cut-1])+'$ arcs. Width is the maximum over all cuts. Closing a pair at the center may leave a neighboring cut just as expensive.')]
+ t('弧が $'+Math.log2(r[cut-1])+'$ 本またぐので、この $'+rows+'\\times'+cols+'$ 行列には非零の行が $'+distinct.length+'$ 種類あります。全ての切れ目を使って各コアを密に格納すると、元の64成分に対して $'+storage+'$ 成分です。','With $'+Math.log2(r[cut-1])+'$ arcs across this cut, the $'+rows+'\\times'+cols+'$ matrix has $'+distinct.length+'$ distinct nonzero rows. Using all five cut ranks, dense cores store $'+storage+'$ entries against the original 64.')]
 });
 const witnesses=[];
 function witness(cut){
@@ -72,7 +79,8 @@ function classify(){
  for(let i=0;i<queue.length;i++){
   const v=queue[i];terms.forEach((z,j)=>{const y=z^v;if(dist[y]<0){dist[y]=dist[v]+1;last[y]=j;queue.push(y)}})
  }
- const cuts=['0123','0213','0312'].map(s=>seq(16,i=>parseInt([...s].map(j=>bits(i,4)[+j]).join(''),2)));
+ // For each matrix position, undo the grouping to find its source entry.
+ const cuts=['0123','0213','0312'].map(s=>seq(16,i=>parseInt(seq(4,j=>bits(i,4)[s.indexOf(j)]).join(''),2)));
  const matrix=(v,k)=>seq(4,i=>seq(4,j=>(v>>cuts[k][4*i+j])&1));
  const allowed=seq(7,()=>[]),other=seq(7,()=>[]);
  for(const v of queue)(cuts.every((_,k)=>rank(matrix(v,k),2)<=2)?allowed:other)[dist[v]].push(v);
@@ -83,12 +91,12 @@ add('gaps',()=>[
  t('2値4軸の16成分を $\\mathbb F_2$ 上で調べます。ゼロから出発し、81種の非零の単純テンソルを一つずつ足して初めて届く手数が通常ランクです。次に、どの2軸を行にしても行列ランクが2以下という条件を課します。','For four binary axes over $\\mathbb F_2$, start at zero and add any of 81 nonzero simple tensors. The first step at which a 16-bit array is reached gives its ordinary rank. Now require matrix rank at most two for every way of grouping the axes in pairs.'),
  t('1軸対3軸のランクは自動的に2以下です。残る3通りを調べれば、このサイズでのランク5の欠落が全数検査で確認できます。一般の体と軸数で何が起きるかは論文の分類によります。','Single-axis cuts already have rank at most two. Checking all three balanced cuts settles the missing rank in this size. The general classification covers other fields and numbers of axes.')
 ],[[[5,0,0],'ランク5を探す','Find rank five'],[[5,1,0],'全検査を課す','Filter all cuts'],[[6,1,0],'6は残る','Six survives'],[[6,1,2],'別の分割','Recut']],([k,filter,cut])=>{
- const {allowed:a,other:o,matrix,last,terms}=classify(),list=a[k],pool=(filter?list[0]:o[k][0])!=null?(filter?list:o[k]):list.length?list:o[k],v=pool[0],rs=seq(3,i=>rank(matrix(v,i),2));
+ const {allowed:a,other:o,matrix,last,terms}=classify(),list=a[k],pool=filter&&list.length||!o[k].length?list:o[k],v=pool[0],rs=seq(3,i=>rank(matrix(v,i),2));
  let z=v;const pieces=[];while(z){pieces.push(terms[last[z]]);z^=pieces.at(-1)}
  const table=grid(8,cell(F('r'),'axis')+A(7,i=>tap(0,i,i===k,F(i)))+['T','T_*'].map((s,j)=>cell(F(s),'axis')+A(7,i=>cell(F(a[i].length+(j?0:o[i].length)),filter===j?(a[i].length||!j?'sea':'rose'):'mute'))).join(''),'census');
  return [label(t('通常ランク別の個数　全体と全検査を通る部分集合','Ordinary rank · all arrays and those passing every test'))+table+
    note(t('ランクを選択。下は選んだ階級の'+(pool===o[k]?'不合格例です。':'合格例です。'),'Choose a rank. Below is a '+(pool===o[k]?'rejected':'passing')+' representative.'))+
-   side(mat(matrix(v,cut)),label(t('3通りの行列ランク','The three cut ranks'))+rs.map((r,i)=>tap(2,i,cut===i,F(['12|34','13|24','14|23'][i]+'\\;:\\;'+r),r>2?'rose':'sea')).join(''))+
+   side(mat(matrix(v,cut)),label(t('3通りの行列ランク','The three cut ranks'))+rs.map((r,i)=>tap(2,i,cut===i,F(['12\\mid34','13\\mid24','14\\mid23'][i]+'\\;:\\;'+r),r>2?'rose':'sea')).join(''))+
    (pieces.length?label(t('最短分解　青緑を1、他を0として法2で足す','Shortest decomposition · green is one, add modulo two'))+'<div class="w-pieces">'+pieces.map(x=>grid(4,matrix(x,cut).flat().map(b=>cell('',b?'sea':'')).join(''))).join('')+'</div>':''),
   choose(1,filter,t('数える範囲','Count'),[t('全体','All')+' $T$',t('合格のみ','Pass')+' $T_*$']),
   '$r='+k+'$ · $'+(list.length+(filter?0:o[k].length))+'$'+t('個',' arrays'),

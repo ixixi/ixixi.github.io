@@ -17,6 +17,14 @@
    }
  }
  const census=classify();
+ // Unit entries distinguish permutations even when the overall counts agree.
+ for(let i=0;i<16;i++){
+  const bits=i.toString(2).padStart(4,'0');
+  for(const [k,order] of ['0123','0213','0312'].entries()){
+   const dest=parseInt([...order].map(axis=>bits[+axis]).join(''),2);
+   assert.equal(census.matrix(1<<i,k).flat().indexOf(1),dest);
+  }
+ }
  assert.deepStrictEqual(census.allowed.map(x=>x.length),[1,81,2268,792,162,0,24]);
  assert.deepStrictEqual(census.other.map(x=>x.length),[0,0,0,20952,37368,3888,0]);
  // Each step in the stored decomposition decreases the shortest length by one.
@@ -33,6 +41,7 @@
    assert.equal(h,i)
   }
  }
+ assert.equal(Math.round(partition(781,30).at(-1).width*7**7),20000);
  for(const [b,n] of [[22,4],[284,5],[781,7]]){
    assert.equal(partition(b,31).findIndex(r=>!r.width)+1,n);
    assert.equal(partition(b,0).at(-1).width,1);
@@ -84,7 +93,7 @@
    for(const [state,j,e] of tour){mathText(j);mathText(e);check(state,1)}
    if(id==='tt')for(let i=0;i<90;i++)for(let c=1;c<=5;c++)check([i,c],0);
    if(id==='returns')for(const tol of [34,33,24,22])for(const k of [0,2,3,4])check([tol,k,ReturnModel.first(22).q],1);
-   if(id==='cantor')for(let m=0;m<5;m++)for(let j=0;j<24;j++)check([m,j,1<<j],0);
+   if(id==='cantor')for(let m=0;m<6;m++)for(let j=0;j<24;j++)check([m,j,1<<j],0);
    if(id==='floors')for(const b of [22,284,781])for(let m=0;m<32;m++)check([b,m],0);
    if(id==='degree')for(let m=0;m<3;m++)for(const n of [6,8,10])check([n,10000*m],1);
    if(id==='series')for(let mask=1;mask<=15;mask++)for(let z=0;z<=1;z++)check([mask,z],0)

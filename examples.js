@@ -53,6 +53,7 @@ const Figures=(()=>{
  const perms=a=>a.length?a.flatMap((x,i)=>perms(a.filter((_,j)=>i!==j)).map(p=>[x,...p])):[[]];
  const same=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
  function mount(host,id,restore){
+   host.dataset.figure=id;
    const {description,tour,view}=all[id], [title,lead,scope]=description();
    let state=(restore||tour[0][0]).slice(),clock=0,playing=false,marker=-1;
    host.innerHTML='<div class="w-heading"><h2>'+M(title)+'</h2><p>'+M(lead)+'</p></div>'+
@@ -67,7 +68,15 @@ const Figures=(()=>{
    function stop(){clearTimeout(clock);playing=false;status()}
    function draw(focus){
      const [graphic,tools,head,body]=view(state);
+     const cells=board.querySelectorAll('.wc,.w-tap');
+     const previous=Array.from(cells,x=>x.textContent+x.className);
      board.innerHTML=graphic;controls.innerHTML=tools;
+     if(previous.length){
+       const next=board.querySelectorAll('.wc,.w-tap');
+       if(next.length===previous.length)next.forEach((el,i)=>{
+         if(previous[i]!==el.textContent+el.className)el.classList.add('changed')
+       })
+     }
      read.innerHTML='<h3>'+M(head)+'</h3><p>'+M(body)+'</p>';
      marker=tour.findIndex(r=>same(r[0],state));
      host.querySelectorAll('[data-stop]').forEach((b,i)=>b.setAttribute('aria-pressed',i===marker));
@@ -90,7 +99,10 @@ const Figures=(()=>{
      if(b===play){
        if(playing)return stop();
        if(marker<0||marker===tour.length-1)go(0);
-       playing=true;status();run();
+       playing=true;status();
+       const shell=q('.w-shell'),box=shell.getBoundingClientRect();
+       if(box.bottom>innerHeight&&box.top>96||box.top<0)shell.scrollIntoView({block:'start'});
+       run();
        return
      }
      stop();

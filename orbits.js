@@ -20,7 +20,7 @@ add('floors',()=>[
  t('どの初期値なら、七段の整除条件をくぐり抜けるか','Which starting intervals survive seven divisibility tests?'),
  t('横幅は初期値 $\\xi$ が動く単位区間です。上から順に $\\lfloor\\xi(7/5)^n\\rfloor$ が選んだ素数で割り切れる部分を除きます。除いた場所にはその素数の色が一度だけ付き、白い部分だけが次へ残ります。素数を外して、それまで消えていた区間を追ってください。','The horizontal axis spans a whole unit interval of starting values $\\xi$. In each row remove the parts where $\\lfloor\\xi(7/5)^n\\rfloor$ is divisible by a selected prime. The first divisor colors the removed portion. Only white intervals pass to the next row. Disable a prime to trace newly surviving intervals.'),
  t('七段目までの全ての切れ目が $7^{-7}$ の整数倍なので、有限区間を丸めずに判定できます。論文は全ての正の初期値で無限回の整除を示します。その証明では取り得る剰余と繰り上がりの遷移を有限グラフで検証します。','All boundaries through row seven are multiples of $7^{-7}$, so every interval here is tested exactly. The paper proves infinitely many hits for every positive start by certifying a finite graph of possible residues and carries.')
-],[[[781,31],'最後の区間','Last interval'],[[781,29],'3を外す','Remove 3'],[[284,31],'別の初期区間','Another interval']],([b,mask])=>{
+],[[[781,31],'最後の区間','Last interval'],[[781,30],'2を外す','Remove 2'],[[284,31],'別の初期区間','Another interval']],([b,mask])=>{
  const rows=partition(b,mask),hit=rows.findIndex(x=>!x.pass.length),end=hit<0?6:Math.max(0,hit-1),last=rows[end],D=7**7;
  const x=u=>46+(u/D-b)*420;
  let g=at(46,16,String(b))+at(466,16,String(b+1))+at(17,16,'n',dim);

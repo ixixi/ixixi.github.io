@@ -21,14 +21,14 @@
 <link rel="icon" type="image/svg+xml" href="/mark.svg">
 <link rel="preload" href="/fonts/fraunces/regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/math/latinmodernmath.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/math/temml.css?v=21">
-<link rel="stylesheet" href="/style.css?v=21">
-<link rel="stylesheet" href="/exhibit.css?v=21">
-<link rel="stylesheet" href="/reading.css?v=21">
-<link rel="stylesheet" href="/guide.css?v=21">
-<link rel="stylesheet" href="/paper.css?v=21">
-<link rel="stylesheet" href="/inquiry.css?v=21">
-<script src="/locale.js?v=21"></script>
+<link rel="stylesheet" href="/math/temml.css?v=22">
+<link rel="stylesheet" href="/style.css?v=22">
+<link rel="stylesheet" href="/exhibit.css?v=22">
+<link rel="stylesheet" href="/reading.css?v=22">
+<link rel="stylesheet" href="/guide.css?v=22">
+<link rel="stylesheet" href="/paper.css?v=22">
+<link rel="stylesheet" href="/inquiry.css?v=22">
+<script src="/locale.js?v=22"></script>
 </head>
 <body class="paper-page" id="top">
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
@@ -59,32 +59,32 @@
 <article id="reader" data-paper="products" aria-labelledby="paperTitle"><div class="paper-mast"><div class="paper-wrap"><div class="paper-meta"><a href="/?lang=en#papers"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg>All papers</a><span class="tag" style="--dot:#72569b">Number theory</span><span>Preprint</span></div><h1 id="paperTitle">Multiplicative Diophantine approximation for products of integer parts of rational powers</h1><div class="paper-by"><span>Yuri Odagiri</span><time datetime="2026-12-24">24 Dec 2026</time><a class="" href="https://doi.org/10.5281/zenodo.25584556" target="_blank" rel="noopener">10.5281/zenodo.25584556<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div><div class="paper-resources"><a class="paper-pdf" href="https://github.com/ixixi/floor-product-approximation/blob/main/paper/main.pdf" target="_blank" rel="noopener">Read PDF<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><a class="" href="https://github.com/ixixi/floor-product-approximation/blob/main/adelic/Paper.lean#L92" target="_blank" rel="noopener">Lean 4 statement<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><a class="" href="https://github.com/ixixi/floor-product-approximation" target="_blank" rel="noopener">GitHub<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><button id="cite">BibTeX <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button><button id="share">Copy link <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button><span id="notice" role="status"></span></div></div></div><div class="paper-toc"><div class="paper-wrap" role="navigation" aria-label="In this paper"><a href="#overview">Overview</a><a href="#result">Main result</a><a href="#illustration">Interactive figure</a><a href="#methodology">Research methodology</a><a href="#related">Related papers</a></div></div><div class="paper-wrap paper-body"><p class="question">A normalized product of rapidly growing floors defines a constant <math><semantics><mrow><mi mathvariant="normal">Θ</mi><mspace></mspace></mrow><annotation encoding="application/x-tex">\Theta </annotation></semantics></math>. How small can an integer polynomial be at <math><semantics><mrow><mi mathvariant="normal">Θ</mi><mspace></mspace></mrow><annotation encoding="application/x-tex">\Theta </annotation></semantics></math> relative to the size of its coefficients?</p><div class="paper-columns"><section id="overview"><h2>The setting</h2><p>Let <math><semantics><msub><mi>P</mi><mi>j</mi></msub><annotation encoding="application/x-tex">P_{j}</annotation></semantics></math> be the floor of A raised to <math><semantics><msup><mn>3</mn><mi>j</mi></msup><annotation encoding="application/x-tex">3^j</annotation></semantics></math>. Dividing <math><semantics><msub><mi>P</mi><mi>j</mi></msub><annotation encoding="application/x-tex">P_{j}</annotation></semantics></math> by the squared product of earlier floors cancels the leading growth. Evaluate integer polynomials of degree at most <math><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> and maximum coefficient magnitude <math><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> at the resulting limit.</p><p>Temporarily omit the floors. The exponents differ by <math><semantics><mrow><msup><mn>3</mn><mi>j</mi></msup><mo>−</mo><mn>2</mn><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>3</mn><mo>+</mo><mn>9</mn><mo>+</mo><mi>⋯</mi><mo>+</mo><msup><mn>3</mn><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">3^j-2(3+9+\cdots+3^{j-1})=3</annotation></semantics></math>, making the ratio exactly <math><semantics><msup><mi>A</mi><mn class="tml-lrg-pad">3</mn></msup><annotation encoding="application/x-tex">A^3</annotation></semantics></math>. Taking floors introduces small changes at successive stages which affect the limit.</p><details class="terms"><summary>Definitions of key terms</summary><dl><dt>Floor</dt><dd>The greatest integer at or below a real number. For instance, <math><semantics><mrow><mo fence="true" form="prefix" stretchy="false">⌊</mo><mn>7.9</mn><mo fence="true" form="postfix" stretchy="false">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor7.9\rfloor</annotation></semantics></math> is 7 and <math><semantics><mrow><mo fence="true" form="prefix" stretchy="false">⌊</mo><mo form="prefix" stretchy="false">−</mo><mn>1.2</mn><mo fence="true" form="postfix" stretchy="false">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor-1.2\rfloor</annotation></semantics></math> is −2.</dd><dt>Degree</dt><dd>The largest exponent with a nonzero coefficient in a polynomial. A polynomial of degree <math><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> becomes zero after taking <math><semantics><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">k + 1</annotation></semantics></math> successive differences.</dd></dl></details><h2>Why this matters</h2><p>The exponent measures how fast nonzero values can decay as a power of <math><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> infinitely often. Its exact value at every degree describes how well this explicit transcendental number admits polynomial approximation.</p></section><section id="result"><h2>Main result</h2><p>For a nonintegral rational <math><semantics><mrow><mi>A</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">A &gt; 1</annotation></semantics></math> take <math><semantics><msub><mi>P</mi><mi>j</mi></msub><annotation encoding="application/x-tex">P_{j}</annotation></semantics></math> to be the floor of A raised to <math><semantics><msup><mn>3</mn><mi>j</mi></msup><annotation encoding="application/x-tex">3^j</annotation></semantics></math>. For the limit below the polynomial approximation exponent <math><semantics><mrow><msub><mi>w</mi><mi>d</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi mathvariant="normal">Θ</mi><mspace></mspace></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">w_d(\Theta)</annotation></semantics></math> equals <math><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> for every <math><semantics><mrow><mi>d</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">d \ge  1</annotation></semantics></math>. The finite-stage results specify a sharp coefficient region.</p><div class="paper-formula"><span>Definition</span><div class="display-math" tabindex="0"><math display="block" class="tml-display" style="display:block math;"><semantics><mrow><mrow><mi mathvariant="normal">Θ</mi><mspace></mspace></mrow><mo>=</mo><munder><mi>lim</mi><mrow><mi>j</mi><mo>→</mo><mi>∞</mi></mrow></munder><mo>⁡</mo><mspace width="0.1667em"></mspace><mfrac><msub><mi>P</mi><mi>j</mi></msub><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>P</mi><mn>1</mn></msub><mi>⋯</mi><msub><mi>P</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">\Theta=\lim_{j\to\infty}\frac{P_j}{(P_1\cdots P_{j-1})^2}</annotation></semantics></math></div></div><a class="method-link" href="#methodology">Verification, assumptions and novelty<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a></section></div><section id="illustration" class="figure-panel"><div id="demo" class="inquiry"></div></section><section class="method" id="methodology" aria-labelledby="methodTitle"><div class="section-intro"><h2 id="methodTitle">Research methodology</h2><p>The scope below follows the linked Lean 4 sources and proof notes. External assumptions distinguish mathematical hypotheses from imported proofs. Novelty describes the contribution claimed in the preprint.</p></div><div class="method-grid"><section id="publication"><h3>Publication status</h3><p>Preprint archived on Zenodo on 24 Dec 2026. I have no plans to submit this preprint to a journal.</p><div class="method-links"><a class="" href="https://zenodo.org/records/25584556" target="_blank" rel="noopener">Zenodo<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div></section><section id="formal"><h3>Formal verification</h3><p>The combined development covers the finite coefficient region and converse construction, transcendence of the limit, exponents in all degrees, and distribution estimates for rotations by distinct powers. The linked declaration concerns the limit.</p><div class="method-links"><a class="" href="https://github.com/ixixi/floor-product-approximation/blob/main/adelic/Paper.lean#L92" target="_blank" rel="noopener">Lean 4 <code>floor_limit_estimates</code><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><a class="" href="https://github.com/ixixi/floor-product-approximation/blob/main/README.md#L41" target="_blank" rel="noopener">Proof notes<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div></section><section id="assumptions"><h3>External assumptions</h3><p>The adelic package uses the Subspace-Theorems library and the companion formalization of rational-power floor rigidity. The direct estimates require a nonintegral rational base above one. The converse construction has broader hypotheses.</p><div class="method-links"><a class="" href="https://github.com/ixixi/floor-product-approximation/blob/main/README.md#L41" target="_blank" rel="noopener">Check dependencies<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div></section><section id="novelty"><h3>Novelty</h3><p>The result goes beyond transcendence for related infinite products by determining <math><semantics><mrow><msub><mi>w</mi><mi>d</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi mathvariant="normal">Θ</mi><mspace></mspace></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">w_d(\Theta)=d</annotation></semantics></math> in every degree. It also identifies a sharp region for the finite-stage integer coefficients.</p><div class="method-links"><a class="" href="https://github.com/ixixi/floor-product-approximation/blob/main/paper/main.pdf" target="_blank" rel="noopener">Read the manuscript<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div></section></div></section><section id="related"><div class="section-intro"><h2>Related papers</h2><a class="text-link" href="/?lang=en#atlas">Research map<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></div><div class="related"><a href="/papers/transfer/?lang=en"><div><span class="tag" style="--dot:#72569b">Number theory</span><h3>From congruences of rational powers to exact identities</h3><p>Both control integer relations between rapidly growing floors and identify the role of coefficient size.</p></div><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a><a href="/papers/series/?lang=en"><div><span class="tag" style="--dot:#72569b">Number theory</span><h3>Rational approximation of reciprocal floor series</h3><p>Multiply the floors or sum their reciprocals. In each case, the growth rate controls rational approximation.</p></div><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a><a href="/papers/returns/?lang=en"><div><span class="tag" style="--dot:#72569b">Number theory</span><h3>Simultaneous approximation of infinitely many rational powers</h3><p>A rapidly increasing sequence of exponents organizes both approximation problems.</p></div><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></div></section></div></article>
 </main>
 <footer class="paper-wrap"><small>© 2026 Yuri Odagiri</small><a href="#top"><span data-ja="ページの先頭へ">Back to top</span><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a></footer>
-<script src="/math/temml.min.js?v=21"></script>
-<script src="/typeset.js?v=21"></script>
-<script src="/ink.js?v=21"></script>
-<script src="/scope.js?v=21"></script>
-<script src="/catalog.js?v=21"></script>
-<script src="/notebook.js?v=21"></script>
-<script src="/translations.js?v=21"></script>
-<script src="/terms.js?v=21"></script>
-<script src="/illustrations.js?v=21"></script>
-<script src="/returns.js?v=21"></script>
-<script src="/comparisons.js?v=21"></script>
-<script src="/examples.js?v=21"></script>
-<script src="/expansions.js?v=21"></script>
-<script src="/algebra.js?v=21"></script>
-<script src="/geometry.js?v=21"></script>
-<script src="/discrete.js?v=21"></script>
-<script src="/orbits.js?v=21"></script>
-<script src="/studio.js?v=21"></script>
-<script src="/projection.js?v=21"></script>
-<script src="/lessons.js?v=21"></script>
-<script src="/sequence.js?v=21"></script>
-<script src="/tensor.js?v=21"></script>
-<script src="/atlas.js?v=21"></script>
-<script src="/paper-core.js?v=21"></script>
-<script src="/methodology.js?v=21"></script>
-<script src="/paper.js?v=21"></script>
+<script src="/math/temml.min.js?v=22"></script>
+<script src="/typeset.js?v=22"></script>
+<script src="/ink.js?v=22"></script>
+<script src="/scope.js?v=22"></script>
+<script src="/catalog.js?v=22"></script>
+<script src="/notebook.js?v=22"></script>
+<script src="/translations.js?v=22"></script>
+<script src="/terms.js?v=22"></script>
+<script src="/illustrations.js?v=22"></script>
+<script src="/returns.js?v=22"></script>
+<script src="/comparisons.js?v=22"></script>
+<script src="/examples.js?v=22"></script>
+<script src="/expansions.js?v=22"></script>
+<script src="/algebra.js?v=22"></script>
+<script src="/geometry.js?v=22"></script>
+<script src="/discrete.js?v=22"></script>
+<script src="/orbits.js?v=22"></script>
+<script src="/studio.js?v=22"></script>
+<script src="/projection.js?v=22"></script>
+<script src="/lessons.js?v=22"></script>
+<script src="/sequence.js?v=22"></script>
+<script src="/tensor.js?v=22"></script>
+<script src="/atlas.js?v=22"></script>
+<script src="/paper-core.js?v=22"></script>
+<script src="/methodology.js?v=22"></script>
+<script src="/paper.js?v=22"></script>
 <script>PaperPage.mount()</script>
 </body>
 </html>

@@ -1,21 +1,23 @@
 (({add,t,M,F,R,A,round,note,eq,label,side,cell,grid,mat,tap,choose,sea,gold,rose,ice,blue,dim,fog,rect,L,dot,curve,fig,at,ring,vec,plot,sum,mul,bits,pop,rank,perms,same})=>{
-// Cantor, Theorem 1 and the random expansion. The same bits are reused in every row.
-// Only the first two words of the enumeration are needed for this window.
+
+// Cantor, (random) and the simultaneous law. This displays a finite prefix for
+// τ=3 and n₁=6. The enumeration starts with 00, a prefix of x alone.
 const data='101011101101001101110101';
 add('cantor',()=>[
- t('同じ桁が、和と差でどこまで消えるか','Where do the digits of a sum disappear?'),
- t('同じ集合の2点で、なぜ和と差の無理数度が違うのか。論文の構成で $\\tau=3$ とし、3点 $x,y,z$ を同じビット列から作ります。第7〜18桁だけ $x$ の符号を逆にします。各マスは $2^{-j}$ の係数です。列を選び、元のビットを書き換えても最下行の零が残る場所を探してください。','Why can the sum and difference of the same two points have different irrationality exponents? Use the construction with $\\tau=3$. Three points $x,y,z$ share a bit stream, but $x$ changes sign at positions 7–18. Each cell is a coefficient of $2^{-j}$. Pick a column and flip its source bit. Which zeros in the last row survive?'),
- t('各点に無限の二進列を割り当て、指定した語から始まる点だけで符号を反転します。図は最初の語 $00$ に $x$ だけが該当する場合です。分母 $2^n$ で打ち切った後、位置 $L$ まで係数が消えると、尾の絶対値は $\\sum |c_i|\\,2^{-L}$ 以下です。論文では $n_{t+1}=n_t^3$ とし、各経路だけが反転する機会が無限にあります。この図は良い近似が生じる仕組みを示します。無理数度の上限や代数的独立性には別の証明が要ります。','Each point has an infinite binary address. Only addresses with the chosen prefix reverse signs. Here only $x$ begins with the first word $00$. Truncate at denominator $2^n$. If coefficients vanish through $L$, the tail is at most $\\sum |c_i|\\,2^{-L}$. The construction uses $n_{t+1}=n_t^3$ and isolates each path infinitely often. The picture explains good approximations. Upper bounds on the exponents and algebraic independence need further arguments.')
-],[[[0,6,0],'和の空白','Sum'],[[1,18,0],'差の空白','Difference'],[[2,6,0],'3点にする','Add a third point'],[[3,6,0],'重みを変える','Reweight']],([mode,pick,edits])=>{
- const c=[[1,1,0],[1,-1,0],[1,1,1],[2,1,1],[1,0,0]][mode],names=['x+y','x-y','x+y+z','2x+y+z','x'],S=sum(c),B=S-2*c[0];
- const flipped=i=>i>=6&&i<18;
- const source=i=>+data[i]^((edits>>i)&1);
- const digit=(i,k)=>source(i)*(k===0&&flipped(i)?-1:1);
+ t('和と差では、消える桁の位置が入れ替わる','Where the sum vanishes, the difference survives'),
+ t('無理数度は、分母に対してどれほど小さな誤差で有理数近似を繰り返せるかを測ります。論文の構成で $\\tau=3$ とし、3点 $x,y,z$ を同じビット列から作ります。第7〜18桁だけ $x$ の符号を逆にします。列を選んで元のビットを反転し、和のどの零が残るか確かめてください。','The irrationality exponent measures how small an error can recur relative to a rational approximation’s denominator. Set $\\tau=3$ in the construction. Three points $x,y,z$ share a bit stream, with the sign of $x$ reversed at positions 7–18. Pick a column and flip its source bit. Which zeros in the sum survive?'),
+ t('各点には無限の二進列を割り当て、指定した語で始まる点だけで符号を反転します。図では最初の語 $00$ に $x$ だけが該当します。分母 $2^n$ で打ち切ったあと第 $L$ 桁まで相殺すれば、尾の絶対値は $(\\sum_i |c_i|)2^{-L}$ 以下です。論文では $n_{t+1}=n_t^3$ とし、各点が単独で反転する機会を無限に作ります。図で追えるのは良い近似が生じる仕組みです。無理数度の上限や代数的独立性には別の証明が要ります。','Each point has an infinite binary address. Only addresses with a chosen prefix change signs in its block. Here only $x$ begins with the first word $00$. If we truncate over denominator $2^n$ and terms cancel through $L$, the tail has size at most $(\\sum_i |c_i|)2^{-L}$. In the paper, $n_{t+1}=n_t^3$ and each path is singled out infinitely often. The picture explains good approximations. Upper bounds on the exponents and algebraic independence need further arguments.')
+],[[[0,6,0],'和の相殺','Sum'],[[5,6,0],'1桁変える','Break one bit'],[[1,18,0],'差の相殺','Difference'],[[2,6,0],'3点にする','Third point'],[[3,6,0],'重みを変える','Reweight']],([mode,pick,edits])=>{
+ const broken=mode===5,m=broken?0:mode;
+ const c=[[1,1,0],[1,-1,0],[1,1,1],[2,1,1],[1,0,0]][m],names=['x+y','x-y','x+y+z','2x+y+z','x'],S=sum(c),B=S-2*c[0];
+ const flipped=i=>i>=6&&i<18,source=i=>+data[i]^((edits>>i)&1);
+ const digit=(i,k)=>(source(i)^+(broken&&i===6&&k===1))*(k===0&&flipped(i)?-1:1);
  const value=i=>sum(c.map((w,k)=>w*digit(i,k)));
+ const overview='<div class="w-bandline" aria-hidden="true">'+A(24,i=>'<i class="'+(broken&&i===6?'bad':(flipped(i)?B:S)?'':'absent')+(pick===i?' here':'')+'"></i>')+'</div>';
  const tape=(start,len)=>{
    const strip=(name,fn,out=false)=>'<div class="w-strip">'+cell(F(name),'axis')+A(len,j=>{
-     let i=start+j,n=fn(i),color=out&&!(flipped(i)?B:S)?'cancel':!n?'mute':n<0?'gold':'sea';
-     return tap(1,i,i===pick,F(n),color+(flipped(i)?' inblock':''),t('第'+(i+1)+'桁、値'+n,'Position '+(i+1)+', value '+n))
+     let i=start+j,n=fn(i),color=broken&&i===6&&(out||name==='y')?'rose':out&&!(flipped(i)?B:S)?'cancel':!n?'mute':n<0?'gold':'sea';
+     return tap(1,i,i===pick,F(n),color+(flipped(i)?' inblock':''),t(name+' の第'+(i+1)+'桁、値'+n,name+' at position '+(i+1)+', value '+n))
    })+'</div>';
    return '<div class="w-tape" style="--digits:'+len+'">'+
     '<div class="w-strip w-index">'+cell(F('j'),'axis')+A(len,j=>cell(F(start+j+1),flipped(start+j)?'gold':'mute'))+'</div>'+
@@ -23,24 +25,26 @@ add('cantor',()=>[
     strip('a_j',value,true)+'</div>'
  };
  const summary=R`S=${S},\qquad S-2c_x=${B}`;
- const g=label(t('符号付きの桁　金の線は反転区間、斜線は必ず消える桁','Signed digits · gold overline marks the block · hatching means forced zero'))+
-     eq(names[mode]+'=\\sum_{j\\ge1}a_j2^{-j}')+tape(0,12)+tape(12,12)+
-     note(t('桁を選ぶと、下にその列の計算が出ます。白い枠が選択中の列です。','Select a digit to inspect the outlined column.'))+
-     eq('a_{'+(pick+1)+'}='+c.map((v,k)=>v+'\\cdot('+digit(pick,k)+')').join('+').replaceAll('+-','-')+'='+value(pick))+
-     '<div class="w-bands">'+[[S,'1\\!:\\!6'],[B,'7\\!:\\!18'],[S,'19\\!:\\!216']].map(([s,n])=>cell(F(n)+'<b>'+F('a_j='+(s?s===1?'b_j':s+'b_j':'0'))+'</b>',s?'':'cancel')).join('')+'</div>'+
-     note(t('区間ごとの係数。最後の帯は198桁分を圧縮しています。','Coefficients by interval. The final band compresses 198 positions.'));
+ const g=label(t('各行は $2^{-j}$ の係数。細帯の空白と表の斜線は必ず消える桁、金の線は符号の反転区間です。','Coefficients of $2^{-j}$. Empty segments and hatched cells mark forced zeros. Gold marks reversed signs.'))+
+     eq(names[m]+'=\\sum_{j\\ge1}a_j2^{-j}')+overview+tape(0,12)+tape(12,12)+
+     eq('a_{'+(pick+1)+'}='+c.flatMap((v,k)=>v?[v+'\\cdot('+digit(pick,k)+')']:[]).join('+').replaceAll('+-','-')+'='+value(pick))+
+     '<div class="w-bands">'+[[S,'1\\!:\\!6'],[B,'7\\!:\\!18'],[S,'19\\!:\\!216']].map(([s,n],i)=>cell(F(n)+'<b>'+F(broken&&i===1?'a_7='+value(6):'a_j='+(s?s===1?'b_j':s+'b_j':'0'))+'</b>',broken&&i===1?'rose':s?'':'cancel')).join('')+'</div>'+
+     note(t('最後の帯は、次の反転区間の直前までの198桁を表します。','The last band covers all 198 positions before the next sign block.'));
  const why=[
- t('第6桁で切ると、分母は $64$。第7〜18桁で $-b_j+b_j=0$ なので、誤差は $2\\cdot 2^{-18}$ 以下です。18は6の3倍です。差に切り替えると、消える場所が入れ替わります。','The first six digits give a fraction over $64$. Since $-b_j+b_j=0$ through position 18, the error is at most $2\\cdot2^{-18}$. Here 18 is three times 6. Switch to the difference to move the gap.'),
- t('反転区間では差が残り、その外側は同じ桁の引き算です。第18桁で切れば、次の反転まで198桁が消え、誤差は $2\\cdot2^{-216}$ 以下。次の開始位置は前の開始位置の3乗なので、この比は際限なく大きくなります。','Subtraction preserves the flipped block and cancels everything shared. Truncate at 18 and the next 198 positions vanish. The error is at most $2\\cdot2^{-216}$. Cubic spacing makes the ratio of gap endpoint to cutoff grow without bound.'),
- t('同じビットを持つ $z$ を加えると、反転区間にも1個分が残ります。どの1点を反転しても同じです。三つの数の和には、二つの和のときの長い相殺が起きません。','Adding $z$ leaves one copy inside the block. Flipping any one of the three paths does this. The long cancellation that helped a pair sum has disappeared.'),
- t('点は同じまま、$x$ の重みだけを2にしました。反転区間では $-2+1+1=0$。どれか一つの重みが総和の半分になると、その経路を選んだ区間で再び相殺が起きます。','The points stay fixed. Doubling the weight of $x$ gives $-2+1+1=0$ in its block. Whenever one weight is half the total, reversing that path restores the cancellation.'),
- t('符号が変わるだけです。元のビットが1なら係数がゼロになることはありません。和で起きた相殺は、二つの経路の関係から生じています。','A single path only changes sign. Wherever the shared bit equals one, its contribution survives. The extra zeros in the sum come from the relation between paths.')
+ t('第6桁で切ると分母は $64$。第7〜18桁で $-b_j+b_j=0$ なので、残る誤差は $2\\cdot2^{-18}$ 以下です。次に $y$ の第7桁だけを変え、同じ近似がどこまで崩れるか比べてください。','The first six digits give a fraction over $64$. Since $-b_j+b_j=0$ through position 18, the error is at most $2\\cdot2^{-18}$. Change just the seventh bit of $y$ and compare the same approximation.'),
+ t('反転区間の外では同じ桁を引きます。第18桁で切れば、次の反転まで198桁が消え、誤差は $2\\cdot2^{-216}$ 以下。反転区間の開始位置を毎回3乗していくと、相殺が続く桁数と打ち切り位置の比が際限なく大きくなります。','Subtraction cancels the shared entries outside the block. Truncate at 18 and the next 198 positions vanish. The error is at most $2\\cdot2^{-216}$. Cubic spacing makes the ratio of gap length to cutoff grow without bound.'),
+ t('同じビットを持つ $z$ を加えると、反転区間にも1個分が残ります。どの1点を反転しても同じです。$x$ の重みを2にすると再び相殺が起こります。','Adding $z$ leaves one copy inside the block. Flipping any one of three equally weighted paths has the same effect. Double the weight of $x$ to restore cancellation.'),
+ t('点は同じまま、$x$ の重みを2にしました。反転区間では $-2+1+1=0$。一つの重みが総和の半分になると、その経路だけを反転する区間で相殺が起きます。','The points stay fixed. Doubling the weight of $x$ gives $-2+1+1=0$ in its block. When one weight is half the total, reversing that path restores cancellation.'),
+ t('符号が変わるだけです。元のビットが1なら係数が零になることはありません。和で起きた相殺は、二つの経路の関係から生じています。','A single path only changes sign. Wherever the shared bit equals one, its contribution survives. The extra zeros in the sum come from the relation between paths.'),
+ t('構成から一度だけ外し、$y$ の第7桁を逆にしました。第6桁までの近似は同じでも、誤差は少なくとも $2^{-7}-2^{-17}$。元の上界の1023倍です。ただし1桁の変更は有理数の加算なので、無理数度は変わりません。','This comparison breaks sharing at position seven alone. The six-digit approximation stays fixed, but the error is at least $2^{-7}-2^{-17}$, or 1,023 times the original upper bound. A single edit adds a rational number, so the irrationality exponent itself is unchanged.')
  ];
- return [g,choose(0,mode,t('同じ3点のどの組合せを取るか','Combine the same three paths'),names.map(x=>'$'+x+'$'))+
+ return [g,choose(0,m,t('同じ3点のどの組合せを取るか','Combine the same three paths'),names.map(x=>'$'+x+'$'))+
   '<div class="w-choices">'+tap(2,edits^(1<<pick),!!(edits>>pick&1),M(t('共有ビットを反転 ','Flip source bit ')+'$b_{'+(pick+1)+'}\\colon '+source(pick)+'\\to '+(1-source(pick))+'$'))+(edits?tap(2,0,false,t('元の列に戻す','Reset digits')):'')+'</div>'+
-  note(t('総和を $S$、$x$ の重みを $c_x$ とします。外側と反転区間でビットに掛かる係数は','Let $S$ be the sum of weights and $c_x$ the weight of $x$. The two multipliers are'))+eq(summary),
-  !S?t('差は区間の外側で消える','Cancellation outside the block'):!B?t('反転した区間が消える','The flipped block vanishes'):t('どちらにもビットが残る','Bits survive in both regions'),why[mode]]
+  (m===0?choose(0,mode,t('和を比較するための条件','Compare two sums'),[t('全て共有','All shared'),t('$y$ の第7桁だけ逆にする','Invert just bit 7 of $y$')],[0,5]):'')+
+  (broken?note(t('赤いマスだけ共有を外した比較例です。','Red marks the one exception to sharing.')):note(t('重みの総和を $S$ とします。区間外と区間内でビットに掛かる係数はそれぞれ','With total weight $S$, the multipliers outside and inside the block are'))+eq(summary)),
+  broken?t('この近似は崩れても、無理数度は同じ','One approximation lost, same exponent'):!S?t('差は区間の外側で消える','Cancellation outside the block'):!B?t('反転した区間が消える','The flipped block vanishes'):t('どちらにもビットが残る','Bits survive in both regions'),why[mode]]
 });
+
 
 // Nonzero positions, not values of the coefficients. Ratios use arbitrary precision.
 add('series',()=>[
@@ -100,7 +104,7 @@ add('products',()=>[
  fig(L(25,110,494,110,sea)+[-.5,.5].map(v=>L(25,y(v),494,y(v),fog,1,'3 4')+at(16,y(v),v,dim,13)).join('')+rows.map(({r},i)=>L(x(i),110,x(i),y(r),i===a-1?gold:fog,2)+dot(x(i),y(r),i===a-1?6:4,r===0?sea:i===a-1?gold:blue)+at(x(i),220,i+1,i===a-1?gold:ice,14,26)).join(''))+
  eq(a+'\\cdot '+(j?'\\theta_'+j:'A^3')+'-'+b+(r?'\\approx '+round(r,6):'=0')),
  choose(0,j,t('丸める段階','Stage'),[t('床なし','None'),'$j=2$','$j=3$','$j=4$'],[0,2,3,4])+label(t('係数を選択','Choose a coefficient'))+grid(8,A(16,i=>tap(1,i+1,a===i+1,F(i+1),!rows[i].r?'sea':''))),
- t('前の関係を再検査','Recheck the old relation'),
+ r===0?t('係数 $'+a+'$ で整数関係が成立','An exact relation at $a='+a+'$'):t('係数 $'+a+'$ では中心の線から外れる','Off the line at $a='+a+'$'),
  t('床なしでは $8A^3-27=0$。第2段階では $9\\theta_2-38=0$ です。今の値で後者の左辺は ','Without rounding, $8A^3-27=0$. At stage two, $9\\theta_2-38=0$. With the present value, the latter residual is ')+'$'+round(9*Number(n)/Number(d)-38,6)+'$. '+t('点の高さは各段階で整数を選び直した残りです。','The plotted points allow a fresh choice of integer at each stage.')]
 });
 add('transfer',()=>[

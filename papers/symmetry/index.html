@@ -21,14 +21,14 @@
 <link rel="icon" type="image/svg+xml" href="/mark.svg">
 <link rel="preload" href="/fonts/fraunces/regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/math/latinmodernmath.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/math/temml.css?v=21">
-<link rel="stylesheet" href="/style.css?v=21">
-<link rel="stylesheet" href="/exhibit.css?v=21">
-<link rel="stylesheet" href="/reading.css?v=21">
-<link rel="stylesheet" href="/guide.css?v=21">
-<link rel="stylesheet" href="/paper.css?v=21">
-<link rel="stylesheet" href="/inquiry.css?v=21">
-<script src="/locale.js?v=21"></script>
+<link rel="stylesheet" href="/math/temml.css?v=22">
+<link rel="stylesheet" href="/style.css?v=22">
+<link rel="stylesheet" href="/exhibit.css?v=22">
+<link rel="stylesheet" href="/reading.css?v=22">
+<link rel="stylesheet" href="/guide.css?v=22">
+<link rel="stylesheet" href="/paper.css?v=22">
+<link rel="stylesheet" href="/inquiry.css?v=22">
+<script src="/locale.js?v=22"></script>
 </head>
 <body class="paper-page" id="top">
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
@@ -59,32 +59,32 @@
 <article id="reader" data-paper="symmetry" aria-labelledby="paperTitle"><div class="paper-mast"><div class="paper-wrap"><div class="paper-meta"><a href="/?lang=en#papers"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg>All papers</a><span class="tag" style="--dot:#ad433c">Tensor approximation</span><span>Preprint</span></div><h1 id="paperTitle">Symmetry and Uniqueness in Coefficient-Constrained Approximation of Binary Harmonic Tensors</h1><div class="paper-by"><span>Yuri Odagiri</span><time datetime="2026-12-28">28 Dec 2026</time><a class="" href="https://doi.org/10.5281/zenodo.25720628" target="_blank" rel="noopener">10.5281/zenodo.25720628<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div><div class="paper-resources"><a class="paper-pdf" href="https://github.com/ixixi/flattening-border-rank/blob/main/paper/symmetry.pdf" target="_blank" rel="noopener">Read PDF<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><a class="" href="https://github.com/ixixi/flattening-border-rank/blob/main/FlatteningBorderRank/Algebra/CapIdentification.lean#L74" target="_blank" rel="noopener">Lean 4 statement<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><a class="" href="https://github.com/ixixi/flattening-border-rank" target="_blank" rel="noopener">GitHub<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><button id="cite">BibTeX <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button><button id="share">Copy link <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button><span id="notice" role="status"></span></div></div></div><div class="paper-toc"><div class="paper-wrap" role="navigation" aria-label="In this paper"><a href="#overview">Overview</a><a href="#result">Main result</a><a href="#illustration">Interactive figure</a><a href="#methodology">Research methodology</a><a href="#related">Related papers</a></div></div><div class="paper-wrap paper-body"><p class="question">For a tensor unchanged by permuting its axes, two separate questions concern symmetry of an optimal fit and uniqueness of its decomposition.</p><div class="paper-columns"><section id="overview"><h2>The setting</h2><p>A tensor is symmetric if permuting its axes preserves every entry. Approximate it by <math><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> product terms with unit factors and bound each coefficient in absolute value. This limits cancellation between very large terms.</p><p>First minimize error with a coefficient cap and fix one optimal tensor. Then relax the cap and ask whether the factors can vary continuously while every entry of their sum stays fixed. Reordering terms and compensating sign changes count as the same decomposition.</p><details class="terms"><summary>Definitions of key terms</summary><dl><dt>Binary harmonic tensor</dt><dd>Here each axis has two choices. A model example records the real part of a product of complex numbers. On binary inputs, <math><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> 1 contributes a quarter turn and <math><semantics><mi>a</mi><annotation encoding="application/x-tex">a</annotation></semantics></math> 0 leaves the direction unchanged.</dd><dt>Symmetric tensor</dt><dd>Permuting the axes leaves every entry unchanged. A symmetric product uses the same list of numbers on every axis.</dd><dt>Coefficient cap</dt><dd>After scaling each factor to length one, limit how large the multiplier of each product term can be, in absolute value.</dd></dl></details><h2>Why this matters</h2><p>Two decompositions can yield the same optimal tensor. Identifying its individual factors therefore requires a separate uniqueness theorem. The order <math><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> relative to <math><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> determines where identification is possible.</p></section><section id="result"><h2>Main result</h2><p>For binary harmonic tensors a symmetric optimum exists for two terms at every cap. Fix <math><semantics><mrow><mn>2</mn><mo>≤</mo><mi>k</mi><mo>&lt;</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">2 \le  k &lt; d</annotation></semantics></math> and a sufficiently large cap. Each minimizing tensor retains an essentially unique <math><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math>-term representation when the cap is removed exactly for <math><semantics><mrow><mi>d</mi><mo>≥</mo><mn>2</mn><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">d \ge  2k-1</annotation></semantics></math>.</p><div class="paper-formula"><span>Theorem bounds</span><div class="display-math" tabindex="0"><math display="block" class="tml-display" style="display:block math;"><semantics><mrow><mi>d</mi><mo>≥</mo><mn>2</mn><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">d\ge 2k-1</annotation></semantics></math></div></div><a class="method-link" href="#methodology">Verification, assumptions and novelty<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a></section></div><section id="illustration" class="figure-panel"><div id="demo" class="inquiry"></div></section><section class="method" id="methodology" aria-labelledby="methodTitle"><div class="section-intro"><h2 id="methodTitle">Research methodology</h2><p>The scope below follows the linked Lean 4 sources and proof notes. External assumptions distinguish mathematical hypotheses from imported proofs. Novelty describes the contribution claimed in the preprint.</p></div><div class="method-grid"><section id="publication"><h3>Publication status</h3><p>Preprint archived on Zenodo on 28 Dec 2026. I have no plans to submit this preprint to a journal.</p><div class="method-links"><a class="" href="https://zenodo.org/records/25720628" target="_blank" rel="noopener">Zenodo<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div></section><section id="formal"><h3>Formal verification</h3><p>The proof index covers two terms at every cap and alignment for sufficiently large caps with more terms. The linked declaration establishes essential uniqueness of the decomposition of an optimum for <math><semantics><mrow><mi>d</mi><mo>≥</mo><mn>2</mn><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">d\ge 2k-1</annotation></semantics></math>.</p><div class="method-links"><a class="" href="https://github.com/ixixi/flattening-border-rank/blob/main/FlatteningBorderRank/Algebra/CapIdentification.lean#L74" target="_blank" rel="noopener">Lean 4 <code>capMinimum_unique</code><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><a class="" href="https://github.com/ixixi/flattening-border-rank/blob/main/FORMALIZATION.md#symmetry" target="_blank" rel="noopener">Proof notes<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div></section><section id="assumptions"><h3>External assumptions</h3><p>The theorem specifies a real binary harmonic target, unit factors and an individual bound on each coefficient. In the many-term result, sufficiently large means at fixed order and term count.</p><div class="method-links"><a class="" href="https://github.com/ixixi/flattening-border-rank/blob/main/FORMALIZATION.md#symmetry" target="_blank" rel="noopener">Check dependencies<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div></section><section id="novelty"><h3>Novelty</h3><p>The paper separates existence of a symmetric optimum, classification of the optimal tensors, and uniqueness of a decomposition of a given optimum. It locates the threshold <math><semantics><mrow><mi>d</mi><mo>=</mo><mn>2</mn><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">d=2k-1</annotation></semantics></math> for the last property.</p><div class="method-links"><a class="" href="https://github.com/ixixi/flattening-border-rank/blob/main/paper/symmetry.pdf" target="_blank" rel="noopener">Read the manuscript<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div></section></div></section><section id="related"><div class="section-intro"><h2>Related papers</h2><a class="text-link" href="/?lang=en#atlas">Research map<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></div><div class="related"><a href="/papers/error/?lang=en"><div><span class="tag" style="--dot:#ad433c">Tensor approximation</span><h3>Best real approximations of binary harmonic tensors</h3><p>The best unconstrained error may require diverging coefficients. A cap leads to a new optimization problem.</p></div><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a><a href="/papers/nodes/?lang=en"><div><span class="tag" style="--dot:#ad433c">Tensor approximation</span><h3>Root placement and the smallest absolute derivative</h3><p>The optimal roots determine the first correction to the limiting error under a large coefficient cap.</p></div><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a><a href="/papers/breaking/?lang=en"><div><span class="tag" style="--dot:#ad433c">Tensor approximation</span><h3>Broken permutation symmetry in three-term fits</h3><p>Two terms always allow a symmetric optimum. With three terms that guarantee can fail.</p></div><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></div></section></div></article>
 </main>
 <footer class="paper-wrap"><small>© 2026 Yuri Odagiri</small><a href="#top"><span data-ja="ページの先頭へ">Back to top</span><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a></footer>
-<script src="/math/temml.min.js?v=21"></script>
-<script src="/typeset.js?v=21"></script>
-<script src="/ink.js?v=21"></script>
-<script src="/scope.js?v=21"></script>
-<script src="/catalog.js?v=21"></script>
-<script src="/notebook.js?v=21"></script>
-<script src="/translations.js?v=21"></script>
-<script src="/terms.js?v=21"></script>
-<script src="/illustrations.js?v=21"></script>
-<script src="/returns.js?v=21"></script>
-<script src="/comparisons.js?v=21"></script>
-<script src="/examples.js?v=21"></script>
-<script src="/expansions.js?v=21"></script>
-<script src="/algebra.js?v=21"></script>
-<script src="/geometry.js?v=21"></script>
-<script src="/discrete.js?v=21"></script>
-<script src="/orbits.js?v=21"></script>
-<script src="/studio.js?v=21"></script>
-<script src="/projection.js?v=21"></script>
-<script src="/lessons.js?v=21"></script>
-<script src="/sequence.js?v=21"></script>
-<script src="/tensor.js?v=21"></script>
-<script src="/atlas.js?v=21"></script>
-<script src="/paper-core.js?v=21"></script>
-<script src="/methodology.js?v=21"></script>
-<script src="/paper.js?v=21"></script>
+<script src="/math/temml.min.js?v=22"></script>
+<script src="/typeset.js?v=22"></script>
+<script src="/ink.js?v=22"></script>
+<script src="/scope.js?v=22"></script>
+<script src="/catalog.js?v=22"></script>
+<script src="/notebook.js?v=22"></script>
+<script src="/translations.js?v=22"></script>
+<script src="/terms.js?v=22"></script>
+<script src="/illustrations.js?v=22"></script>
+<script src="/returns.js?v=22"></script>
+<script src="/comparisons.js?v=22"></script>
+<script src="/examples.js?v=22"></script>
+<script src="/expansions.js?v=22"></script>
+<script src="/algebra.js?v=22"></script>
+<script src="/geometry.js?v=22"></script>
+<script src="/discrete.js?v=22"></script>
+<script src="/orbits.js?v=22"></script>
+<script src="/studio.js?v=22"></script>
+<script src="/projection.js?v=22"></script>
+<script src="/lessons.js?v=22"></script>
+<script src="/sequence.js?v=22"></script>
+<script src="/tensor.js?v=22"></script>
+<script src="/atlas.js?v=22"></script>
+<script src="/paper-core.js?v=22"></script>
+<script src="/methodology.js?v=22"></script>
+<script src="/paper.js?v=22"></script>
 <script>PaperPage.mount()</script>
 </body>
 </html>

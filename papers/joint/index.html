@@ -21,14 +21,14 @@
 <link rel="icon" type="image/svg+xml" href="/mark.svg">
 <link rel="preload" href="/fonts/fraunces/regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/math/latinmodernmath.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/math/temml.css?v=21">
-<link rel="stylesheet" href="/style.css?v=21">
-<link rel="stylesheet" href="/exhibit.css?v=21">
-<link rel="stylesheet" href="/reading.css?v=21">
-<link rel="stylesheet" href="/guide.css?v=21">
-<link rel="stylesheet" href="/paper.css?v=21">
-<link rel="stylesheet" href="/inquiry.css?v=21">
-<script src="/locale.js?v=21"></script>
+<link rel="stylesheet" href="/math/temml.css?v=22">
+<link rel="stylesheet" href="/style.css?v=22">
+<link rel="stylesheet" href="/exhibit.css?v=22">
+<link rel="stylesheet" href="/reading.css?v=22">
+<link rel="stylesheet" href="/guide.css?v=22">
+<link rel="stylesheet" href="/paper.css?v=22">
+<link rel="stylesheet" href="/inquiry.css?v=22">
+<script src="/locale.js?v=22"></script>
 </head>
 <body class="paper-page" id="top">
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
@@ -59,32 +59,32 @@
 <article id="reader" data-paper="joint" aria-labelledby="paperTitle"><div class="paper-mast"><div class="paper-wrap"><div class="paper-meta"><a href="/?lang=en#papers"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg>All papers</a><span class="tag" style="--dot:#ad433c">Tensor approximation</span><span>Preprint</span></div><h1 id="paperTitle">Simultaneous Approximation by Tensors of Bounded Flattening Rank</h1><div class="paper-by"><span>Yuri Odagiri</span><time datetime="2026-12-28">28 Dec 2026</time><a class="" href="https://doi.org/10.5281/zenodo.25703082" target="_blank" rel="noopener">10.5281/zenodo.25703082<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div><div class="paper-resources"><a class="paper-pdf" href="https://github.com/ixixi/simultaneous-flattening-approximation/blob/main/paper/main.pdf" target="_blank" rel="noopener">Read PDF<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><a class="" href="https://github.com/ixixi/simultaneous-flattening-approximation/blob/main/SimApprox/Main.lean#L41" target="_blank" rel="noopener">Lean 4 statement<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><a class="" href="https://github.com/ixixi/simultaneous-flattening-approximation" target="_blank" rel="noopener">GitHub<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><button id="cite">BibTeX <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button><button id="share">Copy link <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button><span id="notice" role="status"></span></div></div></div><div class="paper-toc"><div class="paper-wrap" role="navigation" aria-label="In this paper"><a href="#overview">Overview</a><a href="#result">Main result</a><a href="#illustration">Interactive figure</a><a href="#methodology">Research methodology</a><a href="#related">Related papers</a></div></div><div class="paper-wrap paper-body"><p class="question">If each flattening is individually close to a low-rank matrix, a single nearby tensor can satisfy all of the rank bounds at once.</p><div class="paper-columns"><section id="overview"><h2>The setting</h2><p>Each partition of the indices produces a matrix from the same array. Removing small singular values for one partition can raise the rank for another. The separate fits may even assign different values to the same entry.</p><p>Each cut defines a set of tensors whose matrix has rank at most <math><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>. Separate approximations bound the distance to each set. A single approximation valid for all cuts requires a bound on the distance to their intersection.</p><details class="terms"><summary>Definitions of key terms</summary><dl><dt>Cut</dt><dd>Split the axes into two groups. Combine one set of coordinates into a row address and the other into a column address. This rearrangement of entries is called a flattening.</dd><dt>Rank</dt><dd>For a matrix, count the independent rows. For example, if every row is a multiple of one nonzero row, the rank is one. Ordinary tensor rank (CP rank) counts the fewest product terms that sum to the tensor.</dd><dt>Frobenius error</dt><dd>For each entry, square the difference between the target and its approximation. Add the squares and take a square root. The relative error divides this by the size of the target measured in the same way.</dd></dl></details><h2>Why this matters</h2><p>The individual deviations now bound the distance to the intersection of all constraints, with explicit dependence on the number of axes.</p></section><section id="result"><h2>Main result</h2><p>For a real or complex unit tensor with every flattening within Frobenius distance <math><semantics><mi>ε</mi><annotation encoding="application/x-tex">\varepsilon </annotation></semantics></math> of <math><semantics><mrow><mi>rank</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mo>≤</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">\operatorname{rank}\le n</annotation></semantics></math>, one tensor satisfies all the flattening bounds within distance <math><semantics><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><annotation encoding="application/x-tex">\Delta </annotation></semantics></math> as below. Constants depend only on <math><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>. This gives no CP rank guarantee or efficient recovery procedure.</p><div class="paper-formula"><span>Theorem bounds</span><div class="display-math" tabindex="0"><math display="block" class="tml-display" style="display:block math;"><semantics><mrow><mrow><mi mathvariant="normal">Δ</mi><mspace></mspace></mrow><mo>≤</mo><msub><mi>C</mi><mi>n</mi></msub><msqrt><mi>d</mi></msqrt><mspace width="0.1667em"></mspace><msup><mi>ε</mi><mrow><mn>1</mn><mi>/</mi><msub><mi>N</mi><mi>n</mi></msub></mrow></msup></mrow><annotation encoding="application/x-tex">\Delta\le C_n\sqrt{d}\,\varepsilon^{1/N_n}</annotation></semantics></math></div></div><a class="method-link" href="#methodology">Verification, assumptions and novelty<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a></section></div><section id="illustration" class="figure-panel"><div id="demo" class="inquiry"></div></section><a class="supplement" href="https://github.com/ixixi/simultaneous-flattening-approximation/blob/main/paper/supplement.pdf" target="_blank" rel="noopener">Supplement on logarithmic tests<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><section class="method" id="methodology" aria-labelledby="methodTitle"><div class="section-intro"><h2 id="methodTitle">Research methodology</h2><p>The scope below follows the linked Lean 4 sources and proof notes. External assumptions distinguish mathematical hypotheses from imported proofs. Novelty describes the contribution claimed in the preprint.</p></div><div class="method-grid"><section id="publication"><h3>Publication status</h3><p>Preprint archived on Zenodo on 28 Dec 2026. I have no plans to submit this preprint to a journal.</p><div class="method-links"><a class="" href="https://zenodo.org/records/25703082" target="_blank" rel="noopener">Zenodo<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><a class="" href="https://hexagonmath.org/abs/2612.09302" target="_blank" rel="noopener">Hexagon<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div></section><section id="formal"><h3>Formal verification</h3><p>The distance theorem starts with separate witnesses for the cuts and produces a single nearby tensor. The index lists Lean proofs for the twelve numbered results in the paper and five in the supplement, including the real and complex cases.</p><div class="method-links"><a class="" href="https://github.com/ixixi/simultaneous-flattening-approximation/blob/main/SimApprox/Main.lean#L41" target="_blank" rel="noopener">Lean 4 <code>main_real_complex</code><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><a class="" href="https://github.com/ixixi/simultaneous-flattening-approximation/blob/main/FORMALIZATION.md" target="_blank" rel="noopener">Proof notes<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div></section><section id="assumptions"><h3>External assumptions</h3><p>The metric theorem uses a unit tensor, Frobenius distance and a fixed rank cap. Cala’s result on root mean square cut error is a point of comparison and is independent of the proof here.</p><div class="method-links"><a class="" href="https://github.com/ixixi/simultaneous-flattening-approximation/blob/main/FORMALIZATION.md" target="_blank" rel="noopener">Check dependencies<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div></section><section id="novelty"><h3>Novelty</h3><p>Relative to qualitative stability for root mean square cut error over the complex field, this theorem gives a power of the maximum error over both fields. The estimate incurs a factor of <math><semantics><msqrt><mi>d</mi></msqrt><annotation encoding="application/x-tex">\sqrt d</annotation></semantics></math> in the number of axes.</p><div class="method-links"><a class="" href="https://github.com/ixixi/simultaneous-flattening-approximation/blob/main/paper/main.pdf" target="_blank" rel="noopener">Read the manuscript<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div></section></div></section><section id="related"><div class="section-intro"><h2>Related papers</h2><a class="text-link" href="/?lang=en#atlas">Research map<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></div><div class="related"><a href="/papers/tests/?lang=en"><div><span class="tag" style="--dot:#2b6179">Tensor rank</span><h3>How many cuts certify every flattening?</h3><p>Allow each matrix to have a small approximation error. Can one tensor satisfy all the tests at once?</p></div><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a><a href="/papers/paths/?lang=en"><div><span class="tag" style="--dot:#2b6179">Tensor rank</span><h3>From matrix cuts to tensor rank</h3><p>A common approximating tensor satisfies all cut bounds. A path expansion then bounds its rank.</p></div><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a><a href="/papers/error/?lang=en"><div><span class="tag" style="--dot:#ad433c">Tensor approximation</span><h3>Best real approximations of binary harmonic tensors</h3><p>Approximating by sums of products and approximating by a tensor with small matrix ranks are two distinct objectives.</p></div><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></div></section></div></article>
 </main>
 <footer class="paper-wrap"><small>© 2026 Yuri Odagiri</small><a href="#top"><span data-ja="ページの先頭へ">Back to top</span><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a></footer>
-<script src="/math/temml.min.js?v=21"></script>
-<script src="/typeset.js?v=21"></script>
-<script src="/ink.js?v=21"></script>
-<script src="/scope.js?v=21"></script>
-<script src="/catalog.js?v=21"></script>
-<script src="/notebook.js?v=21"></script>
-<script src="/translations.js?v=21"></script>
-<script src="/terms.js?v=21"></script>
-<script src="/illustrations.js?v=21"></script>
-<script src="/returns.js?v=21"></script>
-<script src="/comparisons.js?v=21"></script>
-<script src="/examples.js?v=21"></script>
-<script src="/expansions.js?v=21"></script>
-<script src="/algebra.js?v=21"></script>
-<script src="/geometry.js?v=21"></script>
-<script src="/discrete.js?v=21"></script>
-<script src="/orbits.js?v=21"></script>
-<script src="/studio.js?v=21"></script>
-<script src="/projection.js?v=21"></script>
-<script src="/lessons.js?v=21"></script>
-<script src="/sequence.js?v=21"></script>
-<script src="/tensor.js?v=21"></script>
-<script src="/atlas.js?v=21"></script>
-<script src="/paper-core.js?v=21"></script>
-<script src="/methodology.js?v=21"></script>
-<script src="/paper.js?v=21"></script>
+<script src="/math/temml.min.js?v=22"></script>
+<script src="/typeset.js?v=22"></script>
+<script src="/ink.js?v=22"></script>
+<script src="/scope.js?v=22"></script>
+<script src="/catalog.js?v=22"></script>
+<script src="/notebook.js?v=22"></script>
+<script src="/translations.js?v=22"></script>
+<script src="/terms.js?v=22"></script>
+<script src="/illustrations.js?v=22"></script>
+<script src="/returns.js?v=22"></script>
+<script src="/comparisons.js?v=22"></script>
+<script src="/examples.js?v=22"></script>
+<script src="/expansions.js?v=22"></script>
+<script src="/algebra.js?v=22"></script>
+<script src="/geometry.js?v=22"></script>
+<script src="/discrete.js?v=22"></script>
+<script src="/orbits.js?v=22"></script>
+<script src="/studio.js?v=22"></script>
+<script src="/projection.js?v=22"></script>
+<script src="/lessons.js?v=22"></script>
+<script src="/sequence.js?v=22"></script>
+<script src="/tensor.js?v=22"></script>
+<script src="/atlas.js?v=22"></script>
+<script src="/paper-core.js?v=22"></script>
+<script src="/methodology.js?v=22"></script>
+<script src="/paper.js?v=22"></script>
 <script>PaperPage.mount()</script>
 </body>
 </html>
