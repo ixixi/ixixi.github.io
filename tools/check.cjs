@@ -9,7 +9,7 @@ const stale=vm.createContext({
   location:{href:'https://ixixi.github.io/?lang=ja&guide=returns&step=3#figures',replace:u=>redirected=u}
 });
 vm.runInContext(src('paper-core.js')+'\n'+src('app.js'),stale);
-assert.equal(redirected,'https://ixixi.github.io/?lang=ja&guide=returns&step=3&edition=23#figures');
+assert.equal(redirected,'https://ixixi.github.io/?lang=ja&guide=returns&step=3&edition=24#figures');
 const linkContext=vm.createContext({URL,tr:(en,ja)=>ja,location:new URL(redirected)});
 vm.runInContext(src('player.js'),linkContext);
 assert.equal(linkContext.lessonUrl('returns',6,'0.34'),'https://ixixi.github.io/?lang=ja&guide=returns&scene=6&epsilon=0.34#figures');
@@ -302,12 +302,35 @@ for(lang of [0,1]){
  }
  for(const p of papers){
     const m=methods[p.id],html=PaperPage.render(p);
-    const proof=Proofs.render(p), {steps,lead}=Proofs.entries[p.id];
+    const proof=Proofs.render(p), {steps,lead,roots,byKey}=Proofs.entries[p.id];
     assert(lead[lang]&&steps.length>=3&&proof.includes('class="display-math'),p.id);
+    for(const prefix of ['href="#','id="']){
+      const at=id=>html.indexOf(prefix+id+'"');
+      assert(at('illustration')>=0&&at('illustration')<at('proof')&&at('proof')<at('methodology'),p.id)
+    }
+    assert(html.includes(proof+'<section class="method"'),p.id);
+    assert(roots.length>1||steps.some(s=>s.needs.length>1),p.id);
+    const seen=new Set(),visit=k=>{
+      if(seen.has(k))return;
+      seen.add(k);
+      const node=byKey.get(k);
+      for(const dep of node.needs){
+        assert(byKey.get(dep).index<node.index&&byKey.get(dep).uses.includes(k),p.id);
+        visit(dep)
+      }
+    };
+    roots.forEach(visit);
+    assert.equal(seen.size,steps.length,p.id);
+    const nodes=roots.length+steps.reduce((n,s)=>n+s.needs.length,0);
+    assert.equal(proof.split('class="pf-node').length-1,nodes,p.id);
+    assert.equal(proof.split('pf-node pf-ref').length-1,nodes-steps.length,p.id);
+    assert.equal(proof.split('class="pf-back"').length-1,steps.length,p.id);
     assert.equal(new Set(steps.map(s=>s.title[lang])).size,steps.length);
     assert(html.includes(proof)&&html.includes('href="#proof"'));
     assert(!/\$|undefined|NaN|temml-error|<merror/.test(proof),p.id);
     for(const step of steps){
+      const ref='data-proof="'+step.key+'" href="#'+step.anchor+'"';
+      assert.equal(proof.split(ref).length-1,step.uses.length||1,p.id);
       assert(/^\/blob\/[0-9a-f]{40}\/[^"]+\.tex#L[1-9][0-9]*$/.test(step.path),p.id);
       assert(proof.includes('href="'+p.root+step.path+'"')&&proof.includes('href="#'+step.anchor+'"'));
       assert.equal(proof.split('id="'+step.anchor+'"').length,2);

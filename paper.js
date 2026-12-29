@@ -35,7 +35,7 @@ const PaperPage=(()=>{
     '</div></div>'
  }
  function contents(p){
-   const views=[['overview','Overview','概要'],['result','Main result','主な結果'],['proof','Proof structure','証明の構造'],['illustration','Interactive figure','図解と具体例'],['methodology','Research methodology','研究方法と検証範囲'],['related','Related papers','関連論文']];
+   const views=[['overview','Overview','概要'],['result','Main result','主な結果'],['illustration','Interactive figure','図解と具体例'],['proof','Proof structure','証明の構造'],['methodology','Research methodology','研究方法と検証範囲'],['related','Related papers','関連論文']];
    const film=lessons.findIndex(m=>m.id===p.id);
    const model=threeD.includes(p.id);
    return '<div class="paper-toc"><div class="paper-wrap" role="navigation" aria-label="'+tr('In this paper','ページ内の目次')+'">'+
@@ -61,8 +61,8 @@ const PaperPage=(()=>{
    const related='<section id="related"><div class="section-intro"><h2>'+tr('Related papers','関連論文')+'</h2><a class="text-link" href="'+home('#atlas')+'">'+tr('Research map','研究マップ')+ic('right')+'</a></div><div class="related">'+pair.map(([x,n])=>'<a href="'+anchor(x)+'"><div>'+tag(x)+'<h3>'+x.title+'</h3><p>'+prose(n)+'</p></div>'+ic('right')+'</a>').join('')+'</div></section>';
    return header(p)+contents(p)+'<div class="paper-wrap paper-body">'+
      '<p class="question">'+prose(p.q)+'</p>'+
-     '<div class="paper-columns">'+setting+result+'</div>'+Proofs.render(p)+figure+
-     argument+supplement+method(p)+related+'</div>'
+     '<div class="paper-columns">'+setting+result+'</div>'+figure+
+     argument+supplement+Proofs.render(p)+method(p)+related+'</div>'
  }
  function enhance(p,state,figureState){
    const film=lessons.findIndex(m=>m.id===p.id);
@@ -86,7 +86,7 @@ const PaperPage=(()=>{
  }
  function mount(){
     const reader=$('#reader'),id=reader.dataset.paper;
-    const ids=['overview','result','proof',...Proofs.entries[id].steps.map(s=>s.anchor),'illustration','train','methodology','publication','formal','assumptions','novelty','related'];
+    const ids=['overview','result','illustration','train','proof',...Proofs.entries[id].steps.map(s=>s.anchor),'methodology','publication','formal','assumptions','novelty','related'];
     let detachProof=()=>{};
     function renderPage(first=false){
       languageUI();papers=buildPapers();
@@ -101,7 +101,7 @@ const PaperPage=(()=>{
       document.title=tr(p.full,p.title)+' — Yuri Odagiri';
       enhance(p,state,figureState);
       $('.terms').open=terms;
-      detachProof=Proofs.follow();
+      detachProof=Proofs.follow(id);
     }
     renderPage(true);
     // The contents can wrap differently in English and Japanese.
