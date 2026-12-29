@@ -115,22 +115,30 @@ function drawLesson(c,index,t,lang,dx=0,dy=0,quiet=false,precision=null){
      const changed=t>=2.13;
      write(step===0?'T(i, j, k, l) = [i = j] · [k = l]':changed?'ik   |   jl':'ij   |   kl',360,40,27,white,600);
      const words=['00','01','10','11'];
+     // The canvas tiles move underneath the MathML overlay. Use the tile
+     // positions to suppress obscured zero labels, even during a transition.
+     const width=mix(203,63,f),height=mix(110,56,f);
+     const ones=seq(4,n=>{
+       const row=n>>1,col=n%2;
+       const origin=[230+col*260,160+row*145];
+       return blend(origin,blend(pos(3*col,3*row),pos(n,n),h),f)
+     });
      c.globalAlpha=f;
      for(let i=0;i<4;i++){
        write(words[i],pos(i,0)[0],88,20,steel,600);
        write(words[i],190,pos(0,i)[1],20,steel,600);
        for(let j=0;j<4;j++){
-          const [x,y]=pos(i,j);tile(x,y,63,56,7,'#10293d','#426072');write('0',x,y,24,steel)
+          const [x,y]=pos(i,j);tile(x,y,63,56,7,'#10293d','#426072');
+          if(!ones.some(([a,b])=>abs(a-x)<width/2+6&&abs(b-y)<height/2+10))write('0',x,y,24,steel)
        }
      }
      c.globalAlpha=1;
      if(f>.6)write(changed?'ik':'ij',189,86,21,amber,600);
      if(f>.6)write(changed?'jl':'kl',547,88,21,amber,600);
      for(let n=0;n<4;n++){
-       let i=n>>1,j=n%2,sx=230+j*260,sy=160+i*145,end=blend(pos(3*j,3*i),pos(n,n),h);
-       const [a,b]=blend([sx,sy],end,f);
+       const i=n>>1,j=n%2,[a,b]=ones[n];
        if(h>.02&&h<.98)seg(...pos(3*j,3*i),a,b,cols[n]+'99',2);
-       tile(a,b,mix(203,63,f),mix(110,56,f),9,'#0c2737',cols[n],2);
+       tile(a,b,width,height,9,'#0c2737',cols[n],2);
        glow(c,a,b,45,cols[n],.15);
        if(f<.36)write(names[n],a,b-23,24,cols[n],600,'center',true);
        write('1',a,b+20*(1-f),32,cols[n],650);

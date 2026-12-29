@@ -69,9 +69,10 @@ function drawScene(c,index,t,lang,dx=0,dy=0,quiet=false){
    heading('向かい合う辺を同一視する','Identify opposite edges');
    const x=175,y=349,d=266;
    seq(4,i=>{const z=i*d/3;line(x+z,y,x+z,y-d,i%3===0?mint:'#335163');line(x,y-z,x+d,y-z,i%3===0?amber:'#335163')});
-   for(let i=0;i<=9;i++){
-     let X=x+(4*i%9)*d/9,Y=y-(2*i%3)*d/3,f=enter(i,10);
-     reveal(f,()=>{point(X,Y,7,i===9?amber:ice);label(i===0?'0,9':i,X+14,Y-14,i?white:amber,18)})
+   // q=9 returns to the origin. Both multipliers share its label.
+   for(let i=0;i<9;i++){
+     let X=x+(4*i%9)*d/9,Y=y-(2*i%3)*d/3,f=enter(i,9);
+     reveal(f,()=>{point(X,Y,7,i===0?amber:ice);label(i===0?'0,9':i,X+14,Y-14,i?white:amber,18)})
    }
    label('q/x',103,197,mint);label('q/x²',305,392,amber);
    label(say('整数の倍率','Integer steps'),573,163,steel);box(573,221,'q = '+Math.round(9*p),amber,136);

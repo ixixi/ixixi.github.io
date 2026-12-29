@@ -9,7 +9,7 @@ const stale=vm.createContext({
   location:{href:'https://ixixi.github.io/?lang=ja&guide=returns&step=3#figures',replace:u=>redirected=u}
 });
 vm.runInContext(src('app.js'),stale);
-assert.equal(redirected,'https://ixixi.github.io/?lang=ja&guide=returns&step=3&edition=14#figures');
+assert.equal(redirected,'https://ixixi.github.io/?lang=ja&guide=returns&step=3&edition=15#figures');
 const linkContext=vm.createContext({URL,tr:(en,ja)=>ja,location:new URL(redirected)});
 vm.runInContext(src('player.js'),linkContext);
 assert.equal(linkContext.lessonUrl('returns',6,'0.34'),'https://ixixi.github.io/?lang=ja&guide=returns&scene=6&epsilon=0.34#figures');
@@ -180,6 +180,21 @@ for(let raw of norms){
  const html=MathInk.markup(raw);
  assert(html.includes('<mfrac')&&html.includes('<msup'),raw)
 }
+// The four occupied cells must never also display the zero layer.
+const placed=[];
+MathInk.place=(ctx,value,x,y,size)=>{placed.push({value:String(value),x,y,size});return true};
+for(let t of [1.6,2.73]){
+ placed.length=0;
+ drawLesson(c,1,t,0);
+ const zeros=placed.filter(x=>x.size===24&&x.value==='0');
+ const ones=placed.filter(x=>x.size===32&&x.value==='1');
+ assert.equal(zeros.length,12);assert.equal(ones.length,4);
+ assert.equal(new Set(zeros.concat(ones).map(p=>p.x+','+p.y)).size,16)
+}
+placed.length=0;
+drawScene(c,0,2.8,0);
+assert.equal(placed.filter(x=>x.value==='0,9').length,1);
+assert(!placed.some(x=>x.value==='9'));
 console.log(tests+' slider states checked, 25 pairs per language');
 assert(binTail(64,41)>.01&&binTail(64,42)<.01);
 for(let id of picks) {
