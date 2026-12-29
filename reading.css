@@ -133,3 +133,17 @@ html:lang(ja) .cinema #sceneName{font:600 clamp(19px,1.5vw,24px)/1.5 var(--sans)
  #transcript section{break-inside:avoid}
 }
 
+
+.bridge{margin:30px 0 0;padding:26px 0 0;border-top:1px solid #cdd8d8}
+.bridge p+p{margin-top:13px}
+.bridge p{max-width:82ch}
+.derivation{border-left:2px solid #598981;background:#eef3f1;padding:8px 20px;margin:18px 0;max-width:80ch;color:#133f42;font-size:17px}
+.derivation .display-math{padding-block:7px}
+#guideEnd p,#transcript p,.bridge p,.visual-scope p{overflow-wrap:break-word}
+#guideEnd p math,.argument p math,#transcript p math,.visual-scope p math{max-width:100%}
+.cinema>.jump{scroll-margin-top:5px}
+@media(max-width:600px){
+ .derivation{padding:5px 8px;font-size:15px}
+ .bridge{margin-top:20px;padding-top:20px}
+ #guideEnd p math,.argument p math,#transcript p math{font-size:1.04em}
+}

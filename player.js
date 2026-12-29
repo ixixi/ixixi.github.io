@@ -110,7 +110,10 @@ function startPlayer(){
  function fit(canvas,ctx,scene){
    const r=Math.min(window.devicePixelRatio||1,2),w=canvas.clientWidth,h=canvas.clientHeight;
    if(!w||!h)return;
-   canvas.width=Math.round(w*r);canvas.height=Math.round(h*r);
+   const width=Math.round(w*r),height=Math.round(h*r);
+   if(canvas.dataset.fitted&&canvas.width===width&&canvas.height===height)return;
+   canvas.dataset.fitted='1';
+   canvas.width=width;canvas.height=height;
    ctx.setTransform(canvas.width/(scene?720:w),0,0,canvas.height/(scene?448:h),0,0)
  }
  function caption(){
@@ -238,7 +241,7 @@ function startPlayer(){
    if(reset)$('#textGuide').open=false;
    $('#transcript').innerHTML=m.steps.map((s,j)=>
       '<section><button data-index="'+j+'">'+ic('play')+num(j+1)+' · '+roles[s.kind][lang]+'</button><h4>'+s.title[lang]+'</h4>'+mathBlock(s.tex)+'<p>'+mathText(s.body[lang])+'</p></section>').join('');
-   $$('#transcript button').forEach((btn,j)=>btn.onclick=()=>{chooseStep(j);cinema.scrollIntoView({block:'start'});$('#playing').focus({preventScroll:true})});
+   $$('#transcript button').forEach((btn,j)=>btn.onclick=()=>{chooseStep(j);$('.jump').scrollIntoView({block:'start',behavior:'instant'});$('#playing').focus({preventScroll:true})});
    $('#guideLean').href=paper.statement;
    $('#guideLean').title=paper.decl;
    $('#nextGuide').innerHTML=tr('Next · ','次の図 · ')+lessons[(lesson+1)%lessons.length].tab[lang]+' '+ic('right');
@@ -247,7 +250,7 @@ function startPlayer(){
    buttonNodes=$$('.jump button');
    buttonNodes.forEach((b,j)=>b.onclick=()=>{
      chooseStep(3*j);
-     if(!large()&&screen.getBoundingClientRect().top<72)screen.scrollIntoView({block:'start'})
+     if(!large()&&(screen.getBoundingClientRect().top<72||$('.stepper').getBoundingClientRect().bottom>innerHeight))$('.jump').scrollIntoView({block:'start',behavior:'instant'})
    });
    status();update(true);redraw()
  }
@@ -298,7 +301,7 @@ function startPlayer(){
    }
    resume()
  },{threshold:[0,.32]});io.observe(hero);io.observe(screen);
- const res=new ResizeObserver(()=>{fit(hero,art,false);fit(screen,projector,true);resume()});
+ const res=new ResizeObserver(entries=>{for(const e of entries){if(e.target===hero)fit(hero,art,false);else{fit(screen,projector,true);if(!running)update()}}resume()});
  res.observe(hero);res.observe(screen);
  document.addEventListener('visibilitychange',resume);
  $('#reader').addEventListener('close',resume);

@@ -39,6 +39,9 @@ for(const m of lessons){
   s.body.forEach(mathText)
  }
  m.equations.forEach(mathBlock);
+ assert(m.essay.derivation.length && m.essay.first.length===2);
+ m.essay.derivation.forEach(mathBlock);
+ [...m.essay.first,...m.essay.next,...m.essay.last].forEach(mathText);
  [...m.setup,...m.key,...m.result,...m.detail].forEach(mathText)
 }
 for(const p of papers){
