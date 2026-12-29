@@ -25,11 +25,11 @@ function rangeSample(host,id){
      const [name,body,...labels]=figuresJA[id];title=name;intro=body;
      controls.forEach((c,i)=>c[0]=labels[i])
    }
-   host.innerHTML='<p class="eyebrow rule">'+tr('Worked example','具体例を図で読む')+'</p><h3>'+title+'</h3><p>'+intro+'</p><div class="demoGraph"></div><div class="demo-actions"><button id="previewDemo" type="button"></button><button id="resetDemo" type="button">'+tr('Reset','初期値に戻す')+'</button></div><div class="demoInputs">'+controls.map(([k,lo,hi,v,step],i)=>'<label>'+k+'<input type="range" min="'+lo+'" max="'+hi+'" step="'+step+'" value="'+v+'"><output>'+v+'</output></label>').join('')+'</div><div class="readout" role="status"></div>';
+   host.innerHTML='<p class="eyebrow rule">'+tr('Figure · ','図解 · ')+demoKind(id)+'</p><h3>'+title+'</h3><p>'+prose(intro)+'</p><div class="demoGraph"></div><div class="demo-actions"><button id="previewDemo" type="button"></button><button id="resetDemo" type="button">'+tr('Reset','初期値に戻す')+'</button></div><div class="demoInputs">'+controls.map(([k,lo,hi,v,step],i)=>'<label>'+prose(k)+'<input type="range" min="'+lo+'" max="'+hi+'" step="'+step+'" value="'+v+'"><output>'+v+'</output></label>').join('')+'</div><div class="readout" role="status"></div>';
    const update=()=>{
      const args=[...host.querySelectorAll('input')].map(el=>{el.nextElementSibling.textContent=el.value;return +el.value});
      const [s,result]=render(...args);
-     host.querySelector('.demoGraph').innerHTML=svg(s,484,218);host.querySelector('.readout').innerHTML=result;
+     host.querySelector('.demoGraph').innerHTML=svg(s,484,218);host.querySelector('.readout').innerHTML=proseMarkup(result);
    };
    host.oninput=update;update();
    if(host.nodeType===1)demoPlayback(host,id,controls,update)
@@ -71,9 +71,9 @@ function rangeSample(host,id){
    const s=label(242,49,cuts,ink,24)+label(242,73,'nontrivial cuts',ink,13)+
     arr(high,i=>{const x=242+(i-(high-1)/2)*width;return line(x,105,x,147,red,8)+(i>=low?line(x,105,x,147,cream,5):'')})+
     label(242,188,count,red,15);
-   const msg=!lang?(d===64?'15通りを適切に選べばすべてを判定できます。14通りでは足りません。':d===65?'軸を一つ増やすと、どう15通りを選んでも足りません。一般の構成なら33通りで十分です。':d<=8?'各軸が二値の場合の正確な最小値です。軸の大きさで答えが変わる場合があります。':'64軸までは15通りで十分です。表示した範囲は最小値の下限と上限です。'):d===64?'Fifteen well-chosen cuts certify all the others. Fourteen cannot suffice.':
+   const msg=!lang?(d===64?'15通りを適切に選べばすべてを判定できます。14通りでは足りません。':d===65?'軸を一つ増やすと、どう15通りを選んでも足りません。一般の構成なら33通りで十分です。':d<=8?'各軸が二値の場合の正確な最小値です。軸の次元が異なると、必要な検査数も変わる場合があります。':'64軸までは15通りで十分です。表示した範囲は最小値の下限と上限です。'):d===64?'Fifteen well-chosen cuts certify all the others. Fourteen cannot suffice.':
     d===65?'One more axis rules out every list of fifteen tests. The general construction uses 33.':
-    d<=8?'These are the exact counts for binary axes. Larger axis sizes can change the answer.':
+    d<=8?'These are the exact counts for binary axes. Larger dimensions can change the minimum count.':
     'A list of fifteen always suffices through 64 axes. The two ends of this range are lower and upper bounds.';
    return [s,'<b>'+count+tr('.','。')+'</b> '+msg]
  });

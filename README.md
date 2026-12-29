@@ -10,26 +10,28 @@ The DOI links identify editions archived on Zenodo. GitHub links follow the curr
 
 [Simultaneous approximation](https://ixixi.github.io/?lang=en#paper/returns) concerns one positive integer q multiplying an infinite sequence. The opening curve shows just the first two products when the exponent ratio is two. Use q/x² and q/x as angles in turns on a torus. If x = a/b in lowest terms, letting q vary continuously from 0 to a²/b traces T(b,a). Select **Trace integer q** to see the integer samples, the first two products and the largest distance across the entire sequence.
 
-[Compare two tolerances](https://ixixi.github.io/?lang=en&guide=returns&step=3#figures) for x = 3/2. A decrease from 0.34 to 0.33 moves the first admissible multiplier from 4 to 45. The check uses exact fractions. Once a product is at most 1/2 the remaining distances decrease, so the maximum is determined by a finite prefix. The last frame plots the phase limit in Theorem 1.1.
+[Compare two tolerances](https://ixixi.github.io/?lang=en&guide=returns&scene=6#figures) for x = 3/2. A decrease from 0.34 to 0.33 moves the first admissible multiplier from 4 to 45. The check uses exact fractions. Once a product is at most 1/2 the remaining distances decrease, so the maximum is determined by a finite prefix. The last frame plots the phase limit in Theorem 1.1.
 
-[Matrix cuts](https://ixixi.github.io/?lang=en&guide=tests&step=4#figures) shows the 15 explicit tests from [exampleCode](https://github.com/ixixi/tensor-flattening-tests/blob/main/TensorFlatteningTests/Construction.lean#L33). The display transposes the array so one row represents one test. The checks verify pair separation for the entire construction.
+[Matrix cuts](https://ixixi.github.io/?lang=en&guide=tests&scene=11#figures) shows the 15 explicit tests from [exampleCode](https://github.com/ixixi/tensor-flattening-tests/blob/main/TensorFlatteningTests/Construction.lean#L33). The display transposes the array so one row represents one test. The checks verify pair separation for the entire construction.
 
 ## Navigation
 
 The first visit defaults to English. The language switch in the header, the paper reader and the print page remembers your preference. An explicit `?lang=ja` or `?lang=en` takes priority. The original publication titles and BibTeX are preserved.
 
-Each visual guide plays four steps while in view and then holds the conclusion. Use the numbered steps to pause, or scrub the time control. With focus on the diagram, Space toggles playback and the arrows switch steps. Drag to rotate the opening knot or the hypercube projection. The expand control uses native full screen where supported and a full-window dialog elsewhere. The link button shares the guide or the selected step when paused, including the selected tolerance in the [two-precision comparison](https://ixixi.github.io/?lang=en&guide=returns&step=3&epsilon=0.34#figures). With reduced motion enabled the guide starts paused.
+Each visual guide plays twelve scenes in four chapters while in view and then holds the conclusion. Choose a chapter, step forward or back, or use the timeline. Open the transcript for a continuous reading and a direct link back to every diagram. The scene label distinguishes a definition, a worked case, a proof idea, and a theorem. Old step links still resolve to their corresponding scene. With focus on the diagram, Space toggles playback and the arrows switch steps. Drag to rotate the opening knot or the hypercube projection. The expand control uses native full screen where supported and a full-window dialog elsewhere. The link button shares the guide or the selected step when paused, including the selected tolerance in the [two-precision comparison](https://ixixi.github.io/?lang=en&guide=returns&scene=6&epsilon=0.34#figures). With reduced motion enabled the guide starts paused.
 
 ## Run and maintain
 
 Serve the repository root with a static web server such as `python3 -m http.server 8000`. GitHub Pages serves `main` directly.
 
-- `catalog.js` holds identifiers, bibliographic data and source paths. `notebook.js` holds bilingual notes, formulas, Lean references, subject labels, featured IDs and 36 thematic connections.
+- `catalog.js` holds identifiers, bibliographic data and source paths. `notebook.js` holds bilingual notes, searchable expressions, Lean references, subject labels, featured IDs and 36 thematic connections.
 - `locale.js` manages language selection. `translations.js` supplies Japanese definitions, connections and worked examples. Other translations accompany their markup or graphics.
-- `lessons.js` holds the text for six guides. `returns.js` computes exact returns and the limiting function. `studio.js` draws the parametric knots. `projection.js` renders the six scenes and `player.js` handles controls and timing.
+- `lessons.js` holds the text for six guides. `returns.js` computes exact returns and the limiting function. `studio.js` draws the parametric knots. `projection.js` renders the original 24 diagrams, `sequence.js` adds 48 more and `player.js` handles controls and timing.
 - `illustrations.js` draws the selected-paper illustrations. `examples.js` supplies 26 worked examples. `terms.js` and `trails.js` connect papers to vocabulary and reading sequences.
 - `app.js` handles the reader, navigation, graph, bilingual search and citations.
 - Run `node tools/check.cjs` and commit regenerated `odagiri.bib` and `publications.html` with the sources. The checks cover connectedness, reading paths, source link structure, computed minima, slider outputs and storyboard calculations. Lean builds live in the paper repositories.
 - The print page template is `tools/list.tpl`. Open `tools/viewports.html` locally to review mobile and tablet layouts.
 
 Fraunces, DM Sans and DM Mono are served locally under the SIL Open Font License. See each family directory in `fonts/`.
+
+The 26 article formulas and figure commentaries are in `scope.js`. The scene text, mathematical roles, TeX and theorem statements are in `lessons.js`. Write new inline mathematics between single dollar signs. `typeset.js` renders MathML using a local copy of Temml 0.14.1 (MIT), with Latin Modern Math (GUST Font License). Licenses are under `math/`.

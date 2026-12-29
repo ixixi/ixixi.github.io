@@ -47,7 +47,7 @@ const trails=[
 ];
 function renderTrails(){
  $('#trails').innerHTML=trails.map(([title,context,steps],i)=>
-  '<details name="trail"><summary><span class="index">'+num(i+1)+'</span><span>'+title[lang]+'<span class="path-summary">'+context[lang]+'</span></span><small>'+steps.length+tr(' papers','本')+'</small></summary><ol>'+
-  steps.map(([id,ja,en])=>{const p=get(id);return '<li><a href="'+anchor(p)+'" style="--dot:'+groups[p.group][3]+'"><span class="node">'+p.n+'</span><div><h4>'+p.title+'</h4><p>'+tr(en,ja)+'</p></div>'+ic('right')+'</a></li>'}).join('')+
+  '<details name="trail"><summary><span class="index">'+num(i+1)+'</span><span>'+title[lang]+'<span class="path-summary">'+prose(context[lang])+'</span></span><small>'+steps.length+tr(' papers','本')+'</small></summary><ol>'+
+  steps.map(([id,ja,en])=>{const p=get(id);return '<li><a href="'+anchor(p)+'" style="--dot:'+groups[p.group][3]+'"><span class="node">'+p.n+'</span><div><h4>'+p.title+'</h4><p>'+prose(tr(en,ja))+'</p></div>'+ic('right')+'</a></li>'}).join('')+
   '</ol></details>').join('')
 }

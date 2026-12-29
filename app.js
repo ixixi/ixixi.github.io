@@ -16,8 +16,8 @@ const buildPapers=()=>records.map((r,i)=>{
 // GitHub Pages may serve a cached document with more recent scripts.
 // Avoid binding the guide to an older document. Retry just once, preserving
 // the shared paper, locale, guide, and step.
-const compatible=!!($('#guideReason')&&$('#traceToggle')&&
- typeof formalization!=='undefined'&&typeof reasoning==='function'&&
+const compatible=!!($('#equation')&&$('#guideReason')&&$('#traceToggle')&&
+ typeof temml!=='undefined'&&typeof drawScene==='function'&&typeof formalization!=='undefined'&&typeof reasoning==='function'&&
  typeof ReturnModel!=='undefined'&&typeof rangeSample==='function');
 let papers=compatible?buildPapers():[];
 const get=id=>papers.find(p=>p.id===id);
@@ -37,8 +37,8 @@ languageUI();
 if(compatible)startPortfolio();
 else {
  const destination=new URL(location.href);
- if(destination.searchParams.get('edition')!=='9'){
-   destination.searchParams.set('edition','9');
+ if(destination.searchParams.get('edition')!=='10'){
+   destination.searchParams.set('edition','10');
    location.replace(destination.href)
  }else{
    const status=document.createElement('p');
@@ -58,7 +58,7 @@ function featured(){
  page=(page+picks.length)%picks.length;
  let links=seq(n,i=>get(picks[(page+i)%6]));
  $('#counter').textContent=num(page+1)+(n>1?' — '+num(page+n):'')+' / 06';
- $('#features').innerHTML=links.map(p=>'<a class="card" href="'+anchor(p)+'">'+figure(p.id)+'<div class="card-body">'+tag(p)+'<h3>'+p.title+'</h3><p>'+p.q+'</p><div class="card-bottom"><span>'+p.dateStr+'</span>'+ic('right')+'</div></div></a>').join('');
+ $('#features').innerHTML=links.map(p=>'<a class="card" href="'+anchor(p)+'">'+figure(p.id)+'<div class="plate-caption">'+plates[p.id][lang]+'</div><div class="card-body">'+tag(p)+'<h3>'+p.title+'</h3><p>'+prose(p.q)+'</p><div class="card-bottom"><span>'+p.dateStr+'</span>'+ic('right')+'</div></div></a>').join('');
 }
 $('#next').onclick=()=>{page+=mobile.matches?1:3;featured()};
 $('#back').onclick=()=>{page-=mobile.matches?1:3;featured()};
@@ -114,7 +114,7 @@ function selectPaper(){
  $$('#graph button').forEach(b=>{b.classList.toggle('neighbor',near.some(([p])=>p.id===b.dataset.id));b.setAttribute('aria-pressed',b.dataset.id===chosen)});
  $$('#graph path').forEach(s=>s.classList.toggle('lit',s.dataset.nodes.split(' ').includes(chosen)));
  $$('#graphLegend button').forEach((b,i)=>b.setAttribute('aria-pressed',i===p.group));
- $('#selection').innerHTML='<div class="eyebrow" style="color:'+groups[p.group][3]+'">'+p.n+' / '+groups[p.group][lang]+'</div><h3>'+p.title+'</h3><p>'+p.q+'</p><a class="text-link" href="'+anchor(p)+'">'+tr('Explore paper','論文を読む')+' '+ic('right')+'</a><h4 class="eyebrow">'+tr('Connected papers','関連する論文')+'</h4><div class="related-map">'+near.map(([x,n])=>'<button data-id="'+x.id+'" title="'+n+'"><span style="color:'+groups[x.group][3]+'">'+x.n+'</span>'+'<span class="linked-name">'+x.title+'<small>'+n+'</small></span>'+ic('right')+'</button>').join('')+'</div>';
+ $('#selection').innerHTML='<div class="eyebrow" style="color:'+groups[p.group][3]+'">'+p.n+' / '+groups[p.group][lang]+'</div><h3>'+p.title+'</h3><p>'+prose(p.q)+'</p><a class="text-link" href="'+anchor(p)+'">'+tr('Explore paper','論文を読む')+' '+ic('right')+'</a><h4 class="eyebrow">'+tr('Connected papers','関連する論文')+'</h4><div class="related-map">'+near.map(([x,n])=>'<button data-id="'+x.id+'" title="'+n+'"><span style="color:'+groups[x.group][3]+'">'+x.n+'</span>'+'<span class="linked-name">'+x.title+'<small>'+prose(n)+'</small></span>'+ic('right')+'</button>').join('')+'</div>';
  $$('.related-map button').forEach(b=>b.onclick=()=>{chosen=b.dataset.id;selectPaper();$('#selection .text-link').focus({preventScroll:true})})
 }
 function archive(){
@@ -123,7 +123,7 @@ function archive(){
  const sort=$('#order').value;
  list.sort((a,b)=>sort==='az'?a.full.localeCompare(b.full):sort==='group'?a.n-b.n:sort==='date'?b.date.localeCompare(a.date):a.date.localeCompare(b.date));
  $('#count').textContent=tr(list.length+' of '+papers.length+' preprints','全'+papers.length+'本中 '+list.length+'本を表示');
- $('#list').innerHTML=list.map(p=>'<div class="record"><a class="entry" href="'+anchor(p)+'"><span class="index">'+p.n+'</span><div><div class="labels">'+tag(p)+'<span>'+p.dateStr+'</span></div><h3>'+tr(p.full,p.title)+'</h3>'+(lang?'':'<p class="original" lang="en">'+p.full+'</p>')+'<p>'+p.q+'</p></div></a><div class="r-links">'+links(p)+'<a href="'+anchor(p)+'" aria-label="'+tr('Explore ','論文を読む　')+p.title+'" class="circle">'+ic('right')+'</a></div></div>').join('')||'<div class="empty">'+tr('No papers match these filters.','該当する論文がありません。')+' <button id="clear">'+tr('Show all papers','全論文を表示')+'</button></div>';
+ $('#list').innerHTML=list.map(p=>'<div class="record"><a class="entry" href="'+anchor(p)+'"><span class="index">'+p.n+'</span><div><div class="labels">'+tag(p)+'<span>'+p.dateStr+'</span></div><h3>'+tr(p.full,p.title)+'</h3>'+(lang?'':'<p class="original" lang="en">'+p.full+'</p>')+'<p>'+prose(p.q)+'</p></div></a><div class="r-links">'+links(p)+'<a href="'+anchor(p)+'" aria-label="'+tr('Explore ','論文を読む　')+p.title+'" class="circle">'+ic('right')+'</a></div></div>').join('')||'<div class="empty">'+tr('No papers match these filters.','該当する論文がありません。')+' <button id="clear">'+tr('Show all papers','全論文を表示')+'</button></div>';
  if($('#clear'))$('#clear').onclick=()=>{$('#query').value='';$('#filters button').click()};
  $$('#filters button').forEach((b,i)=>b.setAttribute('aria-pressed',i-1===filter))
 }
@@ -143,27 +143,27 @@ function show(id){
  current=id;
  $('#readerIndex').textContent=tr('Paper ','論文 ')+p.n+' / 26';
  $('#readerBack').hidden=depth<=1;
- article.innerHTML='<div class="labels">'+tag(p)+'<span>'+p.dateStr+' · '+tr('Preprint','プレプリント')+'</span></div><h2 id="readerTitle">'+p.title+'</h2><p class="original" lang="en">'+p.full+'</p><p class="question">'+p.q+'</p>'+
- '<h3>'+tr('The setting','前提と定義')+'</h3><p>'+p.why+'</p>'+glossary(p.id)+
- '<h3>'+tr('Why this matters','この問いの背景')+'</h3><p>'+p.value+'</p>'+
- '<h3>'+tr('The result','主な結果')+'</h3><p>'+p.result+'</p><div class="formula">'+p.math+'</div>'+
+ article.innerHTML='<div class="labels">'+tag(p)+'<span>'+p.dateStr+' · '+tr('Preprint','プレプリント')+'</span></div><h2 id="readerTitle">'+p.title+'</h2><p class="original" lang="en">'+p.full+'</p><p class="question">'+prose(p.q)+'</p>'+
+ '<h3>'+tr('The setting','前提と定義')+'</h3><p>'+prose(p.why)+'</p>'+glossary(p.id)+
+ '<h3>'+tr('Why this matters','この問いの背景')+'</h3><p>'+prose(p.value)+'</p>'+
+ '<h3>'+tr('Main result','主な結果')+'</h3><p>'+prose(p.result)+'</p>'+paperFormula(p.id)+
  '<div class="formal"><h3>'+tr('Formal statement in Lean 4','Lean 4 による定式化')+'</h3>'+
  '<a class="declaration" target="_blank" rel="noopener" href="'+p.statement+'"><code>'+p.decl+'</code>'+ic('out')+'</a>'+
- '<p>'+p.scope+'</p>'+(p.statement.startsWith(p.proof+'#')?'':'<a class="proof-index" href="'+p.proof+'" target="_blank" rel="noopener">'+tr('Related source','関連資料')+' '+ic('out')+'</a>')+'</div>'+
- '<div id="demo"></div>'+
+ '<p>'+prose(p.scope)+'</p>'+(p.statement.startsWith(p.proof+'#')?'':'<a class="proof-index" href="'+p.proof+'" target="_blank" rel="noopener">'+tr('Related source','関連資料')+' '+ic('out')+'</a>')+'</div>'+
+ '<div id="demo"></div>'+figureMeaning(p.id)+
  (more[id]?'<a class="text-link extra" target="_blank" rel="noopener" href="'+more[id][1]+'">'+tr(more[id][0],supplementJA[id])+ic('out')+'</a>':'')+
  '<h3>'+tr('Paper &amp; proofs','論文と証明')+'</h3><p class="by">Yuri Odagiri · Zenodo · <a href="https://doi.org/10.5281/zenodo.'+p.doi+'">10.5281/zenodo.'+p.doi+'</a></p><div class="dialog-links">'+links(p)+'<a class="resource" target="_blank" rel="noopener" href="'+p.url+'">Zenodo '+ic('out')+'</a><a class="resource" target="_blank" rel="noopener" href="'+p.root+'">GitHub '+ic('out')+'</a><button id="cite" class="resource">BibTeX '+ic('copy')+'</button><button id="share" class="resource">'+tr('Copy link','リンクをコピー')+' '+ic('copy')+'</button></div><div id="notice" role="status"></div>'+
- '<h3>'+tr('Follow the connections','関連論文をたどる')+'</h3><div class="related">'+linked(id).map(([x,n])=>'<a href="'+anchor(x)+'"><span class="index" style="color:'+groups[x.group][2]+'">'+x.n+'</span><div><h4>'+x.title+'</h4><p>'+n+'</p></div>'+ic('right')+'</a>').join('')+'</div>';
+ '<h3>'+tr('Follow the connections','関連論文をたどる')+'</h3><div class="related">'+linked(id).map(([x,n])=>'<a href="'+anchor(x)+'"><span class="index" style="color:'+groups[x.group][2]+'">'+x.n+'</span><div><h4>'+x.title+'</h4><p>'+prose(n)+'</p></div>'+ic('right')+'</a>').join('')+'</div>';
  const film=lessons.findIndex(m=>m.id===id);
  if(film!==-1){
    const m=lessons[film],poster=document.createElement('a');
    poster.className='film';poster.href=lessonUrl(id);
-   poster.innerHTML='<canvas width="360" height="224" aria-hidden="true"></canvas><div><span>'+ic('play')+tr('Visual guide · 4 steps','図で読む · 全4場面')+'</span><strong>'+m.title[lang]+'</strong></div>'+ic('right');
+   poster.innerHTML='<canvas width="360" height="224" aria-hidden="true"></canvas><div><span>'+ic('play')+tr('Visual guide · 12 scenes','図で読む · 全12場面')+'</span><strong>'+m.title[lang]+'</strong></div>'+ic('right');
    $('#demo').before(poster);
-   if(id==='returns'||id==='tests'){
+   if(film!==-1){
      const argument=document.createElement('div');
      argument.className='argument';argument.innerHTML=reasoning(film);
-     $('#demo').after(argument)
+     $('.visual-scope').after(argument)
    }
    const ctx=poster.querySelector('canvas').getContext('2d');
    ctx.scale(.5,.5);drawLesson(ctx,film,[2.77,2.7,1.48,2.6,2.9,2.12][film],lang);
@@ -239,7 +239,7 @@ document.addEventListener('keydown',e=>{
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{
  const nav=$('nav a[href="#'+e.target.id+'"]');if(nav)nav.classList.toggle('active',e.isIntersecting);
 }),{rootMargin:'-20% 0px -60% 0px'});
-$$('main section').forEach(e=>observer.observe(e));
+$$('main section[id]').forEach(e=>observer.observe(e));
 mobile.addEventListener('change',()=>{page=0;featured();mapBase();toggle(false)});
 featured();mapBase();renderTrails();archive();
 const player=startPlayer();route();player.fromLink();

@@ -9,14 +9,14 @@ const stale=vm.createContext({
   location:{href:'https://ixixi.github.io/?lang=ja&guide=returns&step=3#figures',replace:u=>redirected=u}
 });
 vm.runInContext(src('app.js'),stale);
-assert.equal(redirected,'https://ixixi.github.io/?lang=ja&guide=returns&step=3&edition=9#figures');
+assert.equal(redirected,'https://ixixi.github.io/?lang=ja&guide=returns&step=3&edition=10#figures');
 const linkContext=vm.createContext({URL,tr:(en,ja)=>ja,location:new URL(redirected)});
 vm.runInContext(src('player.js'),linkContext);
-assert.equal(linkContext.lessonUrl('returns',3,'0.34'),'https://ixixi.github.io/?lang=ja&guide=returns&step=3&epsilon=0.34#figures');
-assert.equal(linkContext.lessonUrl('tt',3,'0.34'),'https://ixixi.github.io/?lang=ja&guide=tt&step=3#figures');
+assert.equal(linkContext.lessonUrl('returns',6,'0.34'),'https://ixixi.github.io/?lang=ja&guide=returns&scene=6&epsilon=0.34#figures');
+assert.equal(linkContext.lessonUrl('tt',3,'0.34'),'https://ixixi.github.io/?lang=ja&guide=tt&scene=3#figures');
 const prep=src("app.js").split("languageUI();")[0];
-const context=vm.createContext({console,assert,readTemplate:()=>src('tools/list.tpl'),window:{},document:{querySelector:()=>({})},write:(path,str)=>fs.writeFileSync(path,str)});
-vm.runInContext(['returns.js','locale.js','catalog.js','notebook.js','translations.js','terms.js','trails.js','illustrations.js','examples.js','studio.js','lessons.js','projection.js'].map(src).join('\n')+'\n'+prep,context);
+const context=vm.createContext({console,assert,readTemplate:()=>src('tools/list.tpl'),window:{},document:{compatMode:'CSS1Compat',querySelector:()=>({})},write:(path,str)=>fs.writeFileSync(path,str)});
+vm.runInContext(['math/temml.min.js','typeset.js','scope.js','returns.js','locale.js','catalog.js','notebook.js','translations.js','terms.js','trails.js','illustrations.js','examples.js','studio.js','lessons.js','projection.js','sequence.js'].map(src).join('\n')+'\n'+prep,context);
 vm.runInContext(`
 assert.equal(new Set(papers.map(p=>p.doi)).size,26)
 assert.equal(new Set(papers.map(p=>p.id)).size,papers.length);
@@ -30,8 +30,27 @@ for(const id of seen)for(const [p] of linked(id))seen.add(p.id);
 assert.equal(seen.size,papers.length,'All papers must be reachable from the first paper.');
 assert.equal(Object.keys(lexicon).length,Object.keys(vocabulary).length);
 assert.equal(bridges.length,connectionsJA.length);
-assert(lessons.every(m=>get(m.id)&&m.cues.every(row=>row.length===4)&&m.steps.length===4&&m.steps.every(s=>s.length===4)));
+assert(lessons.every(m=>get(m.id)&&m.cues.every(row=>row.length===4)&&m.steps.length===12&&m.steps.every(s=>roles[s.kind]&&s.body.length===2)));
 assert.equal(lessons.length,6);
+for(const m of lessons){
+ assert.equal(new Set(m.steps.map(v=>v.art)).size,12);
+ for(const s of m.steps) {
+  assert(formula(s.tex,true).includes('<math'));
+  s.body.forEach(mathText)
+ }
+ m.equations.forEach(mathBlock);
+ [...m.setup,...m.key,...m.result,...m.detail].forEach(mathText)
+}
+for(const p of papers){
+ assert(paperFormula(p.id).includes('<math'));
+ assert(figureMeaning(p.id));
+ [...notes[p.id].filter(Array.isArray).flat(),...formalization[p.id].scope].forEach(prose);
+}
+for(const [title,detail,links] of trails){
+ detail.forEach(prose);
+ links.forEach(([id,j,e])=>[j,e].forEach(prose))
+}
+
 assert.deepEqual([45,40,34,33,24,22,16,2].map(h=>ReturnModel.first(h).q),[1,2,4,45,72,81,567,6561]);
 assert.equal(ReturnModel.at(9).row[3].n,256n*9n);
 assert(Math.abs(ReturnModel.phase(ReturnModel.vStar)-ReturnModel.kappa)<1e-9);
@@ -73,7 +92,7 @@ for(lang of [0,1]){
  assert(host.oninput,p.id);
  assert(figuresJA[p.id].length===host.vals.length+2);
  assert(lang||/[一-龯]/.test(host.result.innerHTML),p.id);
- assert(lang||!/[A-Za-z]{6,}/.test(host.result.innerHTML.replace(/<[^>]+>/g,'')),p.id);
+ assert(lang||!/[A-Za-z]{6,}/.test(host.result.innerHTML.replace(/<annotation[^>]*>.*?<\\/annotation>/g,'').replace(/<[^>]+>/g,'')),p.id);
  for(let inp of host.vals)for(let i=inp.min;i<=inp.max+.0001;i+=inp.step){inp.value=Number(i.toFixed(5));host.oninput();tests++;
  if(p.id==='tests' && (i===64||i===65)) {
    assert(host.result.innerHTML.includes(i===64?tr('15 tests · exact','15回が最小'):tr('16–33 tests','16–33回')));
@@ -90,9 +109,9 @@ for(lang of [0,1]){
 const verify=(...p)=>{for(let f of p)if(typeof f==='number')assert(Number.isFinite(f))};
 const gradient={addColorStop:verify};
 const c=new Proxy({createRadialGradient:()=>gradient,createLinearGradient:()=>gradient},{get:(obj,k)=>obj[k]||verify});
-let frames=0;
-for(const locale of [0,1])for(let i=0;i<lessons.length;i++)for(let j=0;j<=40;j++){
- drawLesson(c,i,j/10,locale);
+c.measureText=()=>({width:140});let frames=0;
+for(const locale of [0,1])for(let i=0;i<lessons.length;i++)for(let j=0;j<=120;j++){
+ drawScene(c,i,j/10,locale);
  frames++
 }
 console.log(frames+' storyboard frames checked');

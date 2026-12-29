@@ -53,5 +53,5 @@ const readingTerms={
  products:['Floor','Degree'],returns:['Lacunary','Distance to an integer','Limit point'],series:['Floor','Irrationality exponent','Algebraic independence'],cantor:['Cantor set','Irrationality exponent','Algebraic independence']
 };
 function glossary(id){
- return '<details class="terms"><summary>'+tr('Definitions of key terms','用語の定義')+'</summary><dl>'+readingTerms[id].map(k=>'<dt>'+tr(k,lexicon[k][0])+'</dt><dd>'+tr(vocabulary[k],lexicon[k][1])+'</dd>').join('')+'</dl></details>'
+ return '<details class="terms"><summary>'+tr('Definitions of key terms','用語の定義')+'</summary><dl>'+readingTerms[id].map(k=>'<dt>'+tr(k,lexicon[k][0])+'</dt><dd>'+prose(tr(vocabulary[k],lexicon[k][1]))+'</dd>').join('')+'</dl></details>'
 }
