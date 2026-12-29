@@ -101,7 +101,7 @@ For even length, unrestricted lifts save one dimension at each interior even wei
 1 589 交差数に関するアフィン表示 / Affine dependence on intersection size
 $a=|X|$, $b=|Z|$, $u=|X\cap Z|$ とする。二階差分条件により、固定した重み対の符号列は法四で $p_{ab}+q_{ab}u$ と書け、傾きは偶数である。$u$ を平均 $ab/N$ と中心化した内積に分けると、定数成分の重み表は高々 $N+1$ 次、残りは $N-1$ 次の表の $N-1$ 重複となる。
 Write $a=|X|$, $b=|Z|$, $u=|X\cap Z|$. The second-difference condition gives an affine lift $p_{ab}+q_{ab}u$ modulo four at fixed weights, with even slope. Splitting $u$ into its mean $ab/N$ and a centered inner product leaves a constant table of size at most $N+1$ and $N-1$ copies of a table of size $N-1$.
-=M_N=(N+1)+(N-1)^2=N(N-1)+2.
+=M_N=(N+1)+(N-1)^2||=N(N-1)+2.
 
 5 711 法二の小行列を有理ランクに移す / Lift a binary minor to rational rank
 すべてが法四で一になる行を基準にし、他の行から引いて二で割る。こうして得た整数行列の法二での値は、各成分にどの四の倍数を加えたかに依存しない。二進の行列を左右から掛けて単位行列を得られれば、同じ積を整数で取った行列式は奇数である。

@@ -433,11 +433,11 @@ $a\ne0$ では冒頭の $A$ 桁、分数、端点の値だけで復元できる�
 For $a\ne0$ record the first $A$ bits, the fraction and the endpoint sums. There are $O(2^{2m})$ fractions, giving exceptional proportion $O(2^{A+2m-N})$. Even for $a=0$ we can record all bits through $F$ if a long suffix remains. Separation by at least $2^{-2m-2}$ leaves only $O(1+2^{2m-F})$ fractions.
 
 8:6 438 長い消去で非零の行列式を数える / Count nonzero determinants across a long gap
-中央が消えると $z_n=z_F=b/D$、$D=2^n$ である。分数との距離から $|bq-Dp|\ll2^{n+m-F}$ を得る。$g=\gcd(q,D)$ とすると行列式は $g$ の倍数で、値ごとの $b$ は一周期に高々 $g$ 通り。零を除けばこの二つの因子が相殺する。
-With a zero middle run write $z_n=z_F=b/D$, $D=2^n$. Proximity gives $|bq-Dp|\ll2^{n+m-F}$. For $g=\gcd(q,D)$ the determinant is a multiple of $g$ and each value gives at most $g$ choices of $b$ in one period. Excluding zero cancels these factors.
-=\#\{0\le b<D,\ p\in\mathbb Z:0<|bq-Dp|\le H\}||\le 2\lfloor H\rfloor.
-分母を足しても候補数は $O(2^{n+2m-F})$。加法定数がないため $H<1$ でも損失がない。
-Summing over denominators leaves $O(2^{n+2m-F})$ triples. There is no additive loss when $H<1$.
+中央が消えると $z_n=z_F=b/D$、$D=2^n$ である。分数との距離から $|bq-Dp|\ll2^{n+m-F}$ を得る。$g=\gcd(q,D)$ とすると行列式は $g$ の倍数で、値ごとの $b$ は一周期に高々 $g$ 通り。そこで $0\le b<D$、$p\in\mathbb Z$ のうち $0<|bq-Dp|\le H$ を満たす組の数を $N_q(H)$ とすると、行列式の符号を別々に数えて
+With a zero middle run write $z_n=z_F=b/D$, $D=2^n$. Proximity gives $|bq-Dp|\ll2^{n+m-F}$. For $g=\gcd(q,D)$ the determinant is a multiple of $g$ and each value gives at most $g$ choices of $b$ in one period. Let $N_q(H)$ count pairs $0\le b<D$, $p\in\mathbb Z$ with $0<|bq-Dp|\le H$. Counting each sign separately gives
+=N_q(H)\le 2g\left\lfloor H/g\right\rfloor||\le 2\lfloor H\rfloor.
+$(b,p)$ を $(b+D,p+q)$ に移しても行列式は変わらない。係数を固定すると $z_n$ は有界なので、必要な周期の数は有界である。従って $H\asymp 2^{n+m-F}$ として分母全体で和を取れば、候補は $O(2^{n+2m-F})$ 組にとどまる。加法定数がないため $H<1$ なら一組も残らない。
+Translating $(b,p)$ by $(D,q)$ preserves the determinant. With coefficients fixed, $z_n$ stays bounded, so a bounded number of periods suffice. Take $H\asymp 2^{n+m-F}$ and sum over denominators to obtain $O(2^{n+2m-F})$ triples. The absence of an additive constant matters when $H<1$, since no triple survives.
 
 9:6 450 零行列式だけを別に扱う / Isolate the zero determinant
 $bq=Dp$ なら既約分母 $q$ は $2^n$ を割り、この範囲では $q=2^m$ に限られる。分子を含めても候補は $O(2^m)$ 個である。長い消去の場合には $F$ が $N$ に近く、$F\le\tau n$ と $\alpha=\tau$ から $n-m$ も $m$ の正の定数倍以上になる。
