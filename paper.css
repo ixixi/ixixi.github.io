@@ -210,18 +210,36 @@ html:has(.paper-page .paper-toc){scroll-padding-top:var(--toc-offset,86px)}
 #reader .pf-legend strong{font-weight:600;letter-spacing:.025em;color:#fff;font-size:1.12em}
 #reader .pf-tree,#reader .pf-limb{container:proofbranch / inline-size}
 #reader .pf-tree ul,#reader .pf-tree li{margin:0;padding:0;list-style:none;min-width:0;position:relative}
-#reader .pf-tree .pf-node{
- display:flex;gap:11px;align-items:baseline;position:relative;isolation:isolate;
- padding:.58em .88em;min-height:43px;width:100%;border-radius:7px;
- background:#132f40;border:1px solid #537581;color:#f6faf8;
- text-wrap:pretty;line-break:strict;overflow-wrap:anywhere;
+#reader .pf-legend span{max-width:65em}
+#reader .pf-tree .pf-card{
+ min-width:0;position:relative;isolation:isolate;width:100%;max-width:43em;margin-inline:auto;
+ border-radius:10px;background:#132f40;border:1px solid #537581;color:#f6faf8;
  transition:background .16s,border-color .16s,box-shadow .16s,color .16s
 }
-#reader .pf-node .pf-index{color:#8ae6d9;font-size:.92em;flex:none}
-#reader .pf-node small{font-size:.8em;padding-left:.2em;color:#a3cbc9;margin-left:auto;white-space:nowrap}
-#reader .pf-tree .pf-ref{background:#0c2636;border-style:dashed;color:#d3eaed}
-#reader .pf-tree .pf-roots>li>.pf-limb>.pf-node{color:#fcfffb;background:#1b5056;border-color:#67c3b5;font-size:1.09em;font-weight:600}
-#reader .pf-roots>li>.pf-limb>.pf-node .pf-index{color:#ffcf96}
+#reader .pf-tree .pf-node{
+ display:grid;grid-template-columns:auto minmax(0,1fr);gap:.72em;align-items:baseline;
+ padding:.87em 1em .77em;line-height:1.6;color:inherit;border-radius:9px 9px 0 0;
+ text-wrap:pretty;line-break:strict;overflow-wrap:break-word;outline-offset:2px
+}
+#reader .pf-tree:lang(ja) .pf-node{line-height:1.78;font-weight:500}
+#reader .pf-claim math{color:inherit;font-size:1.11em;margin-inline:.04em}
+#reader .pf-claim .math-end{white-space:nowrap}
+#reader .pf-node .pf-index{color:#8ae6d9;font-size:.87em}
+#reader .pf-tree .pf-card:has(>.pf-ref){background:#0c2636;border-style:dashed;color:#d3eaed}
+#reader .pf-tree .pf-roots>li>.pf-limb>.pf-card{color:#fcfffb;background:#1b5056;border-color:#67c3b5}
+#reader .pf-roots>li>.pf-limb>.pf-card>.pf-node{font-size:1.09em;font-weight:600}
+#reader .pf-roots>li>.pf-limb>.pf-card .pf-index{color:#ffcf96}
+#reader .pf-code{display:flex;flex-wrap:wrap;align-items:center;gap:1px 15px;min-width:0;
+ font:500 13px/1.45 var(--sans);color:#10665d;border-top:1px solid #cadfd9;padding-block:8px;margin-top:1.35em}
+#reader .pf-code strong{font:600 .98em/1.5 var(--sans);letter-spacing:.015em;color:#4e6d72}
+#reader .pf-tree .pf-code{margin:0;padding:5px 1.2em;gap:0 13px;color:#9aeee2;background:#061b272e;
+ border-color:#a6d8df35;border-radius:0 0 9px 9px;font-size:clamp(12px,.91vw,14px)}
+#reader .pf-tree .pf-code strong{color:#c5dadf}
+#reader .pf-code a{display:inline-flex;align-items:center;gap:4px;max-width:100%;min-width:0;min-height:30px;padding:4px 0;color:inherit;outline-offset:2px}
+#reader .pf-code code{min-width:0;overflow-wrap:anywhere;white-space:normal;font:400 1em/1.5 var(--mono);color:inherit}
+#reader .pf-code svg{flex:none;width:13px;height:13px}
+#reader .pf-code a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:3px}
+#reader .pf-tree .pf-code a:is(:hover,:focus-visible){color:#ffcf96}
 #reader .pf-tree .pf-branch:not(.pf-roots){margin-left:var(--stem)}
 #reader .pf-branch:not(.pf-roots)>li{padding:10px 0 0 var(--stem)}
 #reader .pf-branch:not(.pf-roots)>li:before,#reader .pf-branch:not(.pf-roots)>li:after{content:"";position:absolute;left:0;top:0;border-color:var(--wire);border-style:solid;border-width:0}
@@ -229,13 +247,13 @@ html:has(.paper-page .paper-toc){scroll-padding-top:var(--toc-offset,86px)}
 #reader .pf-branch:not(.pf-roots)>li:after{width:var(--stem);height:32px;border-left-width:1.5px;border-bottom-width:1.5px;border-bottom-left-radius:9px}
 #reader .pf-branch:not(.pf-roots)>li:last-child:before{display:none}
 #reader .pf-tree .pf-roots>li+li{margin-top:23px}
-#reader .pf-tree .pf-lit>.pf-limb>.pf-node{border-color:#80e9d6;background:#1c4a52}
-#reader .pf-tree .pf-node:is(.pf-hit,:hover,:focus-visible){background:#214d55;border-color:#ffc889;color:#fff;box-shadow:0 0 0 1px #ffc889,0 5px 22px #03152255;outline-offset:5px}
+#reader .pf-tree .pf-lit>.pf-limb>.pf-card{border-color:#80e9d6;background:#1c4a52}
+#reader .pf-tree .pf-card:is(:has(.pf-hit),:hover,:focus-within){background:#214d55;border-color:#ffc889;color:#fff;box-shadow:0 0 0 1px #ffc889,0 5px 22px #03152255;outline-offset:5px}
 #reader .pf-tree .pf-node.pf-hit .pf-index{color:#ffcf96}
 #reader .pf-tracing .pf-branch:not(.pf-roots)>li.pf-lit:after{border-color:#97f6df}
-#reader .pf-tracing li:not(.pf-lit)>.pf-limb>.pf-node{color:#c0d3d9;border-color:#435e6e}
-@container proofbranch (min-width:690px){
- #reader .pf-tree .pf-node{max-width:30em;width:fit-content;margin-inline:auto;justify-content:center;padding:.68em 1.05em;text-wrap:balance}
+#reader .pf-tracing li:not(.pf-lit)>.pf-limb>.pf-card{color:#c0d3d9;border-color:#435e6e}
+@container proofbranch (min-width:860px){
+ #reader .pf-tree .pf-card{max-width:42em}
  #reader .pf-tree .pf-branch{display:flex;justify-content:center;margin-left:0!important}
  #reader .pf-tree .pf-branch>li{flex:1;margin:0;padding:0 clamp(6px,1cqi,16px)}
  #reader .pf-tree .pf-roots>li+li{margin-top:0}
@@ -249,14 +267,20 @@ html:has(.paper-page .paper-toc){scroll-padding-top:var(--toc-offset,86px)}
  #reader .pf-tree .pf-branch:not(.pf-roots)>li:only-child:after{width:0;left:50%;border-width:0 0 0 1.5px;border-radius:0}
  #reader .pf-tree .pf-branch:not(.pf-roots)>li:not(:first-child,:last-child):before{display:block;left:50%;height:var(--arm);width:0}
 }
+@container proofbranch (width < 560px){
+ #reader .pf-tree .pf-branch:not(.pf-roots){--stem:13px}
+ #reader .pf-tree .pf-node{padding:.73em .84em;gap:.53em}
+ #reader .pf-tree .pf-code{padding-inline:1em}
+}
 @container proofbranch (width < 360px){
- #reader .pf-tree .pf-branch:not(.pf-roots){--stem:12px}
+ #reader .pf-tree .pf-branch:not(.pf-roots){--stem:8px}
  #reader .pf-tree .pf-node{padding:.62em .65em;gap:8px;font-size:14px}
- #reader .pf-tree .pf-node small{display:none}
+ #reader .pf-tree .pf-code{padding-inline:9px;gap:1px 10px;font-size:12px}
 }
 @container proofbranch (width < 265px){
- #reader .pf-tree .pf-branch:not(.pf-roots){--stem:7px}
- #reader .pf-tree .pf-node{padding:.56em .45em}
+ #reader .pf-tree .pf-branch:not(.pf-roots){--stem:5px}
+ #reader .pf-tree .pf-node{display:block;padding:.66em}
+ #reader .pf-tree .pf-index{margin-right:.6em}
 }
 #reader .pf-step{position:relative;border-top:1px solid var(--paper-line);padding:clamp(26px,2.6vw,46px) 0}
 #reader .pf-step:target{border-color:var(--leaf)}
@@ -292,6 +316,7 @@ html:has(.paper-page .paper-toc){scroll-padding-top:var(--toc-offset,86px)}
  #reader .pf-context div{flex:1 1 220px}
  #reader .pf-context .pf-back{align-self:end;padding-block:5px}
  #reader .pf-tree{--arm:12px}
+ #reader .pf-code a{min-height:36px}
 }
 @media(max-width:640px){
  #reader .pf{--pf-text:16px}
@@ -311,8 +336,8 @@ html:has(.paper-page .paper-toc){scroll-padding-top:var(--toc-offset,86px)}
  #reader :is(.pf-head,.pf-step){display:block}
  #reader .pf p{font-size:11pt}
  #reader .pf-top{break-after:avoid}
- #reader .pf .display-math,#reader .pf-node{break-inside:avoid}
+ #reader .pf .display-math,#reader .pf-card{break-inside:avoid}
  #reader .pf-tree{background:white;--wire:#555}
- #reader .pf-tree .pf-node{background:white!important;border-color:#777!important}
+ #reader .pf-tree :is(.pf-card,.pf-code){background:white!important;border-color:#777!important}
  #reader .pf-context,#reader .pf-src{display:none}
 }

@@ -9,7 +9,7 @@ const stale=vm.createContext({
   location:{href:'https://ixixi.github.io/?lang=ja&guide=returns&step=3#figures',replace:u=>redirected=u}
 });
 vm.runInContext(src('paper-core.js')+'\n'+src('app.js'),stale);
-assert.equal(redirected,'https://ixixi.github.io/?lang=ja&guide=returns&step=3&edition=25#figures');
+assert.equal(redirected,'https://ixixi.github.io/?lang=ja&guide=returns&step=3&edition=26#figures');
 const linkContext=vm.createContext({URL,tr:(en,ja)=>ja,location:new URL(redirected)});
 vm.runInContext(src('player.js'),linkContext);
 assert.equal(linkContext.lessonUrl('returns',6,'0.34'),'https://ixixi.github.io/?lang=ja&guide=returns&scene=6&epsilon=0.34#figures');
@@ -328,7 +328,29 @@ for(lang of [0,1]){
     assert.equal(new Set(steps.map(s=>s.title[lang])).size,steps.length);
     assert(html.includes(proof)&&html.includes('href="#proof"'));
     assert(!/\$|undefined|NaN|temml-error|<merror/.test(proof),p.id);
+    const cards=proof.split('<div class="pf-card">').slice(1).map(x=>x.split('</div></div>')[0]);
+    assert.equal(cards.length,nodes,p.id);
+    assert.equal(new Set(steps.map(s=>s.statement[lang])).size,steps.length,p.id);
     for(const step of steps){
+      const claim=step.statement[lang],target=p.id+' step '+step.key;
+      assert(claim!==step.title[lang] && (lang===0?/。$/:/\.$/).test(claim),target);
+      const detail=proof.split('id="'+step.anchor+'"')[1].split('</section>')[0];
+      const copies=cards.filter(c=>c.includes('data-proof="'+step.key+'"'));
+      assert.equal(copies.length,step.uses.length||1,target);
+      assert(copies.every(c=>c.includes('<span class="pf-claim">'+mathText(claim)+'</span></a>')),target);
+      assert.equal(new Set(step.lean.map(([,url])=>url)).size,step.lean.length,target);
+      for(const item of [...copies,detail]){
+        assert.equal(item.split('.lean#L').length-1,step.lean.length,target);
+        if(!step.lean.length){
+          assert(item.includes('href="'+p.root+step.path+'"'),target);
+          assert(item.includes(tr('Outside the formalization','形式化の範囲外')),target);
+        }
+        for(const [decl,url] of step.lean){
+          assert(/^https:\/\/github\.com\/ixixi\/[\w.-]+\/blob\/[a-f0-9]{40}\/[\w%./-]+\.lean#L[1-9]\d*$/.test(url),target);
+          assert(item.includes('href="'+url+'" target="_blank" rel="noopener"')&&
+            item.replaceAll('<wbr>','').includes('<code>'+decl+'</code>'),target)
+        }
+      }
       const ref='data-proof="'+step.key+'" href="#'+step.anchor+'"';
       assert.equal(proof.split(ref).length-1,step.uses.length||1,p.id);
       assert(/^\/blob\/[0-9a-f]{40}\/[^"]+\.tex#L[1-9][0-9]*$/.test(step.path),p.id);
