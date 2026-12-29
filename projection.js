@@ -36,9 +36,10 @@ function drawLesson(c,index,t,lang,dx=0,dy=0,quiet=false,precision=null){
    if(step<2){
      const q=step?4:9,d=at(q),epsilon=.34,x=v=>212+v*900;
      const hue=d.error>epsilon?rose:mint;
-     chip('q = '+q,110,42,white,136);
-     write('E('+q+') = '+d.error.toFixed(4)+'…',354,44,26,hue,600);
-     write('ε = 0.34',600,43,22,amber,600);
+     chip('$q='+q+'$',110,42,white,136);
+     const exact=q===4?'\\tfrac{1}{3}':'\\tfrac{256}{729}';
+     write('$E('+q+')='+exact+'$',354,42,26,hue,600);
+     write('$\\varepsilon=0.34$',600,43,22,amber,600);
      const right=x(epsilon);
      c.fillStyle='#70dfc412';c.fillRect(212,100,right-212,243);
      for(let a=0;a<=5;a++){
@@ -48,12 +49,13 @@ function drawLesson(c,index,t,lang,dx=0,dy=0,quiet=false,precision=null){
      c.setLineDash([4,4]);seg(right,100,right,348,amber,2.3);c.setLineDash([]);
      d.row.forEach(({error},i)=>{
        const y=127+i*61,end=x(error),h=error>epsilon?rose:mint;
-       write('‖'+q+'·(2/3)'+['¹','²','⁴','⁸','¹⁶'][i]+'‖',103,y,23,white,500);
+       const term='\\left\\lVert '+q+'\\!\\left(\\frac{2}{3}\\right)^{'+(2**i)+'}\\right\\rVert';
+       write('$'+term+'$',103,y,23,white,500);
        const p=step?1:during(.12*i,.12*i+.22);
        seg(212,y,662,y,'#a6d3f019',6);
        seg(212,y,x(error*p),y,h+'55',15);seg(212,y,x(error*p),y,h,4);
        point(x(error*p),y,6,h);
-       if(p>.9)write(error===0?'0':error.toFixed(3),end+15,y,20,h,600,'left')
+       if(p>.9)write(error===0?'0':error.toFixed(3),end+18,y,20,h,600,'left')
      });
      if(step===0){
        write(say('最初の2項は整数でも、4項目で許容誤差を超える','Both initial terms are integers. Entry four exceeds $\\varepsilon$.'),360,395,21,white,500)
@@ -84,7 +86,7 @@ function drawLesson(c,index,t,lang,dx=0,dy=0,quiet=false,precision=null){
      }
      for(let q of [4,16,32,45,60,72,81])write(q,x(q),353,20,q===4||q===45?white:steel,600);
      write('q',696,353,21,white);
-     write('E(4) = 0.3333…  '+(eps===34?'≤':'>')+'  '+e.toFixed(2),eps===34?360:187,404,eps===34?26:22,eps===34?mint:rose,650);
+     write('$E(4)=\\tfrac{1}{3}'+(eps===34?'\\le':'>')+e.toFixed(2)+'$',eps===34?360:187,404,eps===34?26:22,eps===34?mint:rose,650);
      if(eps===33)write('E(45) ≈ 0.2442  ≤  0.33',526,404,22,mint,650)
    }else{
      const x=v=>133+(v-.5)*1006,y=r=>325-(r-kappa)*209;

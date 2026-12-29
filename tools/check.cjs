@@ -9,7 +9,7 @@ const stale=vm.createContext({
   location:{href:'https://ixixi.github.io/?lang=ja&guide=returns&step=3#figures',replace:u=>redirected=u}
 });
 vm.runInContext(src('app.js'),stale);
-assert.equal(redirected,'https://ixixi.github.io/?lang=ja&guide=returns&step=3&edition=12#figures');
+assert.equal(redirected,'https://ixixi.github.io/?lang=ja&guide=returns&step=3&edition=13#figures');
 const linkContext=vm.createContext({URL,tr:(en,ja)=>ja,location:new URL(redirected)});
 vm.runInContext(src('player.js'),linkContext);
 assert.equal(linkContext.lessonUrl('returns',6,'0.34'),'https://ixixi.github.io/?lang=ja&guide=returns&scene=6&epsilon=0.34#figures');
@@ -174,6 +174,12 @@ for(let label of ['q/x','q/x²','2/3','8/3','⌊x²⁷⌋','p₃','ε = 0.34','1
  assert(MathInk.svgLabel(50,50,label,'white',18).includes('<math'),label);
 }
 assert([...mathLabels].some(s=>s.includes('pmatrix')));
+const norms=[...mathLabels].filter(s=>s.includes('lVert')&&s.includes('frac{2}{3}'));
+assert.equal(norms.length,8);
+for(let raw of norms){
+ const html=MathInk.markup(raw);
+ assert(html.includes('<mfrac')&&html.includes('<msup'),raw)
+}
 console.log(tests+' slider states checked, 25 pairs per language');
 assert(binTail(64,41)>.01&&binTail(64,42)<.01);
 for(let id of picks) {
