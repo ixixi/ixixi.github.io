@@ -35,7 +35,7 @@ const PaperPage=(()=>{
     '</div></div>'
  }
  function contents(p){
-   const views=[['overview','Overview','概要'],['result','Main result','主な結果'],['illustration','Interactive figure','図解と具体例'],['methodology','Research methodology','研究方法と検証範囲'],['related','Related papers','関連論文']];
+   const views=[['overview','Overview','概要'],['result','Main result','主な結果'],['proof','Proof structure','証明の構造'],['illustration','Interactive figure','図解と具体例'],['methodology','Research methodology','研究方法と検証範囲'],['related','Related papers','関連論文']];
    const film=lessons.findIndex(m=>m.id===p.id);
    const model=threeD.includes(p.id);
    return '<div class="paper-toc"><div class="paper-wrap" role="navigation" aria-label="'+tr('In this paper','ページ内の目次')+'">'+
@@ -47,7 +47,8 @@ const PaperPage=(()=>{
  function render(p){
    const id=p.id,tt=id==='tt',film=lessons.findIndex(m=>m.id===id),pair=linked(id);
    const result='<section id="result"><h2>'+tr('Main result','主な結果')+'</h2><p>'+prose(p.result)+'</p>'+paperFormula(id)+
-     '<a class="method-link" href="#methodology">'+tr('Verification, assumptions and novelty','形式化の範囲・仮定・新規性を確認')+ic('down')+'</a></section>';
+     '<div class="result-links"><a class="method-link" href="#proof">'+tr('Proof structure','証明の構造')+ic('down')+'</a>'+
+     '<a class="method-link" href="#methodology">'+tr('Verification, assumptions and novelty','形式化の範囲・仮定・新規性を確認')+ic('down')+'</a></div></section>';
    const setting='<section id="overview"><h2>'+tr('The setting','前提と定義')+'</h2>'+
        (tt?'<p>'+mathText(tr('A tensor train represents a multidimensional array by a chain of matrices. The order of the axes determines which indices lie on opposite sides of each cut. The matrix rank at that cut controls how large the intermediate dimension must be.','テンソルトレインは、多次元配列の各成分を行列の積で表す形式です。軸の順序が決まると、各切れ目でどの添字が左右に分かれるかが決まり、対応する行列のランクが必要な中間次元を決めます。'))+'</p><a class="walk-link" href="#train">'+tr('Build the representation from six binary indices','6個の二値添字から表現を組み立てる')+ic('down')+'</a>':
        '<p>'+prose(p.why)+'</p><p>'+mathText(comparisons[id].context[lang])+'</p>')+glossary(id)+
@@ -60,7 +61,7 @@ const PaperPage=(()=>{
    const related='<section id="related"><div class="section-intro"><h2>'+tr('Related papers','関連論文')+'</h2><a class="text-link" href="'+home('#atlas')+'">'+tr('Research map','研究マップ')+ic('right')+'</a></div><div class="related">'+pair.map(([x,n])=>'<a href="'+anchor(x)+'"><div>'+tag(x)+'<h3>'+x.title+'</h3><p>'+prose(n)+'</p></div>'+ic('right')+'</a>').join('')+'</div></section>';
    return header(p)+contents(p)+'<div class="paper-wrap paper-body">'+
      '<p class="question">'+prose(p.q)+'</p>'+
-     '<div class="paper-columns">'+setting+result+'</div>'+figure+
+     '<div class="paper-columns">'+setting+result+'</div>'+Proofs.render(p)+figure+
      argument+supplement+method(p)+related+'</div>'
  }
  function enhance(p,state,figureState){
@@ -85,7 +86,8 @@ const PaperPage=(()=>{
  }
  function mount(){
     const reader=$('#reader'),id=reader.dataset.paper;
-    const ids=['overview','result','illustration','train','methodology','publication','formal','assumptions','novelty','related'];
+    const ids=['overview','result','proof',...Proofs.entries[id].steps.map(s=>s.anchor),'illustration','train','methodology','publication','formal','assumptions','novelty','related'];
+    let detachProof=()=>{};
     function renderPage(first=false){
       languageUI();papers=buildPapers();
       const p=get(id);
@@ -93,20 +95,29 @@ const PaperPage=(()=>{
       const figureState=$('#demo')?.figureState;
       const canvas=$('.film canvas');
       if(canvas&&!first)MathInk.release(canvas.getContext('2d'));
-      stopDiagram();
+      detachProof();stopDiagram();
       if(!first||lang!==1||!$('#paperTitle'))reader.innerHTML=render(p);
       $('.brand').href=home();
       document.title=tr(p.full,p.title)+' — Yuri Odagiri';
       enhance(p,state,figureState);
       $('.terms').open=terms;
+      detachProof=Proofs.follow();
     }
     renderPage(true);
+    // The contents can wrap differently in English and Japanese.
+    const topBar=$('.paper-toc');
+    const syncOffset=()=>document.documentElement.style.setProperty('--toc-offset',Math.ceil($('.paper-toc').getBoundingClientRect().height)+14+'px');
+    const trackBar=new ResizeObserver(syncOffset);
+    trackBar.observe(topBar);
+    syncOffset();
     $$('[data-lang]').forEach(btn=>btn.onclick=()=>{
       if(btn.dataset.lang===tr('en','ja'))return;
       const sections=ids.map(key=>$('#'+key)).filter(Boolean);
       const active=sections.filter(s=>s.getBoundingClientRect().top<185&&s.getBoundingClientRect().bottom>100).at(-1);
       const prev=active?.getBoundingClientRect().top;
+      trackBar.disconnect();
       saveLanguage(btn.dataset.lang);renderPage();
+      trackBar.observe($('.paper-toc'));syncOffset();
       if(active)window.scrollBy({top:$('#'+active.id).getBoundingClientRect().top-prev,behavior:'instant'})
     });
     // The full diagrams are mounted before following section links.

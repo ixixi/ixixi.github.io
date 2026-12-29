@@ -9,7 +9,7 @@ const stale=vm.createContext({
   location:{href:'https://ixixi.github.io/?lang=ja&guide=returns&step=3#figures',replace:u=>redirected=u}
 });
 vm.runInContext(src('paper-core.js')+'\n'+src('app.js'),stale);
-assert.equal(redirected,'https://ixixi.github.io/?lang=ja&guide=returns&step=3&edition=22#figures');
+assert.equal(redirected,'https://ixixi.github.io/?lang=ja&guide=returns&step=3&edition=23#figures');
 const linkContext=vm.createContext({URL,tr:(en,ja)=>ja,location:new URL(redirected)});
 vm.runInContext(src('player.js'),linkContext);
 assert.equal(linkContext.lessonUrl('returns',6,'0.34'),'https://ixixi.github.io/?lang=ja&guide=returns&scene=6&epsilon=0.34#figures');
@@ -257,7 +257,8 @@ const home=src('index.html'),tpl=src('tools/paper.tpl');
 const edition=home.match(/src="app.js\?v=(\d+)"/)[1];
 const icons=home.slice(home.indexOf('<svg xmlns='),home.indexOf('<a class="skip"')).trim();
 const css=['math/temml','style','exhibit','reading','guide','paper','inquiry'];
-const modules=['math/temml.min','typeset','ink','scope','catalog','notebook','translations','terms','illustrations','returns','comparisons','examples','expansions','algebra','geometry','discrete','orbits','studio','projection','lessons','sequence','tensor','atlas','paper-core','methodology','paper'];
+const proofNames=['orders','rank','approximation','discrete','arithmetic'];
+const modules=['math/temml.min','typeset','ink','scope','catalog','notebook','translations','terms','illustrations','returns','comparisons','examples','expansions','algebra','geometry','discrete','orbits','studio','projection','lessons','sequence','tensor','atlas','paper-core','methodology','proof','proofs/PAPER_PROOF','paper'];
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const assets={
  edition,icons,
@@ -276,13 +277,19 @@ assert.equal(mathText('$x$ and $y$'),formula('x')+' and '+formula('y'));
 `,context);
 context.emitPage=(p,content)=>{
  const fields={...assets,title:esc(p.full),summary:esc(p.q.replace(/<[^>]*>/g,'')),id:p.id,doi:p.doi,date:p.date,url:'https://ixixi.github.io/papers/'+p.id+'/',content};
- const html=tpl.replace(/\{\{(\w+)\}\}/g,(_,key)=>{assert(fields[key],key);return fields[key]});
+ const html=tpl.replace(/\{\{(\w+)\}\}/g,(_,key)=>{assert(fields[key],key);return key==='scripts'?fields.scripts.replace('PAPER_PROOF',proofNames[p.group]):fields[key]});
  assert(!html.includes('#paper/'));
  assert(!/<dialog\b/.test(html));
  output.push([p.id,html])
 };
+vm.runInContext(src('proof.js'),context);
+for(const [group,name] of proofNames.entries()){
+ vm.runInContext(src('proofs/'+name+'.js'),context);
+ vm.runInContext('for(const p of records.filter(p=>p.group==='+group+'))assert(Proofs.entries[p.id],p.id)',context);
+}
 vm.runInContext(src('paper.js'),context);
 vm.runInContext(String.raw`
+assert.deepStrictEqual(Object.keys(Proofs.entries).sort(),records.map(p=>p.id).sort());
 assert.deepStrictEqual(Object.keys(methods).sort(),records.map(p=>p.id).sort());
 assert.equal(new Set(selectedResults.map(row=>row[0])).size,8);
 assert.equal(new Set(records.map(r=>r.id)).size,26);
@@ -295,11 +302,22 @@ for(lang of [0,1]){
  }
  for(const p of papers){
     const m=methods[p.id],html=PaperPage.render(p);
+    const proof=Proofs.render(p), {steps,lead}=Proofs.entries[p.id];
+    assert(lead[lang]&&steps.length>=3&&proof.includes('class="display-math'),p.id);
+    assert.equal(new Set(steps.map(s=>s.title[lang])).size,steps.length);
+    assert(html.includes(proof)&&html.includes('href="#proof"'));
+    assert(!/\$|undefined|NaN|temml-error|<merror/.test(proof),p.id);
+    for(const step of steps){
+      assert(/^\/blob\/[0-9a-f]{40}\/[^"]+\.tex#L[1-9][0-9]*$/.test(step.path),p.id);
+      assert(proof.includes('href="'+p.root+step.path+'"')&&proof.includes('href="#'+step.anchor+'"'));
+      assert.equal(proof.split('id="'+step.anchor+'"').length,2);
+      assert(step.body.some(b=>b.words?.[lang]?.length>30),p.id)
+    }
     for(const key of ['formal','external','novelty']){
       assert(m[key][lang].length>20);
       assert(!mathText(m[key][lang]).includes('$'))
     }
-    for(const id of ['methodology','publication','formal','assumptions','novelty','result','illustration','related']){
+    for(const id of ['methodology','publication','formal','assumptions','novelty','result','proof','illustration','related']){
       assert.equal(html.split('id="'+id+'"').length,2,p.id+' '+id)
     }
     for(const value of [p.statement,p.source,'10.5281/zenodo.'+p.doi,lang?'no plans to submit':'投稿する予定はありません',lang?'Research methodology':'研究方法と検証範囲'])assert(html.includes(value),p.id+' '+value);
@@ -314,5 +332,5 @@ for(const [id,html] of output){
  fs.mkdirSync(folder,{recursive:true});
  fs.writeFileSync(path.join(folder,'index.html'),html)
 }
-console.log(output.length+' standalone papers, 52 methodology sections, 8 bilingual selected results verified');
+console.log(output.length+' standalone papers, 52 proof outlines, 52 methodology sections, 8 bilingual selected results verified');
 vm.runInContext(src("tools/figures.cjs"),context,{filename:"tools/figures.cjs"});
