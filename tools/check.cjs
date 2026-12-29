@@ -9,7 +9,7 @@ const stale=vm.createContext({
   location:{href:'https://ixixi.github.io/?lang=ja&guide=returns&step=3#figures',replace:u=>redirected=u}
 });
 vm.runInContext(src('paper-core.js')+'\n'+src('app.js'),stale);
-assert.equal(redirected,'https://ixixi.github.io/?lang=ja&guide=returns&step=3&edition=19#figures');
+assert.equal(redirected,'https://ixixi.github.io/?lang=ja&guide=returns&step=3&edition=20#figures');
 const linkContext=vm.createContext({URL,tr:(en,ja)=>ja,location:new URL(redirected)});
 vm.runInContext(src('player.js'),linkContext);
 assert.equal(linkContext.lessonUrl('returns',6,'0.34'),'https://ixixi.github.io/?lang=ja&guide=returns&scene=6&epsilon=0.34#figures');
@@ -293,6 +293,13 @@ const assets={
 assert(!home.includes('id="reader"'));
 assert(home.indexOf('id="results"')>0&&home.indexOf('id="results"')<home.indexOf('id="figures"'));
 const output=[];
+vm.runInContext(String.raw`
+for(const stop of ['、','。',' です。','）、']){
+ const s=mathText('行は $i=0,1$'+stop+'次の文');
+ assert(s.includes('<span class="math-end">'+formula('i=0,1')+stop+'</span>次の文'));
+}
+assert.equal(mathText('$x$ and $y$'),formula('x')+' and '+formula('y'));
+`,context);
 context.emitPage=(p,content)=>{
  const fields={...assets,title:esc(p.full),summary:esc(p.q.replace(/<[^>]*>/g,'')),id:p.id,doi:p.doi,date:p.date,url:'https://ixixi.github.io/papers/'+p.id+'/',content};
  const html=tpl.replace(/\{\{(\w+)\}\}/g,(_,key)=>{assert(fields[key],key);return fields[key]});

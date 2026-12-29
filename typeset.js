@@ -9,7 +9,17 @@ function formula(tex,display=false){
  typesetCache.set(key,html);return html
 }
 function mathText(text){
- return text.split('$').map((v,i)=>i%2?formula(v):v.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')).join('')
+ const runs=text.split('$');
+ return runs.map((v,i)=>{
+   if(i%2===0)return v.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+   const math=formula(v);
+   // A MathML box can introduce a break even before Japanese punctuation.
+   // Leave the punctuation outside the formula and its TeX annotation.
+   const tail=runs[i+1]?.match(/^ *(?:です。|[、。，．」』）】！？]+)/u)?.[0];
+   if(!tail)return math;
+   runs[i+1]=runs[i+1].slice(tail.length);
+   return '<span class="math-end">'+math+tail+'</span>'
+ }).join('')
 }
 const mathBlock=tex=>'<div class="display-math" tabindex="0">'+formula(tex,true)+'</div>';
 // The original abstracts use Unicode when copied as plain text. Mark the

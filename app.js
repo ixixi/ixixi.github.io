@@ -12,8 +12,8 @@ if(compatible){
 }
 else {
  const destination=new URL(location.href);
- if(destination.searchParams.get('edition')!=='19'){
-   destination.searchParams.set('edition','19');
+ if(destination.searchParams.get('edition')!=='20'){
+   destination.searchParams.set('edition','20');
    location.replace(destination.href)
  }else{
    const status=document.createElement('p');

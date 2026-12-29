@@ -5,6 +5,8 @@ math annotation{display:none}
 .display-math math{width:max-content;min-width:0;margin:auto;font-size:1.12em}
 .display-math:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
 p math,dd math,#traceToggle math{padding-inline:.04em}
+/* Wrap the group as a unit unless it exceeds the whole text column. */
+.math-end{display:inline-block;max-width:100%;vertical-align:baseline}
 .plate-caption{font:13px/1.6 var(--sans);padding:13px 21px;color:#52646c;background:#f0f1ec;border-block:1px solid #d9deda}
 #figSymbol math,#figName math{font-size:1.18em}
 #knotContext,html:lang(ja) #knotContext{font-size:14px;line-height:1.72;text-wrap:pretty}

@@ -21,13 +21,13 @@
 <link rel="icon" type="image/svg+xml" href="/mark.svg">
 <link rel="preload" href="/fonts/fraunces/regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/math/latinmodernmath.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/math/temml.css?v=19">
-<link rel="stylesheet" href="/style.css?v=19">
-<link rel="stylesheet" href="/exhibit.css?v=19">
-<link rel="stylesheet" href="/reading.css?v=19">
-<link rel="stylesheet" href="/guide.css?v=19">
-<link rel="stylesheet" href="/paper.css?v=19">
-<script src="/locale.js?v=19"></script>
+<link rel="stylesheet" href="/math/temml.css?v=20">
+<link rel="stylesheet" href="/style.css?v=20">
+<link rel="stylesheet" href="/exhibit.css?v=20">
+<link rel="stylesheet" href="/reading.css?v=20">
+<link rel="stylesheet" href="/guide.css?v=20">
+<link rel="stylesheet" href="/paper.css?v=20">
+<script src="/locale.js?v=20"></script>
 </head>
 <body class="paper-page" id="top">
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
@@ -58,27 +58,27 @@
 <article id="reader" data-paper="pisot" aria-labelledby="paperTitle"><div class="paper-mast"><div class="paper-wrap"><div class="paper-meta"><a href="/?lang=en#papers"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg>All papers</a><span class="tag" style="--dot:#72569b">Number theory</span><span>Preprint</span></div><h1 id="paperTitle">Composite integer parts of Pisot powers with dominant nonreal conjugates</h1><div class="paper-by"><span>Yuri Odagiri</span><time datetime="2026-12-24">24 Dec 2026</time><a class="" href="https://doi.org/10.5281/zenodo.25584564" target="_blank" rel="noopener">10.5281/zenodo.25584564<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div><div class="paper-resources"><a class="paper-pdf" href="https://github.com/ixixi/pisot-composite-floors/blob/main/paper/main.pdf" target="_blank" rel="noopener">Read PDF<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><a class="" href="https://github.com/ixixi/pisot-composite-floors/blob/main/PisotFloors/Main.lean#L10" target="_blank" rel="noopener">Lean 4 statement<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><a class="" href="https://github.com/ixixi/pisot-composite-floors" target="_blank" rel="noopener">GitHub<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><button id="cite">BibTeX <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button><button id="share">Copy link <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button><span id="notice" role="status"></span></div></div></div><div class="paper-toc"><div class="paper-wrap" role="navigation" aria-label="In this paper"><a href="#overview">Overview</a><a href="#result">Main result</a><a href="#illustration">Worked example</a><a href="#methodology">Research methodology</a><a href="#related">Related papers</a><a class="jump-model" href="/?lang=en&amp;view=pisot"><svg class="icon" aria-hidden="true"><use href="#i-rotate"/></svg>3D view</a></div></div><div class="paper-wrap paper-body"><p class="question">Under a condition on the conjugates of a Pisot number, infinitely many composite floors persist even at exponents 3, 9, 27 and so on.</p><div class="paper-columns"><div><section id="overview"><h2>The setting</h2><p>A Pisot number is a real algebraic integer above one whose other conjugates have modulus below one. The sum of the matching powers of all conjugates is integral. The smaller powers decay, but the side of approach still changes the floor by one.</p><p>Write <math><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> for the nearest integer to <math><semantics><msup><mi>a</mi><mi>n</mi></msup><annotation encoding="application/x-tex">a^n</annotation></semantics></math>. The floor is <math><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> just above that integer and <math><semantics><mrow><mi>m</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">m-1</annotation></semantics></math> just below. Both the shrinking magnitude and the sign of the sum of conjugate powers matter for the argument on composites.</p><details class="terms"><summary>Definitions of key terms</summary><dl><dt>Pisot number</dt><dd>A real algebraic integer greater than one whose other conjugates all have magnitude less than one. These conjugates are the other roots of its minimal polynomial.</dd><dt>Floor</dt><dd>The greatest integer at or below a real number. For instance, <math><semantics><mrow><mo fence="true" form="prefix" stretchy="false">⌊</mo><mn>7.9</mn><mo fence="true" form="postfix" stretchy="false">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor7.9\rfloor</annotation></semantics></math> is 7 and <math><semantics><mrow><mo fence="true" form="prefix" stretchy="false">⌊</mo><mo form="prefix" stretchy="false">−</mo><mn>1.2</mn><mo fence="true" form="postfix" stretchy="false">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor-1.2\rfloor</annotation></semantics></math> is −2.</dd><dt>Composite</dt><dd>A positive integer with a factor strictly between one and itself. For example, 15 is composite because it equals <math><semantics><mrow><mn>3</mn><mo>×</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">3 \times  5</annotation></semantics></math>. The number 1 is neither prime nor composite.</dd></dl></details><h2>Why this matters</h2><p>A nonreal conjugate of maximum modulus among the remaining conjugates supplies oscillation. The conclusion rules out this class of Pisot numbers as Mills numbers.</p></section><section id="result"><h2>Main result</h2><p>For a Pisot number <math><semantics><mrow><mi>a</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a &gt; 1</annotation></semantics></math> with at least one nonreal conjugate of largest modulus among the proper conjugates, infinitely many terms below are composite. There is no degree cap. Totally real cases are outside this criterion.</p><div class="paper-formula"><span>Object of study</span><div class="display-math" tabindex="0"><math display="block" class="tml-display" style="display:block math;"><semantics><mrow><mrow><mo fence="true" form="prefix" stretchy="false">⌊</mo><msup><mi>a</mi><msup><mn>3</mn><mi>j</mi></msup></msup><mo fence="true" form="postfix" stretchy="false">⌋</mo></mrow><mo separator="true">,</mo><mspace width="2em"></mspace><mi>j</mi><mo>≥</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\lfloor a^{3^j}\rfloor,\qquad j\ge1</annotation></semantics></math></div></div><a class="method-link" href="#methodology">Verification, assumptions and novelty<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a></section></div><section id="illustration" class="figure-panel"><div id="demo"></div><div class="visual-scope"><h3>How the figure relates to the result</h3><p>Closeness to an integer alone does not determine the factors of the floor. The plot illustrates Pisot approximation. The theorem adds a hypothesis on the dominant conjugates.</p></div></section></div><section class="method" id="methodology" aria-labelledby="methodTitle"><div class="section-intro"><h2 id="methodTitle">Research methodology</h2><p>The scope below follows the linked Lean 4 sources and proof notes. External assumptions distinguish mathematical hypotheses from imported proofs. Novelty describes the contribution claimed in the preprint.</p></div><div class="method-grid"><section id="publication"><h3>Publication status</h3><p>Preprint archived on Zenodo on 24 Dec 2026. I have no plans to submit this preprint to a journal.</p><div class="method-links"><a class="" href="https://zenodo.org/records/25584564" target="_blank" rel="noopener">Zenodo<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div></section><section id="formal"><h3>Formal verification</h3><p>The main theorem proves infinitely many composite floors under a conjugate condition. Additional statements treat growing moduli and two possible residue classes. No density conclusion is claimed.</p><div class="method-links"><a class="" href="https://github.com/ixixi/pisot-composite-floors/blob/main/PisotFloors/Main.lean#L10" target="_blank" rel="noopener">Lean 4 <code>pisot_composite</code><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><a class="" href="https://github.com/ixixi/pisot-composite-floors/blob/main/README.md#L54" target="_blank" rel="noopener">Proof notes<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div></section><section id="assumptions"><h3>External assumptions</h3><p>A nonreal root must occur among the proper conjugates of maximum modulus. Smaller real conjugates are allowed. The project reports only standard foundational axioms for its audited declarations.</p><div class="method-links"><a class="" href="https://github.com/ixixi/pisot-composite-floors/blob/main/README.md#L54" target="_blank" rel="noopener">Check dependencies<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div></section><section id="novelty"><h3>Novelty</h3><p>The result extends Lavi’s cubic case with a nonreal pair to arbitrary degree under a dominance hypothesis. Totally real Pisot numbers remain outside its scope.</p><div class="method-links"><a class="" href="https://github.com/ixixi/pisot-composite-floors/blob/main/paper/main.pdf" target="_blank" rel="noopener">Read the manuscript<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div></section></div></section><section id="related"><div class="section-intro"><h2>Related papers</h2><a class="text-link" href="/?lang=en#atlas">Research map<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></div><div class="related"><a href="/papers/floors/?lang=en"><div><span class="tag" style="--dot:#72569b">Number theory</span><h3>Composite terms in rational floor sequences</h3><p>Two approaches to infinitely many composite terms. Compare rational growth with algebraic growth.</p></div><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a><a href="/papers/mills/?lang=en"><div><span class="tag" style="--dot:#72569b">Number theory</span><h3>Analytic functions preserving every Mills number</h3><p>An infinite supply of composite floors excludes the specified Pisot numbers from the Mills set.</p></div><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></div></section></div></article>
 </main>
 <footer class="paper-wrap"><small>© 2026 Yuri Odagiri</small><a href="#top"><span data-ja="ページの先頭へ">Back to top</span><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a></footer>
-<script src="/math/temml.min.js?v=19"></script>
-<script src="/typeset.js?v=19"></script>
-<script src="/ink.js?v=19"></script>
-<script src="/scope.js?v=19"></script>
-<script src="/catalog.js?v=19"></script>
-<script src="/notebook.js?v=19"></script>
-<script src="/translations.js?v=19"></script>
-<script src="/terms.js?v=19"></script>
-<script src="/illustrations.js?v=19"></script>
-<script src="/returns.js?v=19"></script>
-<script src="/comparisons.js?v=19"></script>
-<script src="/examples.js?v=19"></script>
-<script src="/studio.js?v=19"></script>
-<script src="/projection.js?v=19"></script>
-<script src="/lessons.js?v=19"></script>
-<script src="/sequence.js?v=19"></script>
-<script src="/tensor.js?v=19"></script>
-<script src="/atlas.js?v=19"></script>
-<script src="/paper-core.js?v=19"></script>
-<script src="/methodology.js?v=19"></script>
-<script src="/paper.js?v=19"></script>
+<script src="/math/temml.min.js?v=20"></script>
+<script src="/typeset.js?v=20"></script>
+<script src="/ink.js?v=20"></script>
+<script src="/scope.js?v=20"></script>
+<script src="/catalog.js?v=20"></script>
+<script src="/notebook.js?v=20"></script>
+<script src="/translations.js?v=20"></script>
+<script src="/terms.js?v=20"></script>
+<script src="/illustrations.js?v=20"></script>
+<script src="/returns.js?v=20"></script>
+<script src="/comparisons.js?v=20"></script>
+<script src="/examples.js?v=20"></script>
+<script src="/studio.js?v=20"></script>
+<script src="/projection.js?v=20"></script>
+<script src="/lessons.js?v=20"></script>
+<script src="/sequence.js?v=20"></script>
+<script src="/tensor.js?v=20"></script>
+<script src="/atlas.js?v=20"></script>
+<script src="/paper-core.js?v=20"></script>
+<script src="/methodology.js?v=20"></script>
+<script src="/paper.js?v=20"></script>
 <script>PaperPage.mount()</script>
 </body>
 </html>
