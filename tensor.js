@@ -34,22 +34,25 @@ const TensorStudy=(()=>{
  function structure(){
    return '<div class="tt-study">'+
    title('01','成分の表を、積で表す','Representing an array by products')+
-   para('各添字が0か1を取る $d$ 軸のテンソルには $2^d$ 個の成分があります。例えば30軸なら約10億個です。規則性があるときに、必要な成分だけを小さな行列の積で計算できれば、全成分を保存する必要がなくなります。','An array with $d$ binary indices has $2^d$ entries. At thirty indices that is over a billion numbers. When entries share structure, small matrices can encode those dependencies and let us compute an individual entry on demand.')+
-   para('まず、三つの添字 $i,j,k$ を持つ配列で積の仕組みを見ます。$i=k$ のときに限り値が $1+j$ で、残りは0です。中央の添字 $j$ を固定すると、行を $i$、列を $k$ とする2枚の行列になります。','Take three binary indices $i,j,k$. Let an entry equal $1+j$ when $i=k$ and zero otherwise. Holding $j$ fixed gives two matrices with row index $i$ and column index $k$.')+
-   '<div class="tt-target"></div>'+
-   para('この配列を作る手順を分解します。$i$ は二つの座標の一方を選び、$j$ はその値を1倍または2倍します。最後に $k$ が指定した座標だけを取り出すと、$i$ と $k$ が異なる場合は必ず0になります。','The first index $i$ selects one of two coordinates. The middle index $j$ scales its value by one or two. Reading coordinate $k$ of the result gives zero whenever $i$ and $k$ differ.')+
+   para('ここではテンソルを、複数の添字で成分を指定する数の配列として扱います。行列では行と列の二つの添字を使います。添字を $d$ 個に増やし、それぞれが0か1を取ると、配列には $2^d$ 個の成分があります。例えば30軸なら約10億個です。規則性があるときに、必要な成分だけを小さな行列の積で計算できれば、全成分を保存する必要がなくなります。','Here a tensor is an array of numbers. In a matrix two indices specify a row and a column. An array with $d$ binary indices has $2^d$ entries. At thirty indices that is over a billion numbers. When entries share structure, small matrices can encode those dependencies and let us compute an individual entry on demand.')+
+   para('まず、三つの添字 $i,j,k$ を持つ配列で積の仕組みを見ます。$i=k$ のときに限り値が $1+j$ で、残りは0です。$j=0$ の成分を左、$j=1$ の成分を右に分けます。行は上から $i=0,1$、列は左から $k=0,1$ です。','Take three binary indices $i,j,k$. Let an entry equal $1+j$ when $i=k$ and zero otherwise. The two slices fix $j=0$ and $j=1$ respectively. Rows run from $i=0$ to $1$ and columns from $k=0$ to $1$.')+
+
+   para('等号 $i=k$ を行列の積で表してみます。$i=0$ なら行ベクトル $(1,0)$、$i=1$ なら $(0,1)$ を選びます。これに $j=0$ なら単位行列、$j=1$ ならその2倍を掛けます。最後に $k$ が指定した座標だけを取り出すと、$i$ と $k$ が異なる場合は必ず0になります。','To encode $i=k$, start with row $(1,0)$ for $i=0$ or $(0,1)$ for $i=1$. Multiply it by the identity matrix for $j=0$ or twice the identity for $j=1$. Reading coordinate $k$ of the result gives zero whenever $i$ and $k$ differ.')+
    '<div class="tt-example"><div class="study-label">'+t('成分の計算','Compute one entry')+'</div>'+
-   para('まず $k$ だけを0に変えて、最後の列ベクトルと積を見比べてください。次に $i$ も0にすると、非零の成分に戻ります。','First set only $k$ to zero and compare the final column vector with the product. Then set $i$ to zero as well to recover a nonzero entry.')+
-   '<div class="tt-bits">'+['i','j','k'].map((v,a)=>'<div role="group" aria-label="'+v+'">'+formula(v)+[0,1].map(b=>'<button type="button" data-bit="'+a+'" data-value="'+b+'">'+b+'</button>').join('')+'</div>').join('')+'</div>'+
+   para('初期状態は $i=j=k=1$ です。濃いマスが選んだ成分です。まず $k$ だけを0に変えて、最後の列ベクトルと積を見比べてください。次に $i$ も0にすると、非零の成分に戻ります。','The dark cell marks the selected entry, initially $i=j=k=1$. First set only $k$ to zero and compare the final column vector with the product. Then set $i$ to zero as well to recover a nonzero entry.')+
+   '<div class="tt-target"></div><div class="tt-bits">'+['i','j','k'].map((v,a)=>'<div role="group" aria-label="'+v+'">'+formula(v)+[0,1].map(b=>'<button type="button" data-bit="'+a+'" data-value="'+b+'">'+formula(String(b))+'</button>').join('')+'</div>').join('')+'</div>'+
    '<div class="tt-calc" aria-live="polite"></div></div>'+
    title('02','テンソルトレインと中間次元','Tensor trains and bond dimensions')+
-   para('今使った行ベクトル、正方行列、列ベクトルを、それぞれ $G_1(i), G_2(j), G_3(k)$ と書きます。各位置で添字の値ごとに1枚ずつ行列を持ち、同じ行列を複数の成分の計算に再利用します。この行列の集合を各位置のコアと呼びます。','Call the row, square matrix and column above $G_1(i),G_2(j),G_3(k)$. At each position we keep a matrix for each possible index value. This family of matrices is a core. The same core is reused to compute many different entries.')+
+   para('先ほどの例では、行ベクトル、正方行列、列ベクトルを、それぞれ $G_1(i), G_2(j), G_3(k)$ と書きます。各位置で添字の値ごとに1枚ずつ行列を持ち、同じ行列を複数の成分の計算に再利用します。この行列の集合を各位置のコアと呼びます。','Call the row, square matrix and column above $G_1(i),G_2(j),G_3(k)$. At each position we keep a matrix for each possible index value. This family of matrices is a core. The same core is reused to compute many different entries.')+
    mathBlock('T_{i_1\\ldots i_d}=G_1(i_1)\\cdots G_d(i_d)')+
    mathBlock('G_j(i_j)\\in K^{r_{j-1}\\times r_j},\\qquad r_0=r_d=1')+
    para('これが体 $K$ 上のテンソルトレイン（TT）です。左から $j$ 枚を掛けた段階では、積は $r_j$ 個の成分を持つ行ベクトルです。続く行列の行数も $r_j$ なので積が定義できます。最後は $1\\times 1$ 行列になります。途中の次元 $r_j$ の最大値を幅と呼びます。','This is a tensor train (TT) over a field $K$. The product of the first $j$ matrices is a row vector with $r_j$ entries. The next matrix has $r_j$ rows, so the dimensions match. The last product is a $1\\times1$ matrix. The largest internal dimension $r_j$ is the width.')+
    para('上の例で中間次元はどちらも2です。コアを密に保存すれば16個の数が要り、元の8成分より大きくなります。小さい例でも積の規則は同じですが、保存量の利点は軸が多く、途中の次元が小さいときに現れます。','Both internal dimensions above are two. Dense storage of those cores takes 16 scalars for just eight original entries. The storage advantage appears when many axes can be represented with small intermediate dimensions.')+
    title('03','行列ランクが必要な幅を決める理由','Why matrix rank constrains the width')+
-   para('最初の $j$ 個の添字の組を $L$、残りの組を $R$ とします。行番号を $L$、列番号を $R$ として成分を並べた行列を $M$ と書きます。これがこの位置での行列化です。','Group the first $j$ indices into a tuple $L$ and the others into $R$. Arrange every entry in a matrix $M$ whose row is $L$ and whose column is $R$. This is the flattening at that cut.')+
+   para('先ほどの8成分をもう一度使います。最初の添字 $i$ で行を決め、残りの組 $(j,k)$ を $00,01,10,11$ の順に並べて列を決めます。2枚の行列を横に連結した形になります。','Return to the eight entries above. Let $i$ index rows and use the pairs $(j,k)$ in the order $00,01,10,11$ for columns. This puts the two slices side by side.')+
+   mathBlock('M_{i,(j,k)}=T_{ijk},\\qquad M=\\begin{pmatrix}1&0&2&0\\\\0&1&0&2\\end{pmatrix}')+
+   para('この2行は互いの定数倍になっていないので、行列のランクは2です。仮に最初の中間次元を1にできれば、$G_1(i)$ は一つの数になり、どちらの行も同じ行ベクトルにその数を掛けたものになります。この行列では不可能です。','These rows are independent, so the matrix has rank two. If the first bond had dimension one, $G_1(i)$ would be a scalar. Each row would then be a multiple of the same vector of remaining products. Our two rows rule that out.')+
+   para('一般に、最初の $j$ 個の添字の組を $L$、残りの組を $R$ とします。行番号を $L$、列番号を $R$ として成分を並べた行列を $M$ と書きます。これがこの位置での行列化です。','Group the first $j$ indices into a tuple $L$ and the others into $R$. Arrange every entry in a matrix $M$ whose row is $L$ and whose column is $R$. This is the flattening at that cut.')+
    para('左の行列積を $L$ ごとに一行ずつ並べて $U$ とし、右の行列積を $R$ ごとに一列ずつ並べて $V$ とします。もとの成分はこの行と列の内積なので、次の分解が同時に全成分について成り立ちます。','Stack the left products, one row per $L$, to form $U$. Place the right products side by side, one column per $R$, to form $V$. Every entry of $M$ is the dot product of that row and column.')+
    mathBlock('M=UV,\\qquad M_{L,R}=\\sum_{a=1}^{r_j}U_{L,a}V_{a,R}')+
    para('従って $M$ のすべての行は $V$ の $r_j$ 行の線形結合です。独立な行が8本あれば、中間次元を7以下にはできません。逆に、最初の切れ目から順にランク分解し、独立な列を基底に残りの部分を表し直せば、非零のテンソルでは全ての切れ目でこの下限を同時に達成できます。','Every row of $M$ is therefore a linear combination of the $r_j$ rows of $V$. Eight independent rows force a bond dimension of at least eight. Conversely, successive rank factorizations from the left, expressing the remaining array in a basis of independent columns, attain these lower bounds simultaneously for a nonzero tensor.')+
@@ -73,7 +76,7 @@ const TensorStudy=(()=>{
    const factors=[row,matrix,col].map((m,z)=>'<div><small>'+formula('G_'+(z+1)+'('+[i,j,k][z]+')')+'</small>'+formula(mtx(m))+'</div>').join('<b>·</b>');
    return '<div class="tt-factors">'+factors+'</div>'+
      mathBlock('T_{'+i+j+k+'}='+mtx(left)+mtx(col)+'='+value)+
-     para('左の2枚を掛けると '+(i?'第2':'第1')+'座標だけに $'+(1+j)+'$ が残ります。最後の列は'+(k?'第2':'第1')+'座標を取り出すので、成分の値は $'+value+'$ です。',
+     para('左の2枚を掛けると、'+(i?'第2':'第1')+'座標だけに $'+(1+j)+'$ が残ります。最後の列は'+(k?'第2':'第1')+'座標を取り出すので、成分の値は $'+value+'$ です。',
        'The first two matrices leave $'+(1+j)+'$ in coordinate '+(i?2:1)+' only. The final column selects coordinate '+(k?2:1)+', giving $'+value+'$.')
  }
  function target(i,j,k){

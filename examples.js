@@ -31,6 +31,7 @@ function rangeSample(host,id){
       '<h3>'+mathText(spec.title[lang])+'</h3><p>'+mathText(spec.reading[lang])+'</p>'+
       '<div class="examples-toggle" role="group" aria-label="'+tr('Compare settings','条件を選んで比較')+'">'+
       spec.labels.map((label,i)=>'<button type="button" data-case="'+i+'">'+formula(label)+'</button>').join('')+'</div>'+
+      (id==='returns'?'<div class="fixed-check"></div>':'')+
       '<div class="demoGraph"></div>'+
       '<div class="demoInputs">'+controls.map(([k,lo,hi,v,step],i)=>'<label><span>'+prose(k)+'</span><input type="range" min="'+lo+'" max="'+hi+'" step="'+step+'" value="'+v+'"><output></output></label>').join('')+'</div>'+
       '<div class="demo-actions"><button id="previewDemo" type="button"></button><button id="resetDemo" type="button">'+tr('Reset','初期値に戻す')+'</button></div>'+
@@ -47,6 +48,15 @@ function rangeSample(host,id){
        btn.setAttribute('aria-pressed',spec.values[i].every((v,j)=>v===args[j]))
      });
      const [s,result]=render(...args);
+     if(id==='returns'&&host.nodeType===1){
+       const pass=Math.round(args[0]*100)*3>=100;
+       const test=host.querySelector('.fixed-check');
+       test.dataset.pass=pass;
+       test.innerHTML='<div><div><small>'+tr('Check the same candidate first','まず同じ倍率を検査')+'</small>'+
+        formula('E_{3/2}(4)=\\tfrac{1}{3}'+(pass?'\\le':'>')+args[0].toFixed(2))+'</div><b>'+
+        (pass?tr('Within tolerance','条件を満たす'):tr('Outside tolerance','条件を外れる'))+'</b></div>'+
+        '<small>'+tr('Bars below use the least admissible multiplier for this tolerance.','下の棒グラフには、この許容誤差で条件を満たす最小の倍率を使います。')+'</small>'
+     }
      host.querySelector('.demoGraph').innerHTML=svg(s,484,218);
      host.querySelector('.readout').innerHTML=proseMarkup(result)
    };

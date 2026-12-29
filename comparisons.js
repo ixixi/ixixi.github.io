@@ -87,7 +87,7 @@ const comparisons={
       "Keep every flattening rank at most two and set the order to $d=q+2$, the first order with a gap. Each circle represents a tensor rank. Hollow ranks are impossible. Orange marks the highest attainable rank."
     ],
     "lesson": [
-      "2元体では4から6へ飛びます。3元体では5の次が8となり、6と7が抜けます。最大値だけではこの制約を表せません。",
+      "2元体ではランクが4から6へ飛びます。3元体では5の次が8となり、6と7が抜けます。最大値だけではこの制約を表せません。",
       "Over two elements the ranks jump from four to six. Over three they jump from five to eight, skipping six and seven. A maximum alone would miss this restriction."
     ]
   },
@@ -687,12 +687,12 @@ const comparisons={
       "For $x=3/2$ and $g=2$, choosing $q=9$ makes the first two terms integral. The third becomes $9\\cdot16/81=16/9$. To put every term within a common tolerance we measure the maximum of the distances to the nearest integer."
     ],
     "reading": [
-      "各行は $q(2/3)^{2^i}$ の最近整数までの距離です。破線が許容誤差、橙が最大の距離です。全ての棒が線の左か線上に来る最小の正整数 $q$ を毎回計算し直します。",
-      "Each row measures the distance from $q(2/3)^{2^i}$ to the nearest integer. The dashed line is the tolerance. Orange marks the largest distance. Each change finds the least positive $q$ for which every bar ends at or before the line."
+      "各行は $q\\left(\\tfrac23\\right)^{2^i}$ の最近整数までの距離です。破線が許容誤差、橙が最大の距離です。全ての棒が線の左か線上に来る最小の正整数 $q$ を毎回計算し直します。",
+      "Each row measures the distance from $q\\left(\\tfrac23\\right)^{2^i}$ to the nearest integer. The dashed line is the tolerance. Orange marks the largest distance. Each change finds the least positive $q$ for which every bar ends at or before the line."
     ],
     "lesson": [
-      "$q=4$ の最大距離は $1/3$ です。$0.34$ なら許され、$0.33$ なら外れます。次の候補を一つずつ調べると44まで全て失敗し、45で初めて全条件を満たします。",
-      "At $q=4$ the maximum is $1/3$. This passes at $0.34$ and fails at $0.33$. Every candidate through 44 fails the tighter test. The first success is 45."
+      "$q=4$ の最大距離は $\\tfrac13$ です。$0.34$ なら許され、$0.33$ なら外れます。次の候補を一つずつ調べると44まで全て失敗し、45で初めて全条件を満たします。",
+      "At $q=4$ the maximum is $\\tfrac13$. This passes at $0.34$ and fails at $0.33$. Every candidate through 44 fails the tighter test. The first success is 45."
     ]
   },
   series: {

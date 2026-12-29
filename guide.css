@@ -158,3 +158,22 @@
  #demo .demo-actions button{font-size:13px}
  #demo .readout{padding:10px 12px}
 }
+
+.fixed-check{margin:16px 0;color:#174943;line-height:1.6}
+.fixed-check>div{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;justify-content:space-between;background:#e1efeb;padding:12px 16px;border-radius:9px}
+.fixed-check[data-pass="false"]>div{color:#8b361e;background:#fae6da}
+.fixed-check small{display:block;font:500 14px/1.55 var(--sans);margin:0 0 5px}
+.fixed-check>small{color:#47515b;margin:12px 0}
+.fixed-check b{font-size:14px}
+.fixed-check math{font-size:19px}
+#atlas #graph button,.examples-toggle button,.tt-study button{transition:box-shadow .17s ease,opacity .17s ease}
+.tt-target{padding:10px 0 20px}
+.tt-factors>div{grid-template-rows:24px 55px;align-items:center}
+.tt-factors>b{transform:translateY(17px);font-weight:400}
+@media(max-width:480px){
+ .tt-slice{gap:7px}
+ .tt-target{gap:5%}
+ .tt-slice span{width:28px}
+ .tt-slice>math{font-size:15px}
+ .fixed-check math{font-size:17px}
+}

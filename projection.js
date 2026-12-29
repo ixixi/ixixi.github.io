@@ -38,7 +38,7 @@ function drawLesson(c,index,t,lang,dx=0,dy=0,quiet=false,precision=null){
      const hue=d.error>epsilon?rose:mint;
      chip('$q='+q+'$',110,42,white,136);
      const exact=q===4?'\\tfrac{1}{3}':'\\tfrac{256}{729}';
-     write('$E('+q+')='+exact+'$',354,42,26,hue,600);
+     write('$E_{3/2}('+q+')='+exact+'$',354,42,26,hue,600);
      write('$\\varepsilon=0.34$',600,43,22,amber,600);
      const right=x(epsilon);
      c.fillStyle='#70dfc412';c.fillRect(212,100,right-212,243);
@@ -49,19 +49,19 @@ function drawLesson(c,index,t,lang,dx=0,dy=0,quiet=false,precision=null){
      c.setLineDash([4,4]);seg(right,100,right,348,amber,2.3);c.setLineDash([]);
      d.row.forEach(({error},i)=>{
        const y=127+i*61,end=x(error),h=error>epsilon?rose:mint;
-       const term='\\left\\lVert '+q+'\\!\\left(\\frac{2}{3}\\right)^{'+(2**i)+'}\\right\\rVert';
+       const term='\\Bigl\\lVert\\,'+q+'\\left(\\frac{2}{3}\\right)^{'+(2**i)+'}\\,\\Bigr\\rVert';
        write('$'+term+'$',103,y,23,white,500);
        const p=step?1:during(.12*i,.12*i+.22);
        seg(212,y,662,y,'#a6d3f019',6);
        seg(212,y,x(error*p),y,h+'55',15);seg(212,y,x(error*p),y,h,4);
        point(x(error*p),y,6,h);
-       if(p>.9)write(error===0?'0':error.toFixed(3),end+18,y,20,h,600,'left')
+       if(p>.9)write(error===0?'0':error.toFixed(3),end+21,y,20,h,600,'left')
      });
      if(step===0){
        write(say('最初の2項は整数でも、4項目で許容誤差を超える','Both initial terms are integers. Entry four exceeds $\\varepsilon$.'),360,395,21,white,500)
      }else{
        for(let j=0;j<4;j++){
-         const x=114+165*j;write('q = '+(j+1),x,382,19,steel);
+         const x=114+165*j;write('$q='+(j+1)+'$',x,382,19,steel);
          write(maxima[j].toFixed(4),x,414,23,j<3?rose:mint,600)
        }
      }
