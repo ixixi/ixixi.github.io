@@ -2,6 +2,7 @@
 // The same renderer writes the static English edition and builds the Japanese
 // edition in the browser. All paper URLs work as ordinary document links.
 const PaperPage=(()=>{
+ let stopDiagram=()=>{};
  const home=(section='')=>'/?lang='+tr('en','ja')+section;
  const outside=(url,label,cls='')=>'<a class="'+cls+'" href="'+url+'" target="_blank" rel="noopener">'+label+ic('out')+'</a>';
  const doi=p=>'10.5281/zenodo.'+p.doi;
@@ -34,7 +35,7 @@ const PaperPage=(()=>{
     '</div></div>'
  }
  function contents(p){
-   const views=[['overview','Overview','概要'],['result','Main result','主な結果'],['illustration',p.id==='tt'?'Tensor trains':'Worked example',p.id==='tt'?'TTの解説':'図解と具体例'],['methodology','Research methodology','研究方法と検証範囲'],['related','Related papers','関連論文']];
+   const views=[['overview','Overview','概要'],['result','Main result','主な結果'],['illustration','Interactive figure','図解と具体例'],['methodology','Research methodology','研究方法と検証範囲'],['related','Related papers','関連論文']];
    const film=lessons.findIndex(m=>m.id===p.id);
    const model=threeD.includes(p.id);
    return '<div class="paper-toc"><div class="paper-wrap" role="navigation" aria-label="'+tr('In this paper','ページ内の目次')+'">'+
@@ -48,21 +49,21 @@ const PaperPage=(()=>{
    const result='<section id="result"><h2>'+tr('Main result','主な結果')+'</h2><p>'+prose(p.result)+'</p>'+paperFormula(id)+
      '<a class="method-link" href="#methodology">'+tr('Verification, assumptions and novelty','形式化の範囲・仮定・新規性を確認')+ic('down')+'</a></section>';
    const setting='<section id="overview"><h2>'+tr('The setting','前提と定義')+'</h2>'+
-       (tt?'<p>'+mathText(tr('A tensor train represents a multidimensional array by a chain of matrices. The order of the axes determines which indices lie on opposite sides of each cut. The matrix rank at that cut controls how large the intermediate dimension must be.','テンソルトレインは、多次元配列の各成分を行列の積で表す形式です。軸の順序が決まると、各切れ目でどの添字が左右に分かれるかが決まり、対応する行列のランクが必要な中間次元を決めます。'))+'</p><a class="walk-link" href="#illustration">'+tr('Build the representation from six binary indices','6個の二値添字から表現を組み立てる')+ic('down')+'</a>':
+       (tt?'<p>'+mathText(tr('A tensor train represents a multidimensional array by a chain of matrices. The order of the axes determines which indices lie on opposite sides of each cut. The matrix rank at that cut controls how large the intermediate dimension must be.','テンソルトレインは、多次元配列の各成分を行列の積で表す形式です。軸の順序が決まると、各切れ目でどの添字が左右に分かれるかが決まり、対応する行列のランクが必要な中間次元を決めます。'))+'</p><a class="walk-link" href="#train">'+tr('Build the representation from six binary indices','6個の二値添字から表現を組み立てる')+ic('down')+'</a>':
        '<p>'+prose(p.why)+'</p><p>'+mathText(comparisons[id].context[lang])+'</p>')+glossary(id)+
        '<h2>'+tr('Why this matters','研究の背景')+'</h2><p>'+prose(p.value)+'</p></section>';
    const poster=film<0?'':'<a class="film" href="'+home('&amp;guide='+id+'#figures')+'"><canvas width="360" height="224" aria-hidden="true"></canvas><div><span>'+ic('play')+tr('Visual guide · 12 scenes','図で読む · 全12場面')+'</span><strong>'+lessons[film].title[lang]+'</strong></div>'+ic('right')+'</a>';
    const argument=film<0?'':'<div class="argument">'+reasoning(film)+'</div>';
-   const figure='<section id="illustration" class="figure-panel">'+(tt?'<h2>'+tr('How a tensor train represents an array','テンソルトレインは配列をどう表すか')+'</h2><div class="reader-study"></div>':'<div id="demo"></div>')+figureMeaning(id)+poster+'</section>';
+   const figure='<section id="illustration" class="figure-panel"><div id="demo" class="inquiry"></div>'+
+     (tt?'<div id="train"><h2>'+tr('How a tensor train represents an array','テンソルトレインは配列をどう表すか')+'</h2><div class="reader-study"></div>'+trainNote()+'</div>':'')+poster+'</section>';
    const supplement=more[id]?outside(more[id][1],tr(more[id][0],supplementJA[id]),'supplement'):'';
    const related='<section id="related"><div class="section-intro"><h2>'+tr('Related papers','関連論文')+'</h2><a class="text-link" href="'+home('#atlas')+'">'+tr('Research map','研究マップ')+ic('right')+'</a></div><div class="related">'+pair.map(([x,n])=>'<a href="'+anchor(x)+'"><div>'+tag(x)+'<h3>'+x.title+'</h3><p>'+prose(n)+'</p></div>'+ic('right')+'</a>').join('')+'</div></section>';
    return header(p)+contents(p)+'<div class="paper-wrap paper-body">'+
      '<p class="question">'+prose(p.q)+'</p>'+
-     (tt?'<div class="paper-columns">'+setting+result+'</div>'+figure:
-         '<div class="paper-columns"><div>'+setting+result+'</div>'+figure+'</div>')+
+     '<div class="paper-columns">'+setting+result+'</div>'+figure+
      argument+supplement+method(p)+related+'</div>'
  }
- function enhance(p,state){
+ function enhance(p,state,figureState){
    const film=lessons.findIndex(m=>m.id===p.id);
    if(film!==-1){
      const ctx=$('.film canvas').getContext('2d');
@@ -70,7 +71,7 @@ const PaperPage=(()=>{
      MathInk.frame(ctx,()=>drawLesson(ctx,film,[2.77,2.7,1.48,2.6,2.9,2.12][film],lang))
    }
    if(p.id==='tt')TensorStudy.mount($('.reader-study'),state);
-   else rangeSample($('#demo'),p.id);
+   stopDiagram=Figures.mount($('#demo'),p.id,figureState);
    $('#cite').onclick=()=>copy(bib(p),tr('BibTeX copied','BibTeXをコピーしました'));
    $('#share').onclick=()=>copy(new URL(anchor(p)+location.hash,location.href).href,tr('Link copied','リンクをコピーしました'))
  }
@@ -84,23 +85,20 @@ const PaperPage=(()=>{
  }
  function mount(){
     const reader=$('#reader'),id=reader.dataset.paper;
-    const ids=['overview','result','illustration','methodology','publication','formal','assumptions','novelty','related'];
+    const ids=['overview','result','illustration','train','methodology','publication','formal','assumptions','novelty','related'];
     function renderPage(first=false){
       languageUI();papers=buildPapers();
       const p=get(id);
       const state=$('.reader-study')?.study,terms=!!$('.terms[open]');
-      const values=$$('#demo input').map(el=>el.value);
+      const figureState=$('#demo')?.figureState;
       const canvas=$('.film canvas');
       if(canvas&&!first)MathInk.release(canvas.getContext('2d'));
-      demoStop();
+      stopDiagram();
       if(!first||lang!==1||!$('#paperTitle'))reader.innerHTML=render(p);
       $('.brand').href=home();
       document.title=tr(p.full,p.title)+' — Yuri Odagiri';
-      enhance(p,state);
+      enhance(p,state,figureState);
       $('.terms').open=terms;
-      if(values.length){
-         $$('#demo input').forEach((el,i)=>el.value=values[i]);$('#demo').oninput?.()
-      }
     }
     renderPage(true);
     $$('[data-lang]').forEach(btn=>btn.onclick=()=>{
@@ -113,10 +111,10 @@ const PaperPage=(()=>{
     });
     // The full diagrams are mounted before following section links.
     const fragment=location.hash.slice(1);
-    if(ids.includes(fragment)&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){
+    if(ids.includes(fragment)&&$('#'+fragment)&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){
        document.fonts.ready.then(()=>{if(location.hash==='#'+fragment)$('#'+fragment).scrollIntoView({block:'start',behavior:'instant'})})
     }
-    window.addEventListener('pagehide',()=>demoStop())
+    window.addEventListener('pagehide',()=>stopDiagram())
  }
  return {render,mount}
 })();

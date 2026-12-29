@@ -9,14 +9,14 @@ const stale=vm.createContext({
   location:{href:'https://ixixi.github.io/?lang=ja&guide=returns&step=3#figures',replace:u=>redirected=u}
 });
 vm.runInContext(src('paper-core.js')+'\n'+src('app.js'),stale);
-assert.equal(redirected,'https://ixixi.github.io/?lang=ja&guide=returns&step=3&edition=20#figures');
+assert.equal(redirected,'https://ixixi.github.io/?lang=ja&guide=returns&step=3&edition=21#figures');
 const linkContext=vm.createContext({URL,tr:(en,ja)=>ja,location:new URL(redirected)});
 vm.runInContext(src('player.js'),linkContext);
 assert.equal(linkContext.lessonUrl('returns',6,'0.34'),'https://ixixi.github.io/?lang=ja&guide=returns&scene=6&epsilon=0.34#figures');
 assert.equal(linkContext.lessonUrl('tt',3,'0.34'),'https://ixixi.github.io/?lang=ja&guide=tt&scene=3#figures');
 const prep=src("paper-core.js")+"\npapers=buildPapers();";
 const context=vm.createContext({console,assert,readTemplate:()=>src('tools/list.tpl'),window:{},document:{compatMode:'CSS1Compat',querySelector:()=>({})},write:(path,str)=>fs.writeFileSync(path,str)});
-vm.runInContext(['math/temml.min.js','typeset.js','ink.js','tensor.js','atlas.js','comparisons.js','scope.js','returns.js','locale.js','catalog.js','notebook.js','translations.js','terms.js','trails.js','illustrations.js','examples.js','studio.js','forms.js','gallery.js','results.js','methodology.js','lessons.js','projection.js','sequence.js'].map(src).join('\n')+'\n'+prep,context);
+vm.runInContext(['math/temml.min.js','typeset.js','ink.js','tensor.js','atlas.js','comparisons.js','scope.js','returns.js','locale.js','catalog.js','notebook.js','translations.js','terms.js','trails.js','illustrations.js','examples.js','expansions.js','algebra.js','geometry.js','discrete.js','orbits.js','studio.js','forms.js','gallery.js','results.js','methodology.js','lessons.js','projection.js','sequence.js'].map(src).join('\n')+'\n'+prep,context);
 vm.runInContext(`
 assert.equal(new Set(papers.map(p=>p.doi)).size,26)
 assert.equal(new Set(papers.map(p=>p.id)).size,papers.length);
@@ -46,7 +46,7 @@ for(const m of lessons){
 }
 for(const p of papers){
  assert(paperFormula(p.id).includes('<math'));
- assert(figureMeaning(p.id));
+ assert(descriptions[p.id].tex);
  [...notes[p.id].filter(Array.isArray).flat(),...formalization[p.id].scope].forEach(prose);
 }
 for(const [title,detail,links] of trails){
@@ -121,36 +121,10 @@ for(let i=0;i<2;i++){
  })
 }
 console.log('26 named nodes, three layouts, 8 tensor entries and 15 flattenings checked in both languages');
-let tests=0; const digits=s=>!/(NaN|undefined|Infinity)/.test(s);
+const digits=s=>!/(NaN|undefined|Infinity)/.test(s);
 for(lang of [0,1]){
  papers=buildPapers();
  for(let p of papers){
- let host={vals:[], set innerHTML(v){
-   this.vals=Array.from(v.matchAll(/min="(.*?)" max="(.*?)" step="(.*?)" value="(.*?)"/g),m=>({min:+m[1],max:+m[2],step:+m[3],value:+m[4],nextElementSibling:{}}))
-   assert(digits(v),p.id+' head')
- },querySelectorAll(){return this.vals},querySelector(q){return q==='.readout'?this.result:this.fig},fig:{},result:{}};
- if(p.id!=='tt'){
- const spec=comparisons[p.id];
- for(let key of ['context','reading','lesson','title'])assert(digits(mathText(spec[key][lang])));
- rangeSample(host,p.id);
- for(const ref of spec.values){
-   assert.equal(ref.length,host.vals.length);
-   host.vals.forEach(({min,max,step},i)=> {
-     assert(ref[i]>=min&&ref[i]<=max,p.id);
-     const n=(ref[i]-min)/step;assert(Math.abs(n-Math.round(n))<1e-6)
-   })
- }
- assert(host.oninput,p.id);
- assert(figuresJA[p.id].length===host.vals.length+2);
- assert(lang||/[一-龯]/.test(host.result.innerHTML),p.id);
- assert(lang||!/[A-Za-z]{6,}/.test(host.result.innerHTML.replace(/<annotation[^>]*>.*?<\\/annotation>/g,'').replace(/<[^>]+>/g,'')),p.id);
- for(let inp of host.vals)for(let i=inp.min;i<=inp.max+.0001;i+=inp.step){inp.value=Number(i.toFixed(5));host.oninput();tests++;
- if(p.id==='tests' && (i===64||i===65)) {
-   assert(host.result.innerHTML.includes(i===64?tr('15 tests · exact','15回が最小'):tr('16–33 tests','16–33回')));
-   assert(host.fig.innerHTML.includes(i===64?'9,223,372,036,854,775,807':'18,446,744,073,709,551,615'));
- }
- assert(digits(host.fig.innerHTML+host.result.innerHTML),p.id)}
- }
  assert(linked(p.id).length>0,p.id);
  for(let [other,reason] of linked(p.id))assert(other&&reason);
  assert(readingTerms[p.id].length>0&&digits(glossary(p.id)),p.id);
@@ -261,7 +235,7 @@ placed.length=0;
 drawScene(c,0,2.8,0);
 assert.equal(placed.filter(x=>x.value==='0,9').length,1);
 assert(!placed.some(x=>x.value==='9'));
-console.log(tests+' slider states checked, 25 pairs per language');
+
 assert(binTail(64,41)>.01&&binTail(64,42)<.01);
 for(let id of picks) {
  let svg=figure(id).match(/<svg.*<\\/svg>/)[0];assert(digits(svg));assert(svg.includes('<svg'))
@@ -282,8 +256,8 @@ write('publications.html',list);
 const home=src('index.html'),tpl=src('tools/paper.tpl');
 const edition=home.match(/src="app.js\?v=(\d+)"/)[1];
 const icons=home.slice(home.indexOf('<svg xmlns='),home.indexOf('<a class="skip"')).trim();
-const css=['math/temml','style','exhibit','reading','guide','paper'];
-const modules=['math/temml.min','typeset','ink','scope','catalog','notebook','translations','terms','illustrations','returns','comparisons','examples','studio','projection','lessons','sequence','tensor','atlas','paper-core','methodology','paper'];
+const css=['math/temml','style','exhibit','reading','guide','paper','inquiry'];
+const modules=['math/temml.min','typeset','ink','scope','catalog','notebook','translations','terms','illustrations','returns','comparisons','examples','expansions','algebra','geometry','discrete','orbits','studio','projection','lessons','sequence','tensor','atlas','paper-core','methodology','paper'];
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const assets={
  edition,icons,
@@ -341,3 +315,4 @@ for(const [id,html] of output){
  fs.writeFileSync(path.join(folder,'index.html'),html)
 }
 console.log(output.length+' standalone papers, 52 methodology sections, 8 bilingual selected results verified');
+vm.runInContext(src("tools/figures.cjs"),context,{filename:"tools/figures.cjs"});

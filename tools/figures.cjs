@@ -1,0 +1,96 @@
+// Executed by check.cjs with the site's own rendering functions and math engine.
+(()=>{
+ const {all,partition,classify,witness,children,section,scan,enumerateOrders}=Figures;
+ assert.deepStrictEqual(Object.keys(all).sort(),papers.map(p=>p.id).sort());
+ const {orders,trainRanks}=enumerateOrders();
+ assert.equal(new Set(orders).size,90);
+ for(const [i,word] of orders.entries()){
+  for(let j=1;j<=5;j++){
+   const crossings=[...'ABC'].filter(x=>word.indexOf(x)<j&&word.lastIndexOf(x)>=j);
+   assert.equal(trainRanks[i][j-1],2**crossings.length)
+  }
+ }
+ for(let i=0;i<15;i++){
+   const pairs=witness(i);assert.equal(new Set(pairs.flat()).size,4);
+   for(let j=0;j<15;j++){
+     assert.equal(pairs.every(([a,b])=>cuts64[a][j]!==cuts64[b][j]),i===j)
+   }
+ }
+ const census=classify();
+ assert.deepStrictEqual(census.allowed.map(x=>x.length),[1,81,2268,792,162,0,24]);
+ assert.deepStrictEqual(census.other.map(x=>x.length),[0,0,0,20952,37368,3888,0]);
+ // Each step in the stored decomposition decreases the shortest length by one.
+ for(let v=1;v<65536;v++){
+  assert.equal(census.dist[v^census.terms[census.last[v]]],census.dist[v]-1)
+ }
+ for(const n of [6,8,10]){
+  const bins=scan(n);
+  assert.equal(bins[0].length,3);
+  assert.equal(bins.flat().length,3**(n+1));
+  for(let i=1;i<=n;i++)for(const item of bins[i].slice(0,3)){
+   let row=seq(n+1,j=>Math.floor(item/3**j)%3-1),h=0;
+   while(row.length>1){row=row.slice(1).map((x,k)=>x-row[k]);if(row.some(Boolean))h=n+1-row.length}
+   assert.equal(h,i)
+  }
+ }
+ for(const [b,n] of [[22,4],[284,5],[781,7]]){
+   assert.equal(partition(b,31).findIndex(r=>!r.width)+1,n);
+   assert.equal(partition(b,0).at(-1).width,1);
+   for(let mask=0;mask<32;mask++){
+    const rows=partition(b,mask);
+    rows.forEach(({pass,segments,width},i)=>{
+     const D=7**7;
+     assert.equal(segments.reduce((v,[a,b])=>v+b-a,0),Math.round((i?rows[i-1].width:1)*D));
+     for(const [l,r,p,k] of segments){
+      assert(l<r);assert.equal(Math.floor(l*7**(i+1)/D/5**(i+1)),k);
+      assert.equal(Math.floor((r-1)*7**(i+1)/D/5**(i+1)),k);
+      assert.equal(p,[2,3,5,11,13].findIndex((x,j)=>((mask>>j)&1)&&!(k%x)))
+     }
+     assert(width<=(i?rows[i-1].width:1))
+    })
+   }
+ }
+ assert.deepStrictEqual(children(2),[11,13,17,19,23]);
+ for(const d of [2,3]){const {parts,a,b}=section(2,d);for(const {l,r,w} of parts)assert(l>=a&&r<=b&&l<r&&w>0)}
+ const original=lang;
+ let checked=0,actions=0;
+ for(lang of [0,1]){
+  for(const [id,{description,tour,view}] of Object.entries(all)){
+   const intro=description().map(mathText);
+   assert(intro.every(x=>x.length>10));
+   const keys=new Set();
+   function check(state,depth){
+    const key=state.join(',');
+    if(keys.has(key))return;
+    keys.add(key);
+    const ref=id+' '+key;
+    let parts;
+    try{parts=view([...state])}catch(e){console.error(ref);throw e}
+    assert.equal(parts.length,4,ref);
+    assert(parts.every(x=>typeof x==='string'&&x.length>0),ref);
+    const html=parts[0]+parts[1]+mathText(parts[2])+mathText(parts[3]);
+    assert(!/undefined|NaN|Infinity|<merror|temml-error|\$|<input|<text\b/.test(html),ref);
+    assert(html.includes('<math')&&html.includes('data-axis='),ref);
+    assert.equal(html.split('<button ').length,html.split('</button>').length,ref);
+    checked++;
+    if(!depth)return;
+    for(const [,axis,value] of html.matchAll(/data-axis="(\d+)" data-to="(-?\d+)"/g)){
+      const n=+axis;assert(n<state.length,ref);
+      const next=[...state];next[n]=+value;
+      actions++;
+      check(next,depth-1)
+    }
+   }
+   for(const [state,j,e] of tour){mathText(j);mathText(e);check(state,1)}
+   if(id==='tt')for(let i=0;i<90;i++)for(let c=1;c<=5;c++)check([i,c],0);
+   if(id==='returns')for(const tol of [34,33,24,22])for(const k of [0,2,3,4])check([tol,k,ReturnModel.first(22).q],1);
+   if(id==='cantor')for(let m=0;m<5;m++)for(let j=0;j<24;j++)check([m,j,1<<j],0);
+   if(id==='floors')for(const b of [22,284,781])for(let m=0;m<32;m++)check([b,m],0);
+   if(id==='degree')for(let m=0;m<3;m++)for(const n of [6,8,10])check([n,10000*m],1);
+   if(id==='series')for(let mask=1;mask<=15;mask++)for(let z=0;z<=1;z++)check([mask,z],0)
+  }
+ }
+ lang=original;
+ console.log('26 interactive figures in both languages · '+checked+' rendered states, '+actions+' control transitions and 65,535 decomposition steps checked')
+})();
+

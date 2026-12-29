@@ -251,6 +251,8 @@ function startPlayer(){
    $('#transcript').innerHTML=m.steps.map((s,j)=>
       '<section><button data-index="'+j+'">'+ic('play')+num(j+1)+' · '+roles[s.kind][lang]+'</button><h4>'+s.title[lang]+'</h4>'+mathBlock(s.tex)+'<p>'+mathText(s.body[lang])+'</p></section>').join('');
    $$('#transcript button').forEach((btn,j)=>btn.onclick=()=>{chooseStep(j);$('.jump').scrollIntoView({block:'start',behavior:'instant'});$('#playing').focus({preventScroll:true})});
+   $('#guideFigure').href=paperUrl(m.id)+'#illustration';
+   $('#guideFigure').innerHTML=mathText(Figures.all[m.id].description()[0])+ic('right');
    $('#guideLean').href=paper.statement;
    $('#guideLean').title=paper.decl;
    $('#nextGuide').innerHTML=tr('Next · ','次の図 · ')+lessons[(lesson+1)%lessons.length].tab[lang]+' '+ic('right');

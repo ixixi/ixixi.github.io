@@ -4,7 +4,7 @@
 // the shared paper, locale, guide, and step.
 const compatible=!!(typeof buildPapers==='function'&&typeof renderResults==='function'&&$('#resultList')&&$('#artList')&&typeof Forms!=='undefined'&&typeof ResearchGallery!=='undefined'&&$('#equation')&&$('#guideReason')&&$('#traceToggle')&&
  typeof ResearchAtlas!=='undefined'&&typeof TensorStudy!=='undefined'&&typeof comparisons!=='undefined'&&typeof MathInk!=='undefined'&&typeof temml!=='undefined'&&typeof drawScene==='function'&&typeof formalization!=='undefined'&&typeof reasoning==='function'&&
- typeof ReturnModel!=='undefined'&&typeof rangeSample==='function');
+ typeof ReturnModel!=='undefined'&&typeof Figures!=='undefined'&&$('#workbench')&&$('#figurePick')&&Object.keys(Figures.all).length===26);
 if(compatible)papers=buildPapers();
 languageUI();
 if(compatible){
@@ -12,8 +12,8 @@ if(compatible){
 }
 else {
  const destination=new URL(location.href);
- if(destination.searchParams.get('edition')!=='20'){
-   destination.searchParams.set('edition','20');
+ if(destination.searchParams.get('edition')!=='21'){
+   destination.searchParams.set('edition','21');
    location.replace(destination.href)
  }else{
    const status=document.createElement('p');
@@ -97,6 +97,27 @@ $$('main section[id]').forEach(e=>observer.observe(e));
 mobile.addEventListener('change',()=>{page=0;featured();mapBase();toggle(false)});
 featured();mapBase();renderTrails();archive();
 renderResults();
+const picker=$('#figurePick'),study=$('#workbench'),focusId=new URL(location.href).searchParams.get('figure');
+let current=get(focusId)?focusId:'cantor',stopStudy=()=>{};
+function chooseStudy(id,write=false){
+ const saved=id===current?study.figureState:null;
+ current=id;stopStudy();
+ const p=get(id);
+ picker.innerHTML=groups.map((g,i)=>'<optgroup label="'+g[lang]+'">'+papers.filter(x=>x.group===i).map(x=>'<option value="'+x.id+'">'+x.title+'</option>').join('')+'</optgroup>').join('');
+ picker.value=current;
+ stopStudy=Figures.mount(study,current,saved);
+ $('#openStudy').href=anchor(p)+'#result';
+ $('#openStudy').innerHTML=tr('Read the result','論文の主張を読む')+' · '+p.title+ic('right');
+ if(write){
+    const u=new URL(location.href);u.searchParams.set('figure',current);u.hash='explore';history.replaceState(history.state,'',u)
+ }
+}
+chooseStudy(current);
+picker.onchange=()=>chooseStudy(picker.value,true);
+const nextStudy=d=>chooseStudy(picker.options[(picker.selectedIndex+d+picker.length)%picker.length].value,true);
+$('#fprev').onclick=()=>nextStudy(-1);
+$('#fnext').onclick=()=>nextStudy(1);
+window.addEventListener('pagehide',()=>stopStudy());
 const player=startPlayer();player.fromLink();
 function switchLocale(code){
  if(code===tr('en','ja')){saveLanguage(code);return}
@@ -106,7 +127,7 @@ function switchLocale(code){
  const activeStep=$$('#trails details').indexOf(visible);
  const top=visible?.getBoundingClientRect().top;
  saveLanguage(code);
- papers=buildPapers();renderResults();featured();mapBase();renderTrails();filterButtons();archive();player.localize();
+ papers=buildPapers();renderResults();chooseStudy(current);featured();mapBase();renderTrails();filterButtons();archive();player.localize();
  if(openTrail>=0)$$('#trails details')[openTrail].open=true;
  const target=activeStep>=0?$$('#trails details')[activeStep]:index<0?visible:$$('.record')[index];
  if(target){

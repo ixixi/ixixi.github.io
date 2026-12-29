@@ -49,7 +49,7 @@ html:lang(ja) #reader .paper-columns p:not(.eyebrow),html:lang(ja) #reader .meth
 html:lang(ja) #reader .paper-body h2{font:600 clamp(23px,1.88vw,32px)/1.48 var(--sans);letter-spacing:.015em}
 #reader .paper-columns #overview h2:not(:first-child){margin-top:1.25em}
 #reader .paper-columns #overview+#result{margin-top:37px;padding-top:34px;border-top:1px solid var(--paper-line)}
-#reader[data-paper=tt] .paper-columns #overview+#result{margin:0;padding:0;border:0}
+#reader .paper-columns #overview+#result{margin:0;padding:0;border:0}
 #reader #overview details{border-block:1px solid var(--paper-line);padding:13px 0;margin-top:22px}
 #reader #overview summary{font-size:16px;color:var(--leaf)}
 #reader #overview dl{font-size:16px}
@@ -58,14 +58,6 @@ html:lang(ja) #reader .paper-body h2{font:600 clamp(23px,1.88vw,32px)/1.48 var(-
 #reader .method-link,#reader .walk-link,#reader .supplement{font:600 15px/1.55 var(--sans);color:var(--leaf);width:fit-content;margin-top:19px}
 #reader .supplement{margin-top:28px}
 #reader :is(.method-link,.walk-link,.supplement):hover{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
-#reader .figure-panel #demo{margin:0;background:#f3f4ee;border:1px solid #cdd9d4;border-radius:13px;padding:clamp(19px,2.35vw,40px)}
-#reader #demo h3,html:lang(ja) #reader #demo h3{font:400 clamp(22px,2vw,30px)/1.33 var(--serif);margin:12px 0 13px;text-wrap:pretty}
-html:lang(ja) #reader #demo h3{font:600 clamp(20px,1.57vw,26px)/1.48 var(--sans)}
-#reader #demo .demoGraph svg{max-height:none;max-width:100%}
-#reader #demo .demoGraph{margin-block:18px}
-#reader .figure-panel #demo p:not(.eyebrow){font-size:clamp(16px,1.14vw,19px);line-height:1.75}
-#reader .demoInputs label{font-size:15px}
-#reader #demo .compare-note{margin-top:20px}
 #reader .visual-scope{margin:18px 0 0;padding:18px 22px;border-left:3px solid #699590}
 #reader .visual-scope h3,html:lang(ja) #reader .visual-scope h3{margin:0 0 6px;font:600 17px/1.6 var(--sans);letter-spacing:0}
 #reader .figure-panel .visual-scope p{font-size:16px}
@@ -77,8 +69,8 @@ html:lang(ja) #reader #demo h3{font:600 clamp(20px,1.57vw,26px)/1.48 var(--sans)
 #reader .argument .bridge>:is(h3,p){grid-column:1}
 #reader .argument .bridge .derivation{grid-area:1/2/6/3;align-self:center;background:#edf3f1;padding:14px;margin:0}
 #reader .argument :is(p,.derivation){max-width:none;min-width:0}
-#reader[data-paper=tt] .figure-panel{margin:40px 0 0;padding-top:35px;border-top:1px solid var(--paper-line)}
-#reader[data-paper=tt] .figure-panel .film{grid-template-columns:minmax(130px,200px) minmax(0,1fr) 32px}
+#reader .figure-panel{margin:40px 0 0;padding-top:35px;border-top:1px solid var(--paper-line)}
+#reader .figure-panel .film{grid-template-columns:minmax(130px,200px) minmax(0,1fr) 32px}
 #reader .reader-study{margin-top:26px}
 #reader .reader-study .tt-study{max-width:100%;padding:clamp(18px,2.5vw,42px);border-radius:12px;background:#f0f3ef}
 /* Use the same edges for the text, displays and worked examples. */
@@ -115,7 +107,6 @@ html:lang(ja) #reader #demo h3{font:600 clamp(20px,1.57vw,26px)/1.48 var(--sans)
  .paper-toc a{font-size:13.5px}
  #reader .paper-columns,#reader .method-grid,#reader .related{column-gap:31px}
  #reader .paper-columns p:not(.eyebrow),#reader .argument p{font-size:16px}
- #reader .figure-panel #demo{padding:20px 18px}
 }
 @media (max-width:1100px){
  html:has(.paper-page){scroll-padding-top:119px}
@@ -125,7 +116,7 @@ html:lang(ja) #reader #demo h3{font:600 clamp(20px,1.57vw,26px)/1.48 var(--sans)
  .paper-toc>div{display:flex;flex-wrap:wrap;align-items:center;gap:0 17px;max-width:100%;width:100%;padding-inline:var(--paper-gutter)}
  .paper-toc a{white-space:nowrap;min-height:39px;padding:7px 0}
  #reader .paper-columns{grid-template-columns:100%;row-gap:28px}
- #reader[data-paper=tt] .paper-columns #overview+#result{margin:0}
+ #reader .paper-columns #overview+#result{margin:0}
  #reader .argument .bridge{display:block}
  #reader .argument .bridge .derivation{margin-block:18px}
  #reader .paper-body .section-intro{display:block}
@@ -145,8 +136,6 @@ html:lang(ja) #reader #demo h3{font:600 clamp(20px,1.57vw,26px)/1.48 var(--sans)
  .paper-mast #paperTitle{font-size:clamp(29px,6.8vw,43px);line-height:1.18;margin-top:16px}
  html:lang(ja) .paper-mast #paperTitle{font-size:clamp(23px,5.8vw,32px)}
  #reader .paper-columns{margin-top:26px}
- #reader .figure-panel #demo{padding:18px 14px}
- #reader .paper-columns #demo p:not(.eyebrow),#reader .method-grid p{font-size:15.5px}
  #reader .paper-formula{padding:12px}
  #reader .paper-formula .display-math{font-size:16px}
  #reader .method{border-radius:0;margin-inline:calc(-1 * var(--paper-gutter));padding:29px var(--paper-gutter)}
@@ -158,7 +147,7 @@ html:lang(ja) #reader #demo h3{font:600 clamp(20px,1.57vw,26px)/1.48 var(--sans)
  #reader .method-links a{max-width:100%}
  #reader .question,html:lang(ja) #reader .question{font-size:19px}
  #reader .reader-study .tt-study{padding:15px 10px}
- #reader[data-paper=tt] .figure-panel .film{grid-template-columns:28% minmax(0,1fr) 19px}
+ #reader .figure-panel .film{grid-template-columns:28% minmax(0,1fr) 19px}
  #reader .visual-scope{padding:15px}
  #reader .section-intro .text-link{margin-bottom:12px}
  #reader .paper-body p math{max-width:100%}
@@ -176,15 +165,15 @@ html:lang(ja) #reader #demo h3{font:600 clamp(20px,1.57vw,26px)/1.48 var(--sans)
  .paper-page .brand{font-size:18px}
  .paper-meta{gap:5px 10px;font-size:12px}
  .paper-resources :is(button,a){padding:7px 9px}
- #reader .paper-columns #demo p:not(.eyebrow){font-size:15px}
 }
 @media print{
  body.paper-page{--paper-gutter:0px;background:white;color:black}
- .paper-page header,.paper-toc,.paper-resources,#reader .demo-actions,.walk-link,.method-link,.film,.paper-page footer{display:none}
+ .paper-page header,.paper-toc,.paper-resources,#reader .w-tour,.walk-link,.method-link,.film,.paper-page footer{display:none}
  #reader .paper-mast,#reader .method{background:none;color:black;padding:0;margin-inline:0}
  #reader *{color:black!important}
  #reader .paper-mast #paperTitle{font-size:25pt}
  #reader .paper-columns,#reader .method-grid,#reader .related{display:block}
- #reader .method-grid section,#reader .related a,#reader .demoGraph,#reader .paper-formula{break-inside:avoid}
+ #reader .method-grid section,#reader .related a,#reader .w-board,#reader .paper-formula{break-inside:avoid}
  #reader p,#reader .method-grid p{font-size:11pt}
 }
+#reader #train{margin-top:45px}

@@ -74,10 +74,3 @@ function prose(s){return mathText(proseMath(s))}
 function proseMarkup(s){
  return s.split(/(<\/?(?:strong|b|em|br|span|i|small)(?:\s+[^>]*)?>)/g).map((t,i)=>i%2?t:prose(t)).join('')
 }
-function demoKind(id){
- if(['digits','symmetry','breaking','paths','tests','joint','fields'].includes(id))return tr('A bound in the paper','論文の評価式');
- if(['error','gaps','series','signs','cantor'].includes(id))return tr('Theorem under specific assumptions','定理を特定の条件に適用');
- if(['nodes','pisot','fourier','transfer','products','minima'].includes(id))return tr('Definition and quantity of interest','対象と評価量');
- return tr('Worked example','具体例')
-}
-
