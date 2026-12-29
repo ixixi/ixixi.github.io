@@ -21,13 +21,13 @@
 <link rel="icon" type="image/svg+xml" href="/mark.svg">
 <link rel="preload" href="/fonts/fraunces/regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/math/latinmodernmath.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/math/temml.css?v=18">
-<link rel="stylesheet" href="/style.css?v=18">
-<link rel="stylesheet" href="/exhibit.css?v=18">
-<link rel="stylesheet" href="/reading.css?v=18">
-<link rel="stylesheet" href="/guide.css?v=18">
-<link rel="stylesheet" href="/paper.css?v=18">
-<script src="/locale.js?v=18"></script>
+<link rel="stylesheet" href="/math/temml.css?v=19">
+<link rel="stylesheet" href="/style.css?v=19">
+<link rel="stylesheet" href="/exhibit.css?v=19">
+<link rel="stylesheet" href="/reading.css?v=19">
+<link rel="stylesheet" href="/guide.css?v=19">
+<link rel="stylesheet" href="/paper.css?v=19">
+<script src="/locale.js?v=19"></script>
 </head>
 <body class="paper-page" id="top">
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
@@ -58,27 +58,27 @@
 <article id="reader" data-paper="paths" aria-labelledby="paperTitle"><div class="paper-mast"><div class="paper-wrap"><div class="paper-meta"><a href="/?lang=en#papers"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg>All papers</a><span class="tag" style="--dot:#2b6179">Tensor rank</span><span>Preprint</span></div><h1 id="paperTitle">A Path Expansion for Tensor Rank from All Flattenings and a Quadratic Lower Bound for Qubits</h1><div class="paper-by"><span>Yuri Odagiri</span><time datetime="2026-12-28">28 Dec 2026</time><a class="" href="https://doi.org/10.5281/zenodo.25720637" target="_blank" rel="noopener">10.5281/zenodo.25720637<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div><div class="paper-resources"><a class="paper-pdf" href="https://github.com/ixixi/flattening-border-rank/blob/main/paper/flattenings.pdf" target="_blank" rel="noopener">Read PDF<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><a class="" href="https://github.com/ixixi/flattening-border-rank/blob/main/FlatteningBorderRank/PathRanks.lean#L67" target="_blank" rel="noopener">Lean 4 statement<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><a class="" href="https://github.com/ixixi/flattening-border-rank" target="_blank" rel="noopener">GitHub<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><button id="cite">BibTeX <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button><button id="share">Copy link <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button><span id="notice" role="status"></span></div></div></div><div class="paper-toc"><div class="paper-wrap" role="navigation" aria-label="In this paper"><a href="#overview">Overview</a><a href="#result">Main result</a><a href="#illustration">Worked example</a><a href="#methodology">Research methodology</a><a href="#related">Related papers</a></div></div><div class="paper-wrap paper-body"><p class="question">If all cut ranks are at most <math><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>, how many products describe the whole tensor? Even allowing arbitrarily close complex approximations, the worst case grows at least quadratically in <math><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>.</p><div class="paper-columns"><div><section id="overview"><h2>The setting</h2><p>A matrix factor can depend jointly on several indices. A tensor product must separate every axis. Border rank counts the fewest products sufficient to approximate the tensor arbitrarily closely.</p><p>Complex border rank at most <math><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> means that sums of at most <math><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math> products of complex vectors approach a tensor arbitrarily closely. If every matrix cut has low rank, how many products could still be necessary?</p><details class="terms"><summary>Definitions of key terms</summary><dl><dt>Cut</dt><dd>Split the axes into two groups. Combine one set of coordinates into a row address and the other into a column address. This rearrangement of entries is called a flattening.</dd><dt>Product term</dt><dd>Build the table by choosing a list of numbers for each axis. At a given address, multiply the corresponding numbers, one from each list. This gives a product term.</dd><dt>Border rank</dt><dd>The smallest number of product terms that can approximate a tensor to any desired accuracy. The terms may need to grow in size as the error shrinks.</dd></dl></details><h2>Why this matters</h2><p>The paper limits the cost of separating all axes using information from the cuts. Explicit examples show how far that cost can exceed a single cut rank.</p></section><section id="result"><h2>Main result</h2><p>A path expansion bounds ordinary and complex border rank from a uniform flattening bound <math><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math>. Even with binary factors there are examples for <math><semantics><mrow><mi>r</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">r \ge  3</annotation></semantics></math> whose complex border rank meets or exceeds the expression below. Any universal upper bound must grow at least quadratically.</p><div class="paper-formula"><span>Theorem bounds</span><div class="display-math" tabindex="0"><math display="block" class="tml-display" style="display:block math;"><semantics><mrow><munder><mi>max</mi><mi>T</mi></munder><mo>⁡</mo><mspace width="0.1667em"></mspace><msub><mrow><munder accentunder="true" class="tml-underline"><mrow><mi>rank</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mo stretchy="true">_</mo></munder></mrow><mi>ℂ</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>T</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≥</mo><mrow><mo fence="true" form="prefix" stretchy="true">⌈</mo><mfrac><mrow><msup><mi>r</mi><mn class="tml-sml-pad">2</mn></msup><mo>−</mo><mn>5</mn><mi>r</mi><mo>+</mo><mn>12</mn></mrow><mn>6</mn></mfrac><mo fence="true" form="postfix" stretchy="true">⌉</mo></mrow></mrow><annotation encoding="application/x-tex">\max_T\underline{\operatorname{rank}}_{\mathbb C}(T)\ge\left\lceil\frac{r^2-5r+12}{6}\right\rceil</annotation></semantics></math></div></div><a class="method-link" href="#methodology">Verification, assumptions and novelty<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a></section></div><section id="illustration" class="figure-panel"><div id="demo"></div><div class="visual-scope"><h3>How the figure relates to the result</h3><p>A point gives a lower bound on how large border rank can be among admissible tensors. The rank of a particular input can be smaller. This separates complexity seen by matrix cuts from complexity of a sum of products.</p></div></section></div><section class="method" id="methodology" aria-labelledby="methodTitle"><div class="section-intro"><h2 id="methodTitle">Research methodology</h2><p>The scope below follows the linked Lean 4 sources and proof notes. External assumptions distinguish mathematical hypotheses from imported proofs. Novelty describes the contribution claimed in the preprint.</p></div><div class="method-grid"><section id="publication"><h3>Publication status</h3><p>Preprint archived on Zenodo on 28 Dec 2026. I have no plans to submit this preprint to a journal.</p><div class="method-links"><a class="" href="https://zenodo.org/records/25720637" target="_blank" rel="noopener">Zenodo<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div></section><section id="formal"><h3>Formal verification</h3><p>The path expansion bounds ordinary and border ranks. The quadratic lower bound for complex border rank on binary sites is a separate construction, indexed as L06 in the proof guide.</p><div class="method-links"><a class="" href="https://github.com/ixixi/flattening-border-rank/blob/main/FlatteningBorderRank/PathRanks.lean#L67" target="_blank" rel="noopener">Lean 4 <code>path_complex</code><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><a class="" href="https://github.com/ixixi/flattening-border-rank/blob/main/FORMALIZATION.md#cuts" target="_blank" rel="noopener">Proof notes<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div></section><section id="assumptions"><h3>External assumptions</h3><p>The expansion is derived directly from the cut-rank hypothesis. The numerical comparison uses Cala’s published expression. The proof of the path bound is independent of that expression.</p><div class="method-links"><a class="" href="https://github.com/ixixi/flattening-border-rank/blob/main/FORMALIZATION.md#cuts" target="_blank" rel="noopener">Check dependencies<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div></section><section id="novelty"><h3>Novelty</h3><p>The expansion improves the earlier bound in a range of cut ranks. In the other direction, even binary sites force at least quadratic growth in any uniform upper bound.</p><div class="method-links"><a class="" href="https://github.com/ixixi/flattening-border-rank/blob/main/paper/flattenings.pdf" target="_blank" rel="noopener">Read the manuscript<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div></section></div></section><section id="related"><div class="section-intro"><h2>Related papers</h2><a class="text-link" href="/?lang=en#atlas">Research map<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></div><div class="related"><a href="/papers/tests/?lang=en"><div><span class="tag" style="--dot:#2b6179">Tensor rank</span><h3>How many cuts certify every flattening?</h3><p>Replace the rank-two test by a general bound and study the complexity of the entire tensor.</p></div><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a><a href="/papers/joint/?lang=en"><div><span class="tag" style="--dot:#ad433c">Tensor approximation</span><h3>One tensor satisfying all matrix rank bounds</h3><p>A common approximating tensor satisfies all cut bounds. A path expansion then bounds its rank.</p></div><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a><a href="/papers/error/?lang=en"><div><span class="tag" style="--dot:#ad433c">Tensor approximation</span><h3>Best real approximations of binary harmonic tensors</h3><p>The real harmonic family illustrates why a complex border-rank bound needs a field qualification.</p></div><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></div></section></div></article>
 </main>
 <footer class="paper-wrap"><small>© 2026 Yuri Odagiri</small><a href="#top"><span data-ja="ページの先頭へ">Back to top</span><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a></footer>
-<script src="/math/temml.min.js?v=18"></script>
-<script src="/typeset.js?v=18"></script>
-<script src="/ink.js?v=18"></script>
-<script src="/scope.js?v=18"></script>
-<script src="/catalog.js?v=18"></script>
-<script src="/notebook.js?v=18"></script>
-<script src="/translations.js?v=18"></script>
-<script src="/terms.js?v=18"></script>
-<script src="/illustrations.js?v=18"></script>
-<script src="/returns.js?v=18"></script>
-<script src="/comparisons.js?v=18"></script>
-<script src="/examples.js?v=18"></script>
-<script src="/studio.js?v=18"></script>
-<script src="/projection.js?v=18"></script>
-<script src="/lessons.js?v=18"></script>
-<script src="/sequence.js?v=18"></script>
-<script src="/tensor.js?v=18"></script>
-<script src="/atlas.js?v=18"></script>
-<script src="/paper-core.js?v=18"></script>
-<script src="/methodology.js?v=18"></script>
-<script src="/paper.js?v=18"></script>
+<script src="/math/temml.min.js?v=19"></script>
+<script src="/typeset.js?v=19"></script>
+<script src="/ink.js?v=19"></script>
+<script src="/scope.js?v=19"></script>
+<script src="/catalog.js?v=19"></script>
+<script src="/notebook.js?v=19"></script>
+<script src="/translations.js?v=19"></script>
+<script src="/terms.js?v=19"></script>
+<script src="/illustrations.js?v=19"></script>
+<script src="/returns.js?v=19"></script>
+<script src="/comparisons.js?v=19"></script>
+<script src="/examples.js?v=19"></script>
+<script src="/studio.js?v=19"></script>
+<script src="/projection.js?v=19"></script>
+<script src="/lessons.js?v=19"></script>
+<script src="/sequence.js?v=19"></script>
+<script src="/tensor.js?v=19"></script>
+<script src="/atlas.js?v=19"></script>
+<script src="/paper-core.js?v=19"></script>
+<script src="/methodology.js?v=19"></script>
+<script src="/paper.js?v=19"></script>
 <script>PaperPage.mount()</script>
 </body>
 </html>

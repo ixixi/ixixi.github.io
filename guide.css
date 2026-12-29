@@ -9,6 +9,15 @@
 #gesture,.transport{z-index:2}
 
 
+/* Prefer Japanese phrase boundaries in prose. Keep URL and code wrapping
+   independent, and leave the MathML inside diagrams alone. */
+:is(.paper-body,.tt-study,#results,#guideEnd,#transcript,.card-body,.record) :is(h2,h3,h4,p,dd):lang(ja){
+ line-break:strict;
+ word-break:auto-phrase;
+ overflow-wrap:break-word;
+ text-wrap:pretty
+}
+
 /* A worked derivation that can be read independently of the film. */
 #foundation{background:#f8f8f3;color:var(--ink);border-bottom:1px solid #44616a}
 #foundation[hidden],.cinema:is(:fullscreen,.theater > *) #foundation{display:none}

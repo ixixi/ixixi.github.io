@@ -76,12 +76,14 @@ html:lang(ja) #reader #demo h3{font:600 clamp(20px,1.57vw,26px)/1.48 var(--sans)
 #reader .argument .bridge{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(35px,5vw,96px)}
 #reader .argument .bridge>:is(h3,p){grid-column:1}
 #reader .argument .bridge .derivation{grid-area:1/2/6/3;align-self:center;background:#edf3f1;padding:14px;margin:0}
-#reader .argument p{max-width:95ch}
+#reader .argument :is(p,.derivation){max-width:none;min-width:0}
 #reader[data-paper=tt] .figure-panel{margin:40px 0 0;padding-top:35px;border-top:1px solid var(--paper-line)}
 #reader[data-paper=tt] .figure-panel .film{grid-template-columns:minmax(130px,200px) minmax(0,1fr) 32px}
 #reader .reader-study{margin-top:26px}
 #reader .reader-study .tt-study{max-width:100%;padding:clamp(18px,2.5vw,42px);border-radius:12px;background:#f0f3ef}
-#reader .tt-study>p{max-width:90ch}
+/* Use the same edges for the text, displays and worked examples. */
+#reader .tt-study>p{font-size:clamp(16px,1.18cqi,19px)}
+#reader .tt-study>h4:first-child{padding-top:0}
 #reader .tt-study .tt-reading{gap:4%;grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr)}
 #reader .tt-study .tt-example{margin:20px auto}
 #reader .tt-study .tt-grid{max-width:430px;margin-inline:auto}
@@ -89,7 +91,7 @@ html:lang(ja) #reader #demo h3{font:600 clamp(20px,1.57vw,26px)/1.48 var(--sans)
 #reader .section-intro{display:flex;align-items:baseline;justify-content:space-between;gap:20px 5%;flex-wrap:wrap}
 #reader .method .section-intro{align-items:flex-start}
 #reader .method .section-intro h2{margin:0;max-width:100%;flex:1 1 36%;color:#fffef8}
-#reader .method .section-intro p{font:15px/1.68 var(--sans);flex:1 1 54%;color:#bcced8;max-width:76ch}
+#reader .method .section-intro p{font:15px/1.68 var(--sans);flex:1 1 54%;color:#bcced8}
 #reader .method-grid,#reader .related{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(26px,4.5vw,80px);row-gap:28px}
 #reader .method-grid{margin-top:31px}
 #reader .method-grid section{padding:22px 0 0;border-top:1px solid #b4e3e445;display:flex;flex-direction:column}

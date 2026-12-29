@@ -21,13 +21,13 @@
 <link rel="icon" type="image/svg+xml" href="/mark.svg">
 <link rel="preload" href="/fonts/fraunces/regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/math/latinmodernmath.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/math/temml.css?v=18">
-<link rel="stylesheet" href="/style.css?v=18">
-<link rel="stylesheet" href="/exhibit.css?v=18">
-<link rel="stylesheet" href="/reading.css?v=18">
-<link rel="stylesheet" href="/guide.css?v=18">
-<link rel="stylesheet" href="/paper.css?v=18">
-<script src="/locale.js?v=18"></script>
+<link rel="stylesheet" href="/math/temml.css?v=19">
+<link rel="stylesheet" href="/style.css?v=19">
+<link rel="stylesheet" href="/exhibit.css?v=19">
+<link rel="stylesheet" href="/reading.css?v=19">
+<link rel="stylesheet" href="/guide.css?v=19">
+<link rel="stylesheet" href="/paper.css?v=19">
+<script src="/locale.js?v=19"></script>
 </head>
 <body class="paper-page" id="top">
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
@@ -58,27 +58,27 @@
 <article id="reader" data-paper="nodes" aria-labelledby="paperTitle"><div class="paper-mast"><div class="paper-wrap"><div class="paper-meta"><a href="/?lang=en#papers"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg>All papers</a><span class="tag" style="--dot:#ad433c">Tensor approximation</span><span>Preprint</span></div><h1 id="paperTitle">Maximizing the Minimum Absolute Derivative at the Roots of a Polynomial</h1><div class="paper-by"><span>Yuri Odagiri</span><time datetime="2026-12-28">28 Dec 2026</time><a class="" href="https://doi.org/10.5281/zenodo.25720625" target="_blank" rel="noopener">10.5281/zenodo.25720625<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div><div class="paper-resources"><a class="paper-pdf" href="https://github.com/ixixi/flattening-border-rank/blob/main/paper/nodes.pdf" target="_blank" rel="noopener">Read PDF<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><a class="" href="https://github.com/ixixi/flattening-border-rank/blob/main/FlatteningBorderRank/Algebra/NodeExtremal.lean#L124" target="_blank" rel="noopener">Lean 4 statement<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><a class="" href="https://github.com/ixixi/flattening-border-rank" target="_blank" rel="noopener">GitHub<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><button id="cite">BibTeX <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button><button id="share">Copy link <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button><span id="notice" role="status"></span></div></div></div><div class="paper-toc"><div class="paper-wrap" role="navigation" aria-label="In this paper"><a href="#overview">Overview</a><a href="#result">Main result</a><a href="#illustration">Worked example</a><a href="#methodology">Research methodology</a><a href="#related">Related papers</a><a class="jump-model" href="/?lang=en&amp;view=nodes"><svg class="icon" aria-hidden="true"><use href="#i-rotate"/></svg>3D view</a></div></div><div class="paper-wrap paper-body"><p class="question">Fix the sum of squared real roots at one. Which placement maximizes the smallest absolute slope? The same problem controls coefficients in tensor interpolation.</p><div class="paper-columns"><div><section id="overview"><h2>The setting</h2><p>For a monic polynomial <math><semantics><mrow><mi>ω</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><msub><mo movablelimits="false">∏</mo><mi>i</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo>−</mo><msub><mi>x</mi><mi>i</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">\omega(x)=\prod_i(x-x_i)</annotation></semantics></math>, the absolute slope at a root is the product of its distances to all the other roots. A near collision can make this product very small.</p><p>Simply scaling the roots apart increases the slopes. Fixing the sum of squared roots at one isolates the effect of configuration. Reciprocals of the derivatives occur in interpolation, so a small absolute derivative produces a large coefficient.</p><details class="terms"><summary>Definitions of key terms</summary><dl><dt>Root</dt><dd>An input at which the polynomial is zero. At a simple root its graph crosses the horizontal axis.</dd><dt>Monic</dt><dd>The coefficient of the highest power is one. This removes the option of multiplying the whole polynomial by a large number to make every slope steeper.</dd></dl></details><h2>Why this matters</h2><p>Interpolation weights involve reciprocals of these slopes. Maximizing the smallest slope minimizes the largest reciprocal and controls how large a coefficient must become.</p></section><section id="result"><h2>Main result</h2><p>Among monic polynomials with real roots of squared norm one, maximize the smallest derivative magnitude at a root. Odd counts use scaled Chebyshev extrema. Even counts starting at four involve a reflected pair of Jacobi polynomials.</p><div class="paper-formula"><span>Definition</span><div class="display-math" tabindex="0"><math display="block" class="tml-display" style="display:block math;"><semantics><mrow><mrow><mo fence="true" form="prefix" stretchy="false">|</mo><msup><mi>ω</mi><mo lspace="0em" rspace="0em" class="tml-prime">′</mo></msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>x</mi><mi>i</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="false">|</mo></mrow><mo>=</mo><mrow><munder><mo movablelimits="false">∏</mo><mrow><mi>j</mi><mo>≠</mo><mi>i</mi></mrow></munder></mrow><mrow><mo fence="true" form="prefix" stretchy="false">|</mo><msub><mi>x</mi><mi>i</mi></msub><mo>−</mo><msub><mi>x</mi><mi>j</mi></msub><mo fence="true" form="postfix" stretchy="false">|</mo></mrow></mrow><annotation encoding="application/x-tex">\lvert\omega&#x27;(x_i)\rvert=\prod_{j\ne i}\lvert x_i-x_j\rvert</annotation></semantics></math></div></div><a class="method-link" href="#methodology">Verification, assumptions and novelty<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a></section></div><section id="illustration" class="figure-panel"><div id="demo"></div><div class="visual-scope"><h3>How the figure relates to the result</h3><p>Moving one root changes the slopes at the others. The objective is to maximize the smallest absolute slope. The three-root family illustrates the objective. The optimizers in general degree depend on parity.</p></div></section></div><section class="method" id="methodology" aria-labelledby="methodTitle"><div class="section-intro"><h2 id="methodTitle">Research methodology</h2><p>The scope below follows the linked Lean 4 sources and proof notes. External assumptions distinguish mathematical hypotheses from imported proofs. Novelty describes the contribution claimed in the preprint.</p></div><div class="method-grid"><section id="publication"><h3>Publication status</h3><p>Preprint archived on Zenodo on 28 Dec 2026. I have no plans to submit this preprint to a journal.</p><div class="method-links"><a class="" href="https://zenodo.org/records/25720625" target="_blank" rel="noopener">Zenodo<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div></section><section id="formal"><h3>Formal verification</h3><p>Lean covers the extremal value and rigidity at equality. The proof also treats the normalization in which the derivatives have magnitude at least one and rescales it to the problem with fixed sum of squares.</p><div class="method-links"><a class="" href="https://github.com/ixixi/flattening-border-rank/blob/main/FlatteningBorderRank/Algebra/NodeExtremal.lean#L124" target="_blank" rel="noopener">Lean 4 <code>leastNodeDerivative_max</code><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><a class="" href="https://github.com/ixixi/flattening-border-rank/blob/main/FORMALIZATION.md#nodes" target="_blank" rel="noopener">Proof notes<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div></section><section id="assumptions"><h3>External assumptions</h3><p>The hypotheses specify a monic polynomial with real roots. Symmetry and simplicity of the optimizing roots are conclusions. The complex-plane contours in the visualization play no role in the proof.</p><div class="method-links"><a class="" href="https://github.com/ixixi/flattening-border-rank/blob/main/FORMALIZATION.md#nodes" target="_blank" rel="noopener">Check dependencies<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div></section><section id="novelty"><h3>Novelty</h3><p>The paper determines the optimum and the unique extremizing polynomial. The Chebyshev extrema in odd degree give way to a reflected pair of Jacobi polynomials and an integral condition in even degree.</p><div class="method-links"><a class="" href="https://github.com/ixixi/flattening-border-rank/blob/main/paper/nodes.pdf" target="_blank" rel="noopener">Read the manuscript<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div></section></div></section><section id="related"><div class="section-intro"><h2>Related papers</h2><a class="text-link" href="/?lang=en#atlas">Research map<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></div><div class="related"><a href="/papers/error/?lang=en"><div><span class="tag" style="--dot:#ad433c">Tensor approximation</span><h3>Best real approximations of binary harmonic tensors</h3><p>An interpolation curve approaches the error limit. Its nodes control how large the coefficients must grow.</p></div><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a><a href="/papers/symmetry/?lang=en"><div><span class="tag" style="--dot:#ad433c">Tensor approximation</span><h3>Uniqueness under a coefficient bound</h3><p>The optimal roots determine the first correction to the limiting error under a large coefficient cap.</p></div><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></div></section></div></article>
 </main>
 <footer class="paper-wrap"><small>© 2026 Yuri Odagiri</small><a href="#top"><span data-ja="ページの先頭へ">Back to top</span><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a></footer>
-<script src="/math/temml.min.js?v=18"></script>
-<script src="/typeset.js?v=18"></script>
-<script src="/ink.js?v=18"></script>
-<script src="/scope.js?v=18"></script>
-<script src="/catalog.js?v=18"></script>
-<script src="/notebook.js?v=18"></script>
-<script src="/translations.js?v=18"></script>
-<script src="/terms.js?v=18"></script>
-<script src="/illustrations.js?v=18"></script>
-<script src="/returns.js?v=18"></script>
-<script src="/comparisons.js?v=18"></script>
-<script src="/examples.js?v=18"></script>
-<script src="/studio.js?v=18"></script>
-<script src="/projection.js?v=18"></script>
-<script src="/lessons.js?v=18"></script>
-<script src="/sequence.js?v=18"></script>
-<script src="/tensor.js?v=18"></script>
-<script src="/atlas.js?v=18"></script>
-<script src="/paper-core.js?v=18"></script>
-<script src="/methodology.js?v=18"></script>
-<script src="/paper.js?v=18"></script>
+<script src="/math/temml.min.js?v=19"></script>
+<script src="/typeset.js?v=19"></script>
+<script src="/ink.js?v=19"></script>
+<script src="/scope.js?v=19"></script>
+<script src="/catalog.js?v=19"></script>
+<script src="/notebook.js?v=19"></script>
+<script src="/translations.js?v=19"></script>
+<script src="/terms.js?v=19"></script>
+<script src="/illustrations.js?v=19"></script>
+<script src="/returns.js?v=19"></script>
+<script src="/comparisons.js?v=19"></script>
+<script src="/examples.js?v=19"></script>
+<script src="/studio.js?v=19"></script>
+<script src="/projection.js?v=19"></script>
+<script src="/lessons.js?v=19"></script>
+<script src="/sequence.js?v=19"></script>
+<script src="/tensor.js?v=19"></script>
+<script src="/atlas.js?v=19"></script>
+<script src="/paper-core.js?v=19"></script>
+<script src="/methodology.js?v=19"></script>
+<script src="/paper.js?v=19"></script>
 <script>PaperPage.mount()</script>
 </body>
 </html>
