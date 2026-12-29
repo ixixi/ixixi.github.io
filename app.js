@@ -37,8 +37,8 @@ languageUI();
 if(compatible)startPortfolio();
 else {
  const destination=new URL(location.href);
- if(destination.searchParams.get('edition')!=='16'){
-   destination.searchParams.set('edition','16');
+ if(destination.searchParams.get('edition')!=='17'){
+   destination.searchParams.set('edition','17');
    location.replace(destination.href)
  }else{
    const status=document.createElement('p');

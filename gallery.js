@@ -14,6 +14,7 @@ const ResearchGallery=(()=>{
      const [a,b]=Studio.bases[k],turns='T('+b+','+a+')',end='\\tfrac{'+a*a+'}{'+b+'}';
      return {
        kind:tr('Projection','2項への射影'),title:tr('Simultaneous returns on a torus','同時近似とトーラス結び目'),
+       legend:tr('One circuit has $'+b+'$ turns around the central hole and $'+a+'$ around the tube.','曲線を一周すると、中央の穴の周りを $'+b+'$ 周、管の断面を $'+a+'$ 周します。'),
        symbol:turns+'\\qquad (q/x^2,\\ q/x)\\bmod 1',
        control:tr('Base of the sequence','数列の底'),buttons:Studio.bases.map(([p,r])=>'x=\\frac{'+p+'}{'+r+'}'),
        text:tr(
@@ -25,14 +26,16 @@ const ResearchGallery=(()=>{
    if(id==='error')return {
      kind:object,title:tr('A harmonic tensor on the disk','調和テンソルの描く曲面'),
      symbol:'\\operatorname{Re}(x+iy)^{'+value+'}=r^{'+value+'}\\cos('+value+'\\theta)',
+     legend:tr('On the rim the tensor takes the value $+1$ at the $'+value+'$ green peaks and $-1$ at the $'+value+'$ red troughs.','外周の緑の山 $'+value+'$ か所で値が $+1$ に、赤い谷 $'+value+'$ か所で $-1$ になります。'),
      control:tr('Tensor order','テンソルの階数'),buttons:settings.map(d=>'d='+d),
      text:tr(
-      'A tensor of order $d$ takes $d$ vectors as inputs. Give this harmonic tensor the same vector $(x,y)$ in every slot and plot its output as height. The gold line follows a radius. Around the unit circle the sign alternates, with $'+value+'$ peaks and $'+value+'$ troughs. This is the tensor being approximated. The paper determines the smallest possible error when using a limited sum of rank-one tensors.',
-      '$d$ 個のベクトルを受け取る調和テンソルに、同じベクトル $(x,y)$ を $d$ 回入れ、その値を高さにしました。金の線は円板の半径に沿った断面です。外周では正負が交互に現れ、山と谷がそれぞれ $'+value+'$ 個できます。この曲面は近似したい対象を表します。論文では、ランク1のテンソルを足し合わせる項数を制限したとき、誤差をどこまで小さくできるかを求めました。')
+      'Give a harmonic tensor the same vector $(x,y)$ in all $d$ slots. Write $x+iy=re^{i\\theta}$ and plot the output as height. The gold line follows a radius. Around the unit circle the sign alternates, with $'+value+'$ peaks and $'+value+'$ troughs. This is the tensor being approximated. The paper determines the smallest possible error when using a limited sum of rank-one tensors.',
+      '$d$ 個のベクトルを受け取る調和テンソルに、同じベクトル $(x,y)$ を $d$ 回入れ、その値を高さにしました。$x+iy=re^{i\\theta}$ と書くと、金の線は角度 $\\theta$ を固定して半径 $r$ を変えたときの断面です。外周では正負が交互に現れ、山と谷がそれぞれ $'+value+'$ 個できます。この曲面は近似したい対象を表します。論文では、ランク1のテンソルを足し合わせる項数を制限したとき、誤差をどこまで小さくできるかを求めました。')
    };
    if(id==='cycles')return {
      kind:example,title:tr('An induced cycle in a Boolean lattice','ブール格子の誘導閉路'),
      symbol:'\\{i\\}\\to\\{i,i+1\\}\\to\\{i+1\\}',
+     legend:tr('The gold cycle visits $'+2*value+'$ of $'+2**value+'$ subsets. Only consecutive vertices on it share an edge.','部分集合 $'+2**value+'$ 個のうち、金色の閉路が通るのは $'+2*value+'$ 個。閉路上の点同士を直接結ぶ辺は隣り合う点の間に限られます。'),
      control:tr('Size of the ground set','全体集合の要素数'),buttons:settings.map(n=>'n='+n),
      text:tr(
       'Each blue point represents one of the $2^{'+value+'}='+2**value+'$ subsets of a set with $'+value+'$ elements. An edge adds or removes one element. The gold path follows the pattern above, wrapping back to $1$ after $'+value+'$. Each selected pair contains only its two neighboring singletons. No edge joins nonconsecutive vertices, so the cycle of length $'+value*2+'$ is induced. The paper constructs long induced paths in much larger lattices.',
@@ -41,10 +44,11 @@ const ResearchGallery=(()=>{
    if(id==='pisot')return {
      kind:example,title:tr('Powers of conjugate roots','ピゾ数の共役のべき'),
      symbol:'\\alpha^n+2\\operatorname{Re}(z^n)\\in\\mathbb{Z}',
+     legend:tr('At height $n$, the points $z^n$ and $\\bar z^n$ lie at distance $\\alpha^{-n/2}$ from the axis.','高さ $n$ にある2点 $z^n,\\bar z^n$ と中心軸の距離は $\\alpha^{-n/2}$ です。'),
      control:tr('Largest exponent shown','表示する指数の上限'),buttons:settings.map(n=>'n\\le '+n),
      text:tr(
-      'The equation $x^3=x+1$ has a real root $\\alpha>1$ and two complex roots $z,\\bar z$. The marked points show $z^n,\\bar z^n$ at height $n$. The spirals connect the samples. Their distance from the axis is $\\alpha^{-n/2}$, which tends to zero. The sum above is an integer, so $\\alpha^n$ approaches integers. The sign of the small correction determines on which side it lies, a distinction that matters when taking the floor.',
-      '$x^3=x+1$ の実根を $\\alpha>1$、残る2根を $z,\\bar z$ とします。高さ $n$ の点が複素平面上の $z^n,\\bar z^n$ で、らせんは点を追うための補助線です。中心軸からの距離 $\\alpha^{-n/2}$ はゼロに近づきます。上の和は整数なので、$\\alpha^n$ も整数に近づきます。整数のどちら側に来るかは微小な補正項の符号で決まり、これが整数部分を取るときに効いてきます。')
+      'The equation $x^3=x+1$ has a real root $\\alpha>1$ and two complex roots $z,\\bar z$. The marked points show $z^n,\\bar z^n$ at height $n$. The spirals connect the samples. Their distance from the axis is $\\alpha^{-n/2}$, which tends to zero. The sum $S_n$ above is integral since it starts at $3,0,2$ for $n=0,1,2$ and obeys $S_{n+3}=S_{n+1}+S_n$. Thus $\\alpha^n$ approaches integers. The sign of the small correction determines on which side it lies, a distinction that matters when taking the floor.',
+      '$x^3=x+1$ の実根を $\\alpha>1$、残る2根を $z,\\bar z$ とします。高さ $n$ の点が複素平面上の $z^n,\\bar z^n$ で、らせんは点を追うための補助線です。中心軸からの距離 $\\alpha^{-n/2}$ はゼロに近づきます。上の和 $S_n$ は $S_0=3,S_1=0,S_2=2$ から $S_{n+3}=S_{n+1}+S_n$ に従うので整数です。したがって$\\alpha^n$ も整数に近づきます。整数のどちら側に来るかは微小な補正項の符号で決まり、これが整数部分を取るときに効いてきます。')
    };
    if(id==='tt'){
      const dims=Forms.states(value).slice(1,-1).map(row=>row.width);
@@ -52,16 +56,18 @@ const ResearchGallery=(()=>{
      return {
        kind:example,title:tr('The width of a tensor train','テンソルトレインの幅'),
        symbol:'(r_1,\\ldots,r_5)=('+dims.join(',')+')',
+       legend:tr('Each dot stores the bits of the unfinished pairs. The widest cross-section has $'+width+'$ states.','まだ片方しか読んでいない対の値の組が、各断面の点です。最も広い断面には $'+width+'$ 通りの状態があります。'),
        control:tr('Order of the six indices','6つの添字の順序'),buttons:settings.map(w=>'\\mathsf{'+w+'}'),
        text:tr(
-        'Six binary indices form three pairs. The tensor is $1$ if both bits in every pair agree and $0$ otherwise. Each colored strand traces one of the eight nonzero entries. Read the letters from left to right. A pair seen just once needs one bit of memory. With $s$ such pairs there are $2^s$ distinct states, the dots at that cut. Their count is the exact TT rank. Change the order to see the maximum rank, now $'+width+'$, change for the same tensor.',
-        '6個の二値添字を同じ文字で対にし、3組とも値が一致したときだけ成分が $1$ になるテンソルを考えます。8本の光の線は8個の非零成分です。左から添字を読むと、対の片方だけ読んだ組の値を覚えておく必要があります。そうした組が $s$ 個なら状態は $2^s$ 通り。各断面の点の数がこの例のTTランクです。順序を選び直すと、同じテンソルでも最大ランクが今の $'+width+'$ から変わります。')
+        'Six binary indices form three pairs. The tensor is $1$ if both bits in every pair agree and $0$ otherwise. Each colored strand traces one of the eight nonzero entries. Read the letters from left to right. A pair seen just once needs one bit of memory. With $s$ such pairs there are $2^s$ distinct states, the dots at that cut. The number of dots after letter $i$ is the TT rank $r_i$. Change the order to see the maximum rank, now $'+width+'$, change for the same tensor.',
+        '6個の二値添字を同じ文字で対にし、3組とも値が一致したときだけ成分が $1$ になるテンソルを考えます。8本の光の線は8個の非零成分です。左から添字を読むと、対の片方だけ読んだ組の値を覚えておく必要があります。そうした組が $s$ 個なら状態は $2^s$ 通り。$i$ 文字目を読んだ直後の点の数が、この例のTTランク $r_i$ です。順序を選び直すと、同じテンソルでも最大ランクが今の $'+width+'$ から変わります。')
      }
    }
    const slope=+( (1-3*value*value)/2 ).toFixed(4);
    return {
      kind:example,title:tr('Root spacing and slope','根の間隔と導関数'),
      symbol:'\\omega(z)=(z-a)(z^2-b^2)',
+     legend:tr('The gold points mark the three roots. The smallest slope is $|\\omega^{\\prime}(a)|='+slope+'$ at the middle root.','金色の点が3個の実根です。傾きの最小値は中央の根での $|\\omega^{\\prime}(a)|='+slope+'$ です。'),
      control:tr('Position of the middle root','中央の根の位置'),buttons:settings.map(a=>'a='+a),
      text:tr(
       'The three gold points are the real roots $-b,a,b$. Move $a$ while keeping $2b^2+a^2=1$. The curves trace equal heights of $|\\omega(z)|$ above the complex plane. Near each root the slope is $|\\omega^{\\prime}|$ there, so a wider opening means a smaller slope. Here the smallest slope is $|\\omega^{\\prime}(a)|='+slope+'$. The paper asks which arrangement makes this minimum as large as possible.',
@@ -179,6 +185,7 @@ const ResearchGallery=(()=>{
      $('#artParams').setAttribute('aria-label',item.control);
      $('#knot').setAttribute('aria-label',item.title+tr('. Drag or use arrow keys to rotate. Double-click to reset.','。ドラッグか矢印キーで回転、ダブルクリックで視点を戻す'));
      $('#knotContext').innerHTML=mathText(item.text);
+     $('#artLegend').innerHTML=mathText(item.legend);
      const paper=$('#paperPointer');
      paper.href='#paper/'+id;
      paper.innerHTML=tr('Read paper · ','論文を読む · ')+ResearchAtlas.names[id][lang]+ic('right');

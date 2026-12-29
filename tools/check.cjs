@@ -9,7 +9,7 @@ const stale=vm.createContext({
   location:{href:'https://ixixi.github.io/?lang=ja&guide=returns&step=3#figures',replace:u=>redirected=u}
 });
 vm.runInContext(src('app.js'),stale);
-assert.equal(redirected,'https://ixixi.github.io/?lang=ja&guide=returns&step=3&edition=16#figures');
+assert.equal(redirected,'https://ixixi.github.io/?lang=ja&guide=returns&step=3&edition=17#figures');
 const linkContext=vm.createContext({URL,tr:(en,ja)=>ja,location:new URL(redirected)});
 vm.runInContext(src('player.js'),linkContext);
 assert.equal(linkContext.lessonUrl('returns',6,'0.34'),'https://ixixi.github.io/?lang=ja&guide=returns&scene=6&epsilon=0.34#figures');
@@ -176,6 +176,7 @@ for(const id of ResearchGallery.ids){
       assert(data.kind&&data.title&&data.control);
       assert(!data.text.includes('undefined')&&!data.text.includes('論文24'));
       assert(mathText(data.text).includes('<math'));
+      assert(mathText(data.legend).includes('<math'));
       assert.equal(data.buttons.length,3);
       for(const tex of [data.symbol,...data.buttons])assert(formula(tex).includes('<math'))
     }

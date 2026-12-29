@@ -54,7 +54,7 @@ html:lang(ja) .art-title #figName{font:500 clamp(17px,1.45vw,22px)/1.4 var(--san
 #artZoom{background:radial-gradient(ellipse at center,#102f43,#07131e 80%);position:fixed;inset:0;padding:12px max(14px,3vw) max(12px,env(safe-area-inset-bottom));margin:0;max-width:100vw;width:100vw;max-height:100dvh;height:100dvh;border:0;border-radius:0;color:#e5f1fa}
 #artZoom::backdrop{background:#08141f}
 #artZoom[open]{display:grid;align-items:center;justify-items:center}
-#artZoom .plate{height:min(100dvh - 178px,115vw);min-height:160px;aspect-ratio:auto;max-height:none}
+#artZoom .plate{height:min(100dvh - 244px,115vw);min-height:160px;aspect-ratio:auto;max-height:none}
 #artZoom .art-view{max-width:min(100%,170dvh)}
 #artZoom #knot{touch-action:none}
 #artZoom .art-tools{gap:8px}
@@ -63,6 +63,29 @@ html:lang(ja) .art-title #figName{font:500 clamp(17px,1.45vw,22px)/1.4 var(--san
 #readerIndex{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;letter-spacing:0;text-transform:none;font:14px/1.45 var(--sans)}
 #labNo{letter-spacing:.03em;font-size:12px}
 #counter{display:flex;gap:4px}
+#choices button{white-space:normal;text-wrap:balance;min-width:0;line-height:1.35}
+#artLegend{display:none}
+#artZoom #artLegend{display:block;color:#c7dbe9;line-height:1.65;font-size:15px;max-width:50em;text-align:center;margin:13px auto 0;text-wrap:balance}
+@media(min-width:1051px) and (max-height:805px){
+ .hero{padding-block:13px 24px}
+ .hero .intro{margin-top:11px}
+ .hero h1{font-size:min(6.9vw,12vh);margin-block:13px}
+ .hero .actions{margin:18px 0 13px}
+ #gallery{margin-top:25px;padding-top:9px}
+ .gallery-head{margin-bottom:8px}
+ #artList canvas{max-width:88px}
+ .sculpture .knot-note{min-height:auto}
+}
+@media(max-width:990px){
+ #choices{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #choices button{padding-block:10px}
+}
+@media(max-width:450px){
+ #counter{display:none}
+ #choices button{font-size:clamp(11px,3.15vw,13px);padding:10px 2px}
+ .featured .sec-top{gap:6px}
+ .featured .section-title{flex-shrink:1}
+}
 #counter i{width:5px;height:5px;border-radius:6px;background:#c5cfcc}
 #counter i.active{background:#1d5357}
 #trails .node svg{width:16px;height:16px}
@@ -117,7 +140,14 @@ html:lang(ja) .art-title #figName{font:500 clamp(17px,1.45vw,22px)/1.4 var(--san
  #artList button{padding:3px 0 7px;border-radius:7px;font-size:clamp(9px,2.64vw,12px)}
  #artList button span{margin-top:4px;letter-spacing:-.025em}
  #artList button[data-art=error]:lang(en){font-size:clamp(8px,2.42vw,12px)}
- .hero .sculpture{order:2;margin:13px auto 0;max-width:540px}
+ .hero .sculpture{order:2;margin:15px auto 0;max-width:540px}
+ .hero .art-view{padding-top:30px}
+ .hero .art-tools{top:-31px}
+ .hero .art-hint{top:-23px;bottom:auto;left:0}
+ #artZoom #artLegend{font-size:13px}
+ #artZoom .plate{height:min(100dvh - 274px,115vw)}
+ #artZoom .art-view{padding-top:38px}
+ #artZoom .art-tools{top:-38px}
  .art-view .plate{aspect-ratio:1.21;max-height:390px}
  .art-tools{gap:4px}
  .art-view :is(#figPrev,#figNext){width:32px;height:34px}
@@ -126,7 +156,7 @@ html:lang(ja) .art-title #figName{font:500 clamp(17px,1.45vw,22px)/1.4 var(--san
  .art-hint{font-size:10.5px}
  .art-title{margin:11px auto 0;gap:4px 8px}
  #artKind{font-size:11px;padding-right:8px}
- #artKind:lang(en){font-size:10px}
+ #artKind:lang(en){font-size:10px;border:0;padding-right:0}
  .art-title #figName,html:lang(ja) .art-title #figName{font-size:clamp(16px,4.4vw,20px);letter-spacing:0}
  .art-view #figSymbol,.sculpture .art-view #figSymbol{font-size:16px;min-height:35px}
  #artParams button{padding:4px 10px;min-height:40px}
@@ -138,6 +168,16 @@ html:lang(ja) .art-title #figName{font:500 clamp(17px,1.45vw,22px)/1.4 var(--san
  #readerIndex{font-size:12px}
 }
 @media(max-width:379px){
+ #artList{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #artList button,#artList button[data-art=error]:lang(en){padding:2px 1px;flex-direction:row;justify-content:center;gap:2px;min-height:39px;font-size:10px}
+ #artList canvas{width:41%;flex-shrink:1;min-width:0}
+ #artList button span{margin-top:0;white-space:nowrap}
+ #artList button[data-art=error]:lang(en) canvas{width:34%}
+ .hero .intro .lead{font-size:14px}
+ .art-title:lang(en){flex-direction:column}
+ .hero .art-view .plate{aspect-ratio:1.36}
+ .hero{padding-top:17px}
+ #gallery{margin-top:10px;padding-top:1px}
  #artParams button{padding-inline:7px;min-width:65px}
  #artParams math{font-size:14px}
  .art-title{gap:3px 7px}
@@ -149,7 +189,9 @@ html:lang(ja) .art-title #figName{font:500 clamp(17px,1.45vw,22px)/1.4 var(--san
  .hero .actions a{padding-inline:10px;font-size:13px}
 }
 @media(max-height:480px) and (orientation:landscape){
- #artZoom .art-view{max-width:none;display:grid;grid-template-columns:64% 36%;align-items:center}
+ #artZoom #artLegend{display:none}
+ #artZoom .art-view{max-width:none;padding-top:0;display:grid;grid-template-columns:64% 36%;align-items:center}
+ #artZoom .art-tools{top:2px}
  #artZoom .plate{height:calc(100dvh - 28px);grid-row:1/4}
  #artZoom .art-title{align-self:end;flex-direction:column}
  #artZoom #artKind{border:0;padding:0}
