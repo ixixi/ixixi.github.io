@@ -76,6 +76,7 @@ function startPlayer(){
     select(i);
     const legacy=Number(params.get('step'));
     const s=Number(params.get('scene'))||1+lessons[i].steps.findIndex(st=>st.art==='b'+(legacy-1));
+    if(s>=1&&s<=12)$('#foundation').open=false;
     if(i===0&&s===6&&params.get('epsilon')==='0.34')seek(5.17);
     else if(Number.isInteger(s)&&s>=1&&s<=12)chooseStep(s-1);
     return true
@@ -217,7 +218,7 @@ function startPlayer(){
    const clock=s=>Math.floor(s/60)+':'+num(Math.floor(s%60));
    const label=clock(at*frameTime)+' / '+clock(frameTime*12);
    if($('#timing').textContent!==label)$('#timing').textContent=label;
-   drawScene(projector,lesson,at,lang,ux,uy,reduce.matches);
+   MathInk.frame(projector,()=>drawScene(projector,lesson,at,lang,ux,uy,reduce.matches));
  }
  function select(i,reset=true){
    lesson=i;
@@ -229,6 +230,14 @@ function startPlayer(){
    $('#labNo').textContent=tr('Paper ','論文 ')+paper.n+' · '+groups[paper.group][lang];
    $('#setupText').innerHTML=mathText(m.setup[lang]);
    $('#figureKey').innerHTML=mathText(m.key[lang]);
+   const foundation=$('#foundation'),study=$('#study');
+   const startFilm=()=>{$('.jump').scrollIntoView({block:'start',behavior:'instant'});$('#playing').focus({preventScroll:true})};
+   foundation.hidden=m.id!=='tt';
+   if(!foundation.hidden){
+     TensorStudy.mount(study,study.study);
+     if(reset)foundation.open=true;
+     $('#skipStudy').onclick=startFilm
+   }else{study.replaceChildren();foundation.open=false}
    $('#guideReason').innerHTML=reasoning(lesson);
    $('#guideResult').innerHTML=mathText(m.result[lang]);
    $('#statements').innerHTML=m.equations.map(mathBlock).join('');
@@ -277,7 +286,7 @@ function startPlayer(){
      if(moving)seconds+=d;
      if(hDirty||(moving&&ms-last>=33)){
        const start=performance.now();
-       Studio.sculpture(art,hero.clientWidth,hero.clientHeight,seconds,shape,rx,ry,grain,tracing?Number(qInput.value):null);
+       MathInk.frame(art,()=>Studio.sculpture(art,hero.clientWidth,hero.clientHeight,seconds,shape,rx,ry,grain,tracing?Number(qInput.value):null));
        if(performance.now()-start>40&&seconds>.08)grain=false;
        hDirty=false;last=ms
      }

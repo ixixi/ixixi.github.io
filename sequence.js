@@ -9,7 +9,7 @@ function drawScene(c,index,t,lang,dx=0,dy=0,quiet=false){
  const line=(x,y,X,Y,col=steel,w=2,a=1)=>path(c,[[x,y],[mix(x,X,a),mix(y,Y,a)]],col,w);
  const label=(v,x,y,col=white,z=22,max=650)=>{
    c.save();c.translate(x,y);c.font='500 '+z+'px Sans, sans-serif';
-   const fit=Math.min(1,max/(c.measureText(String(v)).width||1));c.scale(fit,1);text(c,v,0,0,z,col,550);c.restore()
+   const fit=String(v).includes('$')?1:Math.min(1,max/(c.measureText(String(v)).width||1));c.scale(fit,1);text(c,v,0,0,z,col,550);c.restore()
  };
  const heading=(j,e)=>label(say(j,e),360,40,ice,23);
  const foot=(j,e,col=mint)=>label(say(j,e),360,406,col,23);
@@ -76,7 +76,7 @@ function drawScene(c,index,t,lang,dx=0,dy=0,quiet=false){
    label('q/x',103,197,mint);label('q/x²',305,392,amber);
    label(say('整数の倍率','Integer steps'),573,163,steel);box(573,221,'q = '+Math.round(9*p),amber,136);
    const k=Math.round(9*p);point(x+(4*k%9)*d/9,y-(2*k%3)*d/3,9,amber);
-   label(say('数字は倍率','Labels give q'),571,289,ice,19);break}
+   label(say('数字は倍率 $q$','Labels give $q$'),571,289,ice,19);break}
  case 'sieve':
    heading('1から45までの候補を絞る','Filtering the first 45 candidates');
    seq(45,i=>{
@@ -197,38 +197,45 @@ function drawScene(c,index,t,lang,dx=0,dy=0,quiet=false){
      label(j+1,159,y,steel,14);
      seq(8,i=>cell(207+i*42,y,40,18,cuts64[i][j]?amber:mint,.2+.75*enter(j,15)));
      if(hit)reveal(enter(j,15),()=>point(553,y,5,white))
-   });foot('白点はペア (1,2) と (3,4) を同時に分離','White dots separate both pairs (1,2) and (3,4)');break}
+   });foot('白点はペア $(1,2)$ と $(3,4)$ を同時に分離','White dots separate both pairs $(1,2)$ and $(3,4)$');break}
  case 'capacity':
    heading('分割リストの長さと軸数の限界','Capacity of a list of cuts');
    [14,15,16].forEach((v,i)=>{
      const y=132+i*87;
      box(126,y,v,colors[i],90);arrow(195,y,326,y,colors[i],enter(i,3));
-     reveal(enter(i,3),()=>box(482,y,[say('64軸に届かない','Fewer than 64 axes'),say('最大64軸','At most 64 axes'),say('65軸には16回以上','65 axes need ≥ 16')][i],colors[i],275))
+     reveal(enter(i,3),()=>box(482,y,[say('64軸に届かない','Fewer than 64 axes'),say('最大64軸','At most 64 axes'),say('65軸には16回以上','65 axes need $\\ge 16$')][i],colors[i],275))
    });foot('65軸の最小値については下界のみを表示','For 65 axes only a lower bound is shown');break;
 
 
  case 'cores':
-   heading('各軸で添字が選ぶ行列','One index selects one matrix per axis');
-   [0,1,0].forEach((v,i)=>{
-     const x=146+211*i;
-     label('ijk'[i]+' = '+v,x,90,colors[i]);
-     seq(2,j=>{
-       tile(x,169+j*109,158,93,colors[i],j===v?.08+.18*enter(i,3):.045);
-       matrix(x,169+j*109,i===0?1:2,i===2?1:2,30,()=>[colors[i],v===j?.2+.7*enter(i,3):.14])
-     });
-     const X=x+211,Y=169+109*(1-v);
-     if(i<2)arrow(x+43,169+109*v,X-46,Y,colors[i],enter(i+1,3));
-     label(['1 × 2','2 × 2','2 × 1'][i],x,352,white)
-   });foot('行列の積は1行1列','The product has one row and one column');break;
+   heading('各列で添字1の行列を選ぶ','Select index one in each core');
+   ['G_1','G_2','G_3'].forEach((name,i)=>{
+     const x=158+205*i;
+     label('$'+name+'$',x,84,colors[i],23);
+     const choices=[
+       ['1&0','0&1'],['1&0\\\\0&1','2&0\\\\0&2'],['1\\\\0','0\\\\1']
+     ];
+     for(let b=0;b<=1;b++){
+       const y=154+b*122;
+       tile(x,y,151,99,colors[i],b?.035+.16*enter(i,4):.04);
+       reveal(b?enter(i,4):.44,()=>label('$\\begin{pmatrix}'+choices[i][b]+'\\end{pmatrix}$',x,y,b?colors[i]:steel,26))
+     }
+     if(i<2)label('×',x+103,276);
+   });
+   label('0',49,155,steel);label('1',49,276,white);
+   reveal(enter(3,4),()=>label('$T_{111}=\\begin{pmatrix}0&2\\end{pmatrix}\\begin{pmatrix}0\\\\1\\end{pmatrix}=2$',360,387,mint,26));break;
  case 'bonds':
-   heading('中間次元2の行列積','Factoring through a space of dimension two');
-   matrix(151,220,5,2,37,(i,j)=>[colors[j],.76]);
-   matrix(322,220,2,5,37,(i,j)=>[colors[i],.76]);
-   matrix(566,220,5,5,37,(i,j)=>[ice,.18+.6*enter(i*5+j,25)]);
-   label('×',209,220);label('=',442,220);
-   ['U','V','M'].forEach((v,i)=>label(v,[151,322,566][i],92));
-   ['5 × 2','2 × 5','5 × 5'].forEach((v,i)=>label(v,[151,322,566][i],346,ice));
-   foot('積の各列は左の2列の線形結合','Each output column combines the two columns of U');break;
+   heading('最初の軸で分け、全成分を行列に並べる','Flattening after the first axis');
+   [['1&0\\\\0&1',113,'U','2 × 2'],['1&0&2&0\\\\0&1&0&2',322,'V','2 × 4'],['1&0&2&0\\\\0&1&0&2',570,'M','2 × 4']].forEach(([v,x,a,d],i)=>{
+      reveal(enter(i,3),()=>{
+         label(a,x,116,colors[i],29);
+         tile(x,222,i?183:118,125,colors[i],.1);
+         label('$\\begin{pmatrix}'+v+'\\end{pmatrix}$',x,222,colors[i],26);
+         label(d,x,320,white,22)
+      })
+   });
+   label('×',200,222);label('=',447,222);
+   foot('行と列の内積で各成分が再現される','Each dot product recovers an entry');break;
  case 'profile':
    heading('各切れ目で必要なランク','Required rank at each cut');
    grid(100,330,500,228);
@@ -254,7 +261,7 @@ function drawScene(c,index,t,lang,dx=0,dy=0,quiet=false){
      const name=seq(4,j=>(i>>j)&1?'ABCD'[j]:'').join('')||'∅';
      box(...loc(i),name,active?(pop(i)===1?amber:mint):steel,77,40,20)
    });
-   foot(route?'一例　A → B → C → D の順に加える':'下の層は4点、上の層は6点',route?'One order adds A, B, C, D successively':'Four lower and six upper vertices');break}
+   foot(route?'一例　$A\\to B\\to C\\to D$ の順に加える':'下の層は4点、上の層は6点',route?'One order adds $A,B,C,D$ successively':'Four lower and six upper vertices');break}
  case 'search':
    heading('順序の数と、一つの順序の切れ目','Orders versus cuts in one order');
    [4,6,8,10,12].forEach((v,i)=>{
@@ -285,7 +292,7 @@ function drawScene(c,index,t,lang,dx=0,dy=0,quiet=false){
    heading('固定した目標幅ごとの判定問題','Decision problem for each fixed width');
    seq(8,i=>reveal(enter(i,8),()=>box(91+77*i,172,i===7?'…':i+1,i<4?mint:amber,61,77,29)));
    line(360,106,360,325,rose,2,p);label('P',204,265,mint,36);label('NP-complete',519,265,amber,27);
-   foot('有理数体または固定した有限体上の厳密表現','Exact representations over ℚ or a fixed finite field');break;
+   foot('有理数体または固定した有限体上の厳密表現','Exact representations over $\\mathbb Q$ or a fixed finite field');break;
  case 'harmonic':
    heading('成分を1の個数でまとめる','Grouping entries by the number of ones');
    line(90,231,654,231,steel,1);
@@ -404,7 +411,7 @@ function drawScene(c,index,t,lang,dx=0,dy=0,quiet=false){
    label(say('保証される上端','Guaranteed endpoint'),552,152,amber,18);
    line(551,179,551,235,amber,2);
    label(say('閉路の辺数','Edges in the cycle'),358,322,ice);
-   label('6, 8, 10, 12, …',358,365,white,28);break;
+   label('$6,8,10,12,\\ldots$',358,365,white,28);break;
  case 'complement':
  case 'clique':{
    const cover=id==='clique';

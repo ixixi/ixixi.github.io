@@ -9,14 +9,14 @@ const stale=vm.createContext({
   location:{href:'https://ixixi.github.io/?lang=ja&guide=returns&step=3#figures',replace:u=>redirected=u}
 });
 vm.runInContext(src('app.js'),stale);
-assert.equal(redirected,'https://ixixi.github.io/?lang=ja&guide=returns&step=3&edition=10#figures');
+assert.equal(redirected,'https://ixixi.github.io/?lang=ja&guide=returns&step=3&edition=12#figures');
 const linkContext=vm.createContext({URL,tr:(en,ja)=>ja,location:new URL(redirected)});
 vm.runInContext(src('player.js'),linkContext);
 assert.equal(linkContext.lessonUrl('returns',6,'0.34'),'https://ixixi.github.io/?lang=ja&guide=returns&scene=6&epsilon=0.34#figures');
 assert.equal(linkContext.lessonUrl('tt',3,'0.34'),'https://ixixi.github.io/?lang=ja&guide=tt&scene=3#figures');
 const prep=src("app.js").split("languageUI();")[0];
 const context=vm.createContext({console,assert,readTemplate:()=>src('tools/list.tpl'),window:{},document:{compatMode:'CSS1Compat',querySelector:()=>({})},write:(path,str)=>fs.writeFileSync(path,str)});
-vm.runInContext(['math/temml.min.js','typeset.js','scope.js','returns.js','locale.js','catalog.js','notebook.js','translations.js','terms.js','trails.js','illustrations.js','examples.js','studio.js','lessons.js','projection.js','sequence.js'].map(src).join('\n')+'\n'+prep,context);
+vm.runInContext(['math/temml.min.js','typeset.js','ink.js','tensor.js','atlas.js','comparisons.js','scope.js','returns.js','locale.js','catalog.js','notebook.js','translations.js','terms.js','trails.js','illustrations.js','examples.js','studio.js','lessons.js','projection.js','sequence.js'].map(src).join('\n')+'\n'+prep,context);
 vm.runInContext(`
 assert.equal(new Set(papers.map(p=>p.doi)).size,26)
 assert.equal(new Set(papers.map(p=>p.id)).size,papers.length);
@@ -83,6 +83,44 @@ for(let i=0;i<64;i++)for(let j=0;j<i;j++)splits.add(masks[i]^masks[j]);
 for(let a of splits)for(let b of splits)assert(a&b);
 assert.deepStrictEqual([9,18,27,36,45].map(q=>ReturnModel.at(q).error.toFixed(4)),['0.3512','0.4444','0.3333','0.4047','0.2442']);
 for(lang of [0,1])for(let i=0;i<lessons.length;i++)assert(!/undefined|NaN/.test(reasoning(i)));
+
+const subjects=papers.map(p=>p.id).sort();
+assert.deepStrictEqual(Object.keys(ResearchAtlas.names).sort(),subjects);
+assert.deepStrictEqual(Object.keys(comparisons).concat('tt').sort(),subjects);
+for(let w of [290,690,1150]){
+ const {cols,ids}=ResearchAtlas.positions(w);
+ assert.equal(ids.length%cols,0);
+ assert.deepStrictEqual(ids.filter(id=>id!=='.').sort(),subjects);
+ for(let [a,b] of bridges)assert(!ResearchAtlas.edge(ids.indexOf(a),ids.indexOf(b),200,105,cols).includes('NaN'))
+}
+for(let i=0;i<2;i++){
+ lang=i;
+ const labels=Object.values(ResearchAtlas.names).map(o=>o[i]);
+ assert.equal(new Set(labels).size,26);
+ assert(labels.every(s=>s.length>4&&!/^\\d+$/.test(s)));
+ assert(TensorStudy.structure().includes('class="tt-bits"'));
+ for(let m=0;m<8;m++){
+   const ijk=[m>>2,m>>1&1,m&1];
+   const product=TensorStudy.product(...ijk);
+   assert.equal(product.value,TensorStudy.rule(...ijk));
+   assert(TensorStudy.entryDisplay(...ijk).includes('<math'))
+ }
+ TensorStudy.words.forEach((word,t)=>{
+   const {profile,width,slots}=TensorStudy.costs(word);
+   assert.equal(width,[8,4,2][t]);
+   assert.equal(slots,[168,48,24][t]);
+   for(let k=1;k<6;k++){
+     let {values,distinct}=TensorStudy.slice(word,k);
+     assert.equal(values.flat().length,64);
+     assert.equal(values.flat().filter(Boolean).length,8);
+     assert.equal(distinct.length,profile[k-1]);
+     const {axis,view}=TensorStudy.compare(t,k);
+     assert(view.includes('<math')&&axis.includes('<math'));
+     assert(!/undefined|NaN/.test(view+axis))
+   }
+ })
+}
+console.log('26 named nodes, three layouts, 8 tensor entries and 15 flattenings checked in both languages');
 let tests=0; const digits=s=>!/(NaN|undefined|Infinity)/.test(s);
 for(lang of [0,1]){
  papers=buildPapers();
@@ -91,7 +129,17 @@ for(lang of [0,1]){
    this.vals=Array.from(v.matchAll(/min="(.*?)" max="(.*?)" step="(.*?)" value="(.*?)"/g),m=>({min:+m[1],max:+m[2],step:+m[3],value:+m[4],nextElementSibling:{}}))
    assert(digits(v),p.id+' head')
  },querySelectorAll(){return this.vals},querySelector(q){return q==='.readout'?this.result:this.fig},fig:{},result:{}};
+ if(p.id!=='tt'){
+ const spec=comparisons[p.id];
+ for(let key of ['context','reading','lesson','title'])assert(digits(mathText(spec[key][lang])));
  rangeSample(host,p.id);
+ for(const ref of spec.values){
+   assert.equal(ref.length,host.vals.length);
+   host.vals.forEach(({min,max,step},i)=> {
+     assert(ref[i]>=min&&ref[i]<=max,p.id);
+     const n=(ref[i]-min)/step;assert(Math.abs(n-Math.round(n))<1e-6)
+   })
+ }
  assert(host.oninput,p.id);
  assert(figuresJA[p.id].length===host.vals.length+2);
  assert(lang||/[一-龯]/.test(host.result.innerHTML),p.id);
@@ -102,6 +150,7 @@ for(lang of [0,1]){
    assert(host.fig.innerHTML.includes(i===64?'9,223,372,036,854,775,807':'18,446,744,073,709,551,615'));
  }
  assert(digits(host.fig.innerHTML+host.result.innerHTML),p.id)}
+ }
  assert(linked(p.id).length>0,p.id);
  for(let [other,reason] of linked(p.id))assert(other&&reason);
  assert(readingTerms[p.id].length>0&&digits(glossary(p.id)),p.id);
@@ -110,6 +159,7 @@ for(lang of [0,1]){
 }
 }
 const verify=(...p)=>{for(let f of p)if(typeof f==='number')assert(Number.isFinite(f))};
+const mathLabels=new Set();MathInk.place=(c,val)=>{if(MathInk.markup(val))mathLabels.add(String(val));return true};
 const gradient={addColorStop:verify};
 const c=new Proxy({createRadialGradient:()=>gradient,createLinearGradient:()=>gradient},{get:(obj,k)=>obj[k]||verify});
 c.measureText=()=>({width:140});let frames=0;
@@ -117,8 +167,14 @@ for(const locale of [0,1])for(let i=0;i<lessons.length;i++)for(let j=0;j<=120;j+
  drawScene(c,i,j/10,locale);
  frames++
 }
-console.log(frames+' storyboard frames checked');
-console.log(tests+' slider states checked');
+console.log(frames+' storyboard frames checked',mathLabels.size+' typeset labels');
+assert(mathLabels.size>150);
+for(let label of ['q/x','q/x²','2/3','8/3','⌊x²⁷⌋','p₃','ε = 0.34','13%','P²','‖9·(2/3)⁴‖','v* ≈ 0.651','rank ≤ 2']){
+ assert(MathInk.markup(label).includes('<math'),label);
+ assert(MathInk.svgLabel(50,50,label,'white',18).includes('<math'),label);
+}
+assert([...mathLabels].some(s=>s.includes('pmatrix')));
+console.log(tests+' slider states checked, 25 pairs per language');
 assert(binTail(64,41)>.01&&binTail(64,42)<.01);
 for(let id of picks) {
  let svg=figure(id).match(/<svg.*<\\/svg>/)[0];assert(digits(svg));assert(svg.includes('<svg'))

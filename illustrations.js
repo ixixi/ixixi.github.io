@@ -4,7 +4,7 @@ const arr=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
 const path=(d,s=ink,w=1,fill='none',other='')=>'<path d="'+d+'" fill="'+fill+'" stroke="'+s+'" stroke-width="'+w+'" stroke-linejoin="round" stroke-linecap="round" '+other+'/>';
 const line=(x,y,u,v,c,w,attr)=>path('M'+x+' '+y+'L'+u+' '+v,c,w,'none',attr);
 const disc=(x,y,r,c=ink,s='none',w=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+s+'" stroke-width="'+w+'"/>';
-const label=(x,y,s,c=ink,size=12,extra='')=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="middle" font-size="'+size+'" font-family="Mono, Sans, Hiragino Sans, Yu Gothic, sans-serif" '+extra+'>'+(lang?s:(chartWords[s]||s))+'</text>';
+const label=(x,y,s,c=ink,size=12,extra='')=>MathInk.svgLabel(x,y,lang?s:(chartWords[s]||s),c,size)||'<text x="'+x+'" y="'+y+'" fill="'+c+'" text-anchor="middle" font-size="'+size+'" font-family="Mono, Sans, Hiragino Sans, Yu Gothic, sans-serif" '+extra+'>'+(lang?s:(chartWords[s]||s))+'</text>';
 const poly=(pts,c,w=1,fill,extra)=>path('M'+pts.map(p=>p.join(',')).join('L'),c,w,fill,extra);
 const svg=(s,w=420,h=205,attrs='aria-hidden="true"')=>'<svg viewBox="0 0 '+w+' '+h+'" '+attrs+' xmlns="http://www.w3.org/2000/svg">'+s+'</svg>';
 function figure(id){

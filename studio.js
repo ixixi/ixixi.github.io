@@ -24,6 +24,7 @@ const Studio=(()=>{
    c.fillRect(x-r,y-r,r*2,r*2);c.restore()
  }
  function text(c,s,x,y,sz=16,color=white,weight=500,align='center',mono=false){
+   if(MathInk.place(c,s,x,y,sz,color,align))return;
    c.textAlign=align;c.textBaseline='middle';c.fillStyle=color;
    c.font=(weight>=600?700:400)+' '+sz+'px '+(mono?'Mono, "DM Mono", monospace':'Sans, "DM Sans", "Hiragino Sans", "Yu Gothic Medium", "DejaVu Sans", "Noto Sans CJK JP", sans-serif');
    c.fillText(s,x,y)

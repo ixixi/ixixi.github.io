@@ -11,13 +11,13 @@ const buildPapers=()=>records.map((r,i)=>{
    proof,decl:f.key,statement:(f.file?root+'/blob/main/'+f.file:proof)+'#L'+f.line,
    scope:f.scope[lang],value:value[lang],
    dateStr:new Date(r.date+'T12:00:00Z').toLocaleDateString(tr('en-GB','ja-JP'),{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'}),
-   keywords:[f.key,...f.scope,...notes[r.id].flat(),...readingTerms[r.id],...readingTerms[r.id].map(k=>lexicon[k][0]),...groups[r.group].slice(0,2),titles[r.id],r.repo,r.id,r.doi,'10.5281/zenodo.'+r.doi,groups[r.group][lang]].join(' ').toLowerCase()}
+   keywords:[f.key,...f.scope,...notes[r.id].flat(),...readingTerms[r.id],...readingTerms[r.id].map(k=>lexicon[k][0]),...groups[r.group].slice(0,2),titles[r.id],...(comparisons[r.id]?.context||[]),...ResearchAtlas.names[r.id],r.repo,r.id,r.doi,'10.5281/zenodo.'+r.doi,groups[r.group][lang]].join(' ').toLowerCase()}
 });
 // GitHub Pages may serve a cached document with more recent scripts.
 // Avoid binding the guide to an older document. Retry just once, preserving
 // the shared paper, locale, guide, and step.
 const compatible=!!($('#equation')&&$('#guideReason')&&$('#traceToggle')&&
- typeof temml!=='undefined'&&typeof drawScene==='function'&&typeof formalization!=='undefined'&&typeof reasoning==='function'&&
+ typeof ResearchAtlas!=='undefined'&&typeof TensorStudy!=='undefined'&&typeof comparisons!=='undefined'&&typeof MathInk!=='undefined'&&typeof temml!=='undefined'&&typeof drawScene==='function'&&typeof formalization!=='undefined'&&typeof reasoning==='function'&&
  typeof ReturnModel!=='undefined'&&typeof rangeSample==='function');
 let papers=compatible?buildPapers():[];
 const get=id=>papers.find(p=>p.id===id);
@@ -37,8 +37,8 @@ languageUI();
 if(compatible)startPortfolio();
 else {
  const destination=new URL(location.href);
- if(destination.searchParams.get('edition')!=='10'){
-   destination.searchParams.set('edition','10');
+ if(destination.searchParams.get('edition')!=='12'){
+   destination.searchParams.set('edition','12');
    location.replace(destination.href)
  }else{
    const status=document.createElement('p');
@@ -67,56 +67,7 @@ $('#features').addEventListener('touchend',e=>{
  const t=e.changedTouches[0];if(!touch||!mobile.matches)return;
  if(Math.abs(t.clientX-touch.clientX)>65&&Math.abs(t.clientY-touch.clientY)<40)$(t.clientX>touch.clientX?'#back':'#next').click()
 },{passive:true});
-const posWide=[[114,71],[39,137],[205,192],[312,146],[366,57],[280,263],[103,222],[229,73],[174,348],[57,397],[148,463],[307,435],[51,265],[540,81],[444,145],[480,235],[567,198],[661,140],[746,210],[708,299],[617,396],[568,289],[485,340],[411,420],[504,473],[691,472]];
-const posNarrow=[[58,53],[42,130],[138,141],[205,110],[220,42],[140,206],[69,221],[131,58],[111,309],[29,305],[42,390],[99,461],[173,259],[325,54],[279,133],[264,217],[333,194],[327,276],[342,360],[292,421],[300,499],[229,339],[184,398],[134,537],[205,486],[249,560]];
-const mapCaptions={tt:'Axis order',tests:'Cuts',error:'Error',cycles:'Paths',mills:'Mills',cantor:'Cantor'};
-function mapBase(){
- let narrow=mobile.matches,points=narrow?posNarrow:posWide,W=narrow?380:790,H=narrow?600:523;
- let pt=id=>points[Number(get(id).n)-1];
- let s=bridges.map(([a,b],i)=>{
-   let [x,y]=pt(a),[u,v]=pt(b),k=i%2?.11:-.11;
-   let d='M'+x+' '+y+' Q'+((x+u)/2+k*(v-y))+' '+((y+v)/2-k*(u-x))+' '+u+' '+v;
-   return '<path data-nodes="'+a+' '+b+'" d="'+d+'"/>'
- }).join('');
- $('#graph').style.aspectRatio=W+'/'+H;
- $('#graph').innerHTML=svg(s,W,H)+papers.map((p,i)=>{
-   let [x,y]=points[i],a=tr(mapCaptions[p.id],{tt:'軸の順序',tests:'カット',error:'誤差',cycles:'誘導路',mills:'ミルズ数',cantor:'カントール'}[p.id]);return '<button id="dot-'+p.id+'" data-id="'+p.id+'" aria-label="'+p.title+'" style="--dot:'+groups[p.group][3]+';left:'+x/W*100+'%;top:'+y/H*100+'%"><span>'+p.n+'</span>'+(a?'<em>'+a+'</em>':'')+'</button>'
- }).join('');
- const hint=document.createElement('div');
- hint.className='map-hint';hint.hidden=true;
- hint.setAttribute('aria-hidden','true');
- $('#graph').append(hint);
- const hideHint=()=>{hint.hidden=true};
- function explain(btn){
-   const p=get(btn.dataset.id),reason=linked(chosen).find(([x])=>x===p)?.[1];
-   hint.innerHTML='<strong>'+p.title+'</strong>'+(reason?'<span>'+reason+'</span>':'');
-   hint.hidden=false;
-   const x=Math.max(0,Math.min(btn.offsetLeft-hint.offsetWidth/2,$('#graph').clientWidth-hint.offsetWidth));
-   const y=btn.offsetTop-hint.offsetHeight-29;
-   hint.style.left=x+'px';hint.style.top=(y<0?btn.offsetTop+34:y)+'px'
- }
- $$('#graph button').forEach(btn=>{
-    btn.onpointerenter=e=>{if(e.pointerType==='mouse')explain(btn)};
-    btn.onfocus=()=>{if(btn.matches(':focus-visible'))explain(btn)};
-    btn.onblur=btn.onpointerleave=hideHint;
-    btn.onkeydown=e=>{if(e.key==='Escape')hideHint()};
-    btn.onclick=()=>{hideHint();chosen=btn.dataset.id;selectPaper();
-   if(mobile.matches && $('#selection').getBoundingClientRect().top>innerHeight-195)
-     $('#selection').scrollIntoView({block:'start'});
-   };
- });
- $('#graphLegend').innerHTML=groups.map((g,i)=>'<button style="--dot:'+g[3]+'" data-group="'+i+'">'+g[lang]+'</button>').join('');
- $$('#graphLegend button').forEach(btn=>btn.onclick=()=>{let pool=papers.filter(p=>p.group===Number(btn.dataset.group));chosen=pool[(pool.indexOf(get(chosen))+1)%pool.length].id;selectPaper()});
- selectPaper()
-}
-function selectPaper(){
- let p=get(chosen),near=linked(chosen);
- $$('#graph button').forEach(b=>{b.classList.toggle('neighbor',near.some(([p])=>p.id===b.dataset.id));b.setAttribute('aria-pressed',b.dataset.id===chosen)});
- $$('#graph path').forEach(s=>s.classList.toggle('lit',s.dataset.nodes.split(' ').includes(chosen)));
- $$('#graphLegend button').forEach((b,i)=>b.setAttribute('aria-pressed',i===p.group));
- $('#selection').innerHTML='<div class="eyebrow" style="color:'+groups[p.group][3]+'">'+p.n+' / '+groups[p.group][lang]+'</div><h3>'+p.title+'</h3><p>'+prose(p.q)+'</p><a class="text-link" href="'+anchor(p)+'">'+tr('Explore paper','論文を読む')+' '+ic('right')+'</a><h4 class="eyebrow">'+tr('Connected papers','関連する論文')+'</h4><div class="related-map">'+near.map(([x,n])=>'<button data-id="'+x.id+'" title="'+n+'"><span style="color:'+groups[x.group][3]+'">'+x.n+'</span>'+'<span class="linked-name">'+x.title+'<small>'+prose(n)+'</small></span>'+ic('right')+'</button>').join('')+'</div>';
- $$('.related-map button').forEach(b=>b.onclick=()=>{chosen=b.dataset.id;selectPaper();$('#selection .text-link').focus({preventScroll:true})})
-}
+const mapBase=ResearchAtlas.mount(chosen);
 function archive(){
  let terms=$('#query').value.toLowerCase().trim().split(/\s+/);
  let list=papers.filter(p=>(filter===-1||p.group===filter)&&terms.every(s=>p.keywords.includes(s)));
@@ -136,6 +87,8 @@ $('#query').oninput=archive;$('#order').onchange=archive;
 const dialog=$('#reader'),article=$('article');
 let current='',depth=0,priorFocus;
 function show(id){
+ const state=current===id&&id==='tt'?article.querySelector('.reader-study')?.study:undefined;
+ const oldCanvas=article.querySelector('.film canvas');if(oldCanvas)MathInk.release(oldCanvas.getContext('2d'));
  demoStop();
  const p=get(id);if(!p)return;
  document.title=p.title+' — Yuri Odagiri';
@@ -144,7 +97,7 @@ function show(id){
  $('#readerIndex').textContent=tr('Paper ','論文 ')+p.n+' / 26';
  $('#readerBack').hidden=depth<=1;
  article.innerHTML='<div class="labels">'+tag(p)+'<span>'+p.dateStr+' · '+tr('Preprint','プレプリント')+'</span></div><h2 id="readerTitle">'+p.title+'</h2><p class="original" lang="en">'+p.full+'</p><p class="question">'+prose(p.q)+'</p>'+
- '<h3>'+tr('The setting','前提と定義')+'</h3><p>'+prose(p.why)+'</p>'+glossary(p.id)+
+ (id==='tt'?'<div class="reader-study"></div>':'<h3>'+tr('The setting','前提と定義')+'</h3><p>'+prose(p.why)+'</p><p>'+mathText(comparisons[id].context[lang])+'</p>')+glossary(p.id)+
  '<h3>'+tr('Why this matters','この問いの背景')+'</h3><p>'+prose(p.value)+'</p>'+
  '<h3>'+tr('Main result','主な結果')+'</h3><p>'+prose(p.result)+'</p>'+paperFormula(p.id)+
  '<div class="formal"><h3>'+tr('Formal statement in Lean 4','Lean 4 による定式化')+'</h3>'+
@@ -166,7 +119,7 @@ function show(id){
      $('.visual-scope').after(argument)
    }
    const ctx=poster.querySelector('canvas').getContext('2d');
-   ctx.scale(.5,.5);drawLesson(ctx,film,[2.77,2.7,1.48,2.6,2.9,2.12][film],lang);
+   ctx.scale(.5,.5);MathInk.frame(ctx,()=>drawLesson(ctx,film,[2.77,2.7,1.48,2.6,2.9,2.12][film],lang));
    poster.onclick=e=>{
       if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
       e.preventDefault();
@@ -174,7 +127,10 @@ function show(id){
       $('#figures').scrollIntoView({behavior:'instant'});$('#playing').focus({preventScroll:true})
    }
  }
- rangeSample($('#demo'),id);
+ if(id==='tt'){
+   TensorStudy.mount(article.querySelector('.reader-study'),state);
+   $('#demo').hidden=true
+ }else rangeSample($('#demo'),id);
  $('#cite').onclick=()=>copy(bib(p),tr('BibTeX copied','BibTeXをコピーしました'));
  $('#share').onclick=()=>copy(localLink(),tr('Link copied','リンクをコピーしました'));
  dialog.scrollTop=0;$('#readerClose').focus({preventScroll:true});
@@ -264,7 +220,7 @@ function switchLocale(code){
  if(dialog.open){
     show(current);$('.terms').open=showTerms;
     $$('#demo input').forEach((el,i)=>el.value=previousInputs[i]);
-    $('#demo').oninput();dialog.scrollTop=position;
+    $('#demo').oninput?.();dialog.scrollTop=position;
     if(focusBefore?.isConnected)focusBefore.focus({preventScroll:true})
  }
  const target=activeStep>=0?$$('#trails details')[activeStep]:index<0?visible:$$('.record')[index];

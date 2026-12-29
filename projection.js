@@ -56,7 +56,7 @@ function drawLesson(c,index,t,lang,dx=0,dy=0,quiet=false,precision=null){
        if(p>.9)write(error===0?'0':error.toFixed(3),end+15,y,20,h,600,'left')
      });
      if(step===0){
-       write(say('最初の2項は整数でも、4項目で許容誤差を超える','Both initial terms are integers. Entry four exceeds ε.'),360,395,21,white,500)
+       write(say('最初の2項は整数でも、4項目で許容誤差を超える','Both initial terms are integers. Entry four exceeds $\\varepsilon$.'),360,395,21,white,500)
      }else{
        for(let j=0;j<4;j++){
          const x=114+165*j;write('q = '+(j+1),x,382,19,steel);
@@ -90,7 +90,7 @@ function drawLesson(c,index,t,lang,dx=0,dy=0,quiet=false,precision=null){
      const x=v=>133+(v-.5)*1006,y=r=>325-(r-kappa)*209;
      const left=2+1/vStar,right=left+1;
      write(say('定理 1.1    精度の列に沿った極限','Theorem 1.1    Limit along a sequence of precisions'),360,33,21,ice,550);
-     write('lim  log R(tⱼ) / tⱼ                tⱼ = v · 2ʲ log 3',360,73,25,white,550);
+     write('$\\lim_{j\\to\\infty} \\log R_x(t_j)/t_j\\qquad t_j=v\\cdot 2^j\\log 3$',360,70,23,white,550);
      for(let val of [kappa,4,kappa+1]){seg(133,y(val),643,y(val),dim,1);write(val.toFixed(3),82,y(val),21,steel)}
      c.setLineDash([4,5]);seg(x(vStar),y(left),x(vStar),y(right),amber,1.7);c.setLineDash([]);
      const curve=(a,b,delta,color)=>{const p=seq(70,j=>{const v=mix(a,b,j/69);return [x(v),y(2+1/v+delta)]});stroke(p,color+'28',13);stroke(p,color,3.6)};
@@ -102,7 +102,7 @@ function drawLesson(c,index,t,lang,dx=0,dy=0,quiet=false,precision=null){
      point(x(v),y(phase(v)),7,white);
      for(const w of [.5,vStar,.8,1])write(w===vStar?'v* ≈ 0.651':w.toFixed(1),x(w),355,20,w===vStar?amber:steel,550);
      write('v',679,354,21,white);
-     write(say('集積値の区間','Limit points')+'    [3.536…, 4.536…]',360,409,24,mint,600)
+     write(say('集積値の区間','Limit points')+'　$[3.536\\ldots,4.536\\ldots]$',360,409,24,mint,600)
    }
  }
  if(index===1){
@@ -137,7 +137,7 @@ function drawLesson(c,index,t,lang,dx=0,dy=0,quiet=false,precision=null){
        for(const j of [0,3]){const [,y]=pos(0,j);seg(514,y,534,y,mint,2);seg(534,y,534,238,mint,1.7)}
        write('=',553,238,36,mint,600)
      }
-     if(f>.95&&(h===0||h===1))chip(say('ランク ','Rank ')+(h===1?4:1),360,408,h===1?amber:mint,149);
+     if(f>.95&&(h===0||h===1))chip(say('ランク ','Rank ')+'$'+(h===1?4:1)+'$',360,408,h===1?amber:mint,149);
      else write(say('色は元の添字を表す','Colors track the original indices'),360,408,21,steel)
    }else{
      write(say('64 軸の全分割','All cuts of 64 axes'),360,34,22,ice,600);
@@ -172,7 +172,7 @@ function drawLesson(c,index,t,lang,dx=0,dy=0,quiet=false,precision=null){
    }
    pts.forEach(([x,y],i)=>{
      const color=hues[i%3];tile(x,y,70,72,15,'#102537',color,1.8);
-     write('ABCABC'[i],x,y,32,color,600)
+     write('$'+'ABCABC'[i]+'_'+(i<3?1:2)+'$',x,y,30,color,600)
    });
    if(t<2||t>=2.67){
      const x=xpos(k)-54; c.setLineDash([6,6]);seg(x,55,x,295,white,1.8);c.setLineDash([]);point(x,55,4,white);
@@ -185,7 +185,7 @@ function drawLesson(c,index,t,lang,dx=0,dy=0,quiet=false,precision=null){
    const size=2**hits;
    for(let j=0;j<8;j++){let x=360+(j-3.5)*70;tile(x,342,60,41,8,j<size?'#1c484f':'#101e2b',j<size?mint:dim);
      if(j<size)write(hits?j.toString(2).padStart(hits,'0'):'–',x,343,20,mint,600,'center',!!hits)}
-   write(say('またぐペア '+hits+'組　·　ランク '+size,hits+' split '+(hits===1?'pair':'pairs')+'    ·    rank '+size),360,403,24,white,550)
+   write(say('またぐペア $'+hits+'$ 組　·　ランク $'+size+'$','$'+hits+'$ split '+(hits===1?'pair':'pairs')+'    ·    rank $'+size+'$'),360,403,24,white,550)
  }
  if(index===3){
    const k=Math.round(32+9*during(.99,2.1)+during(2.88,3.07));
@@ -203,8 +203,8 @@ function drawLesson(c,index,t,lang,dx=0,dy=0,quiet=false,precision=null){
    const cut=x(k)-4.8;
    seg(cut,131,cut,348,white,1.6);point(cut,345,4,amber);
    chip('k = '+k,cut,129,white,114);
-   write(say('二項係数の添字 j','Binomial index j'),360,412,20,steel);
-   write(say('重みの和　j ≥ '+k,'Total weight   j ≥ '+k),182,38,19,amber,550);
+   write(say('二項係数の添字 $j$','Binomial index $j$'),360,412,20,steel);
+   write(say('重みの和　','Total weight  ')+'$j\\ge '+k+'$',182,38,19,amber,550);
    write((P*100).toFixed(3)+'%',182,81,36,amber,600,'center',true);
    seg(307,67,413,67,ice,1.7);
    stroke([[405,60],[413,67],[405,74]],ice,1.7);
@@ -282,7 +282,7 @@ function drawLesson(c,index,t,lang,dx=0,dy=0,quiet=false,precision=null){
        }
        c.globalAlpha=1;write('…',668,y,24,steel)
      }
-     write('f(x) = x^(3ᵏ)       k = 0, 1, 2, …',360,396,25,mint,550);
+     write('$f(x)=x^{3^k}\\qquad k=0,1,2,\\ldots$',360,396,25,mint,550);
      c.restore();return
    }
    const roots=[11,13,17,19,23],far=[1361,1367,1373,1381,1399];
@@ -345,10 +345,10 @@ function drawLesson(c,index,t,lang,dx=0,dy=0,quiet=false,precision=null){
    }
    if(step===1){
      write('x⁹ = 11.08219…',164,313,21,amber,600);
-     write(say('次の候補は 8 以上 27 未満の素数','The next prime must lie in [8, 27).'),360,406,23,white,550)
+     write(say('次の候補は 8 以上 27 未満の素数','The next prime must lie in $[8,27)$.'),360,406,23,white,550)
    }else if(step===2){
      write('x²⁷ = 1361.05952…',164,313,21,amber,600);
-     write(say('2 を飛ばす　　11 → 1361 → …','Skip 2      11 → 1361 → …'),360,406,23,white,550)
+     write(say('2 を飛ばす　　$11\\to1361\\to\\ldots$','Skip 2      $11\\to1361\\to\\ldots$'),360,406,23,white,550)
    }
  }
  c.restore()
