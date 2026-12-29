@@ -1,0 +1,34 @@
+// These are consequences in a stated setting, not summaries of the illustrations.
+// The compact formula beside a result is a reading aid for that result.
+const selectedResults=[
+ ['tt','b\\le4,\\quad b\\ge5',
+  ['テンソルトレインの軸順序と計算量','A complexity threshold for tensor trains'],
+  ['有理数体または固定有限体上の厳密なテンソルトレインで、軸を並べ替えて幅を固定値 $b$ 以下にできるかを考えます。$1\\le b\\le4$ では多項式時間で順序と表現を構成でき、$b\\ge5$ では存在判定がNP完全です。','For an exact tensor train over the rationals or a fixed finite field, consider reordering its axes to reach a fixed width bound $b$. For $1\\le b\\le4$ a polynomial-time algorithm finds an order and representation when possible, while for $b\\ge5$ the decision problem is NP-complete.']],
+ ['floors','\\left\\lfloor\\xi r^n\\right\\rfloor',
+  ['初期値によらず現れる合成数','Composite terms for every starting value'],
+  ['どんな正の実数 $\\xi$ から始めても、$r=7/5,\\,5/2,\\,5/3$ のそれぞれについて、数列 $\\lfloor\\xi r^n\\rfloor$ に合成数が無限回現れます。','For each of the three ratios $r=7/5,\\,5/2,\\,5/3$, the sequence $\\lfloor\\xi r^n\\rfloor$ contains infinitely many composite terms for every real starting value $\\xi>0$.']],
+ ['tests','\\tau(64)=15',
+  ['64軸のテンソルを15回で検査','Fifteen tests for a 64-axis tensor'],
+  ['各軸の次元が2以上のとき、64軸を行と列に分ける $2^{63}-1$ 通りの行列化すべてでランクが2以下かどうかは、あらかじめ選んだ15通りを調べれば判定できます。どの体でも14通りでは足りません。','A tensor with 64 axes of dimension at least two has $2^{63}-1$ nontrivial matrix flattenings. Fifteen fixed cuts suffice to test whether all have rank at most two, and no fourteen suffice over any field.']],
+ ['cantor','2,\\;\\tau,\\;\\infty',
+  ['和と差で異なる無理数度','Sums and differences with different exponents'],
+  ['任意の有限な $\\tau\\ge2$ に対し、どの点も無理数度2で、異なる2点の和は無理数度 $\\tau$、差は無理数度無限大となるカントール集合が存在します。しかも全体を代数的独立に選べます。','For any finite $\\tau\\ge2$, there is an algebraically independent Cantor set whose points all have irrationality exponent two. Every pair of distinct points has a sum of exponent $\\tau$ and a difference of infinite exponent.']],
+ ['error','2\\ (\\mathbb C),\\;42\\ (\\mathbb R)',
+  ['複素数の2項を実数で近似する費用','The real cost of two complex terms'],
+  ['零でない64階の実二元調和テンソルは、複素数なら二つのランク1テンソルの和で表せます。実数では相対フロベニウス誤差を$10\\%$未満に抑えるだけでも、42項が必要かつ十分です。','Two complex rank-one terms represent a nonzero real binary harmonic tensor of order 64 exactly. With real factors, it takes at least 42 terms even to bring the relative Frobenius error below $10\\%$, and 42 suffice.']],
+ ['mills','x\\mapsto x^{3^k}',
+  ['ミルズ数を保つ実解析関数','Analytic maps preserving Mills numbers'],
+  ['すべての整数 $n\\ge1$ で $\\lfloor x^{3^n}\\rfloor$ が素数となる $x>1$ をミルズ数とします。$(1,\\infty)$ 上の非定数実解析関数がすべてのミルズ数をミルズ数に移すなら、その関数は $x\\mapsto x^{3^k}$（整数 $k\\ge0$）に限られます。','A Mills number is an $x>1$ for which $\\lfloor x^{3^n}\\rfloor$ is prime for every integer $n\\ge1$. Every nonconstant real analytic function on $(1,\\infty)$ sending all Mills numbers to Mills numbers is $x\\mapsto x^{3^k}$ for an integer $k\\ge0$.']],
+ ['cycles','\\tfrac12\\log_2\\log_2 N',
+  ['道と閉路の補グラフを覆うクリーク','Covering the complement of a path or cycle'],
+  ['頂点数 $N$ の道または閉路で、隣り合わない頂点同士を結び直して補グラフを作ります。全辺を完全グラフで覆うのに必要な最小個数は、どちらも $\\log_2 N+\\tfrac12\\log_2\\log_2 N+O(1)$ です。','Join two distinct vertices whenever they are nonadjacent in an $N$-vertex path or cycle. For either resulting graph, the fewest complete subgraphs needed to cover every edge is $\\log_2 N+\\tfrac12\\log_2\\log_2 N+O(1)$.']],
+ ['series','\\mu\\ne 7',
+  ['無理数度に現れる空白','A missing irrationality exponent'],
+  ['非整数の有理数 $A>1$ に対し、級数 $\\sum_{j\\ge1}c_j/\\lfloor A^{3^j}\\rfloor$ の係数を有限個の有理数から選び、無限個の項を非零とします。無理数度は $13/2$ と $54/7$ を取り得ますが、その間の $7$ は取り得ません。','Fix a nonintegral rational $A>1$ and let $c_j$ range over a finite set of rationals with infinitely many nonzero terms. The series $\\sum_{j\\ge1}c_j/\\lfloor A^{3^j}\\rfloor$ can have irrationality exponent $13/2$ or $54/7$, but never $7$ between them.']]
+];
+function renderResults(){
+ $('#resultList').innerHTML=selectedResults.map(([id,tex,title,description])=>{
+    const p=get(id);
+    return '<li><a class="result-link" href="'+anchor(p)+'#result"><div class="result-line">'+tag(p)+'<span>'+formula(tex)+'</span></div><div class="result-head"><h3>'+title[lang]+'</h3>'+ic('right')+'</div><p>'+mathText(description[lang])+'</p></a></li>'
+ }).join('')
+}

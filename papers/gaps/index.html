@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rank Gaps for Tensors over Finite Fields with All Flattening Ranks at Most Two — Yuri Odagiri</title>
+<meta name="description" content="For four axes over the two-element field, tensors with every cut rank at most two can have tensor rank six, but never five.">
+<meta name="author" content="Yuri Odagiri">
+<meta name="citation_title" content="Rank Gaps for Tensors over Finite Fields with All Flattening Ranks at Most Two">
+<meta name="citation_author" content="Odagiri, Yuri">
+<meta name="citation_doi" content="10.5281/zenodo.25648219">
+<meta name="citation_publication_date" content="2026-12-26">
+<meta name="theme-color" content="#08141f">
+<link rel="canonical" href="https://ixixi.github.io/papers/gaps/">
+<link rel="alternate" hreflang="en" href="https://ixixi.github.io/papers/gaps/?lang=en">
+<link rel="alternate" hreflang="ja" href="https://ixixi.github.io/papers/gaps/?lang=ja">
+<meta property="og:title" content="Rank Gaps for Tensors over Finite Fields with All Flattening Ranks at Most Two">
+<meta property="og:description" content="For four axes over the two-element field, tensors with every cut rank at most two can have tensor rank six, but never five.">
+<meta property="og:type" content="article"><meta property="og:url" content="https://ixixi.github.io/papers/gaps/">
+<meta property="og:image" content="https://ixixi.github.io/cover.png">
+<link rel="icon" type="image/svg+xml" href="/mark.svg">
+<link rel="preload" href="/fonts/fraunces/regular.woff" as="font" type="font/woff" crossorigin>
+<link rel="preload" href="/math/latinmodernmath.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/math/temml.css?v=18">
+<link rel="stylesheet" href="/style.css?v=18">
+<link rel="stylesheet" href="/exhibit.css?v=18">
+<link rel="stylesheet" href="/reading.css?v=18">
+<link rel="stylesheet" href="/guide.css?v=18">
+<link rel="stylesheet" href="/paper.css?v=18">
+<script src="/locale.js?v=18"></script>
+</head>
+<body class="paper-page" id="top">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="M17.5 10.25a7.25 7.25 0 1 1-14.5 0 7.25 7.25 0 1 1 14.5 0M16 16l5 5"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></symbol>
+<symbol id="i-net" viewBox="0 0 24 24"><path d="M8 7l7 3M7 8l2 8m3 1 5-4M8 5a2.8 2.8 0 1 1-5.6 0A2.8 2.8 0 1 1 8 5M21.6 11.2a3 3 0 1 1-6 0 3 3 0 1 1 6 0M12.2 19a2.8 2.8 0 1 1-5.6 0 2.8 2.8 0 1 1 5.6 0"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><path d="M8 8h12v13H8zM4 16V3h11"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+<symbol id="i-pdf" viewBox="0 0 24 24"><path d="M7 2h8l5 5v15H5V2h2m7 0v6h6M9 13h6m-6 4h4"/></symbol>
+<symbol id="i-rotate" viewBox="0 0 24 24"><path d="M19 9c1 .5 3 1.9 3 3.5 0 3-4.5 5.5-10 5.5-5.4 0-10-2.5-10-5.5C2 9.3 6.3 7 12 7h2m-4-4 4 4-4 4"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M8 20H3v-5m18 0v5h-5"/></symbol>
+<symbol id="i-collapse" viewBox="0 0 24 24"><path d="M3 9h5V4m8 0v5h5M8 20v-5H3m18 0h-5v5"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14l4-4m-6 1-3 3a4.2 4.2 0 0 0 6 6l3-3M10 7l3-3a4.2 4.2 0 0 1 6 6l-3 3"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M8 4l8 8-8 8"/></symbol></svg>
+<a class="skip" href="#main"><span data-ja="本文へ">Skip to content</span></a>
+<header><div class="paper-wrap head">
+<a class="brand" href="/"><img src="/mark.svg" alt="" width="37" height="37">Yuri Odagiri</a>
+<div class="extras"><div class="language" role="group" aria-label="Language" data-ja-label="言語"><button data-lang="en" lang="en">EN</button><button data-lang="ja" lang="ja">日本語</button></div></div>
+</div></header>
+<main id="main">
+<article id="reader" data-paper="gaps" aria-labelledby="paperTitle"><div class="paper-mast"><div class="paper-wrap"><div class="paper-meta"><a href="/?lang=en#papers"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg>All papers</a><span class="tag" style="--dot:#2b6179">Tensor rank</span><span>Preprint</span></div><h1 id="paperTitle">Rank Gaps for Tensors over Finite Fields with All Flattening Ranks at Most Two</h1><div class="paper-by"><span>Yuri Odagiri</span><time datetime="2026-12-26">26 Dec 2026</time><a class="" href="https://doi.org/10.5281/zenodo.25648219" target="_blank" rel="noopener">10.5281/zenodo.25648219<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div><div class="paper-resources"><a class="paper-pdf" href="https://github.com/ixixi/flattening-rank-spectrum/blob/main/paper/main.pdf" target="_blank" rel="noopener">Read PDF<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><a class="" href="https://github.com/ixixi/flattening-rank-spectrum/blob/main/FlatteningRankSpectrum/Consequences.lean#L121" target="_blank" rel="noopener">Lean 4 statement<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><a class="" href="https://github.com/ixixi/flattening-rank-spectrum" target="_blank" rel="noopener">GitHub<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><button id="cite">BibTeX <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg></button><button id="share">Copy link <svg class="icon" aria-hidden="true"><use href="#i-link"/></svg></button><span id="notice" role="status"></span></div></div></div><div class="paper-toc"><div class="paper-wrap" role="navigation" aria-label="In this paper"><a href="#overview">Overview</a><a href="#result">Main result</a><a href="#illustration">Worked example</a><a href="#methodology">Research methodology</a><a href="#related">Related papers</a></div></div><div class="paper-wrap paper-body"><p class="question">For four axes over the two-element field, tensors with every cut rank at most two can have tensor rank six, but never five.</p><div class="paper-columns"><div><section id="overview"><h2>The setting</h2><p>Tensor rank is the fewest products of single-index functions whose sum gives every entry. A matrix factor after a cut can depend on a whole group of indices, so its rank can be much smaller.</p><p>A simple tensor takes one vector per axis and multiplies the selected coordinates. Tensor rank counts the fewest such products that sum to the given tensor. Every matrix flattening has rank at most that number. The reverse constraint depends on the field.</p><details class="terms"><summary>Definitions of key terms</summary><dl><dt>Finite field</dt><dd>A finite collection of numbers where addition, subtraction, multiplication and division by a nonzero element work as usual. One example is the three remainders 0, 1 and 2, with arithmetic modulo three.</dd><dt>Cut</dt><dd>Split the axes into two groups. Combine one set of coordinates into a row address and the other into a column address. This rearrangement of entries is called a flattening.</dd><dt>Product term</dt><dd>Build the table by choosing a list of numbers for each axis. At a given address, multiply the corresponding numbers, one from each list. This gives a product term.</dd><dt>Rank</dt><dd>For a matrix, count the independent rows. For example, if every row is a multiple of one nonzero row, the rank is one. Ordinary tensor rank (CP rank) counts the fewest product terms that sum to the tensor.</dd></dl></details><h2>Why this matters</h2><p>Over a finite field the coefficients have only finitely many possible values. The theorem locates the point at which the number of axes relative to the field size creates missing ranks.</p></section><section id="result"><h2>Main result</h2><p>With local <math><semantics><mrow><mtext>dimensions</mtext><mo>≥</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\text{dimensions}\ge2</annotation></semantics></math> and every flattening of <math><semantics><mrow><mi>rank</mi><mo>⁡</mo><mspace width="0.1667em"></mspace><mo>≤</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">\operatorname{rank}\le 2</annotation></semantics></math> over a field of size <math><semantics><mi>q</mi><annotation encoding="application/x-tex">q</annotation></semantics></math>, the attainable ranks form an interval exactly for <math><semantics><mrow><mi>d</mi><mo>≤</mo><mi>q</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">d \le  q+1</annotation></semantics></math>. At <math><semantics><mrow><mi>d</mi><mo>=</mo><mi>q</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">d = q+2</annotation></semantics></math> the only rank above <math><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> is <math><semantics><mrow><mn>2</mn><mi>q</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2q+2</annotation></semantics></math>.</p><div class="paper-formula"><span>Special case</span><div class="display-math" tabindex="0"><math display="block" class="tml-display" style="display:block math;"><semantics><mrow><mi>d</mi><mo>=</mo><mi>q</mi><mo>+</mo><mn>2</mn><mspace width="1em"></mspace><mo stretchy="false">⟹</mo><mspace width="1em"></mspace><mrow><mo fence="true" form="prefix" stretchy="false">{</mo><mn>0</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>d</mi><mo fence="true" form="postfix" stretchy="false">}</mo></mrow><mo>∪</mo><mrow><mo fence="true" form="prefix" stretchy="false">{</mo><mn>2</mn><mi>q</mi><mo>+</mo><mn>2</mn><mo fence="true" form="postfix" stretchy="false">}</mo></mrow></mrow><annotation encoding="application/x-tex">d=q+2\quad\Longrightarrow\quad\{0,\ldots,d\}\cup\{2q+2\}</annotation></semantics></math></div></div><a class="method-link" href="#methodology">Verification, assumptions and novelty<svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a></section></div><section id="illustration" class="figure-panel"><div id="demo"></div><div class="visual-scope"><h3>How the figure relates to the result</h3><p>The dots collect ordinary ranks attained by different tensors. Even with the same bound on every flattening, finite fields can leave missing integers among those ranks. Here the number of axes is tied to the field size.</p></div></section></div><section class="method" id="methodology" aria-labelledby="methodTitle"><div class="section-intro"><h2 id="methodTitle">Research methodology</h2><p>The scope below follows the linked Lean 4 sources and proof notes. External assumptions distinguish mathematical hypotheses from imported proofs. Novelty describes the contribution claimed in the preprint.</p></div><div class="method-grid"><section id="publication"><h3>Publication status</h3><p>Preprint archived on Zenodo on 26 Dec 2026. I have no plans to submit this preprint to a journal.</p><div class="method-links"><a class="" href="https://zenodo.org/records/25648219" target="_blank" rel="noopener">Zenodo<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><a class="" href="https://hexagonmath.org/abs/2612.08196v2" target="_blank" rel="noopener">Hexagon<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div></section><section id="formal"><h3>Formal verification</h3><p>The proofs classify ordinary ranks by the number of active axes when all flattenings have rank at most two. They include the interval criterion and the first gap at <math><semantics><mrow><mi>d</mi><mo>=</mo><mi>q</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">d=q+2</annotation></semantics></math>.</p><div class="method-links"><a class="" href="https://github.com/ixixi/flattening-rank-spectrum/blob/main/FlatteningRankSpectrum/Consequences.lean#L121" target="_blank" rel="noopener">Lean 4 <code>boundary</code><svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><a class="" href="https://github.com/ixixi/flattening-rank-spectrum/blob/main/README.md#verification" target="_blank" rel="noopener">Proof notes<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div></section><section id="assumptions"><h3>External assumptions</h3><p>The project includes Lean modules from the companion papers on cut tests and multiplication in extensions. The comparison with scalar multiplication rank uses a quadratic field extension.</p><div class="method-links"><a class="" href="https://github.com/ixixi/flattening-rank-spectrum/blob/main/README.md#verification" target="_blank" rel="noopener">Check dependencies<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div></section><section id="novelty"><h3>Novelty</h3><p>The result locates the first missing ordinary ranks as a function of field size. This separates the finite-field spectrum from what the uniform matrix-rank bound alone might suggest.</p><div class="method-links"><a class="" href="https://github.com/ixixi/flattening-rank-spectrum/blob/main/paper/main.pdf" target="_blank" rel="noopener">Read the manuscript<svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div></section></div></section><section id="related"><div class="section-intro"><h2>Related papers</h2><a class="text-link" href="/?lang=en#atlas">Research map<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></div><div class="related"><a href="/papers/tests/?lang=en"><div><span class="tag" style="--dot:#2b6179">Tensor rank</span><h3>How many cuts certify every flattening?</h3><p>Once the matrix tests pass, which ordinary ranks can still occur?</p></div><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a><a href="/papers/fields/?lang=en"><div><span class="tag" style="--dot:#2b6179">Tensor rank</span><h3>Shortest multiplication formulas in field extensions</h3><p>Multiplication in a quadratic extension supplies the additional ranks that create gaps over finite fields.</p></div><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a><a href="/papers/arrays/?lang=en"><div><span class="tag" style="--dot:#257569">Combinatorics</span><h3>Overlap bounds for permutation arrays</h3><p>Both constrain finite-field tensors. One studies individual ranks, the other the sizes of families with restricted differences.</p></div><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></div></section></div></article>
+</main>
+<footer class="paper-wrap"><small>© 2026 Yuri Odagiri</small><a href="#top"><span data-ja="ページの先頭へ">Back to top</span><svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a></footer>
+<script src="/math/temml.min.js?v=18"></script>
+<script src="/typeset.js?v=18"></script>
+<script src="/ink.js?v=18"></script>
+<script src="/scope.js?v=18"></script>
+<script src="/catalog.js?v=18"></script>
+<script src="/notebook.js?v=18"></script>
+<script src="/translations.js?v=18"></script>
+<script src="/terms.js?v=18"></script>
+<script src="/illustrations.js?v=18"></script>
+<script src="/returns.js?v=18"></script>
+<script src="/comparisons.js?v=18"></script>
+<script src="/examples.js?v=18"></script>
+<script src="/studio.js?v=18"></script>
+<script src="/projection.js?v=18"></script>
+<script src="/lessons.js?v=18"></script>
+<script src="/sequence.js?v=18"></script>
+<script src="/tensor.js?v=18"></script>
+<script src="/atlas.js?v=18"></script>
+<script src="/paper-core.js?v=18"></script>
+<script src="/methodology.js?v=18"></script>
+<script src="/paper.js?v=18"></script>
+<script>PaperPage.mount()</script>
+</body>
+</html>

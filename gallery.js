@@ -187,7 +187,7 @@ const ResearchGallery=(()=>{
      $('#knotContext').innerHTML=mathText(item.text);
      $('#artLegend').innerHTML=mathText(item.legend);
      const paper=$('#paperPointer');
-     paper.href='#paper/'+id;
+     paper.href=paperUrl(id);
      paper.innerHTML=tr('Read paper · ','論文を読む · ')+ResearchAtlas.names[id][lang]+ic('right');
      params.forEach((b,i)=>{
        b.innerHTML=formula(item.buttons[i]);

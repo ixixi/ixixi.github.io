@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Publications · Yuri Odagiri</title>
 <link rel="icon" href="mark.svg">
-<script src="locale.js?v=7"></script>
+<script src="locale.js?v=18"></script>
 <style>
 body{margin:4vw auto;max-width:815px;padding:0 5vw;color:#172836;background:#faf9f5;font:17px/1.45 Georgia,'Yu Mincho',serif}
 h1,h2,h3{font-weight:400}
@@ -39,7 +39,7 @@ function localizeList(){
  languageUI();
  document.title=tr('Publications','論文一覧')+' · Yuri Odagiri';
  document.querySelector('nav a').href='./?lang='+tr('en','ja')+'#papers';
- document.querySelectorAll('.paper').forEach(a=>a.href='./?lang='+tr('en','ja')+a.hash);
+ document.querySelectorAll('.paper').forEach(a=>a.href=a.pathname+'?lang='+tr('en','ja'));
 }
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{saveLanguage(b.dataset.lang);localizeList()});
 localizeList();

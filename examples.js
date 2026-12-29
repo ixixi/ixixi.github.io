@@ -212,7 +212,7 @@ function demoPlayback(host,id,controls,draw){
   function put(values){[values].flat().forEach((x,j)=>inputs[j].value=x);draw()}
   function advance(){
     if(document.hidden)return;
-    if(!host.isConnected||!host.closest('dialog[open]')){stop();return}
+    if(!host.isConnected){stop();return}
     put(examples[i++]);if(i>=examples.length){i=0;stop()}
   }
   play.onclick=()=>{if(interval){stop();return}interval=setInterval(advance,5200);caption();advance()};

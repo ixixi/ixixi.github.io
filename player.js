@@ -254,7 +254,7 @@ function startPlayer(){
    $('#guideLean').href=paper.statement;
    $('#guideLean').title=paper.decl;
    $('#nextGuide').innerHTML=tr('Next · ','次の図 · ')+lessons[(lesson+1)%lessons.length].tab[lang]+' '+ic('right');
-   $('#takeMe').href='#paper/'+m.id;
+   $('#takeMe').href=paperUrl(m.id);
    $('.jump').innerHTML=m.cues[lang].map((v,j)=>'<button><span>'+num(3*j+1)+'–'+num(3*j+3)+'</span> '+v+'</button>').join('');
    buttonNodes=$$('.jump button');
    buttonNodes.forEach((b,j)=>b.onclick=()=>{
@@ -273,7 +273,7 @@ function startPlayer(){
  function loop(ms){
    frame=0;
    const d=previous?Math.min(.5,(ms-previous)/1000):0;previous=ms;
-   if(document.hidden||$('#reader').open){previous=0;return}
+   if(document.hidden){previous=0;return}
    if(hVisible&&!large()&&(moving||hDirty||sampling)){
      if(sampling){
        hold+=d;
@@ -316,7 +316,7 @@ function startPlayer(){
  const res=new ResizeObserver(entries=>{for(const e of entries){if(e.target===hero)fit(hero,art,false);else{fit(screen,projector,true);if(!running)update()}}resume()});
  res.observe(hero);res.observe(screen);
  document.addEventListener('visibilitychange',resume);
- $('#reader').addEventListener('close',resume);
+ window.addEventListener('pageshow',resume);
  reduce.addEventListener('change',()=>{guidance();if(reduce.matches){gallery.stop();moving=running=sampling=false;caption();status()}});
  $('#spin').onclick=()=>{gallery.stop();moving=!moving;caption();resume()};
  hero.ondblclick=()=>{gallery.stop();resetView()};

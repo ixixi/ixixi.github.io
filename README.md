@@ -1,8 +1,8 @@
 # Yuri Odagiri · Mathematics & computer science
 
-[English](https://ixixi.github.io/?lang=en) · [日本語](https://ixixi.github.io/?lang=ja) · [Visual guides](https://ixixi.github.io/?lang=en#figures) · [Reading paths](https://ixixi.github.io/?lang=en#reading) · [Bibliography](https://ixixi.github.io/publications.html)
+[English](https://ixixi.github.io/?lang=en) · [日本語](https://ixixi.github.io/?lang=ja) · [Selected results](https://ixixi.github.io/#results) · [Visual guides](https://ixixi.github.io/?lang=en#figures) · [Reading paths](https://ixixi.github.io/?lang=en#reading) · [Bibliography](https://ixixi.github.io/publications.html)
 
-The portfolio collects 26 preprints in five subjects. Each entry explains the setting, motivation, result and scope of a Lean 4 formalization. Follow the declaration name to the corresponding Lean source. The six featured papers and reading paths are editorial choices. Edges on the map indicate shared questions or techniques.
+The portfolio collects 26 preprints in five subjects. Each entry explains the setting, motivation, result and scope of a Lean 4 formalization. Follow the declaration name to the corresponding Lean source. The eight selected results, six featured papers and reading paths are editorial choices. Edges on the map indicate shared questions or techniques.
 
 The DOI links identify editions archived on Zenodo. GitHub links follow the current manuscripts and formalizations. When a source file changes, check the line references in the formalization records. The repositories give assumptions and build instructions.
 
@@ -12,7 +12,7 @@ Select a preview, use the arrows, or start the tour. A view links to its corresp
 
 ## Simultaneous approximation on a torus
 
-[Simultaneous approximation](https://ixixi.github.io/?lang=en#paper/returns) concerns one positive integer q multiplying an infinite sequence. The opening curve shows just the first two products when the exponent ratio is two. Use q/x² and q/x as angles in turns on a torus. If x = a/b in lowest terms, letting q vary continuously from 0 to a²/b traces T(b,a). Select **Trace integer q** to see the integer samples, the first two products and the largest distance across the entire sequence.
+[Simultaneous approximation](https://ixixi.github.io/papers/returns/?lang=en) concerns one positive integer q multiplying an infinite sequence. The opening curve shows just the first two products when the exponent ratio is two. Use q/x² and q/x as angles in turns on a torus. If x = a/b in lowest terms, letting q vary continuously from 0 to a²/b traces T(b,a). Select **Trace integer q** to see the integer samples, the first two products and the largest distance across the entire sequence.
 
 [Compare two tolerances](https://ixixi.github.io/?lang=en&guide=returns&scene=6#figures) for x = 3/2. A decrease from 0.34 to 0.33 moves the first admissible multiplier from 4 to 45. The check uses exact fractions. Once a product is at most 1/2 the remaining distances decrease, so the maximum is determined by a finite prefix. The last frame plots the phase limit in Theorem 1.1.
 
@@ -21,6 +21,8 @@ Select a preview, use the arrows, or start the tour. A view links to its corresp
 ## Navigation
 
 The first visit defaults to English. The language switch in the header, the paper reader and the print page remembers your preference. An explicit `?lang=ja` or `?lang=en` takes priority. The original publication titles and BibTeX are preserved.
+
+Each paper has its own page, such as [Tensor train order](https://ixixi.github.io/papers/tt/). Link to the main result with `#result` and the research methodology with `#methodology`. Legacy links of the form `/#paper/tt` go to the full page. The publication status reports the archived preprint and the author’s journal submission plans. The formal verification and external assumptions sections specify the scope of the linked Lean sources. Novelty follows the contribution described by each manuscript.
 
 Each visual guide plays twelve scenes in four chapters while in view and then holds the conclusion. Choose a chapter, step forward or back, or use the timeline. Open the transcript for a continuous reading and a direct link back to every diagram. The scene label distinguishes a definition, a worked case, a proof idea, and a theorem. Old step links still resolve to their corresponding scene. With focus on the diagram, Space toggles playback and the arrows switch steps. Drag to rotate the opening knot or the hypercube projection. The expand control uses native full screen where supported and a full-window dialog elsewhere. The link button shares the guide or the selected step when paused, including the selected tolerance in the [two-precision comparison](https://ixixi.github.io/?lang=en&guide=returns&scene=6&epsilon=0.34#figures). With reduced motion enabled the guide starts paused.
 
@@ -33,9 +35,10 @@ Serve the repository root with a static web server such as `python3 -m http.serv
 - `lessons.js` holds the text for six guides. `returns.js` computes exact returns and the limiting function. `studio.js` draws the parametric knots. `projection.js` renders the original 24 diagrams, `sequence.js` adds 48 more and `player.js` handles controls and timing.
 - The interactive tensor train study in tensor.js builds the factors and each flattening from the selected indices. Its storage totals count scalars in dense cores. The other 25 readers take their preset values, prerequisites, plot instructions and interpretation from comparisons.js and their computations from examples.js.
 - The topic labels, connections, keyboard movement and responsive map layouts live in atlas.js. The selected-paper figures are drawn in illustrations.js. `terms.js` and `trails.js` connect papers to vocabulary and reading sequences.
-- `app.js` handles the reader, navigation, graph, bilingual search and citations.
-- Run `node tools/check.cjs` and commit regenerated `odagiri.bib` and `publications.html` with the sources. The checks cover connectedness, reading paths, source link structure, computed minima, slider outputs and storyboard calculations. Lean builds live in the paper repositories.
-- The print page template is `tools/list.tpl`. Open `tools/viewports.html` locally to review mobile and tablet layouts.
+- `app.js` handles navigation, the graph and bilingual search. The summaries are in `results.js`.
+- `paper-core.js` supplies shared links, bibliographic data and citations. `paper.js` and `tools/paper.tpl` render each page. Update `methodology.js` when the scope, assumptions or source references change.
+- Run `node tools/check.cjs` and commit regenerated `papers/*/index.html`, `odagiri.bib` and `publications.html` with the sources. The checks cover connectedness, reading paths, source link structure, computed minima, slider outputs and storyboard calculations. Lean builds live in the paper repositories.
+- The print page template is `tools/list.tpl`. Open `tools/viewports.html` locally to review mobile and tablet layouts. Pass `?paper=tt` to check an individual paper.
 
 Fraunces, DM Sans and DM Mono are served locally under the SIL Open Font License. See each family directory in `fonts/`.
 

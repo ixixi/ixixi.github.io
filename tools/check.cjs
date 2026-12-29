@@ -8,15 +8,15 @@ const stale=vm.createContext({
   URL,document:{querySelector:()=>null},languageUI(){},
   location:{href:'https://ixixi.github.io/?lang=ja&guide=returns&step=3#figures',replace:u=>redirected=u}
 });
-vm.runInContext(src('app.js'),stale);
-assert.equal(redirected,'https://ixixi.github.io/?lang=ja&guide=returns&step=3&edition=17#figures');
+vm.runInContext(src('paper-core.js')+'\n'+src('app.js'),stale);
+assert.equal(redirected,'https://ixixi.github.io/?lang=ja&guide=returns&step=3&edition=18#figures');
 const linkContext=vm.createContext({URL,tr:(en,ja)=>ja,location:new URL(redirected)});
 vm.runInContext(src('player.js'),linkContext);
 assert.equal(linkContext.lessonUrl('returns',6,'0.34'),'https://ixixi.github.io/?lang=ja&guide=returns&scene=6&epsilon=0.34#figures');
 assert.equal(linkContext.lessonUrl('tt',3,'0.34'),'https://ixixi.github.io/?lang=ja&guide=tt&scene=3#figures');
-const prep=src("app.js").split("languageUI();")[0];
+const prep=src("paper-core.js")+"\npapers=buildPapers();";
 const context=vm.createContext({console,assert,readTemplate:()=>src('tools/list.tpl'),window:{},document:{compatMode:'CSS1Compat',querySelector:()=>({})},write:(path,str)=>fs.writeFileSync(path,str)});
-vm.runInContext(['math/temml.min.js','typeset.js','ink.js','tensor.js','atlas.js','comparisons.js','scope.js','returns.js','locale.js','catalog.js','notebook.js','translations.js','terms.js','trails.js','illustrations.js','examples.js','studio.js','forms.js','gallery.js','lessons.js','projection.js','sequence.js'].map(src).join('\n')+'\n'+prep,context);
+vm.runInContext(['math/temml.min.js','typeset.js','ink.js','tensor.js','atlas.js','comparisons.js','scope.js','returns.js','locale.js','catalog.js','notebook.js','translations.js','terms.js','trails.js','illustrations.js','examples.js','studio.js','forms.js','gallery.js','results.js','methodology.js','lessons.js','projection.js','sequence.js'].map(src).join('\n')+'\n'+prep,context);
 vm.runInContext(`
 assert.equal(new Set(papers.map(p=>p.doi)).size,26)
 assert.equal(new Set(papers.map(p=>p.id)).size,papers.length);
@@ -271,8 +271,66 @@ const dual=(en,ja)=>'<span class="en">'+en+'</span><span class="ja">'+ja+'</span
 lang=0;const japanese=buildPapers();lang=1;
 const body=groups.map((g,i)=>'<section><h2>'+dual(g[1],g[0])+'</h2>'+papers.filter(p=>p.group===i).map(p=>{
  const j=japanese[Number(p.n)-1];
- return '<article><h3><a class="paper" href="./'+anchor(p)+'"><span class="ja">'+j.title+'</span><span lang="en">'+p.full+'</span></a></h3><p>'+dual(p.dateStr,j.dateStr)+' · <a href="'+p.url+'">10.5281/zenodo.'+p.doi+'</a> · <a href="'+p.source+'">PDF</a> · <a href="'+p.statement+'">Lean 4</a> · <a href="'+p.root+'">GitHub</a></p></article>'
+ return '<article><h3><a class="paper" href="/papers/'+p.id+'/" data-paper="'+p.id+'"><span class="ja">'+j.title+'</span><span lang="en">'+p.full+'</span></a></h3><p>'+dual(p.dateStr,j.dateStr)+' · <a href="'+p.url+'">10.5281/zenodo.'+p.doi+'</a> · <a href="'+p.source+'">PDF</a> · <a href="'+p.statement+'">Lean 4</a> · <a href="'+p.root+'">GitHub</a></p></article>'
 }).join('')+'</section>').join('\\n');
 const list=readTemplate().replace('<!--bibliography-->',body);
 write('publications.html',list);
 `,context);
+
+// Generate one static, indexable HTML document per paper. Keep English text,
+// formulas, source links and methodology readable before enhancement.
+const home=src('index.html'),tpl=src('tools/paper.tpl');
+const edition=home.match(/src="app.js\?v=(\d+)"/)[1];
+const icons=home.slice(home.indexOf('<svg xmlns='),home.indexOf('<a class="skip"')).trim();
+const css=['math/temml','style','exhibit','reading','guide','paper'];
+const modules=['math/temml.min','typeset','ink','scope','catalog','notebook','translations','terms','illustrations','returns','comparisons','examples','studio','projection','lessons','sequence','tensor','atlas','paper-core','methodology','paper'];
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const assets={
+ edition,icons,
+ styles:css.map(f=>'<link rel="stylesheet" href="/'+f+'.css?v='+edition+'">').join('\n'),
+ scripts:modules.map(f=>'<script src="/'+f+'.js?v='+edition+'"></script>').join('\n')
+};
+assert(!home.includes('id="reader"'));
+assert(home.indexOf('id="results"')>0&&home.indexOf('id="results"')<home.indexOf('id="figures"'));
+const output=[];
+context.emitPage=(p,content)=>{
+ const fields={...assets,title:esc(p.full),summary:esc(p.q.replace(/<[^>]*>/g,'')),id:p.id,doi:p.doi,date:p.date,url:'https://ixixi.github.io/papers/'+p.id+'/',content};
+ const html=tpl.replace(/\{\{(\w+)\}\}/g,(_,key)=>{assert(fields[key],key);return fields[key]});
+ assert(!html.includes('#paper/'));
+ assert(!/<dialog\b/.test(html));
+ output.push([p.id,html])
+};
+vm.runInContext(src('paper.js'),context);
+vm.runInContext(String.raw`
+assert.deepStrictEqual(Object.keys(methods).sort(),records.map(p=>p.id).sort());
+assert.equal(new Set(selectedResults.map(row=>row[0])).size,8);
+assert.equal(new Set(records.map(r=>r.id)).size,26);
+for(lang of [0,1]){
+ papers=buildPapers();
+ for(const [id,tex,title,note] of selectedResults){
+    assert(get(id)&&title[lang]&&note[lang]);
+    assert(formula(tex).includes('<math')&&mathText(note[lang]).includes('<math'));
+    assert(!mathText(note[lang]).includes('$'));
+ }
+ for(const p of papers){
+    const m=methods[p.id],html=PaperPage.render(p);
+    for(const key of ['formal','external','novelty']){
+      assert(m[key][lang].length>20);
+      assert(!mathText(m[key][lang]).includes('$'))
+    }
+    for(const id of ['methodology','publication','formal','assumptions','novelty','result','illustration','related']){
+      assert.equal(html.split('id="'+id+'"').length,2,p.id+' '+id)
+    }
+    for(const value of [p.statement,p.source,'10.5281/zenodo.'+p.doi,lang?'no plans to submit':'投稿する予定はありません',lang?'Research methodology':'研究方法と検証範囲'])assert(html.includes(value),p.id+' '+value);
+    assert(!html.includes('undefined')&&!html.includes('NaN'),p.id);
+    for(const [x] of linked(p.id))assert(html.includes(anchor(x)));
+    if(lang)emitPage(p,html)
+ }
+}
+`,context);
+for(const [id,html] of output){
+ const folder=path.join('papers',id);
+ fs.mkdirSync(folder,{recursive:true});
+ fs.writeFileSync(path.join(folder,'index.html'),html)
+}
+console.log(output.length+' standalone papers, 52 methodology sections, 8 bilingual selected results verified');

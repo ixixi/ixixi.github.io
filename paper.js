@@ -1,0 +1,122 @@
+'use strict';
+// The same renderer writes the static English edition and builds the Japanese
+// edition in the browser. All paper URLs work as ordinary document links.
+const PaperPage=(()=>{
+ const home=(section='')=>'/?lang='+tr('en','ja')+section;
+ const outside=(url,label,cls='')=>'<a class="'+cls+'" href="'+url+'" target="_blank" rel="noopener">'+label+ic('out')+'</a>';
+ const doi=p=>'10.5281/zenodo.'+p.doi;
+ const threeD=['tt','returns','error','cycles','nodes','pisot'];
+ function method(p){
+   const m=methods[p.id],reference=p.root+'/blob/main/'+m.source;
+   const badges=[
+     outside(p.url,'Zenodo'),
+     m.hex&&outside('https://hexagonmath.org/abs/'+m.hex,'Hexagon'),
+     m.registry&&outside('https://palomar-registry.org/entry.html?id='+m.registry+'&amp;version=1','Palomar')
+   ].filter(Boolean).join('');
+   const info=t=>mathText(t[lang]).replace('native_decide','<code>native_decide</code>').replace('gap_three_break','<code>gap_three_break</code>');
+   const policy=tr('I have no plans to submit this preprint to a journal.','この論文を自分から学術誌に投稿する予定はありません。');
+   const note=tr('The scope below follows the linked Lean 4 sources and proof notes. External assumptions distinguish mathematical hypotheses from imported proofs. Novelty describes the contribution claimed in the preprint.','形式化の範囲は、公開されているLean 4の宣言と対応資料に基づきます。外部仮定の欄では、仮定として置いた命題と、ライブラリから読み込む証明を区別します。新規性は論文が提示する貢献をまとめたものです。');
+   return '<section class="method" id="methodology" aria-labelledby="methodTitle"><div class="section-intro"><h2 id="methodTitle">'+tr('Research methodology','研究方法と検証範囲')+'</h2><p>'+note+'</p></div>'+
+    '<div class="method-grid">'+
+    '<section id="publication"><h3>'+tr('Publication status','公開状況')+'</h3><p>'+tr('Preprint archived on Zenodo on '+p.dateStr+'. ',p.dateStr+'にZenodoで公開したプレプリントです。')+policy+'</p><div class="method-links">'+badges+'</div></section>'+
+    '<section id="formal"><h3>'+tr('Formal verification','主要定理の形式化範囲')+'</h3><p>'+info(m.formal)+'</p><div class="method-links">'+outside(p.statement,'Lean 4 <code>'+p.decl+'</code>')+outside(reference,tr('Proof notes','形式化の資料'))+'</div></section>'+
+    '<section id="assumptions"><h3>'+tr('External assumptions','外部仮定と依存関係')+'</h3><p>'+info(m.external)+'</p><div class="method-links">'+outside(m.extra||reference,tr('Check dependencies','依存関係を確認'))+'</div></section>'+
+    '<section id="novelty"><h3>'+tr('Novelty','新規性')+'</h3><p>'+info(m.novelty)+'</p><div class="method-links">'+outside(p.source,tr('Read the manuscript','論文本文で確認'))+'</div></section>'+
+    '</div></section>'
+ }
+ function header(p){
+   const links='<div class="paper-resources">'+outside(p.source,tr('Read PDF','論文PDF'),'paper-pdf')+outside(p.statement,tr('Lean 4 statement','Lean 4 の宣言'))+outside(p.root,'GitHub')+
+      '<button id="cite">BibTeX '+ic('copy')+'</button><button id="share">'+tr('Copy link','リンクをコピー')+' '+ic('link')+'</button><span id="notice" role="status"></span></div>';
+   return '<div class="paper-mast"><div class="paper-wrap">'+
+     '<div class="paper-meta"><a href="'+home('#papers')+'">'+ic('left')+tr('All papers','論文一覧')+'</a>'+tag(p)+'<span>'+tr('Preprint','プレプリント')+'</span></div>'+
+     '<h1 id="paperTitle">'+tr(p.full,p.title)+'</h1>'+tr('','<p lang="en" class="original">'+p.full+'</p>')+
+     '<div class="paper-by"><span>Yuri Odagiri</span><time datetime="'+p.date+'">'+p.dateStr+'</time>'+outside('https://doi.org/'+doi(p),doi(p))+'</div>'+links+
+    '</div></div>'
+ }
+ function contents(p){
+   const views=[['overview','Overview','概要'],['result','Main result','主な結果'],['illustration',p.id==='tt'?'Tensor trains':'Worked example',p.id==='tt'?'TTの解説':'図解と具体例'],['methodology','Research methodology','研究方法と検証範囲'],['related','Related papers','関連論文']];
+   const film=lessons.findIndex(m=>m.id===p.id);
+   const model=threeD.includes(p.id);
+   return '<div class="paper-toc"><div class="paper-wrap" role="navigation" aria-label="'+tr('In this paper','ページ内の目次')+'">'+
+       views.map(([key,en,ja])=>'<a href="#'+key+'">'+tr(en,ja)+'</a>').join('')+
+       (film>=0?'<a class="jump-guide" href="'+home('&amp;guide='+p.id+'#figures')+'">'+ic('play')+tr('Visual guide','動画で読む')+'</a>':'')+
+       (model?'<a class="jump-model" href="'+home('&amp;view='+p.id)+'">'+ic('rotate')+tr('3D view','立体図')+'</a>':'')+
+     '</div></div>'
+ }
+ function render(p){
+   const id=p.id,tt=id==='tt',film=lessons.findIndex(m=>m.id===id),pair=linked(id);
+   const result='<section id="result"><h2>'+tr('Main result','主な結果')+'</h2><p>'+prose(p.result)+'</p>'+paperFormula(id)+
+     '<a class="method-link" href="#methodology">'+tr('Verification, assumptions and novelty','形式化の範囲・仮定・新規性を確認')+ic('down')+'</a></section>';
+   const setting='<section id="overview"><h2>'+tr('The setting','前提と定義')+'</h2>'+
+       (tt?'<p>'+mathText(tr('A tensor train represents a multidimensional array by a chain of matrices. The order of the axes determines which indices lie on opposite sides of each cut. The matrix rank at that cut controls how large the intermediate dimension must be.','テンソルトレインは、多次元配列の各成分を行列の積で表す形式です。軸の順序が決まると、各切れ目でどの添字が左右に分かれるかが決まり、対応する行列のランクが必要な中間次元を決めます。'))+'</p><a class="walk-link" href="#illustration">'+tr('Build the representation from six binary indices','6個の二値添字から表現を組み立てる')+ic('down')+'</a>':
+       '<p>'+prose(p.why)+'</p><p>'+mathText(comparisons[id].context[lang])+'</p>')+glossary(id)+
+       '<h2>'+tr('Why this matters','研究の背景')+'</h2><p>'+prose(p.value)+'</p></section>';
+   const poster=film<0?'':'<a class="film" href="'+home('&amp;guide='+id+'#figures')+'"><canvas width="360" height="224" aria-hidden="true"></canvas><div><span>'+ic('play')+tr('Visual guide · 12 scenes','図で読む · 全12場面')+'</span><strong>'+lessons[film].title[lang]+'</strong></div>'+ic('right')+'</a>';
+   const argument=film<0?'':'<div class="argument">'+reasoning(film)+'</div>';
+   const figure='<section id="illustration" class="figure-panel">'+(tt?'<h2>'+tr('How a tensor train represents an array','テンソルトレインは配列をどう表すか')+'</h2><div class="reader-study"></div>':'<div id="demo"></div>')+figureMeaning(id)+poster+'</section>';
+   const supplement=more[id]?outside(more[id][1],tr(more[id][0],supplementJA[id]),'supplement'):'';
+   const related='<section id="related"><div class="section-intro"><h2>'+tr('Related papers','関連論文')+'</h2><a class="text-link" href="'+home('#atlas')+'">'+tr('Research map','研究マップ')+ic('right')+'</a></div><div class="related">'+pair.map(([x,n])=>'<a href="'+anchor(x)+'"><div>'+tag(x)+'<h3>'+x.title+'</h3><p>'+prose(n)+'</p></div>'+ic('right')+'</a>').join('')+'</div></section>';
+   return header(p)+contents(p)+'<div class="paper-wrap paper-body">'+
+     '<p class="question">'+prose(p.q)+'</p>'+
+     (tt?'<div class="paper-columns">'+setting+result+'</div>'+figure:
+         '<div class="paper-columns"><div>'+setting+result+'</div>'+figure+'</div>')+
+     argument+supplement+method(p)+related+'</div>'
+ }
+ function enhance(p,state){
+   const film=lessons.findIndex(m=>m.id===p.id);
+   if(film!==-1){
+     const ctx=$('.film canvas').getContext('2d');
+     ctx.setTransform(.5,0,0,.5,0,0);
+     MathInk.frame(ctx,()=>drawLesson(ctx,film,[2.77,2.7,1.48,2.6,2.9,2.12][film],lang))
+   }
+   if(p.id==='tt')TensorStudy.mount($('.reader-study'),state);
+   else rangeSample($('#demo'),p.id);
+   $('#cite').onclick=()=>copy(bib(p),tr('BibTeX copied','BibTeXをコピーしました'));
+   $('#share').onclick=()=>copy(new URL(anchor(p)+location.hash,location.href).href,tr('Link copied','リンクをコピーしました'))
+ }
+ async function copy(value,msg){
+   const host=$('#notice');
+   try{await navigator.clipboard.writeText(value);host.textContent=msg}
+   catch{
+     host.innerHTML='<label>'+tr('Select and copy','選択してコピー')+'<textarea readonly></textarea></label>';
+     const el=host.querySelector('textarea');el.value=value;el.select()
+   }
+ }
+ function mount(){
+    const reader=$('#reader'),id=reader.dataset.paper;
+    const ids=['overview','result','illustration','methodology','publication','formal','assumptions','novelty','related'];
+    function renderPage(first=false){
+      languageUI();papers=buildPapers();
+      const p=get(id);
+      const state=$('.reader-study')?.study,terms=!!$('.terms[open]');
+      const values=$$('#demo input').map(el=>el.value);
+      const canvas=$('.film canvas');
+      if(canvas&&!first)MathInk.release(canvas.getContext('2d'));
+      demoStop();
+      if(!first||lang!==1||!$('#paperTitle'))reader.innerHTML=render(p);
+      $('.brand').href=home();
+      document.title=tr(p.full,p.title)+' — Yuri Odagiri';
+      enhance(p,state);
+      $('.terms').open=terms;
+      if(values.length){
+         $$('#demo input').forEach((el,i)=>el.value=values[i]);$('#demo').oninput?.()
+      }
+    }
+    renderPage(true);
+    $$('[data-lang]').forEach(btn=>btn.onclick=()=>{
+      if(btn.dataset.lang===tr('en','ja'))return;
+      const sections=ids.map(key=>$('#'+key)).filter(Boolean);
+      const active=sections.filter(s=>s.getBoundingClientRect().top<185&&s.getBoundingClientRect().bottom>100).at(-1);
+      const prev=active?.getBoundingClientRect().top;
+      saveLanguage(btn.dataset.lang);renderPage();
+      if(active)window.scrollBy({top:$('#'+active.id).getBoundingClientRect().top-prev,behavior:'instant'})
+    });
+    // The full diagrams are mounted before following section links.
+    const fragment=location.hash.slice(1);
+    if(ids.includes(fragment)&&performance.getEntriesByType('navigation')[0]?.type!=='back_forward'){
+       document.fonts.ready.then(()=>{if(location.hash==='#'+fragment)$('#'+fragment).scrollIntoView({block:'start',behavior:'instant'})})
+    }
+    window.addEventListener('pagehide',()=>demoStop())
+ }
+ return {render,mount}
+})();

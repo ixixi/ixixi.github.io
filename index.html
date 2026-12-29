@@ -11,22 +11,23 @@
 <meta property="og:title" content="Yuri Odagiri — Mathematical Research">
 <meta property="og:description" content="From a mathematical question to its formal statement in Lean 4. Visual guides and reading paths across 26 preprints.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://ixixi.github.io/">
-<meta property="og:image" content="https://ixixi.github.io/cover.png?v=17">
+<meta property="og:image" content="https://ixixi.github.io/cover.png?v=18">
 <meta property="og:image:alt" content="An engraved trefoil knot with the name Yuri Odagiri">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="mark.svg">
 <link rel="preload" href="fonts/fraunces/regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="math/latinmodernmath.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="math/temml.css?v=17">
-<link rel="stylesheet" href="style.css?v=17">
-<link rel="stylesheet" href="exhibit.css?v=17">
-<link rel="stylesheet" href="reading.css?v=17">
-<link rel="stylesheet" href="guide.css?v=17">
-<link rel="stylesheet" href="showroom.css?v=17">
+<link rel="stylesheet" href="math/temml.css?v=18">
+<link rel="stylesheet" href="style.css?v=18">
+<link rel="stylesheet" href="exhibit.css?v=18">
+<link rel="stylesheet" href="reading.css?v=18">
+<link rel="stylesheet" href="guide.css?v=18">
+<link rel="stylesheet" href="showroom.css?v=18">
+<link rel="stylesheet" href="results.css?v=18">
 <link rel="alternate" hreflang="ja" href="https://ixixi.github.io/?lang=ja">
 <link rel="alternate" hreflang="en" href="https://ixixi.github.io/?lang=en">
-<script src="locale.js?v=17"></script></head>
+<script src="locale.js?v=18"></script></head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
 <symbol id="i-left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
@@ -50,7 +51,7 @@
 <a class="skip" href="#main"><span data-ja="本文へ">Skip to content</span></a>
 <header><div class="wrap head">
 <a class="brand" href="#top"><img src="mark.svg" alt="" width="37" height="37">Yuri Odagiri</a>
-<nav id="nav"><a href="#figures"><span data-ja="図で読む">Visual guides</span></a><a href="#selected"><span data-ja="代表論文">Selected papers</span></a><a href="#atlas"><span data-ja="研究マップ">Research map</span></a><a href="#papers"><span data-ja="論文一覧">Publications</span></a><a href="#about"><span data-ja="プロフィール">About</span></a></nav>
+<nav id="nav"><a href="#results"><span data-ja="主な成果">Results</span></a><a href="#figures"><span data-ja="図で読む">Visual guides</span></a><a href="#selected"><span data-ja="代表論文">Selected papers</span></a><a href="#atlas"><span data-ja="研究マップ">Research map</span></a><a href="#papers"><span data-ja="論文一覧">Publications</span></a><a href="#about"><span data-ja="プロフィール">About</span></a></nav>
 <div class="extras"><div class="language" role="group" aria-label="Language" data-ja-label="言語"><button data-lang="en" lang="en">EN</button><button data-lang="ja" lang="ja">日本語</button></div><button id="searchTop" class="icon-btn" aria-label="Search papers" data-ja-label="論文を検索"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg></button><a class="gh-icon" href="https://github.com/ixixi" aria-label="Yuri Odagiri on GitHub" data-ja-label="Yuri Odagiri の GitHub"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .6a11.7 11.7 0 0 0-3.7 22.8c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.8-1.6-2.6-.3-5.4-1.3-5.4-5.8 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.4 5 18.4 5.3 18.4 5.3c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.2 0 4.5-2.8 5.5-5.4 5.8.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.7 11.7 0 0 0 12 .6Z"/></svg></a>
 <button id="menu" class="icon-btn" aria-label="Menu" data-ja-label="メニュー" aria-expanded="false" aria-controls="nav"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div></div></header>
 <main id="main"><div class="observatory">
@@ -85,7 +86,7 @@
 </div>
 <figcaption class="knot-note">
 <p id="knotContext"></p>
-<div class="caption-nav"><a id="paperPointer" href="#paper/returns"></a>
+<div class="caption-nav"><a id="paperPointer" href="/papers/returns/"></a>
 <button id="traceToggle" aria-expanded="false" aria-controls="traceBox"></button></div>
 <div id="traceBox" hidden>
 <div class="trace-controls"><button id="tracePlay" class="media-btn"></button><strong id="traceValue"></strong>
@@ -94,6 +95,11 @@
 <p id="traceInsight"></p>
 </div></figcaption></figure></div></div>
 <dialog id="artZoom" aria-labelledby="figName"></dialog>
+<section id="results" class="wrap sect" aria-labelledby="resultsTitle">
+<div class="sec-top"><h2 id="resultsTitle" data-ja="主な研究成果">Selected results</h2>
+<a class="text-link" href="#papers"><span data-ja="全26本の論文">All 26 papers</span> <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a></div>
+<ul id="resultList"></ul>
+</section>
 <section id="figures" class="wrap sect" aria-labelledby="labTitle">
 <div class="sec-top"><div class="section-title"><h2 id="labTitle" data-ja="図で読む定理">Visual guides to theorems</h2></div>
 <p class="lab-help" data-ja="自動再生します。下の番号を押すと、その場面で止まります。">Watch it play or pick a numbered step to pause there.</p></div>
@@ -115,7 +121,7 @@
 <div class="notes-now" aria-live="polite"><h3 id="sceneName"></h3><div id="equation"></div><p id="narration"></p></div>
 <div id="precision" role="group" aria-label="Compare tolerances" data-ja-label="許容誤差を比較" hidden><button></button><button></button></div>
 <div class="stepper"><button id="prevFrame"></button><button id="nextFrame"></button></div>
-<div class="lab-links"><a id="takeMe" class="text-link" href="#paper/returns"><span data-ja="論文と定式化を読む">Paper and formal statement</span><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a>
+<div class="lab-links"><a id="takeMe" class="text-link" href="/papers/returns/"><span data-ja="論文と定式化を読む">Paper and formal statement</span><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a>
 <button id="shareLesson" class="icon-btn"></button><span role="status" id="shared"></span></div></div></div>
 </div>
 <details id="textGuide"><summary data-ja="全12場面の解説と数式を読む">Read the full guide with all twelve equations</summary><div id="transcript"></div></details>
@@ -152,28 +158,29 @@
 </section>
 </main>
 <footer class="wrap"><small>© 2026 Yuri Odagiri</small><a href="#top"><span data-ja="ページの先頭へ">Back to top</span> <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a></footer>
-<dialog id="reader" aria-labelledby="readerTitle"><div class="reader-head"><button class="icon-btn" id="readerBack" aria-label="Back to previous paper" data-ja-label="前の論文に戻る"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button><span class="eyebrow" id="readerIndex"></span><div class="language" role="group" aria-label="Language" data-ja-label="言語"><button data-lang="en" lang="en">EN</button><button data-lang="ja" lang="ja">日本語</button></div><button class="circle" id="readerClose" aria-label="Close" data-ja-label="閉じる"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div><article></article></dialog>
-<script src="math/temml.min.js?v=17"></script>
-<script src="typeset.js?v=17"></script>
-<script src="ink.js?v=17"></script>
-<script src="scope.js?v=17"></script>
-<script src="catalog.js?v=17"></script>
-<script src="notebook.js?v=17"></script>
-<script src="translations.js?v=17"></script>
-<script src="terms.js?v=17"></script>
-<script src="trails.js?v=17"></script>
-<script src="illustrations.js?v=17"></script>
-<script src="returns.js?v=17"></script>
-<script src="comparisons.js?v=17"></script>
-<script src="examples.js?v=17"></script>
-<script src="studio.js?v=17"></script>
-<script src="projection.js?v=17"></script>
-<script src="lessons.js?v=17"></script>
-<script src="sequence.js?v=17"></script>
-<script src="tensor.js?v=17"></script>
-<script src="atlas.js?v=17"></script>
-<script src="forms.js?v=17"></script>
-<script src="gallery.js?v=17"></script>
-<script src="player.js?v=17"></script>
-<script src="app.js?v=17"></script>
+<script src="math/temml.min.js?v=18"></script>
+<script src="typeset.js?v=18"></script>
+<script src="ink.js?v=18"></script>
+<script src="scope.js?v=18"></script>
+<script src="catalog.js?v=18"></script>
+<script src="notebook.js?v=18"></script>
+<script src="translations.js?v=18"></script>
+<script src="terms.js?v=18"></script>
+<script src="trails.js?v=18"></script>
+<script src="illustrations.js?v=18"></script>
+<script src="returns.js?v=18"></script>
+<script src="comparisons.js?v=18"></script>
+<script src="examples.js?v=18"></script>
+<script src="studio.js?v=18"></script>
+<script src="projection.js?v=18"></script>
+<script src="lessons.js?v=18"></script>
+<script src="sequence.js?v=18"></script>
+<script src="tensor.js?v=18"></script>
+<script src="atlas.js?v=18"></script>
+<script src="forms.js?v=18"></script>
+<script src="gallery.js?v=18"></script>
+<script src="player.js?v=18"></script>
+<script src="paper-core.js?v=18"></script>
+<script src="results.js?v=18"></script>
+<script src="app.js?v=18"></script>
 </body></html>
