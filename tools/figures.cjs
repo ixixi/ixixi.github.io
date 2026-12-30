@@ -96,12 +96,20 @@
    for(const c of z.cases){
      const seen=new Set();
      assert.equal(c.nodes.length,120);
+     const positions=Quintic.layout(c).pos;
+     assert.equal(new Set([...positions.values()].map(v=>String(v.point))).size,120);
+     assert.equal(c.seen.get('21034').level,c.d===1?7:1);
      for(const g of c.nodes){
        const image=[...g.word].reduceRight((p,k)=>mult(k==='s'?c.swap:z.tau,p),identity);
        assert.deepEqual(image,g.p);
        assert.equal(g.word.length,g.level);
        assert.deepEqual([...image].sort(),identity);
        assert(formula(Quintic.word(g.word)).includes('<math'));
+       if(m===12){
+         const route=Quintic.trace(c,g);
+         assert(!/undefined|NaN|Infinity|<merror/.test(route));
+         assert.equal((route.match(/class="qp-arrive"/g)||[]).length,2*g.level+1)
+       }
        seen.add(String(image));
      }
      assert.equal(seen.size,c.nodes.length);

@@ -185,29 +185,77 @@ const Quintic=(()=>{
    }
    return picture
  }
- // Angular order follows the previous layer. Every point is a newly
- // discovered image tuple, with one edge to its shortest-word parent.
- function forest(row,k){
-   const x=k?450:150,y=153,positions=new Map(),r=10.4;
-   let art=lab(x,14,'s=(1\\;'+(row.d+1)+')',gold,21);
-   art+=map(row.layers.length-1,i=>ring(x,y,r*(i+1),'#8faad926',.85));
-   for(const [i,layer] of row.layers.entries()){
-     let edges='',dots='';
-     for(const [j,v] of layer.entries()){
-       const theta=i?(j+.5)/layer.length*tau-PI/2:0;
-       const point=xy(x,y,i*r,theta),from=positions.get(v.parent),c=i?(v.via==='s'?gold:teal):pale;
-       positions.set(v,{theta,point});
-       if(from){
-         const mid=(i-.5)*r;
-         const d=`M${from.point} C${xy(x,y,mid,from.theta)} ${xy(x,y,mid,theta)} ${point}`;
-         edges+=path(d,c+'42',4)+path(d,c,1.55)
-       }
-       dots+=dot(...point,6,c,.16)+dot(...point,3.15,c)+dot(...point,1.3,pale)
-     }
-     art+=`<g data-depth="${i}">${edges}${dots}</g>`
+ // Reserve one angular sector per leaf. A branch stays inside its sector,
+ // even if only one long word survives to the outermost layer.
+ const layouts=new WeakMap();
+ function layout(row){
+   if(layouts.has(row))return layouts.get(row);
+   const pos=new Map(),leaves=new Map();
+   for(const v of row.nodes.slice().reverse()){
+     const size=leaves.get(v)||1;
+     leaves.set(v,size);
+     if(v.parent)leaves.set(v.parent,(leaves.get(v.parent)||0)+size)
    }
-   return art+`<g data-front="${k}">${ring(x,y,0,'#baf8ef9a',1.4)}</g>`+
+   const stride=tau/leaves.get(row.nodes[0]),r=10.4;
+   for(const v of row.nodes){
+     const from=pos.get(v.parent),start=from?.cursor||0;
+     if(from)from.cursor+=leaves.get(v);
+     const a=(start+leaves.get(v)/2)*stride-PI/2;
+     const point=xy(0,0,r*v.level,a),col=v.via==='s'?gold:v.via?teal:pale;
+     let d='';
+     if(from){
+       // Interpolate the angle at increasing radii, never cutting back
+       // through inner rings or unrelated branches.
+       const delta=v.level===1?0:from.a-a;
+       d='M'+from.point+map(10,j=>{
+         const t=(j+1)/10;
+         return 'L'+xy(0,0,r*(v.level-1+t),a+delta*(1-ease(t)))
+       })
+     }
+     pos.set(v,{a,point,d,col,cursor:start})
+   }
+   const rings=map(row.layers.length-1,i=>ring(0,0,r*(i+1),'#8faad926',.85));
+   const art=rings+row.layers.map((layer,i)=>{
+     let edges='',dots='';
+     for(const v of layer){
+       const {point,d,col}=pos.get(v);
+       if(d)edges+=path(d,col+'54',4)+path(d,col,1.65);
+       dots+=dot(...point,6,col,.16)+dot(...point,3.15,col)+dot(...point,1.3,pale)
+     }
+     return `<g data-depth="${i}">${edges}${dots}</g>`
+   }).join('');
+   const tree={pos,art,r};layouts.set(row,tree);return tree
+ }
+ function forest(row,k){
+   const x=k?450:150,y=153;
+   return lab(x,14,'s=(1\\;'+(row.d+1)+')',gold,21)+move(x,y,layout(row).art)+
+     `<g data-front="${k}">${ring(x,y,0,'#baf8ef9a',1.4)}</g>`+
      `<g data-count="${k}">${lab(x,292,1,teal,27)}</g>`
+ }
+ // Recover the path from the actual parent pointers. Each stripe of the
+ // braid applies the very same edge to the five incoming positions.
+ function trace(row,node){
+   const {pos}=layout(row),chain=[];
+   for(let v=node;v;v=v.parent)chain.unshift(v);
+   const slot=i=>322+49*i,endpoints=(v,y)=>map(5,i=>move(slot(v.p[i]),y,token(i,colors[i],12)));
+   let tree='',strands='';
+   const gap=196/max(1,node.level);
+   chain.forEach((v,i)=>{
+     const {point,d,col}=pos.get(v),time=i*.09;
+     const step=child=>`<g class="qp-arrive" style="animation-delay:${time}s">${child}</g>`;
+     tree+=step((d?glowLine(d,col,3.2):'')+dot(...point,4,col)+dot(...point,1.6,pale));
+     if(!i)return;
+     const y=30+(i-1)*gap;
+     strands+=step(lab(280,y+gap/2,word(v.via),col,min(gap,21),28)+map(5,j=>{
+       const a=slot(v.parent.p[j]),b=slot(v.p[j]);
+       const curve=`M${a},${y}C${a},${y+gap*.46} ${b},${y+gap*.54} ${b},${y+gap}`;
+       return path(curve,'#081828',8)+path(curve,colors[j],3.2)
+     }))
+   });
+   if(!node.level)strands=map(5,i=>line([slot(i),30],[slot(i),226],colors[i],3.2));
+   const last=pos.get(node);
+   return move(128,128,tree+ring(...last.point,8,pale,1.8))+
+     strands+endpoints(chain[0],25)+endpoints(node,231)
  }
  const stages=[
    ['丸め','Floors'],['五巡回','5-cycle'],['二次と三次','2 + 3'],['三乗','Cube'],['二つの配置','Two cases'],['合成','Compose'],['生成','Generate']
@@ -325,7 +373,7 @@ const Quintic=(()=>{
          el.style.opacity=l>n?0:l===n?.45+.55*ease((f-n)*3):1
        }
        for(const ring of rings){
-         ring.setAttribute('r',10.4*min(length-1,f));
+         ring.setAttribute('r',layout(z.cases[0]).r*min(length-1,f));
          ring.style.opacity=n>=length?0:1-f%1
        }
        if(prev!==n)counters.forEach((c,i)=>{
@@ -352,7 +400,7 @@ const Quintic=(()=>{
  }
  function audit(box,z){
    const t=(j,e)=>tr(e,j),[a,b]=z.cases;
-   const title=t('計算をたどる','Inspect the computation');
+   const title=t('計算をたどる · 因数分解と置換ごとの生成経路','Inspect the computation · Factors and paths to each permutation');
    const first=tr('Factorization over finite fields','有限体上の因数分解');
    const number=t('初めて作れる置換と累計','First appearances and cumulative counts');
    const length=max(a.layers.length,b.layers.length);
@@ -368,19 +416,29 @@ const Quintic=(()=>{
     <p>${M(t('$B_k$ は恒等置換に $\\tau$ と $s$ を合計 $k$ 回以下、任意の順に掛けた集合です。最短の積だけを記録します。','Let $B_k$ consist of products of at most $k$ letters from $\\tau$ and $s$, including the empty product. Keep one shortest word for each distinct result.'))}</p>
     <div class="qp-recurrence">${tex('B_{k+1}=B_k\\cup\\tau B_k\\cup sB_k')}</div>
     <table><thead><tr><th rowspan="2">${tex('k')}</th>${sizes(a)+sizes(b)}</tr><tr>${('<th>'+t('初出','New')+'</th><th>'+t('累計','Total')+'</th>').repeat(2)}</tr></thead><tbody>${steps}</tbody></table>
-    <h3>${t('同じ置換を作る二つの積','Words for the same permutation')}</h3>
-    <p>${M(t('五巡回に沿って振った番号を使います。下の五つの数は順に $1,2,3,4,5$ の行き先です。積は右端から作用させます。','Use labels in five-cycle order. The five entries give the images of $1,2,3,4,5$, respectively. Read each product from the right.'))}</p>
-    <div class="qp-inspect"><div class="qp-sample"></div><input type="range" min="0" max="${a.nodes.length-1}" value="${a.nodes.length-1}" aria-label="${t('生成された置換を選ぶ','Select a generated permutation')}"><div class="qp-trace"></div></div>
+    <h3 id="products">${t('同じ置換を作る二つの積','Words for the same permutation')}</h3>
+    <p>${M(t('スライダーで置換 $g$ を選ぶと、木の中心からその置換までの最短経路が光ります。青緑の辺は $\\tau$、金の辺は $s$ です。積を右から左に読み、五つの根の移動を上から下へたどってください。','Choose a permutation $g$ with the slider. The shortest path from the centre uses teal for $\\tau$ and gold for $s$. Read the product from right to left. Follow each root from top to bottom.'))}</p>
+    <p>${M(t('初期表示の $g=(1\\;3)$ は、隣同士を交換する場合には最短でも $7$ 回の操作が必要です。一つ飛ばしなら $1$ 回で済みます。どちらも下段で $1$ と $3$ だけが入れ替わります。','Initially $g=(1\\;3)$. The adjacent swap takes at least $7$ steps together with the five-cycle to produce $g$. With the other swap, one step suffices. In both panels only $1$ and $3$ exchange places in the bottom row.'))}</p>
+    <div class="qp-inspect"><div class="qp-sample"></div><input type="range" min="0" max="${a.nodes.length-1}" value="${a.nodes.indexOf(a.seen.get(key(b.swap)))}" aria-label="${t('生成された置換を選ぶ','Select a generated permutation')}">
+    <div class="qp-trace">${z.cases.map(c=>`<div class="qp-case">
+     <div class="qp-product"></div>
+     <svg viewBox="0 0 550 256" class="qp-route" aria-hidden="true">
+       ${move(128,128,layout(c).art,'opacity=".22"')}
+       <g class="qp-highlight"></g>
+     </svg></div>`).join('')}</div></div>
    </details>`;
-   const slider=box.querySelector('input');
+   const slider=box.querySelector('input'),panels=box.querySelectorAll('.qp-case');
    slider.oninput=()=>{
      const p=a.nodes[+slider.value].p;
+     slider.setAttribute('aria-valuetext',p.map(x=>x+1).join(', '));
      box.querySelector('.qp-sample').innerHTML=tex('g=\\begin{pmatrix}1&2&3&4&5\\\\'+p.map(i=>i+1).join('&')+'\\end{pmatrix}');
-     box.querySelector('.qp-trace').innerHTML=z.cases.map(c=>{
+     z.cases.forEach((c,i)=>{
        const node=c.seen.get(key(p));
-       return '<div>'+tex('s=(1\\;'+(c.d+1)+')')+'<span>'+tex('g='+word(node.word))+'</span></div>'
-     }).join('')
+       panels[i].querySelector('.qp-product').innerHTML=tex('s='+cycles(c.swap)+'\\quad k='+node.level)+'<span>'+tex('g='+word(node.word))+'</span>';
+       panels[i].querySelector('.qp-highlight').innerHTML=trace(c,node)
+     })
    };slider.oninput()
+
  }
 
 
@@ -416,6 +474,7 @@ const Quintic=(()=>{
     (small?'':'<div class="qp-extra"></div><div class="visual-scope"><h3>'+t('この計算と主定理の関係','What the finite computation proves')+'</h3><p>'+M(scope)+'</p></div>');
    const board=q('.qp-scene'),slider=q('.qp-time'),play=q('.qp-play');
    const notes=()=>[...host.querySelectorAll('.qp-lines')];
+   const finish=t('どちらの配置でも、新しい置換がなくなったときの累計は $5!$ です。すべてが $G_m$ の元で、五つの根の置換はこれで尽きます。','Both trees contain $5!$ distinct permutations. Each belongs to $G_m$, and together the elements of either tree exhaust all permutations of the five roots.');
    const switches=[...host.querySelectorAll('[data-stop]')];
    function status(){
      const replay=time>=duration;
@@ -433,6 +492,14 @@ const Quintic=(()=>{
      }
      const pos=clamp((time-starts[k])/seconds[k]);
      paint(reduced.matches?1:pos);
+     if(k===6){
+       const end=notes()[k].lastElementChild;
+       const complete=reduced.matches||time>=duration-seconds[k]*2/(z.cases[0].layers.length+3);
+       if(complete!==end.hasAttribute('data-complete')){
+         end.toggleAttribute('data-complete',complete);
+         end.innerHTML=M(complete?finish:caption(z,k)[5])
+       }
+     }
      slider.value=time;
      slider.style.setProperty('--t',time/duration*100+'%');
      slider.setAttribute('aria-valuetext',labels(k))
@@ -484,7 +551,15 @@ const Quintic=(()=>{
      if(small)hero.stop();
      time=+slider.value;playing=false;update();resume()
    };
-   if(!small)audit(q('.qp-extra'),z);
+   if(!small){
+     audit(q('.qp-extra'),z);
+     if(location.hash==='#products'){
+       q('.qp-audit').open=true;
+       if(!restore)document.fonts.ready.then(()=>{
+         if(host.isConnected&&location.hash==='#products')q('#products')?.scrollIntoView({block:'start',behavior:'instant'})
+       })
+     }
+   }
    update();status();
    return ()=>{
      playing=false;obs.disconnect();cancelAnimationFrame(raf);
@@ -494,6 +569,6 @@ const Quintic=(()=>{
  }
  Figures.add('hilbert',description,stages.map((s,i)=>[[i,12],...s]),view);
  Figures.all.hilbert.mount=mount;
- return {proof,mount,closure,compose,word,view,normalized,fromFactors,phases,summary}
+ return {proof,layout,trace,mount,closure,compose,word,view,normalized,fromFactors,phases,summary}
 })();
 

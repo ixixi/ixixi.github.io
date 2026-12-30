@@ -342,8 +342,8 @@ assert.equal(mathText('$x$ and $y$'),formula('x')+' and '+formula('y'));
 context.emitPage=(p,content)=>{
  const fields={...assets,title:esc(p.full),summary:esc(p.q.replace(/<[^>]*>/g,'')),id:p.id,doi:p.doi,date:p.date,url:'https://ixixi.github.io/papers/'+p.id+'/',content};
  if(p.id==='hilbert'){
-   fields.styles+='\n<link rel="stylesheet" href="/quintic.css?v=31">';
-   fields.scripts=fields.scripts.replace('examples.js?v=29','examples.js?v=31').replace('research-figures.js?v=29"></script>','research-figures.js?v=31"></script>\n<script src="/quintic.js?v=31"></script>')
+   fields.styles+='\n<link rel="stylesheet" href="/quintic.css?v=31.1">';
+   fields.scripts=fields.scripts.replace('examples.js?v=29','examples.js?v=31').replace('research-figures.js?v=29"></script>','research-figures.js?v=31"></script>\n<script src="/quintic.js?v=31.1"></script>')
  }
  const template=p.doi?tpl:tpl.replace(/<meta name="citation_doi"[^\n]+\n/,'');
  const html=template.replace(/\{\{(\w+)\}\}/g,(_,key)=>{assert(fields[key],key);return key==='scripts'?fields.scripts.replace('PAPER_PROOF',proofNames[p.group]):fields[key]});
