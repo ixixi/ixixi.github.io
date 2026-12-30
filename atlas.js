@@ -30,7 +30,7 @@ const ResearchAtlas=(()=>{
  };
  Object.assign(names,{
   "hilbert":["丸めとヒルベルト集合","Rounded powers and Hilbert sets"],
-  "specht":["Specht不変式のランク指数","Specht rank exponents"],
+  "specht":["Specht不変形式の相殺","Cancellation in Specht invariants"],
   "generator":["共通生成費用の跳び","Jumps in generator cost"],
   "invariant":["不変テンソルの共通基底","A common rank-one basis"],
   "flags":["Specht加群のランク差","Rank gaps in Specht modules"],

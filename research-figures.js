@@ -185,23 +185,70 @@
     t('各対に一点ずつ増やすと三重共通点が二つ減り、使われる点は合計で一つ増えます。係数の最後の非零位置は、この対ごとの共有をどこまで許したかを記録します。','Adding one point to each pair removes two triple points, increasing the union by one. The final nonzero index records how far this pairwise sharing extends in the expansion.')]
  });
 
+ // Theorem 18.1 with D=8, e=f=0 and G=(v²-u²)². A mask specifies
+ // support only. Construct a witness separately in each residue class.
+ const splitProgression=mask=>{
+   const values=range(9).map(()=>0);
+   const rows=[0,1].map(parity=>{
+     const indices=range(5-parity).map(i=>2*i+parity);
+     const zeros=indices.filter(i=>!(mask>>i&1)),active=indices.length-zeros.length;
+     const conflict=!!active&&zeros.length>=2;
+     if(!conflict&&active)for(const i of indices)values[i]=zeros.length?(i-zeros[0])/2:1;
+     return {indices,zeros,active,conflict}
+   });
+   return {values,rows,weight:sum(rows.map(r=>r.active)),ok:!rows.some(r=>r.conflict)}
+ };
+ Figures.splitProgression=splitProgression;
+ const supports=range(10).map(()=>({count:0,possible:[]}));
+ for(let mask=0;mask<512;mask++){
+   const {weight,ok}=splitProgression(mask),row=supports[weight];
+   row.count++;if(ok)row.possible.push(mask)
+ }
+ const progressionPlot=({indices,zeros,active,conflict},values,parity)=>{
+   const x=j=>43+j*406/(indices.length-1);
+   const max=Math.max(0,...indices.map(i=>values[i])),min=Math.min(0,...indices.map(i=>values[i]));
+   const y=v=>max===min?78:110-65*(v-min)/(max-min);
+   const color=parity?gold:sea,zero=y(0);
+   let s=rect(3,2,494,156,'#081e30',13,.86);
+   s+=L(23,zero,478,zero,dim,1.2,'3 5');
+   indices.forEach((i,j)=>{s+=L(x(j),17,x(j),127,fog,1,'3 5')});
+   const yy=j=>y(values[indices[j]]);
+   s+=L(x(0),yy(0),x(indices.length-1),yy(indices.length-1),conflict?rose:active?color:dim,3);
+   indices.forEach((i,j)=>{
+     const u=x(j),v=yy(j),bad=conflict&&!zeros.includes(i);
+     s+=at(u,140,'c_{'+i+'}',bad?rose:color,21,58);
+     if(bad){
+       s+=dot(u,v,15,'#6a3034')+L(u-6,v-6,u+6,v+6,rose,3)+L(u-6,v+6,u+6,v-6,rose,3);
+       s+=at(u,v-35,'\\ne 0',rose,21,70)
+     }else{
+       const c=values[i]?color:ice;
+       s+=dot(u,v,12,values[i]?'#264858':fog)+dot(u,v,7,c)+dot(u,v,values[i]?2:5,'#081e30');
+       s+=at(u,v-24,values[i],c,20,50)
+     }
+   });
+   return s
+ };
  add('specht',()=>[
-  t('同じ最終添字でも消去式は変わる','Same last index, different annihilators'),
-  t('七つの係数から長さ四の窓を並べます。列の線形関係は全ての窓に共通する漸化式です。係数列を切り替え、中央の値だけを壊すとどの関係が消えるか見てください。','Slide a length-four window across seven coefficients. A column relation gives a recurrence valid in every window. Switch the sequence or perturb only the middle term to see which relations survive.'),
-  t('行列は係数の消去条件だけを表します。これ自体のランクはテンソルランクではありません。論文では根の場所と重複度に、さらにスペクトル点ごとの費用を割り当てます。','This matrix tests only the coefficient recurrence. Its rank is distinct from tensor rank. The variational formula prices the locations and multiplicities of roots at each spectral point.')
- ],[[[0,0],'一つの根','One root'],[[1,0],'異なる二根','Two roots'],[[2,0],'重根','Double root'],[[2,1],'一箇所を摂動','Perturb one term']],([kind,bad])=>{
-   const a=range(7).map(j=>[2**j,1+2**j,1+j][kind]+(bad&&j===3?1:0));
-   const H=range(4).map(i=>a.slice(i,i+4)),g=[[-2,1],[2,-3,1],[1,-2,1]][kind];
-   const residual=range(8-g.length).map(i=>sum(g.map((x,k)=>x*a[i+k])));
-   return [grid(7,a.map((v,i)=>cell(F(v),i===3&&bad?'rose':'sea')).join(''))+mat(H,(_,i,j)=>i+j===3?'gold':'')+
-    eq(['G(z)=z-2','G(z)=(z-1)(z-2)','G(z)=(z-1)^2'][kind])+
-    label(t('各位置での消去式の残差','Recurrence residual in each window'))+
-    grid(residual.length,residual.map(x=>cell(F(x),x?'rose':'sea')).join('')),
-    choose(0,kind,t('係数 $c_j$','Coefficients $c_j$'),['$2^j$','$1+2^j$','$1+j$'])+
-    choose(1,bad,t('中央の係数','Middle coefficient'),[t('そのまま','Original'),'$c_3+1$']),
-    t('窓の行列のランクは $'+rank(H)+'$','Window matrix rank · $'+rank(H)+'$'),
-    bad?t('同じ係数が反対角線の全体に現れます。摂動後は四列が独立になるため、三次以下の消去式は存在しません。','One coefficient occupies the whole antidiagonal. After the perturbation all four columns are independent, ruling out every recurrence of degree at most three.'):kind===0?t('列が順に二倍になるため、一つの点での値だけで表せます。','Successive columns double. One evaluation suffices.'):kind===1?t('二つの等比列が混ざっています。消去式には異なる二根があり、二点の値を使う展開が得られます。','Two geometric progressions give two distinct roots, hence evaluations at two centers.'):t('二階差分が消えます。一次式の二乗が必要なので、一点での値と一階微分を使います。','Second differences vanish. The squared factor calls for the value and the first derivative at a single center.')]
+   t('九つの係数のうち、何個を零にできるか','How many of nine coefficients can vanish?'),
+   t('定理18.1の有限次元の例です。消去式 $G=(v^2-u^2)^2$ は、偶数番と奇数番の係数がそれぞれ等差数列になることを要求します。非零にしたい位置を選ぶと、条件を満たす具体的な係数を探します。','This finite case of Theorem 18.1 uses the annihilator $G=(v^2-u^2)^2$. Its recurrence forces the even and odd coefficients to form two separate arithmetic progressions. Choose which coefficients must be nonzero. The diagram tries to construct values with exactly that support.'),
+   t('ここでは $D=8$、消去式の次数 $k=4$、零と無限遠を除く根は $1,-1$ の二つです。従って $w>0$ なら $2w>5$ で、三項の例はこの整数下界を達成します。論文では任意の中心と重複度に対して下界を証明し、疎な和の指数を両端の展開から求めます。','Here $D=8$ and $k=4$. The two roots away from zero and infinity are $1,-1$. Thus a positive support size $w$ must satisfy $2w>5$. Three terms attain the integer bound. The paper proves the bound for arbitrary centres and multiplicities, then uses it to reduce sparse rank exponents to the endpoint profiles.')
+ ],[[[136],'二項で試す','Two entries'],[[168],'三項が残る','Three survive'],[[145],'一項を移す','Move one'],[[162],'別の三項','Another triple']],([mask])=>{
+   const {rows,values,weight:w,ok}=splitProgression(mask);
+   const {count,possible}=supports[w];
+   const buttons=grid(9,A(9,i=>tap(0,mask^(1<<i),!!(mask>>i&1),F('c_'+i),mask>>i&1?(i%2?'gold':'sea'):'',t('係数 '+i+' の非零指定','Require coefficient '+i+' to be nonzero'))));
+   const plot=fig(progressionPlot(rows[0],values,0)+'<g transform="translate(0 164)">'+progressionPlot(rows[1],values,1)+'</g>',325);
+   const n=possible.length;
+   const topic=w===0?t('すべての係数が零です','All coefficients vanish'):ok?t('指定した位置だけを非零にできます','This support is possible'):t('指定した非零項が零に強制されます','A required entry is forced to zero');
+   const conflict=rows.find(r=>r.conflict);
+   const example=conflict?'$c_{'+conflict.zeros[0]+'}=c_{'+conflict.zeros[1]+'}=0$':'';
+   const txt=w===0?t('零列はどの消去式にも従います。非零の列を作るには、まず奇数番を三つ選んでみてください。','The zero list passes every test. Try choosing three odd positions to obtain a nonzero list.'):
+    ok?t('白い丸が零で、色付きの点が非零です。各列で零が一つだけなら、その位置を通る傾きのある直線を取れます。零がなければ定数列を使えます。','Open dots are zero and filled dots are nonzero. With one prescribed zero in a row, a line of nonzero slope through it works. With no zeros, a nonzero constant works.'):
+    t(example+' の二点を通る直線は横軸に重なります。同じ列の赤い印では非零を要求しているので、値をどう選んでも両立しません。',example+' fixes the line in that row at zero. Every red cross requires a nonzero entry on the same line, so no choice of values works.');
+   const census=t('非零項が $'+w+'$ 個の全 $'+count+'$ 配置のうち、可能なのは $'+n+'$ 通りです。','Of the $'+count+'$ supports of size $'+w+'$, exactly $'+n+'$ are possible.');
+   const alternatives=n>1&&n<=6?choose(0,mask,t('同じ項数で実現できる台','Possible supports of this size'),possible.map(m=>'$\\{'+range(9).filter(i=>m>>i&1).join(',')+'\\}$'),possible):choose(0,mask,t('配置を選ぶ','Choose a pattern'),[t('三項の例','A triple'),t('全項','All'),t('全解除','Clear')],[168,511,0]);
+   return [eq('c_{i+4}-2c_{i+2}+c_i=0\\quad(0\\le i\\le4)')+label(t('非零にする位置を選択','Select nonzero positions'))+buttons+plot+note(t('上段は偶数番、下段は奇数番です。赤い印は矛盾を表します。','Even indices above, odd below. Red crosses mark conflicts.')),alternatives,topic,txt+' '+census]
  });
+
 add('osculating',()=>[
   t('七階差分が消える直線と残る直線','Which line makes a seventh difference invisible?'),
   t('八点 $z=0,\\ldots,7$ の値を並べ、下の行では右隣との差を取ります。剪断では全テストの次数が六以下に制限されます。対角方向には七次のテストもあります。','Evaluate at eight points $z=0,\\ldots,7$. Each new row subtracts the left neighbor from the right. All tests along a shear have degree at most six. The diagonal line also admits a degree-seven test.'),

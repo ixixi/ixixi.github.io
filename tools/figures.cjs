@@ -16,6 +16,26 @@
      assert.equal(pairs.every(([a,b])=>cuts64[a][j]!==cuts64[b][j]),i===j)
    }
  }
+ // Check all supports independently. A nonconstant progression with
+ // a prescribed zero has a representative with integer slope one.
+ const realizable=new Set();
+ for(let a=-4;a<=1;a++)for(let b=0;b<=1;b++)
+ for(let c=-3;c<=1;c++)for(let d=0;d<=1;d++){
+    let bits=0;
+    for(let j=0;j<9;j++)if(j%2?c+d*(j-1)/2:a+b*j/2)bits|=1<<j;
+    realizable.add(bits)
+ }
+ let triples=0;
+ for(let bits=0;bits<512;bits++){
+   const {ok,weight,values}=Figures.splitProgression(bits);
+   assert.equal(ok,realizable.has(bits));
+   if(!ok)continue;
+   if(weight===3)triples++;
+   assert(weight===0||2*weight>5);
+   assert.equal(values.reduce((m,v,i)=>m+(v?1<<i:0),0),bits);
+   for(let j=0;j<=4;j++)assert.equal(values[j+4]-2*values[j+2]+values[j],0)
+ }
+ assert.equal(triples,4);
  const census=classify();
  // Unit entries distinguish permutations even when the overall counts agree.
  for(let i=0;i<16;i++){

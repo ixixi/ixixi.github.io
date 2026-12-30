@@ -1,48 +1,142 @@
 
-Proofs.add('specht','9b5a815bbb2b3c144828558a3858c325069e719d',{"specht":"paper/main.tex"},String.raw`
-有限漸化式を接触空間の和に翻訳します。逆方向にはブロック制限から安価な漸化式を再構成し、有限近似でスペクトル全体に一様化します。
-Recurrences give sums of osculating spaces. The reverse direction recovers cheap recurrences from block restrictions. A finite approximation then makes the estimates uniform over the spectrum.
+Proofs.add('specht','89dbe7e6ce8efc2e12a25a74834e04ebe7a73793',{"specht":"paper/main.tex"},String.raw`
+消去式の根から展開を作る向きよりも、ランクの上界から消去式を復元する向きが難しい。前半でこの逆向きを示し、後半では一つの窓検査を、台の大きさと有理数体上の線形関係という二つの観点から調べる。
+The difficult direction recovers a recurrence from a bound on rank. Once that inverse theorem is in place, the same window test yields two different obstructions to cancellation, one from support size and one from rational linear relations.
 
-1 275 消去式とジェット / Recurrences and jets
-係数列を二変数斉次形式上の線形汎関数と見る。$G$ の倍数の零化空間を根ごとの評価と高階微分に分解し、交差基底の独立性を使う。
-View the coefficient list as a functional on binary forms. Decompose the annihilator of multiples of $G$ into evaluations and derivatives at the roots and use independence of the intersection basis.
-=\sum_{i=0}^{a}g_i c_{i+j}=0\qquad(0\le j\le D-a)
-消去式は積写像 $H\mapsto GH$ の像で汎関数が消えるという条件である。従って商空間の双対に移り、各根の局所環の双対を取ればよい。重複度 $a$ の点では次数 $0$ から $a-1$ までの係数が残る。斉次化しておくので無限遠の根も失わない。
-The functional vanishes on the image of multiplication $H\mapsto GH$. Dualize the quotient and split it into the duals of the local rings at the roots. A point of multiplicity $a$ contributes coefficients of orders zero through $a-1$. Working homogeneously retains the point at infinity.
+1 307 係数列の消去とテイラー展開 / Annihilators and Taylor spans
+次数 $D$ の二元形式の空間 $S_D$ で $\ell(u^{D-i}v^i)=c_i$ と置く。次数 $k$ の $G$ に対する下式は $\ell(G S_{D-k})=0$ と同値である。商の双対を各根の局所環の双対に分解し、交差基底の独立性でテンソルに戻す。重複度 $l_p$ の点では $V(u,v)=\sum_i u^{D-i}v^iF_i$ の局所展開の次数 $0,\ldots,l_p-1$ を使う。無限遠では変数を入れ替える。
+On binary forms of degree $D$ set $\ell(u^{D-i}v^i)=c_i$. The windows below say precisely that $\ell$ vanishes on $G S_{D-k}$. Split the dual of the quotient into local duals and use independence of the intersection basis. A root of multiplicity $l_p$ contributes orders $0,\ldots,l_p-1$ of $V(u,v)=\sum_i u^{D-i}v^iF_i$ in a local coordinate. Exchange the variables at infinity.
+=\sum_{i=0}^k g_i c_{i+j}=0\qquad 0\le j\le D-k
 
-2 936 有限逆定理 / Finite inverse theorem
-調和ブロックへの制限から積の測定を得る。ある根で必要な位数が大きすぎれば、因子を順に置換することで仮定した上界に反する測定を作れる。
-Restrictions to harmonic blocks give product measurements. If a required order at a root is too large, successive factor replacements produce a measurement exceeding the bound.
-有限逆定理には、全中心で測定値がすでに小さい場合がある。この場合を先に分けないと、中央係数だけが非零の列にも短い漸化式を要求してしまう。残る場合だけ、高価な点で許す重複度を測定から逆算する。
-There is a necessary alternative in the finite inverse theorem. Every center may already have cheap measurements. Demanding a short recurrence even then would fail on a list supported only at the middle coefficient. Only in the remaining case must one infer multiplicity bounds at expensive points.
+2:1 472 極小消去式の個数 / Counting minimal annihilators
+根の個数を固定し、割り切り関係で極小なものに絞る。二つの消去式の最小公倍式の次数が $D+1$ 以下なら、両者の倍数空間の和は最大公約式の倍数空間を尽くす。多数の場合には、各根の重複度を割り当ててこの次元計算を拡張し、極小性に反する部分族を得る。
+Pass to minimal divisors. If the least common multiple of two annihilators has degree at most $D+1$, the sum of their spaces of multiples fills the space of multiples of the gcd. For a larger family the proof allocates root multiplicities across the forms and applies a rank bound to extract a subfamily contradicting minimality.
 
-3 1133 極限費用 / Limiting cost
-小さいブロックの積を大きい調和模型に移し、次数と重複度の端数を評価する。短い初期部分も別に比較して割合が零の場合を含める。
-Transfer products of small blocks into larger harmonic models and control rounding in the degree and order. Separate estimates for short prefixes cover vanishing relative length.
+3 714 積の係数の位置 / Locating a coefficient of a power
+$P=\sum a_i z^i$ で $H=\sum_b i_b$ を指定する。付値で重み付けした係数の上側の面を取り、その両端を使って平均次数 $H/m$ を挟む。積の中央の一係数は相殺し得るが、面上の剰余多項式のべきには長い空白を作れない。
+Fix $H=\sum_b i_b$ for $P=\sum a_i z^i$. Choose a supporting face of the weighted coefficients bracketing $H/m$. The coefficient at the exact target can cancel. Passing to the residue polynomial on the face bounds the length of the gap and supplies a nearby coefficient.
+=\exists h,\quad |h-H|\le d,\quad v([z^h]P^m)\ge\prod_b v(a_{i_b})
 
-4:1,2,3 1404 スペクトル点ごとの最小化 / Minimization at one point
-張る側では多項式個の項の和を最大値で抑える。逆向きは有限逆定理を適用し、根の重複度を極限プロファイルへ変換する。
-For the upper bound replace a sum of polynomially many terms by its maximum on the exponential scale. Apply the inverse theorem and pass from root multiplicities to profiles for the reverse bound.
-上界では一つの消去式の各根に必要なジェットを足し、指数尺度で最大費用を取る。下界で復元する消去式はスペクトル点に依存する。従って先に各点で最小化し、最後に上限を取る順序が必要になる。
-For the upper bound sum the required jets of one annihilator. On the exponential scale the largest cost survives. The annihilator recovered for the lower bound depends on the spectral point. This dependence puts the minimum inside the supremum.
+4:2,3 789 剰余体への還元 / Reduction to the residue field
+正規化した $d$ 次式 $f$ に対し $\ell(f^m Q)$ を余次数の全単項式 $Q$ で調べる。還元後はすべて零なので極小因子が存在する。その根の近くで係数の窓を使うと、どの低次テイラー係数が小さくなければならないかまで分かる。
+Test $\ell(f^m Q)$ against every monomial of complementary degree for normalized $f$ of degree $d$. All tests vanish after reduction. Extract a minimal factor, then use the coefficient window near its roots to control the low Taylor orders needed there.
 
-5:4 1568 スペクトル全体への移行 / Passing to the spectrum
-有限個の配列の評価を片側から近似し、コンパクト性で有限個のスペクトル点に帰着する。漸近ランクに対する最大値の達成と一様なランク比較を合わせる。
-Approximate evaluations of finitely many arrays from one side and use compactness to reduce to finitely many spectral points. Combine attainment for asymptotic rank with uniform rank comparison.
+5:4 1005 有限逆定理の二つの結論 / The two alternatives in the finite inverse theorem
+$md\le(1-\rho)D$ とし、積の測定 $B_Q$ の対数評価の最大を $M$ とする。両結論が偽なら各候補から上界を破る係数を一つ選べる。付値ごとの判定を一因子ずつ置換する積の評価に移すと、少なくとも一つは下の上界を満たし矛盾する。第二の場合に必要な次数は各根で $i<d\,m_p(G)/D$ である。
+Let $md\le(1-\rho)D$ and let $M$ be the largest log value of a product measurement $B_Q$. If both alternatives fail, choose a violating coefficient for each candidate. The valuation criterion and a one-factor replacement bound force at least one chosen coefficient below the bound. In the second alternative only orders $i<d\,m_p(G)/D$ are required.
+=B_*=\frac{M}{m}+\lfloor1/\rho\rfloor\log_2(d+1)
 
-6:5 1840 打ち切り和 / Truncated sums
-上昇階乗比の消去式に関する制限を用いて、安価なテイラー展開だけでは打ち切り位置の近くを覆えないことを示す。
-Use constraints on annihilators of rising-factorial ratios to show that cheap Taylor expansions alone cannot cover the region near the cutoff.
+6 1152 調和模型のブロック制限 / Harmonic block restrictions
+台を小さい調和ブロックと余りに分け、各脚をブロックごとの積に制限する。交差数が加法的なので、余りの交差型を指定して係数列をずらした測定を取り出せる。逆向きの評価では異なる次数を混ぜた小ブロックの積を、大きな模型の近傍の係数で抑える。
+Split the ground set into harmonic blocks and a remainder. Restrict all three legs to products across blocks. Intersection indices add, so choosing a type on the remainder extracts a shifted measurement. In the other direction, bound a mixed product of small-block orders by coefficients in a nearby window of the larger model.
+=\phi(B_Q)\le\phi(T)
+
+7:3,6 1415 極限関数と凹性 / Limits and concavity
+次数 $\lfloor sD\rfloor$ までの最大値を取る。正の割合では、ほぼ最適な有限ブロックを反復して下極限を引き上げる。割合が零に近い部分は評価値と短い展開を別に比較する。二つの次数を任意の有理比で混ぜると、窓の幅の損失は反復回数で割って消え、凹性が従う。
+Take the maximum through order $\lfloor sD\rfloor$. Repeating a nearly optimal finite block raises the lower limit at positive fractions. Compare evaluations separately with short prefixes near zero. Mixing two orders in rational proportions and dividing out the bounded window loss gives concavity.
+=b_\phi(\alpha,p,s)=\lim\frac1N\log_2\max_{i\le sD}\phi(X_{p,i})
+
+8:1,5,6,7 1512 一点での変分原理 / Optimization at a fixed spectral point
+上界は初期テイラー係数の張る空間から従う。高々 $D$ 項の和による損失は対数を $N$ で割ると消える。下界では有限逆定理を調和ブロックに適用する。全係数が小さければ共通の終値で十分であり、そうでなければ復元した消去式の重複度を極限関数に移す。
+The span gives the upper bound, since summing at most $D$ terms costs a vanishing normalized logarithm. For the lower bound apply the finite inverse theorem to harmonic blocks. If all orders are small the common terminal value suffices. Otherwise transfer the recovered multiplicities to the limiting profiles.
+=E_{\phi,D}(c)=\min_{G}\max_{p:G(p)=0} b_\phi(\alpha,p,m_p(G)/D)
+
+9 1572 有限個のスペクトル点での近似 / A finite spectral approximation
+固定した点の近傍で、有限配列の評価の連続性を長い語の不変配列に対する片側不等式に持ち上げる。コンパクト性で有限部分被覆を取る。比較する点を選ぶと、入力とすべての中心のテイラー係数に同じ点が使える。
+Lift continuity on finite arrays to a one-sided inequality for long invariant arrays on words. Compactness gives a finite subcover. Once a comparison point has been chosen, it controls both the input and all Taylor coefficients at every centre.
+
+10:8,9 1701 三種のランクの指数 / The exponent for three ranks
+有限集合上では点ごとの誤差の最大も零に収束する。両側の上限をこの集合に移し、漸近ランクのスペクトル表示と不変形式のランク比較を適用する。復元した消去式は点によって変わるので、上限を取るのは最小化の後である。
+On the finite comparison set the largest pointwise error still tends to zero. Transfer both suprema to that set, then apply spectral attainment of asymptotic rank and the invariant rank comparison. The recovered annihilator may depend on the point, so minimization precedes the supremum.
+=\frac{\log_2 r(T)}{N}=\mathcal E_D(c)+o(1)\qquad\mathcal E_D(c)=\sup_\phi E_{\phi,D}(c)
+
+11:1,7,8 1762 閾値を一つの消去式に変える / One test at a fixed threshold
+$y<g_\phi$ に対して $b_p(s)=b_\phi(\alpha,p,s)\le y$ を満たす最大の $s$ を $\sigma_p$ とし、該当する有限個の中心を集める。総和が一以上なら各長さに一を足した展開が全空間を張り、終値が $y$ を超えることに反する。各中心で許す最大重複度を一つの積に集めれば、許される消去式はすべてその約数である。
+At each eligible centre take the largest fraction $\sigma_p$ with $b_\phi(\alpha,p,s)\le y$. There are finitely many. If their sum reached one, adding one coefficient per centre would span the whole space below the terminal value. Collect the maximum allowed multiplicities in a product. Every admissible annihilator divides it, and the product itself is admissible when its degree is positive.
+=C=\prod_p L_p^{\lfloor D\sigma_p\rfloor}\qquad E_{\phi,D}(c)\le y\iff\ell(C S_{D-\deg C})=0
+
+12:1 1911 一つの添字の消去 / Eliminating a single index
+$g(x)=G(1,x)$ とし、非零根に対応する相異なる一次因子の積を $A$ とする。新しい列に $gA$ の窓を作用させると、旧列を下の多項式で試すことになる。各根の重複度から $g\mid xAg'$ であり、商の次数の増加は高々 $r$。零と無限遠の重複度を保ったまま添字 $a$ だけを消せる。
+Write $g(x)=G(1,x)$ and let $A$ be the product of the distinct linear factors at nonzero roots. Testing the new list against $gA$ tests the original against the polynomial below. Root multiplicities give $g\mid xAg'$, with at most $r$ extra degrees. This deletes index $a$ while preserving the orders at zero and infinity.
+=x^j\bigl(x(gA)' +(j-a)gA\bigr)
+
+13:12 1930 最後の一点と係数の空白 / The last surviving entry
+両端の長さを $e,f$ とし、$e\le i\le D-f$ の非零項を一つ残す。残りを消すと $H=gA^{w-1}$ の形式次数は $k'=k+(w-1)r$。窓条件は残した添字を末尾とする $D+1-k'$ 個の連続した係数の消滅を強いる。これが $r$ 以上なら $H\mid AxH'$ と $A(0)\ne0$ から、その先も零になり、$\deg H=k'-f$ と矛盾する。
+Let the endpoint lengths be $e,f$ and retain one occupied $i$ in $[e,D-f]$. Eliminating the others gives $H=gA^{w-1}$ of formal degree $k'=k+(w-1)r$. The windows force a run of $D+1-k'$ zeros ending at coefficient $i$, with negative indices counted as zero. If its length is at least $r$, the relation $H\mid AxH'$ and $A(0)\ne0$ propagate the gap, contradicting $\deg H=k'-f$.
+
+14:13 1970 整数下界に達する例 / Attaining the integer bound
+両端を除いた長さを $n\ge rm+1$ とする。内部の添字を零から数え、$ra+r-1$ にだけ $\binom{a}{m-1}$ を置く。$G=v^eu^f(v^r-u^r)^m$ の窓は刻み $r$ の $m$ 階差分であり、パスカルの恒等式で消える。最初の $m-1$ 個を除く指定位置がすべて非零である。
+Number the $n\ge rm+1$ interior positions from zero. Put $\binom{a}{m-1}$ at $ra+r-1$ and zero elsewhere. The windows of $G=v^eu^f(v^r-u^r)^m$ take the order-$m$ difference with stride $r$, which vanishes by Pascal’s identity. All designated positions after the first $m-1$ are occupied.
+
+15:11,13 2004 疎な台を両端に閉じ込める / Forcing support into the endpoints
+終値より低い閾値を固定すると、許容中心数には一様な上限があり、総長 $k$ は $(1-\eta)D$ 以下になる。従って $|S|$ が十分小さい割合なら $k+r|S|\le D$ である。実際の費用を閾値に選ぶと内部に一点も置けず、逆に両端が台を覆えば各座標をそのまま取れる。
+Fix a threshold below the top. The number of eligible centres stays bounded and the total length satisfies $k\le(1-\eta)D$. For a sufficiently small support fraction this gives $k+r|S|\le D$. At the actual cost threshold no interior entry can remain. Conversely the two endpoint spans contain each covered coordinate separately.
+
+16:10,15 2038 疎な和の指数 / The sparse rank law
+両端での必要次数を $D$ で割る際のずれは高々 $1/D$。連続性で吸収し、終値付近では許した誤差の範囲で比較する。有限近似に用いる各点で許容台の割合を決め、その最小値を取る。最後に同じ評価を単一項にも適用して極限関数を消去する。
+Passing to relative order at either endpoint incurs at most $1/D$ of rounding, absorbed by continuity. Near the top use the prescribed tolerance. Take the smallest permissible support fraction over the finite comparison set. Applying the same estimate to individual basis elements eliminates the profiles.
+=L(s)=\sup_\phi\min\{b_\phi(\alpha,0,s),b_\phi(\alpha,\infty,1-s)\}
+=\frac1N\log_2 R(T)=\max_{i\in S}L(i/D)+o(1)
+
+17:7,11,16 2091 単一項の極大区間 / The plateau of a single term
+各関数が終値に達する最初の割合を $\tau_p$ とする。長さの評価から $\tau_0+\tau_\infty\le1$ なので、両方が終値に達する区間が存在する。左側では零での展開が、右側では無限遠での逆順の展開が最小値を与える。凹性の主張は上限を取る前の関数についてである。
+Write $\tau_p$ for first attainment of the terminal value. The length estimate gives $\tau_0+\tau_\infty\le1$, so the two plateaux overlap. On the left the expansion at zero controls the minimum. On the right it is the reversed expansion at infinity. Concavity here is asserted before taking the supremum.
+
+18:2,10,11 2118 代数的中心への制限 / Restriction to algebraic centres
+通常ランクは $\overline{\mathbb Q}$ を固定する体自己同型で不変である。共役した入力すべてに同じ閾値検査を適用して元に戻すと、検査式の全共役が消去式になる。極小因子の有限リストに現れる超越根を避けて共役を選ぶと、リスト中のある因子は代数的な根だけをもつ。
+Ordinary rank is invariant under automorphisms fixing $\overline{\mathbb Q}$. Apply one threshold test to every conjugate input and transport back. Every conjugate test annihilates the original input. Move transcendental roots away from the finite list of minimal divisors. A divisor on that list must then use algebraic roots alone.
+
+19:9,11 2289 すべての入力に共通の最大化点 / Common maximizers for all inputs
+零を加えた劣位集合は窓検査の核の共通部分なので、異なる非零の水準は次元とともに増える。現在の部分空間で最大費用 $\beta$ の入力を選び、上半連続性とコンパクト性で最大化点を取る。その点で費用が $\beta$ 未満の部分空間に降りると次元は真に減り、除いた入力はすべて今の点で最大化される。
+After adjoining zero, sublevels are intersections of kernels. Strictly increasing attained levels force dimension growth. Choose an input of maximal cost $\beta$ in the current subspace and attain it by upper semicontinuity and compactness. Restrict to the strict sublevel at this point. Dimension drops and the recorded point maximizes every discarded input.
+
+20:19 2305 有理数体への降下 / Descent of the flag to the rationals
+自己同型で係数とスペクトル点を同時に移す。点全体が共役で閉じるので、上限と各劣位空間は不変になる。行簡約形の一意性からその成分は有理数であり、入れ子の部分空間に沿って基底を延長する。有限次数で厳密なのはこの変分値の等式である。
+Transport coefficients and spectral points together. Closure of the full family under conjugation makes the supremum and every sublevel invariant. Uniqueness of reduced row echelon form forces rational entries. Extend a basis along the nested spaces. The finite-degree equality is exact for the variational value.
+=\mathcal E_D\left(\sum_j a_jv_j\right)=\max_{j:a_j\ne0}\lambda_j
+
+21:10,20 2356 密な台でも相殺を抑える条件 / A dense family without exponent loss
+各非零係数を一つだけ取り出す $\mathbb Q$ 線形汎関数を座標ごとに作用させる。有理基底をもつ劣位空間はこの操作で保たれるので、入力を含めば各座標ベクトルも含む。逆方向は線形性で、変分公式がこれを三種のランクへ移す。
+Apply a rational linear functional coordinatewise to isolate any one occupied coefficient. A subspace with rational generators is stable under this operation. Membership of the input forces membership of every occupied coordinate vector. Linearity gives the converse and the variational estimate transfers the equality to all three ranks.
+
+22:1 617 打ち切り位置での障害 / The obstruction at a cutoff
+$c_j=\lambda^j(a)_j/(b)_j$ を $J$ まで使い、その後は零とする。$\lambda(a)_{J+1}(b)_J(b-a)_J\ne0$ とする。隣接する係数の比から窓条件を変形し、$0,\lambda$ 以外の相異なる有限根を $r$ 個とすると、$D-k\ge2r+1$ で零点の位数が $J$ 以下の消去式を排除できる。逆向きは台から直ちに従う。
+Use $c_j=\lambda^j(a)_j/(b)_j$ through $J$ and zero thereafter, assuming $\lambda(a)_{J+1}(b)_J(b-a)_J\ne0$. The adjacent coefficient ratio transforms the window equations. With $r$ distinct finite roots outside $0,\lambda$, the gap $D-k\ge2r+1$ rules out annihilators of order at most $J$ at zero. The converse follows from support.
+
+23:10,11,22 2441 逆数とカタラン数の和 / Reciprocal and Catalan sums
+終値に近ければ誤差内で十分である。それ以外では共通検査式の次数には線形の余裕があり、根の個数は有界なので上の障害が効く。従って零での初期展開だけで全区間を覆う必要がある。$(a,b,\lambda)=(1,2,1)$ と $(1/2,2,4)$ を代入し、点ごとの評価を一様化する。
+Close to the terminal value the tolerance suffices. Otherwise the common test has linear degree slack and boundedly many distinct roots, so the cutoff obstruction applies. The initial segment at zero must cover the entire prefix. Substitute $(a,b,\lambda)=(1,2,1)$ and $(1/2,2,4)$ and pass to the uniform estimate.
 `,{
-  "1":["$G$ が係数列を消去することと、指定されたテイラー係数が $T$ を張ることは同値である。","A polynomial $G$ annihilates the list exactly when its prescribed jets span $T$.",[["annihilates_iff_spechtJets","https://github.com/ixixi/specht-rank-exponents/blob/9b5a815bbb2b3c144828558a3858c325069e719d/SpechtRankExponents/SpechtJets.lean#L60"]]],
-  "2":["ブロック測定のスペクトル値の上界は許容される根と重複度をもつ消去式を強制する。","Upper bounds on spectral values of block measurements force an annihilator with controlled roots and multiplicities.",[["finite_inverse","https://github.com/ixixi/specht-rank-exponents/blob/9b5a815bbb2b3c144828558a3858c325069e719d/SpechtRankExponents/FiniteInverse.lean#L17"],["monomial_price","https://github.com/ixixi/specht-rank-exponents/blob/9b5a815bbb2b3c144828558a3858c325069e719d/SpechtRankExponents/BlockTest.lean#L21"]]],
-  "3":["固定した点のテイラー係数の先頭部分には、境界密度を含めて極限費用が存在する。","Taylor prefixes at a fixed center have a limiting cost even at the endpoint density.",[["jet_profile","https://github.com/ixixi/specht-rank-exponents/blob/9b5a815bbb2b3c144828558a3858c325069e719d/SpechtRankExponents/LimitComplete.lean#L24"]]],
-  "4":["固定した $\\phi$ の費用は漸化式の根ごとの最大費用を最小化して得られる。","At fixed $\\phi$ the cost is the minimum over recurrences of the largest root cost.",[["Sizes.fixed_variation","https://github.com/ixixi/specht-rank-exponents/blob/9b5a815bbb2b3c144828558a3858c325069e719d/SpechtRankExponents/FixedConclusions.lean#L18"]]],
-  "5":["点ごとの最小値の上限が三種のランク指数を一様な $o(1)$ で与える。","The supremum of the pointwise minima gives all three rank exponents up to a uniform $o(1)$.",[["variational","https://github.com/ixixi/specht-rank-exponents/blob/9b5a815bbb2b3c144828558a3858c325069e719d/SpechtRankExponents/Variational.lean#L29"],["rank_variational","https://github.com/ixixi/specht-rank-exponents/blob/9b5a815bbb2b3c144828558a3858c325069e719d/SpechtRankExponents/Variational.lean#L45"],["border_variational","https://github.com/ixixi/specht-rank-exponents/blob/9b5a815bbb2b3c144828558a3858c325069e719d/SpechtRankExponents/Variational.lean#L53"]]],
-  "6":["逆数係数の初期和は打ち切り位置までの最大指数を達成する。","Reciprocal-weighted prefixes attain the maximum exponent up to the cutoff.",[["Cut.rising_rank","https://github.com/ixixi/specht-rank-exponents/blob/9b5a815bbb2b3c144828558a3858c325069e719d/SpechtRankExponents/TruncProfile.lean#L58"],["Sizes.moving_rank","https://github.com/ixixi/specht-rank-exponents/blob/9b5a815bbb2b3c144828558a3858c325069e719d/SpechtRankExponents/TruncMoving.lean#L21"]]]
+  "1":["$G$ が係数列を消去することと、根の重複度に等しい個数の初期テイラー係数が $T$ を張ることは同値である。","A form $G$ annihilates the list exactly when the initial Taylor segments prescribed by its root multiplicities span $T$.",[["annihilates_iff_spechtJets","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/SpechtJets.lean#L60"],["spechtJets_independent","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/SpechtJets.lean#L48"]]],
+  "2":["次数が $(1-\\rho)D$ 以下で相異なる根が高々 $d$ 個の極小消去式は、大きな $D$ で正規化を除き高々 $\\lfloor1/\\rho\\rfloor$ 個である。","For large $D$, at most $\\lfloor1/\\rho\\rfloor$ normalized minimal annihilators have degree at most $(1-\\rho)D$ and at most $d$ distinct roots.",[["minimal_card","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/MinimalBound.lean#L102"],["minimal_list","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/MinimalBound.lean#L123"]]],
+  "3":["次数 $d$ の多項式の $m$ 乗には、選んだ $m$ 個の次数の和から距離 $d$ 以内に、積の評価値を下回らない係数がある。","In the power $P^m$, a coefficient within $d$ of the chosen sum of orders has valuation size at least the product of the chosen sizes.",[["mixed_window","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/MixedWindow.lean#L68"],["mixed_coefficient_window_residue","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/MixedWindow.lean#L123"]]],
+  "4":["全単項式測定が付値の単位未満なら、還元した $\\bar f^m$ は候補リストの極小消去式を因子にもつ。","If all monomial measurements are below the valuation unit, the reduction $\\bar f^m$ has a minimal annihilator from the finite list as a divisor.",[["minimal_valuation_list","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/ResidueList.lean#L14"]]],
+  "5":["全テイラー係数が上界を満たすか、必要な係数だけがその上界を満たす短い消去式が存在する。","Either every Taylor coefficient meets the bound or a short annihilator selects only coefficients meeting it.",[["product_log","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/ProductLog.lean#L23"],["finite_inverse","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/FiniteInverse.lean#L17"]]],
+  "6":["積の各測定のスペクトル値は元の不変形式の値以下である。","Every product measurement has spectral value at most that of the original invariant form.",[["monomial_price","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/BlockTest.lean#L21"],["mixed_coefficient_transfer","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/MixedPrice.lean#L68"]]],
+  "7":["固定した中心とスペクトル点で、初期テイラー係数の最大値の指数は連続な凹関数に収束する。","At each centre and spectral point the exponent of the largest Taylor value in a prefix converges to a continuous concave profile.",[["jet_profile","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/LimitComplete.lean#L24"],["envelope_concave","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/ProfileConcavity.lean#L85"]]],
+  "8":["固定した $\\phi$ での指数は、各消去式の最大の根費用を最小化した値に一様に近づく。","For fixed $\\phi$ the exponent approaches the minimum, over annihilators, of the largest root cost, uniformly in the list.",[["Sizes.fixed_variation","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/FixedConclusions.lean#L18"]]],
+  "9":["有限アルファベットを固定すると、十分長い全置換不変配列の評価を有限個の点で片側から一様近似できる。","For a fixed alphabet, finitely many points approximate spectral evaluations from above within tolerance for all sufficiently long permutation-invariant arrays.",[["finite_approximation","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/Variational.lean#L17"],["one_sided","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/Net.lean#L51"]]],
+  "10":["変分値 $\\mathcal E_D(c)$ は漸近ランクから通常ランクまでの全量の正規化対数を一様に近似する。","The variational value $\\mathcal E_D(c)$ uniformly approximates normalized log values from asymptotic rank through ordinary rank.",[["variational","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/Variational.lean#L29"],["rank_variational","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/Variational.lean#L45"],["border_variational","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/Variational.lean#L53"],["asymptotic_variational","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/Variational.lean#L61"]]],
+  "11":["終値 $g_\\phi$ 未満の閾値では、一つの窓検査の核が費用の劣位空間を与える。","Below the terminal value $g_\\phi$, the kernel of a single window test gives the cost sublevel with zero adjoined.",[["threshold_window","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/FixedConclusions.lean#L41"],["shares","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/FixedConclusions.lean#L29"],["shares_le","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/QuantitativeShares.lean#L60"]]],
+  "12":["$c_i$ を $(i-a)c_i$ に置き換えると、消去式の次数を相異なる非零有限根の数 $r$ だけ増やせばよい。","Replacing $c_i$ by $(i-a)c_i$ increases the required annihilator degree by at most the number $r$ of distinct finite nonzero roots.",[["Annihilates.shifted_euler","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/SparseFiniteEuler.lean#L34"],["interior_of_window_term","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/SparseFiniteEuler.lean#L54"]]],
+  "13":["全長 $k$ の展開で、両端の区間を除いた非零項数 $w$ は零か、$rw>D+1-k$ を満たす。","For total Taylor length $k$, the number $w$ of occupied interior indices is zero or satisfies $rw>D+1-k$.",[["interior_singleton_gap","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/SparseFiniteEuler.lean#L68"],["interior_obstruction","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/SparseFiniteEuler.lean#L88"],["sparse_span_bound","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/SparseFinite.lean#L119"]]],
+  "14":["単位根を中心に選ぶと、正の内部台の最小値 $\\lfloor(D+1-k)/r\\rfloor+1$ が実現する。","Centres at roots of unity attain the positive support bound $\\lfloor(D+1-k)/r\\rfloor+1$.",[["sparse_integer_bound","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/SparseFiniteSharp.lean#L208"],["sparsePower_sharp","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/SparseFiniteSharp.lean#L215"]]],
+  "15":["固定した点で終値から一定幅だけ低く、台の割合が十分小さければ、費用は両端の展開だけで決まる。","At fixed spectral point, sufficiently sparse inputs a fixed distance below the top have cost determined solely by the endpoints.",[["sparse_cost_eq","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/SparseCost.lean#L30"],["sparse_cost_alternative","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/SparseCost.lean#L54"]]],
+  "16":["非零項数が $o(D)$ なら、三種のランクで和と最大項の正規化対数の差が一様に零へ収束する。","For $o(D)$ occupied indices, the normalized log rank of the sum differs uniformly from that of its largest term by a vanishing amount for all three ranks.",[["sparse_rank","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/SparseLimit.lean#L71"],["sparse_border","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/SparseLimit.lean#L76"],["sparse_asymptotic","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/SparseLimit.lean#L81"]]],
+  "17":["固定した $\\phi$ で両端の関数の最小値は凹で、極大区間は $[\\tau_0,1-\\tau_\\infty]$ である。","At fixed $\\phi$ the minimum of the two endpoint profiles is concave with maximum interval $[\\tau_0,1-\\tau_\\infty]$.",[["endpointProfile_top_iff","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/ProfileConcavityEndpoints.lean#L30"],["endpointProfile_concave","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/ProfileConcavityEndpoints.lean#L81"],["endpointProfile_strictMonoOn","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/ProfileConcavityEndpoints.lean#L67"],["endpointProfile_strictAntiOn","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/ProfileConcavityEndpoints.lean#L73"]]],
+  "18":["消去式の根を代数的な点に限っても、スペクトル全体での上限の変化は一様な $o(1)$ である。","Restricting roots to algebraic centres changes the supremum over spectral points by a uniform $o(1)$.",[["algebraic_rank","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/Algebraic.lean#L44"],["algebraic_dominating_quantitative","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/QuantitativeSharesAlgebraic.lean#L58"]]],
+  "19":["次数 $D$ を固定すると、高々 $D+1$ 個の共通の点で全入力の変分値を実現できる。","At fixed degree at most $D+1$ common spectral points attain the variational value for every input.",[["cost_flag","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/FiniteCostCompression.lean#L16"],["common_maximizers","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/FiniteCostCompression.lean#L47"],["exact_compression","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/FiniteCostCompression.lean#L58"]]],
+  "20":["変分値の劣位空間は有理数体上で定義され、適合基底での最大の非零座標重みが変分値に等しい。","The variational subspaces are rational, and in an adapted basis the largest occupied weight equals the variational value.",[["fullCost_conjugate","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/RationalFlagCost.lean#L25"],["rational_costSpace","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/RationalFlagCost.lean#L58"],["finite_weighted_flag","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/FiniteCostFlag.lean#L37"]]],
+  "21":["非零係数が有理数体上で一次独立なら、台の大きさによらず最大項の指数が残る。","Rationally independent nonzero coefficients retain the largest occupied exponent with no restriction on support size.",[["independent_cost","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/IndependentApplications.lean#L18"],["independent_ranks","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/IndependentApplications.lean#L67"],["geometric_ranks","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/IndependentApplications.lean#L55"]]],
+  "22":["上昇階乗比を $J$ で打ち切ると、所定の次数条件の下で消去式は零に $J+1$ 重以上の根をもつ。","For truncated rising-factorial ratios, under the degree condition an annihilator must vanish at zero to order at least $J+1$.",[["rising_annihilates_iff","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/Truncated.lean#L17"],["rising_mem_spechtJets_iff","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/Truncated.lean#L27"]]],
+  "23":["逆数係数でもカタラン係数でも、打ち切り位置までの最大のランク指数が一様に実現する。","Reciprocal and Catalan coefficients attain the largest rank exponent through the cutoff uniformly in that cutoff.",[["cost_prefix_exact","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/TruncProfile.lean#L24"],["Cut.rising_rank","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/TruncProfile.lean#L58"],["Sizes.moving_rank","https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/TruncMoving.lean#L21"]]]
 });
 Proofs.highlight('specht',[
-  ["6","打ち切った係数列での消去式","Annihilators of a truncated sequence","次数 $D$ の係数を $j\\le J$ で $1/(j+1)$、以降は零とします。次数 $k$ の非零二元形式 $G$ について、$G(1,x)$ の $0,1$ 以外の相異なる根の数を $r$ とします。$D-k\\ge2r+1$ なら消去式となる必要十分条件は、零での位数が $J$ を超えることです。","Take $c_j=1/(j+1)$ through $J$ and zero thereafter, up to degree $D$. For a nonzero binary form $G$ of degree $k$, let $r$ count distinct roots of $G(1,x)$ other than $0,1$. If $D-k\\ge2r+1$, annihilation is equivalent to vanishing to order greater than $J$ at zero."]
+  ["10","全係数列に対する変分公式 · 定理16.2","A variational formula for arbitrary lists · Theorem 16.2","係数列を消去する斉次多項式 $G$ を選びます。根 $p$ の重複度 $m_p$ は、基底から作る曲線をその点で何項まで展開するかを表します。スペクトル点 $\\phi$ ごとに展開の指数 $b_\\phi$ の最大値を最小化します。点ごとに異なる $G$ を選べます。","Choose a homogeneous recurrence polynomial $G$ for the list. The root multiplicity $m_p$ specifies how many Taylor terms to use at $p$ on the curve of basis forms. Minimize the largest prefix exponent $b_\\phi$ separately for each spectral point $\\phi$. The minimizing recurrence can vary with the point.","\\frac{\\log_2 R(T)}N=\\sup_\\phi\\min_G\\max_{p:G(p)=0} b_\\phi(\\alpha,p,m_p/D)+o(1)"],
+  ["13","疎な台の鋭い下界 · 定理18.1","A sharp finite support bound · Theorem 18.1","展開の総長を $k$、零と無限遠以外の中心数を $r$ とします。両端の展開で覆われない区間に非零係数が一つでもあれば、その個数 $w$ には下界があります。下の図は等号に最も近い整数値を実現する例です。","Let $k$ be the total Taylor length and $r$ the number of centres other than zero and infinity. Count the occupied positions outside the endpoint intervals. A single such position forces a minimum population $w$. The figure below attains the integer bound.","w>0\\quad\\Longrightarrow\\quad rw>D+1-k"],
+  ["20","共通のスペクトル点と有理旗 · 定理20.1","Common spectral points and a rational flag · Theorem 20.1","固定した $D$ では、全入力に対し高々 $D+1$ 個の共通の点で変分値を実現できます。変分値が閾値以下の入力に零を加えると、有理数体上で定義される入れ子の部分空間が得られます。この等式は変分値について厳密で、実際のランク指数との間には $o(1)$ の誤差があります。","At fixed $D$, at most $D+1$ common points suffice for all inputs. Adjoin zero to each sublevel of the variational value. The resulting nested subspaces admit a rational basis adapted to the whole chain. This statement is exact for the variational value. The rank comparison retains an $o(1)$ error."],
+  ["21","係数が有理数体上で一次独立な場合 · 系20.2","Rationally independent coefficients · Corollary 20.2","非零係数が有理数体上で一次独立なら、台の大きさを制限せずに最大項の指数を保てます。例えば超越数 $z$ のべき $1,z,\\ldots,z^J$ を係数に取れます。","When the occupied coefficients are linearly independent over the rationals, even a full list retains the largest occupied exponent. One example uses $1,z,\\ldots,z^J$ for a transcendental $z$."],
+  ["23","逆数係数とカタラン係数 · 定理21.2","Reciprocal and Catalan coefficients · Theorem 21.2","打ち切り位置 $J$ を自由に動かしても、その範囲の最大の指数に達します。比 $J/D$ が収束する必要もありません。","Both families attain the largest exponent in the prefix, uniformly over the cutoff $J$. Even the ratio $J/D$ need not converge.","c_j=\\frac1{j+1}\\qquad c_j=\\frac1{j+1}\\binom{2j}{j}"]
 ]);
 
 Proofs.add('generator','6c4af235b90525c9192c1080edbb9b179cc03366',{"generator":"paper/main.tex"},String.raw`

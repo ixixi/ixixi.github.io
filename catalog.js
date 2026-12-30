@@ -1,7 +1,7 @@
 // Source records. A null DOI denotes a GitHub manuscript. Dates refer to the linked edition.
 const records = [
+  {"id":"specht","doi":"25794959","date":"2026-12-30","group":5,"repo":"specht-rank-exponents","pdf":"paper/main.pdf","lean":"https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/SparseLimit.lean"},
   {"id":"hilbert","doi":"25785667","date":"2026-12-30","group":4,"repo":"rounded-powers-hilbert","pdf":"paper/main.pdf","lean":"https://github.com/ixixi/rounded-powers-hilbert/blob/a81a22fd75c92364d38327112881fb480e81a4da/RPHInputs/Results.lean"},
-  {"id":"specht","doi":null,"date":"2026-12-30","group":5,"repo":"specht-rank-exponents","pdf":"paper/main.pdf","lean":"https://github.com/ixixi/specht-rank-exponents/blob/9b5a815bbb2b3c144828558a3858c325069e719d/SpechtRankExponents/Variational.lean"},
   {"id":"generator","doi":"25785499","date":"2026-12-30","group":5,"repo":"common-generator-thresholds","pdf":"paper/main.pdf","lean":"https://github.com/ixixi/common-generator-thresholds/blob/6c4af235b90525c9192c1080edbb9b179cc03366/CommonGeneratorThresholds/VerifiedSpectrum.lean"},
   {"id":"invariant","doi":"25763441","date":"2026-12-30","group":5,"repo":"invariant-tensor-rank","pdf":"paper/main.pdf","lean":"https://github.com/ixixi/invariant-tensor-rank/blob/da7dbd3d8ccd418fb438140959ef6945a01b24f9/InvariantTensorRank/Ordered.lean"},
   {"id":"flags","doi":"25763724","date":"2026-12-30","group":5,"repo":"specht-rank-separation","pdf":"paper/main.pdf","lean":"https://github.com/ixixi/specht-rank-separation/blob/9ba80dc70100aa580b4528f15f623ac992f1f717/SpechtRankSeparation/Paper.lean"},
@@ -65,7 +65,7 @@ const titles = {
 };
 Object.assign(titles,{
   "hilbert":"Universal Hilbert sets from rounded algebraic powers",
-  "specht":"A Variational Formula for Rank Exponents of Two-Row Specht Invariants",
+  "specht":"Cancellation and Rank Exponents of Two-Row Specht Invariants",
   "generator":"Integer and Fractional Rank Thresholds for Common Generators of Permutation-Invariant Tensors",
   "invariant":"Uniform Rank Bounds and Common Rank-One Bases for Permutation-Invariant Tensors",
   "flags":"Tensor Rank along the Invariant Flag of Two-Row Specht Modules",

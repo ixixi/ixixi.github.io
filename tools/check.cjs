@@ -18,7 +18,9 @@ const prep=src("paper-core.js")+"\npapers=buildPapers();";
 const context=vm.createContext({console,assert,readTemplate:()=>src('tools/list.tpl'),window:{},document:{compatMode:'CSS1Compat',querySelector:()=>({})},write:(path,str)=>fs.writeFileSync(path,str)});
 vm.runInContext(['math/temml.min.js','typeset.js','ink.js','tensor.js','atlas.js','comparisons.js','scope.js','returns.js','locale.js','catalog.js','notebook.js','translations.js','terms.js','trails.js','illustrations.js','examples.js','expansions.js','algebra.js','geometry.js','discrete.js','orbits.js','research-figures.js','quintic.js','studio.js','forms.js','gallery.js','results.js','methodology.js','lessons.js','projection.js','sequence.js'].map(src).join('\n')+'\n'+prep,context);
 vm.runInContext(`
-assert.equal(new Set(papers.map(p=>p.doi).filter(Boolean)).size,34);
+assert.equal(new Set(papers.map(p=>p.doi).filter(Boolean)).size,35);
+assert.equal(papers[0].id,'specht');
+assert.equal(get('specht').doi,'25794959');
 assert.equal(picks[0],'hilbert');
 assert.equal(selectedResults[0][0],'hilbert');
 assert.equal(new Set(picks).size,9);
@@ -341,6 +343,10 @@ assert.equal(mathText('$x$ and $y$'),formula('x')+' and '+formula('y'));
 `,context);
 context.emitPage=(p,content)=>{
  const fields={...assets,title:esc(p.full),summary:esc(p.q.replace(/<[^>]*>/g,'')),id:p.id,doi:p.doi,date:p.date,url:'https://ixixi.github.io/papers/'+p.id+'/',content};
+ // Renew shared records in the paper and the two pages that cite it.
+ if(['specht','flags','zeros'].includes(p.id)){
+   fields.scripts=fields.scripts.replace(/(atlas|catalog|comparisons|notebook|scope|methodology|research-figures|proofs\/PAPER_PROOF)\.js\?v=\d+/g,'$1.js?v=32')
+ }
  if(p.id==='hilbert'){
    fields.styles+='\n<link rel="stylesheet" href="/quintic.css?v=31.1">';
    fields.scripts=fields.scripts.replace('examples.js?v=29','examples.js?v=31').replace('research-figures.js?v=29"></script>','research-figures.js?v=31"></script>\n<script src="/quintic.js?v=31.1"></script>')
@@ -375,6 +381,12 @@ for(lang of [0,1]){
     const extra=Proofs.highlights(p.id);
     assert(extra&&html.includes(extra)&&!/(?:\$|temml-error|<merror|NaN|undefined)/.test(extra),p.id);
     for(const {step} of Proofs.entries[p.id].results)assert(extra.includes('href="#'+step.anchor+'"'),p.id);
+    if(p.id==='specht'){
+       assert.equal(steps.length,23);
+       assert.equal(Proofs.entries.specht.results.length,5);
+       assert(steps.every(s=>s.lean.length>0&&s.lean.every(([,url])=>url.includes(s.path.split('/')[2]))));
+       assert(html.includes('SparseLimit.lean#L71'));
+    }
     if(p.id==='hilbert'){
        assert.equal(steps.length,41);
        assert.deepEqual(byKey.get('31').alternatives,['24','29','30']);

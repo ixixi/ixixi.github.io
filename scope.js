@@ -43,7 +43,7 @@ function paperFormula(id){
 }
 Object.assign(descriptions,{
   "hilbert":{"kind":"theorem","tex":"\\operatorname{UH}((z_m)_m)\\quad\\Longleftrightarrow\\quad k<r(X)"},
-  "specht":{"kind":"theorem","tex":"\\frac{\\log_2 R(T)}{N}=\\sup_\\phi\\min_G\\max_{G(p)=0} b_\\phi(\\alpha,p,m_p/D)+o(1)"},
+  "specht":{"kind":"theorem","tex":"\\frac{\\log_2 R(T)}{N}=\\max_{i\\in S}\\frac{\\log_2 R(F_i)}{N}+o(1)"},
   "generator":{"kind":"theorem","tex":"M_N(N^s)=N^{\\Phi(s)+o(1)}"},
   "invariant":{"kind":"theorem","tex":"X=\\sum_{j\\le\\lfloor\\alpha_K(X)^{1+\\delta_N}\\rfloor}\\ell_j(X)B_j"},
   "flags":{"kind":"theorem","tex":"\\frac{5L}{72}-C\\le\\log_2\\frac{R(T)}d\\le L+1"},
