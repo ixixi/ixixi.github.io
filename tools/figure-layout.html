@@ -15,7 +15,7 @@
 <button>Check both languages at four widths</button>
 <p role="status">Ready</p>
 <table><thead><tr><th>Language</th><th>Width</th><th>Figures</th><th>States</th><th>Height changes</th><th>Overflow in tour</th></tr></thead><tbody></tbody></table>
-<div class="sample"><iframe title="Homepage sample" width="390" src="../?lang=en&amp;viewport=29"></iframe></div>
+<div class="sample"><iframe title="Homepage sample" width="390" src="../?lang=en&amp;viewport=31"></iframe></div>
 <script>
 const frame=document.querySelector('iframe'),button=document.querySelector('button'),progress=document.querySelector('[role=status]');
 const next=()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
@@ -58,7 +58,7 @@ button.onclick=async()=>{
  try{
    for(const lang of ['en','ja']){
      const ready=new Promise(resolve=>frame.onload=resolve);
-     frame.src='../?viewport=29&lang='+lang;
+     frame.src='../?viewport=31&lang='+lang;
      await ready;
      await frame.contentDocument.fonts.ready;
      for(const width of [1280,768,390,320])await test(lang,width)

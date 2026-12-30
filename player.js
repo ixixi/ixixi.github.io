@@ -286,7 +286,7 @@ function startPlayer(){
        }
      }
      if(moving){gallery.tick(d);seconds+=d}
-     if(hDirty||(moving&&ms-last>=33)){
+     if(!gallery.inProof&&(hDirty||(moving&&ms-last>=33))){
        const start=performance.now();
        const w=hero.clientWidth,h=hero.clientHeight;
        MathInk.frame(art,()=>gallery.id==='returns'?
@@ -305,17 +305,17 @@ function startPlayer(){
      else update();
      dirty=false
    }
-   if((!gallery.zoomed&&lVisible&&running)||(hVisible&&!large()&&(moving||sampling)))redraw();
+   if((!gallery.zoomed&&lVisible&&running)||(hVisible&&!large()&&(moving||sampling)&&(!gallery.inProof||gallery.touring)))redraw();
    else previous=0
  }
  function resume(){previous=0;dirty=hDirty=true;redraw()}
  const io=new IntersectionObserver(entries=>{
    for(const e of entries){
-     if(e.target===hero)hVisible=e.isIntersecting;
+     if(e.target===hero.closest(".art-view"))hVisible=e.isIntersecting;
      else lVisible=e.isIntersecting&&e.intersectionRatio>=.32
    }
    resume()
- },{threshold:[0,.32]});io.observe(hero);io.observe(screen);
+ },{threshold:[0,.32]});io.observe(hero.closest(".art-view"));io.observe(screen);
  const res=new ResizeObserver(entries=>{for(const e of entries){if(e.target===hero)fit(hero,art,false);else{fit(screen,projector,true);if(!running)update()}}resume()});
  res.observe(hero);res.observe(screen);
  document.addEventListener('visibilitychange',resume);

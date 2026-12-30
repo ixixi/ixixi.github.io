@@ -53,6 +53,7 @@ const Figures=(()=>{
  const perms=a=>a.length?a.flatMap((x,i)=>perms(a.filter((_,j)=>i!==j)).map(p=>[x,...p])):[[]];
  const same=(a,b)=>a.length===b.length&&a.every((x,i)=>x===b[i]);
  function mount(host,id,restore){
+   if(all[id].mount)return all[id].mount(host,id,restore);
    host.dataset.figure=id;
    const {description,tour,view}=all[id], [title,lead,scope]=description();
    let state=(restore||tour[0][0]).slice(),clock=0,playing=false,marker=-1;

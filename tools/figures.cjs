@@ -84,6 +84,51 @@
    }
    assert.deepEqual(product,a);
  }
+ // Recover the generated tuples from the words, independently of
+ // the renderer. Verify that both possible placements give the whole
+ // symmetric group, as do all ten conjugate choices of the endpoints.
+ const identity=[0,1,2,3,4];
+ for(const m of [1,5,12,38]){
+   const z=Quintic.proof(m);
+   const mult=(a,b)=>identity.map(j=>a[b[j]]);
+   assert.deepEqual(mult(z.sigma,mult(z.sigma,z.sigma)),[1,0,2,3,4]);
+   const endpoints=new Set();
+   for(const c of z.cases){
+     const seen=new Set();
+     assert.equal(c.nodes.length,120);
+     for(const g of c.nodes){
+       const image=[...g.word].reduceRight((p,k)=>mult(k==='s'?c.swap:z.tau,p),identity);
+       assert.deepEqual(image,g.p);
+       assert.equal(g.word.length,g.level);
+       assert.deepEqual([...image].sort(),identity);
+       assert(formula(Quintic.word(g.word)).includes('<math'));
+       seen.add(String(image));
+     }
+     assert.equal(seen.size,c.nodes.length);
+     for(const swap of c.swaps){
+       endpoints.add(String(swap));
+       assert.equal(Quintic.closure(c.tau,swap).nodes.length,120)
+     }
+     assert.equal(c.totals.at(-1),120);
+     assert.deepEqual(c.totals.slice(0,7),[1,3,6,11,19,31,c.d===1?46:49])
+   }
+   assert.equal(endpoints.size,10);
+   // A five-cycle and a redundant generator must not trigger a full-group result.
+   assert.equal(Quintic.closure(z.tau,z.tau).nodes.length,5);
+   for(const locale of [0,1]){
+     const saved=lang;lang=locale;
+     for(let k=0;k<7;k++){
+       const rendered=Quintic.view([k,m]);
+       assert(!/undefined|NaN|Infinity|<merror/.test(rendered[0]));
+       for(let j=0;j<=60;j++){
+         const label=Quintic.phases(z,k,j/60);
+         if(label)assert(formula(label).includes('<math'))
+       }
+     }
+     lang=saved
+   }
+ }
+ console.log('Quintic: 4 prime pairs, 10 placements each, 960 shortest words and 56 scenes checked');
  for(let q=1;q<=8;q++){
    const possible=[];
    for(let a=0;a<=q;a++)for(let b=0;b<=q;b++)for(let c=0;c<=q;c++)

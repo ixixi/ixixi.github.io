@@ -3,20 +3,16 @@
 const RootActions=(()=>{
  const ink=['#ffb063','#82e6ff','#dbacff','#99ef9a','#ff8fa8'];
  const id=[0,1,2,3,4], conjugate=[4,3,2,1,0];
- const all=[];
- function extend(row){
-   if(row.length===5){all.push(row);return}
-   for(const j of id)if(!row.includes(j))extend([...row,j])
- }
- extend([]);
- // Open with two transformations agreeing at 1. The second example
- // moves every root. The sequence then runs through S5 without repeats.
- const first=[[4,1,2,3,0],[4,0,1,2,3],[0,2,3,1,4],conjugate,id];
- const rest=all.filter(p=>!first.some(f=>p.every((n,i)=>n===f[i])));
- const ordered=first.concat(rest.map((_,i)=>rest[(i*53)%rest.length]));
- function restrict(prefix){
+ // Pinning root images only filters the closure actually computed from
+ // the two modular certificates. The first comparison is the isolated swap.
+ const generated=m=>{
+   const row=Quintic.proof(m).cases[0];
+   const chosen=row.seen.get('41230');
+   return [chosen,...row.nodes.filter(v=>v!==chosen)].map(v=>v.p)
+ };
+ function restrict(prefix,m=12){
    const fits=p=>prefix.every((x,i)=>p[i]===x);
-   return [[conjugate,id].filter(fits),ordered.filter(fits)]
+   return [[conjugate,id].filter(fits),generated(m).filter(fits)]
  }
  // First incompatible image, together with the images that were still
  // possible immediately before it. Once root 1 is chosen, the rest are forced.
@@ -424,31 +420,7 @@ const Forms=(()=>{
  }
 // q = (3/2)^m. Work in z = x/q, so that two plots share the same scale.
  // Compute floor(q^j)/q^j exactly as a rational before converting to double.
- function quintic(m){
-   return cached('rph'+m,()=>{
-     const coefficients=seq(6,j=>{
-       const a=3n**BigInt(j*m),b=2n**BigInt(j*m);
-       return Number(a/b*b)/Number(a)
-     });
-     const before=seq(5,i=>i===2?[-1,0,0]:polar(1,PI*(i+1)/3,0));
-     const after=before.map(([x,y])=>{
-       // Simultaneous Horner evaluation of f and f' for complex Newton steps.
-       for(let k=0;k<9;k++){
-         let a=1,b=0,u=0,v=0;
-         for(const term of coefficients.slice(1)){
-           [u,v]=[u*x-v*y+a,u*y+v*x+b];
-           [a,b]=[a*x-b*y+term,a*y+b*x]
-         }
-         const d=u*u+v*v;
-         x-=(a*u+b*v)/d;y-=(b*u-a*v)/d
-       }
-       return [x,y,0]
-     });
-     const delta=after.map(([x,y],i)=>[x-before[i][0],y-before[i][1]]);
-     const shift=max(...delta.map(v=>hypot(...v)));
-     return {coefficients,before,after,delta,shift,zoom:({5:10,12:100,38:3000000})[m]}
-   })
- }
+ const quintic=Quintic.normalized;
  // A single group element acts on the five roots together. The fixed
  // outer digits are addresses, the coloured discs carry the source labels.
  // The paths only interpolate a discrete permutation. They are not root loci.

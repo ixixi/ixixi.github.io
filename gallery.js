@@ -102,7 +102,7 @@ const ResearchGallery=(()=>{
    const panels=$$('#rootActions .perm-set');
    const keys=$$('#rootTargets button');
    const undo=$('#imageUndo'),clear=$('#imageClear');
-   let options=RootActions.restrict(prefix),painted='',locale;
+   let exponent=12,options=RootActions.restrict(prefix,exponent),painted='',locale;
    const digit=i=>formula(String(i+1));
    const arrow='<svg aria-hidden="true" width="9" height="12" viewBox="0 0 10 14"><path d="M5 1v11m-3.5-4L5 12l3.5-4" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>';
    function render(){
@@ -145,7 +145,7 @@ const ResearchGallery=(()=>{
      $('#rootTargets').setAttribute('aria-label',title)
    }
    function change(){
-     stop();options=RootActions.restrict(prefix);
+     stop();options=RootActions.restrict(prefix,exponent);
      render();reset()
    }
    keys.forEach((b,i)=>b.onclick=()=>{
@@ -174,8 +174,9 @@ const ResearchGallery=(()=>{
      }
      return model
    }
-   return {frame,show(active){
+   return {frame,show(active,m){
      box.hidden=!active;
+     if(active&&m!==exponent){exponent=m;options=RootActions.restrict(prefix,m);painted=''}
      if(active&&lang!==locale)render()
    }}
  }
@@ -198,6 +199,12 @@ const ResearchGallery=(()=>{
    const initial=id=>id==='hilbert'?1:0;
    const current=new Map(ids.map(key=>[key,initial(key)]));
    let id=ids[0],touring=false,elapsed=0,rendered='';
+   const film=$('#qHero'),modes=$('#qModes'),toggles=$$('#qModes button');
+   let proving=true,unmount=null,stage;
+   toggles.forEach((b,i)=>b.onclick=()=>{
+     if(proving===(i===0))return;
+     stop();proving=i===0;rendered='';onChange(false)
+   });
    function read(){
      const url=new URL(location.href),raw=url.searchParams.get('view');
      id=ids.includes(raw)?raw:ids[0];
@@ -242,8 +249,9 @@ const ResearchGallery=(()=>{
    function tick(delta){
      if(!touring)return;
      elapsed+=delta;
-     if(elapsed>=18){elapsed=0;skip(1,true)}
-     list.style.setProperty('--elapsed',elapsed/18)
+     const dwell=id==='hilbert'&&proving?77:18;
+     if(elapsed>=dwell){elapsed=0;skip(1,true)}
+     list.style.setProperty('--elapsed',elapsed/dwell)
    }
    list.innerHTML=ids.map(name=>'<button data-art="'+name+'"><canvas width="166" height="130" aria-hidden="true"></canvas><span></span></button>').join('');
    const tabs=Array.from(list.children),params=$$('#artParams button');
@@ -298,7 +306,14 @@ const ResearchGallery=(()=>{
      });
      const item=describe(id,k);
      view.dataset.model=id;
-     actions.show(id==='hilbert');
+     const hilbert=id==='hilbert',movie=hilbert&&proving;
+     if(unmount){stage=film.figureState;unmount();unmount=null;film.replaceChildren()}
+     modes.hidden=!hilbert;film.hidden=!movie;
+     view.classList.toggle('proving',movie);
+     toggles[0].textContent=tr('Derive the group','生成を追う');
+     toggles[1].textContent=tr('Choose images','置換を選ぶ');
+     toggles.forEach((b,i)=>b.setAttribute('aria-pressed',proving===(i===0)));
+     actions.show(hilbert&&!movie,Forms.params.hilbert[k]);
      $('#artKind').textContent=item.kind;
      const heading=$('#figName');
      heading.textContent=item.title;
@@ -316,13 +331,21 @@ const ResearchGallery=(()=>{
      const paper=$('#paperPointer');
      paper.href=paperUrl(id);
      paper.innerHTML=tr('Read paper · ','論文を読む · ')+ResearchAtlas.names[id][lang]+ic('right');
+     if(movie){
+       const m=Forms.params.hilbert[k];
+       paper.innerHTML=tr('Follow this step in the paper','論文の図解でこの場面を開く')+ic('right');
+       unmount=Quintic.mount(film,id,stage,{
+         m,stop,select:value=>select(id,Forms.params.hilbert.indexOf(value)),
+         sync:(value,i)=>paper.href=paperUrl(id)+'&m='+value+'&part='+(i+1)+'#illustration'
+       })
+     }
      params.forEach((b,i)=>{
        b.innerHTML=formula(item.buttons[i]);
        b.setAttribute('aria-pressed',i===k)
      });
      controls()
    }
-   return {get id(){return id},get variant(){return current.get(id)},get zoomed(){return zoom.open},caption,tick,stop,action:actions.frame}
+   return {get id(){return id},get inProof(){return id==='hilbert'&&proving},get touring(){return touring},get variant(){return current.get(id)},get zoomed(){return zoom.open},caption,tick,stop,action:actions.frame}
  }
  return {ids,choices,describe,mount}
 })();

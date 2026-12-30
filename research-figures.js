@@ -6,11 +6,6 @@
  const nth=(axis,i,name,values,render=x=>'$'+x+'$')=>choose(axis,i,name,values.map(render),values);
  const bin=(n,k)=>k<0||k>n?0:range(k).reduce((a,i)=>a*(n-i)/(i+1),1);
  const circle=(x,y,r,n,i,offset=-Math.PI/2)=>[x+r*Math.cos(offset+i*2*Math.PI/n),y+r*Math.sin(offset+i*2*Math.PI/n)];
- function arrow(a,b,c){
-   const len=Math.hypot(b[0]-a[0],b[1]-a[1]),x=(b[0]-a[0])/len,y=(b[1]-a[1])/len;
-   const p=(s,d)=>[a[0]+s*x-d*y,a[1]+s*y+d*x];
-   return L(...p(17,0),...p(len-21,0),c,2.6)+curve([p(len-30,-5),p(len-20,0),p(len-30,5)],c,2.6);
- }
  // Monic polynomials, coefficients in descending order. At degree five a
  // reducible polynomial has a monic divisor of degree one or two.
  function quotient(a,b,p){
@@ -33,60 +28,34 @@
     const n=a.length-1-i;
     return v===0?'':(i?'+':'')+(v===1&&n?'':v)+(n?'x'+(n===1?'':'^'+n):'')
  }));
- const primes={1:[2,5],5:[11,5],12:[13,3],38:[3,5]};
+
+ const certificates=new Map();
+ // Search in order, keeping the first squarefree witness of each shape.
  function witness(m,index){
-   const p=primes[m][index],a=range(6).map(i=>{
-     const n=BigInt(m*i);return Number((3n**n/2n**n)%BigInt(p))
-   });
-   return {p,a,parts:factor(a,p)}
+   if(![1,5,12,38].includes(m))throw Error('Unsupported exponent');
+   if(!certificates.has(m)){
+     const coefficients=range(6).map(j=>{
+       const n=BigInt(m*j);
+       return 3n**n/2n**n
+     });
+     const witnesses=[null,null];
+     for(let p=2;p<300&&witnesses.includes(null);p++){
+       let prime=true;
+       for(let j=2;j*j<=p;j++)if(p%j===0){prime=false;break}
+       if(!prime)continue;
+       const a=coefficients.map(x=>Number(x%BigInt(p))),parts=factor(a,p);
+       if(new Set(parts.map(String)).size!==parts.length)continue;
+       const shape=parts.map(x=>x.length-1).join(',');
+       const type=['5','2,3'].indexOf(shape);
+       if(type>=0&&!witnesses[type])witnesses[type]={p,a,parts}
+     }
+     if(witnesses.includes(null))throw Error('Modular certificate not found');
+     certificates.set(m,witnesses)
+   }
+   return certificates.get(m)[index]
  }
  Figures.quinticWitness=witness;
- add('hilbert',()=>[
-  t('五次式の因数分解から根の置換を読む','From factors modulo primes to permutations of five roots'),
-  t('まず丸める前の五つの根を見ます。切り捨て後は、二つの素数を法として因数分解します。重根がなければ、既約因子の次数がガロア群に含まれる置換の巡回の長さを与えます。','Start with the five roots before rounding. Then factor the rounded polynomial modulo two primes. For a squarefree reduction the degrees of the irreducible factors give the cycle lengths of a permutation in the Galois group.'),
-  t('図は選んだ四つの指数で、整数係数を正確に計算し有限体上で因数分解します。各巡回図は置換の型を表します。一般の指数で例外が有限になる理由は、普遍ヒルベルト性の証明にあります。','For each of four exponents the figure computes the integer coefficients exactly and factors over finite fields. The diagrams show cycle types. Finiteness of the exceptional indices comes from the universal Hilbert theorem.')
- ],[[[0,1,1],'丸める前','Before rounding'],[[1,1,1],'五次因子','Degree five'],[[2,1,1],'二次と三次','Two plus three'],[[3,1,1],'互換を取り出す','Extract a swap'],[[4,1,1],'全置換を生成','Generate the group']],([step,m,dist])=>{
-  const w=witness(m,step===1?0:1);
-  const controls=choose(0,step,t('根に対する作用','Action on the roots'),['$C_2$','$5$','$2+3$',R`$\sigma^3$`,'$S_5$'])+
-   nth(1,m,t('指数 $m$','Exponent $m$'),[1,5,12,38])+
-   (step===4?nth(2,dist,t('五巡回に沿った互換の間隔','Distance around the cycle'),[1,2]):'');
-  let graphic='',body,head;
-  if(step===0){
-   const z=i=>circle(250,124,102,6,i,0);
-   graphic=L(72,124,428,124,fog)+L(250,6,250,242,fog)+ring(250,124,102,fog,2)+ring(...z(0),7,dim,2)+
-    [1,2].map(i=>L(...z(i),...z(6-i),sea,2.5,'6 4')).join('')+A(5,i=>dot(...z(i+1),9,i===2?gold:sea))+
-    at(395,124,'q',dim,19,50)+at(106,124,'-q',gold,19,64);
-   head=t('複素共役は二対を同時に入れ替える','Conjugation swaps two pairs at once');
-   body=t('白抜きの $q$ を除いた五点が根です。金色の $-q$ は有理数なので固定されます。残る二対は同じ二次体に属するため、独立には入れ替えられません。','Remove the open point $q$. The gold root $-q$ is rational and fixed. Both conjugate pairs lie in the same quadratic field, so they cannot be swapped independently.');
-   return [eq(R`q=(3/2)^{${m}},\quad f(x)=\frac{x^6-q^6}{x-q}`)+fig(graphic,250)+note(t('複素平面上の根。破線が共役対です。','Roots in the complex plane. Dashed lines join conjugates.')),controls,head,body]
-  }
-  const five=step===1||step===4;
-  const P=i=>five?circle(250,126,99,5,i):i<2?[68+115*i,126]:circle(358,130,92,3,i-2);
-  if(five){
-    graphic+=A(5,i=>step===1?arrow(P(i),P((i+1)%5),sea):L(...P(i),...P((i+dist)%5),i===0?gold:sea,3.5));
-    graphic+=at(250,134,step===1?R`\tau`:'S_5',ice,24,68)
-  }else{
-    graphic+=L(...P(0),...P(1),gold,3)+at(125,92,'(1\\;2)',gold,19);
-    if(step===2)graphic+=A(3,i=>arrow(P(i+2),P((i+1)%3+2),sea));
-    else graphic+=A(3,i=>ring(...P(i+2),24,fog,2))
-  }
-  graphic+=A(5,i=>dot(...P(i),16,!five&&i<2?gold:step===3?dim:ice)+at(...P(i),i+1,ink,18,32));
-  let cap;
-  if(step<=2){
-   cap=label(t('切り捨て後の既約因子','Irreducible factors after rounding')+R` $\,(\bmod\;${w.p})$`)+w.parts.map(a=>eq(polyTex(a))).join('');
-   head=step===1?t('既約な五次式は五巡回を与える','An irreducible quintic gives a five-cycle'):t('三乗すると二点だけが入れ替わる','Cubing leaves only one swap');
-   body=step===1?t('この素数では一次・二次のモニック因子が一つもありません。五次式が可約ならそのどちらかがあるはずです。五巡回だけでは全置換が得られるとは限りません。','No monic linear or quadratic polynomial divides the reduction. A reducible quintic would have one. A five-cycle by itself still does not force the whole group.'):t('別の素数では、互いに素な二次と三次の因子が現れます。対応する置換を三回行うと三巡回は消え、互換が一つだけ残ります。','At a second prime we obtain coprime factors of degrees two and three. Apply that permutation three times. The three-cycle disappears and the transposition survives.')
-  }else if(step===3){
-   cap=eq(R`\sigma=(1\;2)(3\;4\;5),\qquad \sigma^3=(1\;2)`);
-   head=t('二つの素数から得た情報を合わせる','Combine evidence from both primes');
-   body=t('番号は巡回型を表すために振り直しています。互換が五巡回のどの二点を入れ替えるかは、因子の次数だけでは分かりません。次の図では両方の可能性を試せます。','Labels here illustrate the cycle type. The factor degrees do not identify which pair is exchanged relative to the five-cycle. Both possible distances are available in the next view.')
-  }else{
-   cap=eq(R`\tau^i(1\;${dist+1})\tau^{-i}\quad (0\le i<5)`);
-   head=t('どちらの間隔でも全五点がつながる','Both distances connect all five vertices');
-   body=t('金色の互換を五巡回で共役すると、青緑の辺の互換も得られます。五角形でも星形でも連結なので、経路に沿う互換の積で任意の二点を交換できます。従って群は $S_5$ です。','Conjugating the gold swap by the five-cycle supplies all teal swaps. Both the pentagon and the star are connected. Swaps along a path generate the swap of its endpoints, giving all of $S_5$.')
-  }
-  return [cap+fig(graphic,254)+note(step===4?t('辺は群に属する互換を示します。','Each edge represents a transposition in the group.'):t('点は根のラベルです。平面上の位置に意味はありません。','Each vertex labels a root. Positions are schematic.')),controls,head,body]
- });
+ Figures.polyTex=polyTex;
 // Exact matching model for the three rows of the 30-point construction.
  const splits=[[[4,4],[3,5]],[[5,5],[3,7]],[[6,6],[5,7]]];
  const countSplits=(q,counts)=>[3,4,5,6,7].map((k,i)=>{

@@ -16,7 +16,7 @@ assert.equal(linkContext.lessonUrl('returns',6,'0.34'),'https://ixixi.github.io/
 assert.equal(linkContext.lessonUrl('tt',3,'0.34'),'https://ixixi.github.io/?lang=ja&guide=tt&scene=3#figures');
 const prep=src("paper-core.js")+"\npapers=buildPapers();";
 const context=vm.createContext({console,assert,readTemplate:()=>src('tools/list.tpl'),window:{},document:{compatMode:'CSS1Compat',querySelector:()=>({})},write:(path,str)=>fs.writeFileSync(path,str)});
-vm.runInContext(['math/temml.min.js','typeset.js','ink.js','tensor.js','atlas.js','comparisons.js','scope.js','returns.js','locale.js','catalog.js','notebook.js','translations.js','terms.js','trails.js','illustrations.js','examples.js','expansions.js','algebra.js','geometry.js','discrete.js','orbits.js','research-figures.js','studio.js','forms.js','gallery.js','results.js','methodology.js','lessons.js','projection.js','sequence.js'].map(src).join('\n')+'\n'+prep,context);
+vm.runInContext(['math/temml.min.js','typeset.js','ink.js','tensor.js','atlas.js','comparisons.js','scope.js','returns.js','locale.js','catalog.js','notebook.js','translations.js','terms.js','trails.js','illustrations.js','examples.js','expansions.js','algebra.js','geometry.js','discrete.js','orbits.js','research-figures.js','quintic.js','studio.js','forms.js','gallery.js','results.js','methodology.js','lessons.js','projection.js','sequence.js'].map(src).join('\n')+'\n'+prep,context);
 vm.runInContext(`
 assert.equal(new Set(papers.map(p=>p.doi).filter(Boolean)).size,34);
 assert.equal(picks[0],'hilbert');
@@ -341,6 +341,10 @@ assert.equal(mathText('$x$ and $y$'),formula('x')+' and '+formula('y'));
 `,context);
 context.emitPage=(p,content)=>{
  const fields={...assets,title:esc(p.full),summary:esc(p.q.replace(/<[^>]*>/g,'')),id:p.id,doi:p.doi,date:p.date,url:'https://ixixi.github.io/papers/'+p.id+'/',content};
+ if(p.id==='hilbert'){
+   fields.styles+='\n<link rel="stylesheet" href="/quintic.css?v=31">';
+   fields.scripts=fields.scripts.replace('examples.js?v=29','examples.js?v=31').replace('research-figures.js?v=29"></script>','research-figures.js?v=31"></script>\n<script src="/quintic.js?v=31"></script>')
+ }
  const template=p.doi?tpl:tpl.replace(/<meta name="citation_doi"[^\n]+\n/,'');
  const html=template.replace(/\{\{(\w+)\}\}/g,(_,key)=>{assert(fields[key],key);return key==='scripts'?fields.scripts.replace('PAPER_PROOF',proofNames[p.group]):fields[key]});
  assert(!html.includes('#paper/'));
