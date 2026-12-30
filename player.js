@@ -135,7 +135,7 @@ function startPlayer(){
     trace.hidden=!tracing;
     if(tracing)sampleValue();
     const b=$('#spin');b.setAttribute('aria-pressed',moving);
-    b.title=moving?tr('Pause rotation','回転を止める'):tr('Rotate automatically','自動回転');
+    b.title=gallery.id==='hilbert'?(moving?tr('Pause permutations','置換を一時停止'):tr('Play permutations','置換を再生')):moving?tr('Pause rotation','回転を止める'):tr('Rotate automatically','自動回転');
     b.setAttribute('aria-label',b.title)
  }
  // A sample always represents an integer q. Continuous rotation is independent.
@@ -291,7 +291,8 @@ function startPlayer(){
        const w=hero.clientWidth,h=hero.clientHeight;
        MathInk.frame(art,()=>gallery.id==='returns'?
          Studio.sculpture(art,w,h,seconds,shape,rx,ry,grain,tracing?Number(qInput.value):null):
-         Forms.draw(art,w,h,seconds,gallery.id,shape,rx,ry,grain));
+         Forms.draw(art,w,h,seconds,gallery.id,shape,rx,ry,grain,false,
+          gallery.id==='hilbert'?gallery.action(seconds,!moving&&seconds===0):null));
        if(performance.now()-start>40&&seconds>.08)grain=false;
        hDirty=false;last=ms
      }

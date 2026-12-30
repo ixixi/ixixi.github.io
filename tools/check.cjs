@@ -144,6 +144,42 @@ c.measureText=()=>({width:140});let frames=0;
 // Keep opening views in sync with their paper, parameter choices and captions.
 assert.equal(ResearchGallery.ids.length,7);
 assert.equal(ResearchGallery.ids[0],'hilbert');
+// Independently enumerate every choice that can be made at the five slots.
+// A permutation is determined once the first four images are fixed.
+const digits5=[0,1,2,3,4], cycleForms=new Set();
+let branches=0;
+function checkImages(chosen){
+ const remaining=digits5.filter(j=>!chosen.includes(j));
+ const groups=RootActions.restrict(chosen);
+ const exact=[digits5,[4,3,2,1,0]].filter(row=>chosen.every((j,i)=>row[i]===j));
+ assert.deepEqual(groups[0].map(a=>a.join('')).sort(),exact.map(a=>a.join('')).sort());
+ const expected=remaining.reduce((x,_,k)=>x*(k+1),1);
+ assert.equal(groups[1].length,expected);
+ const seen=new Set();
+ for(let k=0;k<expected;k++){
+   const z=RootActions.frame((k+.78)*RootActions.period,groups);
+   assert.equal(z.u,1);
+   assert(exact.length?exact.some(a=>a.join('')===z.left.join('')):z.left===null);
+   assert.deepEqual([...z.right].sort(),digits5);
+   assert.deepEqual(z.right.slice(0,chosen.length),chosen);
+   seen.add(z.right.join(''));
+   const cycles=RootActions.cycles(z.right);
+   assert(formula(cycles).includes('<math'));
+   cycleForms.add(cycles)
+ }
+ assert.equal(seen.size,expected);
+ branches++;
+ if(remaining.length>1)for(const j of remaining)checkImages(chosen.concat(j));
+}
+checkImages([]);
+assert.equal(cycleForms.size,120);
+assert.equal(branches,206);
+assert.deepEqual(RootActions.frame(0).left,[4,3,2,1,0]);
+assert.deepEqual(RootActions.frame(0).right,[4,1,2,3,0]);
+assert.deepEqual(RootActions.restrict([4]).map(a=>a.length),[1,24]);
+assert.deepEqual(RootActions.restrict([4,1]).map(a=>a.length),[0,6]);
+assert.equal(RootActions.frame(0,undefined,true).u,1);
+console.log('120 simultaneous permutations and',branches,'partial assignments checked');
 let lastShift=1;
 for(const m of Forms.params.hilbert){
  const {before,after,coefficients,shift,zoom}=Forms.quintic(m);
@@ -273,6 +309,7 @@ write('publications.html',list);
 // Generate one static, indexable HTML document per paper. Keep English text,
 // formulas, source links and methodology readable before enhancement.
 const home=src('index.html'),tpl=src('tools/paper.tpl');
+assert(home.includes('<h1 lang="en">MathLab</h1>')&&home.includes('id="rootActions"'));
 const edition=home.match(/src="app.js\?v=(\d+)"/)[1];
 const icons=home.slice(home.indexOf('<svg xmlns='),home.indexOf('<a class="skip"')).trim();
 const css=['math/temml','style','exhibit','reading','guide','paper','inquiry'];

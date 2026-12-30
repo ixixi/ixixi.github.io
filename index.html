@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Yuri Odagiri — Mathematics &amp; Computer Science</title>
+<title>MathLab — Mathematics &amp; Computer Science</title>
 <meta name="description" content="35 preprints by Yuri Odagiri on number theory, tensor rank, combinatorics, complexity and spectral theory, with visual explanations and links to formal statements in Lean 4.">
 <meta name="author" content="Yuri Odagiri">
 <link rel="canonical" href="https://ixixi.github.io/">
 <meta name="theme-color" content="#08141f">
-<meta property="og:title" content="Yuri Odagiri — Mathematical Research">
+<meta property="og:title" content="MathLab — Mathematical Research">
 <meta property="og:description" content="From a mathematical question to its formal statement in Lean 4. Visual guides and reading paths across 35 preprints.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://ixixi.github.io/">
 <meta property="og:image" content="https://ixixi.github.io/cover.png?v=29">
@@ -23,11 +23,11 @@
 <link rel="stylesheet" href="exhibit.css?v=29">
 <link rel="stylesheet" href="reading.css?v=29">
 <link rel="stylesheet" href="guide.css?v=29">
-<link rel="stylesheet" href="showroom.css?v=29.1">
+<link rel="stylesheet" href="showroom.css?v=30">
 <link rel="stylesheet" href="results.css?v=29">
 <link rel="alternate" hreflang="ja" href="https://ixixi.github.io/?lang=ja">
 <link rel="alternate" hreflang="en" href="https://ixixi.github.io/?lang=en">
-<script src="locale.js?v=29"></script><link rel="stylesheet" href="inquiry.css?v=29">
+<script src="locale.js?v=30"></script><link rel="stylesheet" href="inquiry.css?v=29">
 </head>
 <body id="top">
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
@@ -59,7 +59,7 @@
 <div class="wrap hero">
 <div class="intro">
 <p class="eyebrow rule" data-ja="数学と計算機科学 · Lean 4">Mathematics &amp; computer science · Lean 4</p>
-<h1 lang="en">Yuri Odagiri</h1>
+<h1 lang="en">MathLab</h1>
 <p class="lead" data-ja="数論、テンソル、組合せ論の研究と、Lean 4 による定理の形式化。">Research in number theory, tensors and combinatorics, with formalizations in Lean 4.</p>
 <p class="scope" data-ja="35本の論文で、べき乗の丸めとガロア群、テンソルランク、有限集合の組合せ構造、固有多項式の零点などを調べています。各論文では研究の背景、定理の仮定と結論、形式化した命題をあわせて読めます。">These 35 preprints explore Galois groups of rounded polynomials, tensor rank, finite combinatorial structures and zeros of eigenpolynomials. Each article connects the mathematical setting to a result and its formal statement.</p>
 <div class="actions"><a class="primary" href="#figures"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span data-ja="図で定理を読む">Visual guides</span></a><a class="secondary" href="#papers"><span data-ja="全35本の論文">All 35 papers</span><svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a></div>
@@ -80,6 +80,18 @@
 <button class="icon-btn" id="figNext" aria-label="Next study" data-ja-label="次の研究へ"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
 <span class="art-hint" data-ja="ドラッグで回転">Drag to rotate</span>
 </div>
+<section id="rootActions" hidden>
+<div class="perm-compare">
+<div class="perm-set"><strong></strong><div class="perm-row" role="img"></div></div>
+<div class="perm-set"><strong></strong><div class="perm-row" role="img"></div></div>
+</div>
+<p id="imageStatus" role="status"></p>
+<div class="perm-input">
+<span id="imagePrompt"></span>
+<div id="rootTargets" role="group"><button></button><button></button><button></button><button></button><button></button></div>
+<span class="perm-edit"><button id="imageUndo"></button><button id="imageClear"></button></span>
+</div>
+</section>
 <div class="art-title" aria-live="polite" aria-atomic="true"><span id="artKind"></span><span id="figName"></span></div>
 <div id="figSymbol"></div>
 <div id="artParams" role="group"><button></button><button></button><button></button></div>
@@ -189,9 +201,9 @@
 <script src="sequence.js?v=29"></script>
 <script src="tensor.js?v=29"></script>
 <script src="atlas.js?v=29"></script>
-<script src="forms.js?v=29.1"></script>
-<script src="gallery.js?v=29.1"></script>
-<script src="player.js?v=29"></script>
+<script src="forms.js?v=30"></script>
+<script src="gallery.js?v=30"></script>
+<script src="player.js?v=30"></script>
 <script src="paper-core.js?v=29"></script>
 <script src="results.js?v=29"></script>
 <script src="app.js?v=29"></script>

@@ -1,4 +1,4 @@
-# Yuri Odagiri · Mathematics & computer science
+# MathLab · Mathematics & computer science by Yuri Odagiri
 
 [English](https://ixixi.github.io/?lang=en) · [日本語](https://ixixi.github.io/?lang=ja) · [Selected results](https://ixixi.github.io/#results) · [Interactive figures](https://ixixi.github.io/?figure=cantor&lang=en#explore) · [Visual guides](https://ixixi.github.io/?lang=en#figures) · [Reading paths](https://ixixi.github.io/?lang=en#reading) · [Bibliography](https://ixixi.github.io/publications.html)
 
@@ -21,7 +21,7 @@ The note under each figure describes which part of the argument it illustrates a
 
 Select a preview, use the arrows, or start the tour. A view links to its corresponding paper by subject. Share a view with the query parameter `view` set to `hilbert`, `returns`, `error`, `cycles`, `pisot`, `tt` or `nodes`. For each study, three settings vary one feature of the example. Drag to change perspective and use the expand icon for a closer look.
 
-The [rounded quintic](https://ixixi.github.io/?view=hilbert&variant=38) uses the same normalized complex plane on both sides. The arcs depict allowed root images. The five insets enlarge the geometric changes, all at one scale per exponent. Exact integer floors precede floating-point root finding. Independent modular factorizations certify the permutation groups for the three displayed exponents.
+The [rounded quintic](https://ixixi.github.io/?view=hilbert&variant=38) uses the same normalized complex plane on both sides. Each panel animates one whole permutation. The outside digits mark fixed root positions and the coloured labels identify sources. Set successive images to filter both groups, starting with the same constraint on root 1. The rows and the moving labels use the same permutation, with no image repeated. The five insets enlarge the geometric changes, all at one scale per exponent. Exact integer floors precede floating-point root finding. Independent modular factorizations certify the permutation groups for the three displayed exponents.
 
 ## Simultaneous approximation on a torus
 

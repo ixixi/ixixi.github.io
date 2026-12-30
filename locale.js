@@ -17,7 +17,7 @@ if(typeof document!=='undefined'&&document.documentElement)document.documentElem
 function languageUI(){
   const code=tr('en','ja');
   document.documentElement.lang=code;
-  document.title=tr('Yuri Odagiri — Mathematics & Computer Science','Yuri Odagiri — 数学と計算機科学');
+  document.title=tr('MathLab — Mathematics & Computer Science','MathLab — 数学と計算機科学');
   document.querySelectorAll('[data-ja]').forEach(el=>{
     if(el.dataset.en==null)el.dataset.en=el.innerHTML;
     if(lang)el.innerHTML=el.dataset.en;else el.textContent=el.dataset.ja

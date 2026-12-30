@@ -34,9 +34,10 @@ const ResearchGallery=(()=>{
        symbol:'\\sum_{j=0}^5 q^j x^{5-j}\\;\\longrightarrow\\;\\sum_{j=0}^5\\lfloor q^j\\rfloor x^{5-j}',
        control:tr('Exponent of the rational base','有理数のべき指数'),
        buttons:settings.map(n=>'m='+n),
-       legend:tr('Both plots show $z=x/q$ for $q=(3/2)^m$. The five insets magnify the shifts from gold to mint. The largest shift is about '+distance+' before magnification.',
-       '左右とも $q=(3/2)^m$ として、根を $z=x/q$ で表示します。下の五つの円は、各根のずれ（金から青緑）を同じ倍率で拡大した図です。拡大前のずれは最大で約 '+distance+' です。'),
-       text:tr('Each arc joins roots related by a field automorphism fixing $\\mathbb Q$. The lights trace one permutation at a time. On the left, the only nontrivial action is complex conjugation. It swaps both pairs together and fixes the real root. After rounding down, all permutations occur. Factorizations modulo primes certify $S_5$ for the three examples. The theorem covers every sufficiently large $m$.','弧は有理数体上の自己同型で移り合う根を結び、光は一度に一つの置換を示します。左で恒等写像以外に許されるのは複素共役だけです。二組の根を同時に入れ替え、実根を固定します。右では係数の切り捨てで全置換が可能になります。ここで選べる三例では素数を法とする因数分解で $S_5$ を確認でき、定理は十分大きなすべての $m$ での成立を示します。')
+       legend:tr('With $q=(3/2)^m$, both plots show $z=x/q$. The five insets magnify the shifts from the original roots (gold) to the rounded polynomial’s roots (mint), in order. The largest shift before magnification is about '+distance+'.',
+       '$q=(3/2)^m$ とし、左右とも $z=x/q$ で根を表示しています。上の五つの円は根の番号順に、切り捨て前（金）から切り捨て後（青緑）へのずれを拡大したものです。拡大前のずれは最大で約 '+distance+' です。'),
+       text:tr('Each panel shows one automorphism over $\\mathbb Q$ acting on all five roots. The white numbers mark fixed positions. The coloured labels move to their images. Before rounding, only complex conjugation sends $1$ to $5$. It must also swap $2$ and $4$. After rounding, $1$ and $5$ can swap alone. Fixing the image of $1$ leaves $4!=24$ choices for the other four roots. Factorizations modulo primes certify $S_5$ for these examples. The theorem applies to every sufficiently large $m$.',
+       '左右それぞれで、有理数体上の一つの自己同型が五つの根に同時に作用します。白い番号は根の位置を表し、色付きの番号がその行き先まで動きます。切り捨て前に $1$ を $5$ に移せるのは複素共役だけで、必ず $2$ と $4$ も入れ替わります。切り捨て後は $1$ と $5$ だけを交換できます。$1$ の行き先を決めても、残る四つの根の移し方は $4!=24$ 通りあります。ここで選べる三例では、素数を法とする因数分解で $S_5$ を確認できます。定理は十分大きなすべての $m$ での成立を示します。')
      }
    }
 
@@ -93,7 +94,95 @@ const ResearchGallery=(()=>{
  }
 
 
+// The constraints are shared. Only permutations with those exact images
+ // can be animated. The count and both sets of labels use the same lists.
+ function actionPanel(stop,reset){
+   const box=$('#rootActions'),prompt=$('#imagePrompt'),message=$('#imageStatus');
+   const ids=[0,1,2,3,4],prefix=[];
+   const panels=$$('#rootActions .perm-set');
+   const keys=$$('#rootTargets button');
+   const undo=$('#imageUndo'),clear=$('#imageClear');
+   let options=RootActions.restrict(prefix),painted='',locale;
+   const digit=i=>formula(String(i+1));
+   const arrow='<svg aria-hidden="true" width="9" height="12" viewBox="0 0 10 14"><path d="M5 1v11m-3.5-4L5 12l3.5-4" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>';
+   function render(){
+     locale=lang;painted='';
+     const n=prefix.length,complete=n===4;
+     const title=tr('Choose successive images','行き先を順に指定');
+     box.setAttribute('aria-label',title);
+     panels.forEach((panel,k)=>{
+       const size=options[k].length;
+       const text=n?tr(size===1?' match':' matches',' 通り'):tr(' permutations',' 通りの置換');
+       panel.classList.toggle('empty',!size);
+       panel.querySelector('strong').innerHTML=(n?tr('','条件に合う置換　'):'')+formula(String(size))+text;
+       panel.querySelector('.perm-row').innerHTML=ids.map(i=>
+         '<span style="--root:'+RootActions.ink[i]+'" class="'+(i<n?'pinned':complete?'forced':'')+'">'+digit(i)+arrow+'<b></b></span>').join('')
+     });
+     const pair=(i,j)=>[i+1,'\\mapsto',j+1].join(' ');
+     let info;
+     if(!n)info=tr('Read each column down. Try sending $1$ to $5$ in both groups.','各列の下段が行き先です。まず左右とも $1$ を $5$ に移してみてください。');
+     else info=tr('Fixed images','指定済み')+'　$'+prefix.map((j,i)=>pair(i,j)).join(',\\;')+'$';
+     message.innerHTML=mathText(info);
+     prompt.innerHTML=complete?mathText(tr('Forced','残りは自動')+'　$'+pair(4,options[1][0][4])+'$'):mathText(tr('Send $'+(n+1)+'$ to','根 $'+(n+1)+'$ の行き先'));
+     prompt.style.setProperty('--root',RootActions.ink[n]);
+     keys.forEach((b,i)=>{
+       b.innerHTML=digit(i);
+       b.setAttribute('aria-label',tr('Send root '+(n+1)+' to '+(i+1),'根 '+(n+1)+' を '+(i+1)+' に移す'));
+       b.disabled=complete||prefix.includes(i);
+       b.classList.toggle('forced',complete&&i===options[1][0][4])
+     });
+     undo.textContent=tr('Undo','戻す');clear.textContent=tr('Clear','解除');
+     undo.disabled=clear.disabled=!n;
+     $('#rootTargets').setAttribute('aria-label',title)
+   }
+   function change(){
+     stop();options=RootActions.restrict(prefix);
+     render();reset()
+   }
+   keys.forEach((b,i)=>b.onclick=()=>{
+     if(prefix.length>=4||prefix.includes(i))return;
+     prefix.push(i);change();
+     (keys.find(k=>!k.disabled)||undo).focus({preventScroll:true})
+   });
+   undo.onclick=()=>{const j=prefix.pop();change();keys[j]?.focus({preventScroll:true})};
+   clear.onclick=()=>{prefix.length=0;change();keys[0].focus({preventScroll:true})};
+   function frame(seconds,still){
+     const model=RootActions.frame(seconds,options,still);
+     if(painted!==model.turn){
+       painted=model.turn;
+       panels.forEach((panel,k)=>{
+         const p=k?model.right:model.left;
+         const row=panel.querySelector('.perm-row');
+         const descr=p?p.map((j,i)=>(i+1)+tr(' to ',' から ')+(j+1)).join(', '):tr('No compatible permutation','条件を満たす置換なし');
+         row.setAttribute('aria-label',(k?tr('After','切り捨て後'):tr('Before','切り捨て前'))+' · '+descr);
+         row.querySelectorAll('b').forEach((cell,i)=>{
+           const j=p?p[i]:prefix[i];
+           cell.innerHTML=j==null?'–':digit(j);
+           cell.parentElement.classList.toggle('fixed',i===j)
+         })
+       })
+     }
+     return model
+   }
+   return {frame,show(active){
+     box.hidden=!active;
+     if(active&&lang!==locale)render()
+   }}
+ }
+
+ // The tiny displacements are in the untilted z-plane, in source order.
+ // All five local disks use the same unit and magnification.
+ function insets(m){
+   const {delta,zoom}=Forms.quintic(m);
+   const factor=String(zoom).replace(/\B(?=(\d{3})+(?!\d))/g,'\\,');
+   return '<span class="root-offsets">'+formula('\\times '+factor)+'<svg viewBox="0 0 270 48" aria-hidden="true">'+delta.map(([x,y],i)=>{
+     const a=90*x*zoom,b=-90*y*zoom;
+     return '<g transform="translate('+(27+54*i)+' 24)"><circle r="22" stroke="#355367" fill="#112e42"/><path d="M-21 0H21M0 -21V21" stroke="#31566b"/><path d="M0 0L'+a+' '+b+'" stroke="#d8ede9" stroke-width="1.5"/><circle r="2.8" fill="#ffd28e"/><circle cx="'+a+'" cy="'+b+'" r="6.2" fill="#65fce1" opacity=".2"/><circle cx="'+a+'" cy="'+b+'" r="3.2" fill="#86ffeb"/></g>'
+   }).join('')+'</svg></span>'
+ }
+
  function mount(onChange,onTour,onReset){
+   const actions=actionPanel(stop,onReset);
    const zoom=$('#artZoom'),view=$('.art-view'),expand=$('#artExpand');
    const list=$('#artList'),tour=$('#tour');
    const initial=id=>id==='hilbert'?1:0;
@@ -199,13 +288,14 @@ const ResearchGallery=(()=>{
      });
      const item=describe(id,k);
      view.dataset.model=id;
+     actions.show(id==='hilbert');
      $('#artKind').textContent=item.kind;
      $('#figName').textContent=item.title;
      $('#figSymbol').innerHTML=formula(item.symbol);
      $('#artParams').setAttribute('aria-label',item.control);
      $('#knot').setAttribute('aria-label',item.title+tr('. Drag or use arrow keys to rotate. Double-click to reset.','。ドラッグか矢印キーで回転、ダブルクリックで視点を戻す'));
      $('#knotContext').innerHTML=mathText(item.text);
-     $('#artLegend').innerHTML=mathText(item.legend);
+     $('#artLegend').innerHTML=(id==='hilbert'?insets(Forms.params.hilbert[k]):'')+mathText(item.legend);
      $('#knot').setAttribute('aria-describedby',id==='hilbert'?'artLegend knotContext':'knotContext');
      const paper=$('#paperPointer');
      paper.href=paperUrl(id);
@@ -216,7 +306,7 @@ const ResearchGallery=(()=>{
      });
      controls()
    }
-   return {get id(){return id},get variant(){return current.get(id)},get zoomed(){return zoom.open},caption,tick,stop}
+   return {get id(){return id},get variant(){return current.get(id)},get zoomed(){return zoom.open},caption,tick,stop,action:actions.frame}
  }
  return {ids,choices,describe,mount}
 })();

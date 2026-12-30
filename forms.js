@@ -1,3 +1,45 @@
+// A permutation is the complete list [sigma(1),...,sigma(5)] (zero-based
+// internally). Filter the actual group elements, never independent edges.
+const RootActions=(()=>{
+ const ink=['#ffb063','#82e6ff','#dbacff','#99ef9a','#ff8fa8'];
+ const id=[0,1,2,3,4], conjugate=[4,3,2,1,0];
+ const all=[];
+ function extend(row){
+   if(row.length===5){all.push(row);return}
+   for(const j of id)if(!row.includes(j))extend([...row,j])
+ }
+ extend([]);
+ // Open with two transformations agreeing at 1. The second example
+ // moves every root. The sequence then runs through S5 without repeats.
+ const first=[[4,1,2,3,0],[4,0,1,2,3],[0,2,3,1,4],conjugate,id];
+ const rest=all.filter(p=>!first.some(f=>p.every((n,i)=>n===f[i])));
+ const ordered=first.concat(rest.map((_,i)=>rest[(i*53)%rest.length]));
+ function restrict(prefix){
+   const fits=p=>prefix.every((x,i)=>p[i]===x);
+   return [[conjugate,id].filter(fits),ordered.filter(fits)]
+ }
+ function cycles(p){
+   const seen=new Set(),list=[];
+   for(const i of id){
+     if(seen.has(i))continue;
+     const parts=[];
+     for(let j=i;!seen.has(j);j=p[j]){parts.push(j+1);seen.add(j)}
+     if(parts.length>1)list.push('('+parts.join('\\,')+')')
+   }
+   return list.join('')||'\\mathrm{id}'
+ }
+ const groups=restrict([]),period=5.6;
+ function frame(t,options=groups,still=false){
+   const turn=Math.floor(t/period),time=t-turn*period;
+   const right=options[1][turn%options[1].length];
+   // Match the first image whenever possible, to expose forced *other* images.
+   const left=options[0].find(p=>p[0]===right[0])||options[0][turn%options[0].length]||null;
+   const u=still?1:Studio.smooth((time-.58)/2.55);
+   return {left,right,u,turn}
+ }
+ return {ink,restrict,cycles,frame,period}
+})();
+
 // Geometric models for the six studies accompanying the torus knots.
 // All point sets and curves below are generated from the stated example.
 // Only the projections, lighting, and interpolation between samples are visual choices.
@@ -396,27 +438,32 @@ const Forms=(()=>{
      return {coefficients,before,after,delta,shift,zoom:({5:10,12:100,38:3000000})[m]}
    })
  }
-// The two planes have the same orientation. Height on a connecting arc
- // separates paths of the group action from points in the complex plane.
- function galois(c,w,h,t,m,dx,dy,small,tiny){
-   const {before,after,delta,zoom}=quintic(m);
-   // Leave room for the highest lifted arc, including at full tilt.
-   const r=min(w*(tiny?.29:w<420?.16:.175),h*(tiny?.269:.245)),gap=min(w*.212,h*.341);
-   const z0=tiny?0:-h*.012;
-   const rot=rotation(dx+.24*sin(t*.32),dy-.32+.16*cos(t*.43),.05*sin(.37*t));
-   const arc=(u,v,s,side=1)=>{
-     const a=4*s*(1-s),[x,y]=lerp3(u,v,s),k=side*a*.104;
-     return [x+k*(v[1]-u[1]),y-k*(v[0]-u[0]),a*(.34+.26*hypot(v[0]-u[0],v[1]-u[1]))]
-   };
-   const size=clamp((w-250)/370),font=min(14+size*6,h*.073);
-   const roomy=clamp((h-225)/155);
-   function plane(rounded){
+ // A single group element acts on the five roots together. The fixed
+ // outer digits are addresses, the coloured discs carry the source labels.
+ // The paths only interpolate a discrete permutation. They are not root loci.
+ function galois(c,w,h,t,m,dx,dy,small,tiny,action){
+   const {before,after}=quintic(m);
+   const {left,right,u}=action||RootActions.frame(t);
+   const r=tiny?min(w*.31,h*.34):min(w*.17,h*.298);
+   const gap=min(w*.245,h*.49);
+   const z0=tiny?0:h*.102;
+   const rot=rotation(.34*Math.tanh(dx)+.06*sin(t*.36),
+     -.13+.27*Math.tanh(dy)+.07*cos(t*.39),.028*sin(t*.27));
+   const tag=min(17,max(7.5,r*.125)),font=min(21,max(13,w*.032),h*.074);
+   function plane(rounded,perm){
      const pts=rounded?after:before,bright=rounded?'#78ffe2':'#ffd28e',shade=rounded?'#19b8ca':'#f08955';
      const cx=tiny?0:rounded?gap:-gap;
      const project=v=>{const [x,y,z]=rot(v);return [cx+x*r,z0-y*r,z]};
-     const outline=(radius,phase=0,span=tau)=>seq(81,i=>project(polar(radius,phase+i/80*span,0)));
-     glow(c,cx,z0,r*1.55,shade,.21);
-     path(c,outline(1.12),bright+'40',.9,shade+'0c');
+     const outline=radius=>seq(81,i=>project(polar(radius,i*tau/80,0)));
+     if(!tiny){
+       const name=rounded?tr('After','切り捨て後'):tr('Before','切り捨て前');
+       Studio.text(c,name+'  '+(rounded?'$S_5$':'$C_2$'),cx,-h*.389,font,bright);
+       Studio.text(c,perm?'$'+RootActions.cycles(perm)+'$':tr('No match','該当なし'),cx,-h*.289,font*.96,perm?'#e8f5ff':'#ffc7b8')
+     }
+     c.save();
+     if(!perm)c.globalAlpha=.33;
+     glow(c,cx,z0,r*1.6,shade,.18);
+     path(c,outline(1.115),bright+'42',.9,shade+'0c');
      for(let j=0;j<12;j++){
        const a=j*tau/12;
        path(c,[project([0,0,0]),project(polar(1.11,a,0))],j%3?'#cfedff15':'#dbeeff54',.8)
@@ -426,73 +473,65 @@ const Forms=(()=>{
        const a=j*tau/72;
        path(c,[project(polar(1.107,a,0)),project(polar(j%6?1.125:1.16,a,0))],bright+(j%6?'4d':'b9'),1)
      }
-     // Each allowed image is connected once. The highlighted beads execute
-     // a single permutation at a time (the two swaps on the left are coupled).
-     const edges=[];
-     pts.forEach((u,i)=>pts.forEach((v,j)=>{
-       if(i>=j||(!rounded&&i+j!==4))return;
-       const hue=rounded?(j-i===1||j-i===4?bright:'#78bcff'):bright;
-       const curve=seq(small?25:49,k=>project(arc(u,v,k/(small?24:48))));
-       edges.push({curve,hue,depth:curve[(curve.length-1)/2][2]})
-     }));
-     c.save();c.globalCompositeOperation='lighter';
-     for(const {curve,hue,depth} of edges.sort((a,b)=>a.depth-b.depth)){
-       path(c,curve,hue+'0d',r*.072);
-       path(c,curve,hue+'26',r*.032);
-       path(c,curve,hue+'be',max(.85,r*.011));
-       if(!small)for(let i=1;i<curve.length-1;i+=2){
-         const [x,y]=curve[i];
-         ball(c,x,y,.64+.45*sin(t*3+i*.32+depth*3),hue+'bc')
-       }
-     }
+     pts.forEach(([x,y,z],i)=>{
+       const [sx,sy]=project([x,y,z]);
+       ball(c,sx,sy,tag*1.17,'#081f30');
+       c.beginPath();c.arc(sx,sy,tag*1.17,0,tau);
+       c.strokeStyle=bright+'ab';c.lineWidth=1;c.stroke();
+       const [tx,ty]=project([1.32*x,1.32*y,z]);
+       if(!tiny)Studio.text(c,'$'+(i+1)+'$',tx,ty,min(17,max(11,r*.164)),'#eaf4ff')
+     });
      c.restore();
-     const cycle=t/2.9+.29,progress=smooth(((cycle%1)-.12)/.78);
-     const perm=rounded?[[1,2,3,4,0],[0,3,2,1,4],[3,0,4,2,1],[2,1,0,3,4]][Math.floor(cycle)%4]:[4,3,2,1,0];
-     pts.forEach((v,i)=>{
-       const p=project(v),[x,y]=p;
-       if(rounded){
-         const q=project(before[i]);
-         c.beginPath();c.arc(...q.slice(0,2),r*.114,0,tau);c.strokeStyle='#ffd28e99';c.lineWidth=1;c.stroke()
+     if(!perm)return;
+     // Route opposite directions in separate lanes. At a crossing a
+     // small clearance between travellers keeps both source digits visible.
+     const legs=pts.map((a,i)=>{
+       const j=perm[i],b=pts[j],vx=b[0]-a[0],vy=b[1]-a[1];
+       const side=perm[j]===i?.18:.095;
+       const pos=s=>{
+         const k=4*s*(1-s),[x,y]=lerp3(a,b,s);
+         return project([x+side*vy*k,y-side*vx*k,.24*hypot(vx,vy)*k])
+       };
+       const col=RootActions.ink[i],p=pos(u);
+       if(i!==j){
+         const curve=seq(small?21:41,k=>pos(k/(small?20:40)));
+         path(c,curve,col+'16',r*.09);
+         path(c,curve,col+'38',r*.045);
+         path(c,curve,col+'db',max(1.25,r*.017));
+         const [x,y]=pos(.60),[ax,ay]=pos(.59),ang=Math.atan2(y-ay,x-ax);
+         const wing=sign=>[x-tag*.77*cos(ang+sign*.48),y-tag*.77*sin(ang+sign*.48)];
+         path(c,[wing(-1),[x,y],wing(1)],col,max(1.4,tag*.175));
+         if(u<1)for(let k=1;k<=11;k++){
+           const [x,y]=pos(max(0,u-.016*k));
+           ball(c,x,y,tag*.58*(1-k/12),col+'63')
+         }
        }
-       glow(c,x,y,r*.37,shade,.61);
-       pearl(c,p,max(3,r*.068),bright)
+       return {i,j,p,col}
      });
-     if(!tiny)pts.forEach((v,i)=>{
-       const j=perm[i],move=s=>project(arc(v,pts[j],s,i<j?1:-1));
-       if(i===j)return;
-       for(let k=10;k>0;k--){
-         const [x,y]=move(max(0,progress-.013*k));
-         ball(c,x,y,r*.035*(1-k/12),bright+'8c')
-       }
-       glint(c,move(progress),r*.034,bright)
-     });
-     if(tiny)return;
-     Studio.text(c,rounded?'$S_5$':'$C_2$',cx,-h*(.411+.012*roomy),font*1.36,bright);
-     const lab=rounded?tr('Rounded','切り捨て後'):tr('Exact','切り捨て前');
-     Studio.text(c,lab+'  ·  '+(rounded?'$120$':'$2$'),cx,-h*(.31+.032*roomy),font*.84,bright)
+     for(let pass=0;pass<5;pass++)for(let i=1;i<5;i++)for(let j=0;j<i;j++){
+       const a=legs[i],b=legs[j],dx=a.p[0]-b.p[0],dy=a.p[1]-b.p[1],gap=hypot(dx,dy);
+       const push=2.28*tag-gap;
+       if(push<=0)continue;
+       const f=a.i===a.j?0:b.i===b.j?1:.5;
+       const normal=gap<.001?[1,0]:[dx/gap,dy/gap];
+       for(let k=0;k<2;k++){a.p[k]+=f*push*normal[k];b.p[k]-=(1-f)*push*normal[k]}
+     }
+     for(const {i,j,p:[x,y],col} of legs){
+       if(tiny){pearl(c,[x,y,0],4,col);continue}
+       glow(c,x,y,tag*3.4,col,i===j?.26:.54);
+       ball(c,x,y,tag*1.14,'#071824');
+       ball(c,x,y,tag,col);
+       ball(c,x,y,tag*.88,i===j?'#12243a':col);
+       Studio.text(c,'$'+(i+1)+'$',x,y,min(tag*1.45,20),i===j?col:'#061726')
+     }
    }
-   if(!tiny)plane(false);
-   plane(true);
-   if(tiny)return;
-   // Small multiples in the *untilted* complex plane, one common scale.
-   // Each segment starts at its own exact root and ends at its rounded mate.
-   const y=h*.355,d=min(w*.115,h*.17),radius=min(d*.39,r*.299);
-   for(let i=0;i<5;i++){
-     const x=d*(i-2),[a,b]=delta[i],u=x+a*r*zoom,v=y-b*r*zoom;
-     glow(c,x,y,radius*1.25,'#488fbc',.22);
-     c.beginPath();c.arc(x,y,radius,0,tau);c.strokeStyle='#98cded59';c.lineWidth=.9;c.stroke();
-     path(c,[[x-radius,y],[x+radius,y]],'#91bed55c');
-     path(c,[[x,y-radius],[x,y+radius]],'#91bed55c');
-     path(c,[[x,y],[u,v]],'#cfefe8',1.4);
-     ball(c,x,y,max(2,radius*.12),'#ffc473');glint(c,[u,v],max(1.9,radius*.105),'#4bffe2')
-   }
-   const factor=String(zoom).replace(/\B(?=(\d{3})+(?!\d))/g,'\\,');
-   Studio.text(c,'$\\times '+factor+'$',-d*2.51,y,min(font*.84,w*.039),'#f3d7ad',500,'right')
+   if(!tiny)plane(false,left);
+   plane(true,right)
  }
  const painters={hilbert:galois,error:harmonic,cycles:boolean,pisot,tt:flow,nodes:polynomial};
- function draw(c,w,h,t,id,key,dx=0,dy=0,fine=true,tiny=false){
+ function draw(c,w,h,t,id,key,dx=0,dy=0,fine=true,tiny=false,action){
    base(c,w,h,t,id,tiny);
-   painters[id](c,w,h,t,params[id][key],dx,dy,!fine||tiny,tiny);
+   painters[id](c,w,h,t,params[id][key],dx,dy,!fine||tiny,tiny,action);
    c.restore()
  }
  return {quintic,params,draw,harmonicPoint,cube,states,alpha,conjugate,roots,sections,magnitude2}
