@@ -122,6 +122,9 @@ html:lang(ja) .inquiry .w-heading h2{font:600 clamp(22px,1.78vw,31px)/1.53 var(-
  .w-picker .paging{gap:5px}
  .w-picker .circle{width:36px;height:36px}
  .inquiry .w-heading p,#reader #demo .w-heading p{font-size:15px;line-height:1.78;margin-bottom:16px}
+ /* The full-width player and the route need separate rows even when
+    the paper reader sets min-width:0 on nested flex items. */
+ .inquiry .w-tour{display:grid;grid-template-columns:minmax(0,1fr)}
  .inquiry .w-play{width:100%;padding:10px;font-size:14px}
  .inquiry .w-route{flex-wrap:wrap}
  .inquiry .w-route button{flex:1 1 33%;min-height:42px;font-size:13px;padding:9px 4px;border-bottom:1px solid #d6e3df}
