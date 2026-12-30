@@ -24,19 +24,19 @@ const ResearchGallery=(()=>{
      }
    }
    const value=Forms.params[id][k];
-if(id==='hilbert'){
+   if(id==='hilbert'){
      const {shift}=Forms.quintic(value);
      const [u,v]=shift.toExponential(2).split('e');
      const distance='$'+u+'\\times 10^{'+Number(v)+'}$';
      return {
        kind:tr('Galois action','ガロア群の作用'),
-       title:tr('Five roots, from two permutations to 120','ほぼ動かない五つの根、置換は2通りから120通りへ'),
+       title:tr('Five roots barely move, yet 2 permutations become 120','ほぼ動かない五つの根、置換は2通りから120通りへ'),
        symbol:'\\sum_{j=0}^5 q^j x^{5-j}\\;\\longrightarrow\\;\\sum_{j=0}^5\\lfloor q^j\\rfloor x^{5-j}',
        control:tr('Exponent of the rational base','有理数のべき指数'),
        buttons:settings.map(n=>'m='+n),
-       legend:tr('Both plots use $z=x/q$ with $q=(3/2)^m$. Below, each displacement from gold to mint is magnified by the same factor. The largest is about '+distance+' before magnification.',
-       '左右とも $q=(3/2)^m$ として $z=x/q$ で根を表示。下段は各根のずれを金から青緑へ同じ倍率で拡大したものです。拡大前のずれは最大で約 '+distance+' です。'),
-       text:tr('An arc joins roots exchanged or mapped to one another by an automorphism over $\\mathbb Q$. On the left, complex conjugation swaps both pairs together and fixes the real root. On the right, taking floors permits every permutation. The moving lights show examples. The paper verifies $S_5$ by factoring modulo primes for these exponents and proves it for all sufficiently large $m$.','弧は有理数体上の自己同型で一方の根をもう一方に移せることを表します。左は複素共役で二組が同時に入れ替わり、実根は固定。右は係数を切り捨てると全置換が可能になります。光の動きはその一例です。選んだ指数で $S_5$ になることは素数を法とする因数分解で確かめられ、論文は十分大きな全ての $m$ での成立を示します。')
+       legend:tr('Both plots show $z=x/q$ for $q=(3/2)^m$. The five insets magnify the shifts from gold to mint. The largest shift is about '+distance+' before magnification.',
+       '左右とも $q=(3/2)^m$ として、根を $z=x/q$ で表示します。下の五つの円は、各根のずれ（金から青緑）を同じ倍率で拡大した図です。拡大前のずれは最大で約 '+distance+' です。'),
+       text:tr('Each arc joins roots related by a field automorphism fixing $\\mathbb Q$. The lights trace one permutation at a time. On the left, the only nontrivial action is complex conjugation. It swaps both pairs together and fixes the real root. After rounding down, all permutations occur. Factorizations modulo primes certify $S_5$ for the three examples. The theorem covers every sufficiently large $m$.','弧は有理数体上の自己同型で移り合う根を結び、光は一度に一つの置換を示します。左で恒等写像以外に許されるのは複素共役だけです。二組の根を同時に入れ替え、実根を固定します。右では係数の切り捨てで全置換が可能になります。ここで選べる三例では素数を法とする因数分解で $S_5$ を確認でき、定理は十分大きなすべての $m$ での成立を示します。')
      }
    }
 
@@ -198,6 +198,7 @@ if(id==='hilbert'){
        btn.setAttribute('aria-pressed',name===id)
      });
      const item=describe(id,k);
+     view.dataset.model=id;
      $('#artKind').textContent=item.kind;
      $('#figName').textContent=item.title;
      $('#figSymbol').innerHTML=formula(item.symbol);
@@ -205,6 +206,7 @@ if(id==='hilbert'){
      $('#knot').setAttribute('aria-label',item.title+tr('. Drag or use arrow keys to rotate. Double-click to reset.','。ドラッグか矢印キーで回転、ダブルクリックで視点を戻す'));
      $('#knotContext').innerHTML=mathText(item.text);
      $('#artLegend').innerHTML=mathText(item.legend);
+     $('#knot').setAttribute('aria-describedby',id==='hilbert'?'artLegend knotContext':'knotContext');
      const paper=$('#paperPointer');
      paper.href=paperUrl(id);
      paper.innerHTML=tr('Read paper · ','論文を読む · ')+ResearchAtlas.names[id][lang]+ic('right');

@@ -400,14 +400,16 @@ const Forms=(()=>{
  // separates paths of the group action from points in the complex plane.
  function galois(c,w,h,t,m,dx,dy,small,tiny){
    const {before,after,delta,zoom}=quintic(m);
-   const r=min(w*(tiny?.29:w<420?.16:.175),h*.269),gap=min(w*.212,h*.341);
-   const z0=tiny?0:-h*.025;
+   // Leave room for the highest lifted arc, including at full tilt.
+   const r=min(w*(tiny?.29:w<420?.16:.175),h*(tiny?.269:.245)),gap=min(w*.212,h*.341);
+   const z0=tiny?0:-h*.012;
    const rot=rotation(dx+.24*sin(t*.32),dy-.32+.16*cos(t*.43),.05*sin(.37*t));
    const arc=(u,v,s,side=1)=>{
      const a=4*s*(1-s),[x,y]=lerp3(u,v,s),k=side*a*.104;
      return [x+k*(v[1]-u[1]),y-k*(v[0]-u[0]),a*(.34+.26*hypot(v[0]-u[0],v[1]-u[1]))]
    };
-   const size=clamp((w-250)/370),font=14+size*6;
+   const size=clamp((w-250)/370),font=min(14+size*6,h*.073);
+   const roomy=clamp((h-225)/155);
    function plane(rounded){
      const pts=rounded?after:before,bright=rounded?'#78ffe2':'#ffd28e',shade=rounded?'#19b8ca':'#f08955';
      const cx=tiny?0:rounded?gap:-gap;
@@ -465,9 +467,9 @@ const Forms=(()=>{
        glint(c,move(progress),r*.034,bright)
      });
      if(tiny)return;
-     Studio.text(c,rounded?'$S_5$':'$C_2$',cx,-h*.385,font*1.36,bright);
+     Studio.text(c,rounded?'$S_5$':'$C_2$',cx,-h*(.411+.012*roomy),font*1.36,bright);
      const lab=rounded?tr('Rounded','切り捨て後'):tr('Exact','切り捨て前');
-     Studio.text(c,lab+'  ·  '+(rounded?'$120$':'$2$'),cx,-h*.304,font*.84,bright)
+     Studio.text(c,lab+'  ·  '+(rounded?'$120$':'$2$'),cx,-h*(.31+.032*roomy),font*.84,bright)
    }
    if(!tiny)plane(false);
    plane(true);
@@ -484,7 +486,8 @@ const Forms=(()=>{
      path(c,[[x,y],[u,v]],'#cfefe8',1.4);
      ball(c,x,y,max(2,radius*.12),'#ffc473');glint(c,[u,v],max(1.9,radius*.105),'#4bffe2')
    }
-   Studio.text(c,'$\\times '+zoom+'$',-d*2.57,y,font*.84,'#f3d7ad',500,'right')
+   const factor=String(zoom).replace(/\B(?=(\d{3})+(?!\d))/g,'\\,');
+   Studio.text(c,'$\\times '+factor+'$',-d*2.51,y,min(font*.84,w*.039),'#f3d7ad',500,'right')
  }
  const painters={hilbert:galois,error:harmonic,cycles:boolean,pisot,tt:flow,nodes:polynomial};
  function draw(c,w,h,t,id,key,dx=0,dy=0,fine=true,tiny=false){

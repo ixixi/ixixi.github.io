@@ -38,6 +38,7 @@ html:lang(ja) #galleryTitle{font:500 15px/1.45 var(--sans);letter-spacing:.055em
 .art-hint{position:absolute;bottom:4px;right:0;color:#94aec4;font:12px/1.45 var(--sans);pointer-events:none}
 .art-title{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:5px 12px;margin:12px 0 4px;text-align:center}
 .art-title #figName{color:#eff6fb;margin:0;font:400 clamp(20px,1.75vw,25px)/1.3 var(--serif);letter-spacing:-.018em}
+.art-view[data-model=hilbert] #figName{text-wrap:balance}
 html:lang(ja) .art-title #figName{font:500 clamp(17px,1.45vw,22px)/1.4 var(--sans);letter-spacing:.035em}
 #artKind{color:#85d5d5;font:12px/1.4 var(--sans);border-right:1px solid #bad6e057;padding-right:12px}
 #artKind:lang(en){text-transform:uppercase;font:11px/1.4 var(--mono);letter-spacing:.085em}
@@ -65,6 +66,9 @@ html:lang(ja) .art-title #figName{font:500 clamp(17px,1.45vw,22px)/1.4 var(--san
 #counter{display:flex;gap:4px}
 #choices button{white-space:normal;text-wrap:balance;min-width:0;line-height:1.35}
 #artLegend{display:none}
+.sculpture .art-view[data-model=hilbert] #artLegend{display:block;color:#d4ecf5;line-height:1.65;font-size:14px;max-width:40rem;text-align:left;margin:13px auto 0;text-wrap:pretty}
+.sculpture .art-view[data-model=hilbert] #artLegend math{color:#a6f5e8;white-space:nowrap}
+.sculpture .art-view[data-model=hilbert]+.knot-note{margin-top:9px;min-height:0}
 #artZoom #artLegend{display:block;color:#c7dbe9;line-height:1.65;font-size:15px;max-width:50em;text-align:center;margin:13px auto 0;text-wrap:balance}
 @media(min-width:1051px) and (max-height:805px){
  .hero{padding-block:13px 24px}
@@ -176,6 +180,7 @@ html:lang(ja) .art-title #figName{font:500 clamp(17px,1.45vw,22px)/1.4 var(--san
  .hero .intro .lead{font-size:14px}
  .art-title:lang(en){flex-direction:column}
  .hero .art-view .plate{aspect-ratio:1.36}
+ .hero .art-view[data-model=hilbert] #figSymbol{font-size:clamp(13px,4.2vw,16px)}
  .hero{padding-top:17px}
  #gallery{margin-top:10px;padding-top:1px}
  #artParams button{padding-inline:7px;min-width:65px}
