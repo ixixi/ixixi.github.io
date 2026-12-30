@@ -61,6 +61,55 @@ const Figures=(()=>{
      '<div class="w-pair"><div class="w-board"></div><div class="w-notes"><div class="w-tools"></div><div class="w-reading" aria-live="polite" aria-atomic="true"></div></div></div></div>'+
      '<div class="visual-scope"><h3>'+t('図で確かめたことと論文の主張','From the figure to the theorem')+'</h3><p>'+M(scope)+'</p></div>';
    const q=s=>host.querySelector(s),play=q('.w-play'),board=q('.w-board'),controls=q('.w-tools'),read=q('.w-reading');
+// Sample the real typeset states before the first interaction. Use the same
+   // container widths as the live diagram, including the paper-specific CSS.
+   const pair=q('.w-pair');
+   const reading=(head,body)=>'<h3>'+M(head)+'</h3><p>'+M(body)+'</p>';
+   const samples=new Map();
+   const sample=values=>{
+     if(samples.has(String(values)))return;
+     const [graphic,tools,head,body]=view(values.slice());
+     samples.set(String(values),[graphic,tools,reading(head,body)])
+   };
+   tour.forEach(([values])=>sample(values));
+   sample(state);
+   // Also cover off-tour choices. Don't enumerate combinatorial input grids.
+   for(const [values] of tour){
+     for(const match of samples.get(String(values)).slice(0,2).join('').matchAll(/data-axis="(\d+)" data-to="(-?\d+)"/g)){
+       if(samples.size>=12)break;
+       const x=values.slice();x[+match[1]]=+match[2];sample(x)
+     }
+   }
+   let width=0,disposed=false;
+   function measure(force=false){
+     if(disposed||!host.isConnected)return;
+     const w=pair.clientWidth;
+     if(!w||(!force&&w===width))return;
+     width=w;
+     const box=document.createElement('div');
+     box.className='w-sizing';box.inert=true;box.setAttribute('aria-hidden','true');
+     box.innerHTML=Array.from(samples.values(),([a,b,c])=>
+       '<div class="w-pair"><div class="w-board">'+a+'</div><div class="w-notes"><div class="w-tools">'+b+'</div><div class="w-reading">'+c+'</div></div></div>').join('');
+     pair.after(box);
+     const tallest=selector=>Math.ceil(Math.max(...Array.from(box.querySelectorAll(selector),el=>el.offsetHeight)));
+     const chart=tallest('.w-board'),tools=tallest('.w-tools'),words=tallest('.w-reading');
+     const notes=box.querySelector('.w-notes'),style=getComputedStyle(notes);
+     const gap=parseFloat(style.rowGap)||0;
+     const text=(style.display==='grid'?Math.max(tools,words):tools+gap+words)+parseFloat(style.paddingTop)+parseFloat(style.paddingBottom);
+     box.remove();
+     pair.style.setProperty('--chart-size',chart+2+'px');
+     pair.style.setProperty('--notes-size',Math.ceil(text)+3+'px');
+     pair.style.setProperty('--tool-size',tools+'px');
+     pair.classList.add('w-sized')
+   }
+   const observer=new ResizeObserver(()=>measure());
+   observer.observe(pair);
+   measure();
+   document.fonts?.ready.then(()=>measure(true));
+   // A media query can change even when the outer container is capped.
+   const resize=()=>measure(true);
+   window.addEventListener('resize',resize);
+   window.addEventListener('pageshow',resize);
    function status(){
      play.innerHTML=ic(playing?'pause':'play')+(playing?t('一時停止','Pause'):t('順に見る','Play sequence'));
      play.setAttribute('aria-pressed',playing);
@@ -77,7 +126,7 @@ const Figures=(()=>{
          if(previous[i]!==el.textContent+el.className)el.classList.add('changed')
        })
      }
-     read.innerHTML='<h3>'+M(head)+'</h3><p>'+M(body)+'</p>';
+     read.innerHTML=reading(head,body);
      marker=tour.findIndex(r=>same(r[0],state));
      host.querySelectorAll('[data-stop]').forEach((b,i)=>b.setAttribute('aria-pressed',i===marker));
      host.figureState=state.slice();
@@ -113,7 +162,11 @@ const Figures=(()=>{
      state[+focus.axis]=+focus.to;
      draw(focus)
    };
-   status();draw();return stop
+   status();draw();return ()=>{
+     disposed=true;stop();observer.disconnect();
+     window.removeEventListener('resize',resize);
+     window.removeEventListener('pageshow',resize)
+   }
  }
  return {all,add,mount,t,M,F,R,A,round,note,eq,label,side,cell,grid,mat,tap,choose,sea,gold,rose,ice,blue,dim,fog,rect,L,dot,curve,fig,at,ring,vec,plot,sum,mul,bits,pop,rank,perms,same}
 })();

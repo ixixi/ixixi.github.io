@@ -8,12 +8,6 @@ tt:{
  external:['計算量はCSLibの多テープ機械で定義します。有理数体には指定の二進符号を使い、固定有限体では係数の符号と読み取り器を与えます。NP完全性の証明には $\\mathrm P\\ne\\mathrm{NP}$ を仮定しません。','The machine model comes from CSLib. The rational case uses the specified binary code. Each fixed finite field comes with a coefficient code and reader. The NP-completeness proof is independent of whether $\\mathrm P=\\mathrm{NP}$.'],
  novelty:['順序を指定したときのランク計算から、すべての順序にわたる存在判定へ進み、幅4と5の間に境界を特定しました。二値の軸だけで内部状態を6から5に減らす場合にも困難さが残ります。','The paper locates the transition between widths four and five when the order itself must be found. Hardness persists for binary axes even when the question is whether six internal states can be reduced to five.']
 },
-circuits:{
- source:'FORMALIZATION.md',
- formal:['木上の二段階回路の実現条件、最適値、命令ライブラリと手順の同時最適化を扱います。表の項目数と候補数には上界があります。ポインタの物理的な記憶量や実装の実行時間は証明の範囲外です。','The proofs cover two-stage feasibility and optimality on trees, joint optimization of a library and its programs, and bounds on table entries and candidates. Physical storage of backpointers and elapsed time for an implementation fall outside these statements.'],
- external:['木状の台などの条件は対象とする行列の制約です。別に、第8節で将来の課題に対する保証を導く際には、課題を独立同分布と仮定します。記録された15行列からその仮定は導けません。','The tree condition restricts the supports in the circuit theorem. The generalization analysis in Section 8 separately assumes independent, identically distributed tasks. The fifteen recorded matrices cannot establish that assumption.'],
- novelty:['中間値の構築費用と再利用の費用を同じ最適化に入れ、命令の選択に応じて手順そのものを変更できるようにしました。固定した手順への命令追加との違いが現れます。','The optimization charges both construction and reuse. Programs can change when the shared instruction set changes, which captures savings missed by selecting instructions for a fixed stream.']
-},
 tests:{
  source:'README.md#verification',hex:'2612.08203',
  formal:['検査族が十分であるための必要十分条件、検査数の対数上下界、64軸と65軸の境界を形式化しています。64軸の上界は、15個の分割を明示した有限構成を含みます。','Lean covers the criterion for a test family to suffice, logarithmic upper and lower bounds, and the boundary between 64 and 65 axes. An explicit family of fifteen cuts supplies the upper bound for 64.'],

@@ -1,32 +1,5 @@
 (({add,t,M,F,R,A,round,note,eq,label,side,cell,grid,mat,tap,choose,sea,gold,rose,ice,blue,dim,fog,rect,L,dot,curve,fig,at,ring,vec,plot,sum,mul,bits,pop,rank,perms,same})=>{
 
-// Exact instruction menus from section 1. Compare substrings, not just prefix lengths.
-const Aprog='+1 +2 +3 E R -3 W2 R W3 R +4 W4'.split(' ');
-const Bprog=['+1 +2 E R W2 R +3 W3'.split(' '),Aprog.slice(0,9)];
-function shared(a,b){
- let best=[0,0,0];
- a.forEach((_,i)=>b.forEach((_,j)=>{
-   let h=0;while(i+h<a.length&&a[i+h]===b[j+h])h++;
-   if(h>best[2])best=[i,j,h]
- }));return best
-}
-add('circuits',()=>[
- t('計算を一つ増やすと、どこを共有できるか','What does one extra addition buy?'),
- t('別々の入力から部分和 $s_j=x_0+\\cdots+x_j$ を作ります。A は $s_2,s_3,s_4$、B は $s_2,s_3$ を出力します。各手順で途中の和を一つ保存し、各出力はそこから加減算1回以内で作ります。','On separate inputs A outputs prefix sums $s_2,s_3,s_4$ and B outputs $s_2,s_3$, where $s_j=x_0+\\cdots+x_j$. Each saves one prefix. Each output needs at most one arithmetic correction from it.'),
- t('論文冒頭の命令列を照合しています。定義には元の命令数、呼び出しには1命令を課します。木上の最適回路や複数の命令を同時に選ぶ場合には、より一般の議論が必要です。','These are the actual streams in the opening example. A definition costs its full length, each call one token. Optimal tree circuits and joint selection of multiple instructions require the more general results.')
-],[[[0,0],'加算を優先','Fewer gates'],[[1,0],'保存先を変更','Change saved sum'],[[1,1],'共通列を定義','Extract a call'],[[0,1],'元に戻して比較','Compare']],([plan,pack])=>{
- const B=Bprog[plan],[a,b,h]=shared(Aprog,B),orig=12+B.length,gates=8+plan;
- const stream=(s,offset)=>'<div class="w-code">'+s.map((tok,i)=>i>=offset&&i<offset+h?(pack?(i===offset?cell('CALL','gold'):''):cell(tok,'sea')):cell(tok)).join('')+'</div>';
- const cost=orig-(pack?h-2:0);
- return [label('A · $s_3$')+stream(Aprog,a)+label('B · $s_'+(2+plan)+'$')+stream(B,b)+
-  label(t('最長の共通命令列','Longest shared sequence')+' · $h='+h+'$')+'<div class="w-code">'+B.slice(b,b+h).map(x=>cell(x,pack?'gold':'sea')).join('')+'</div>'+
-  note(t('E は保存、R は再読込、W は書出し。符号の後の数字は入力の番号です。','E saves, R reloads, W writes. A signed index specifies the input to add or subtract.'))+
-  eq(String(gates)+'+'+cost+'='+(gates+cost)),
-  choose(0,plan,t('B で保存する和','Prefix saved in B'),['$s_2$','$s_3$'])+choose(1,pack,t('共通部分をどう書くか','Encode the match'),[t('そのまま','Inline'),t('定義して呼ぶ','Use calls')]),
-  t('演算 ','Gates ')+'$'+gates+'$ · '+t('命令 ','Tokens ')+'$'+cost+'$',
-  t('重なる命令は青緑、定義と呼び出しは金です。長さ $'+h+'$ を2回書く代わりに定義1回と呼び出し2回で済み、節約は $'+(h-2)+'$ 命令です。','Green marks matching instructions. Gold marks a definition and its calls. Replacing two copies of length $'+h+'$ with one definition and two calls saves $'+(h-2)+'$ tokens. ')+t('B に $s_3$ を保存すると、B 全体が A の先頭と一致します。','Saving $s_3$ in B makes the entire stream a prefix of A.')]
-});
-
 add('cycles',()=>[
  t('一周できても、誘導閉路とは限らない','A closed walk can hide a chord'),
  t('小さい点は2元集合、大きい点は3元集合です。包含関係があれば必ず辺を引きます。隣り合う小さい集合の和集合を間に置いて閉路を作り、一つの集合を取り替えてください。','Small vertices are pairs, large ones triples. Join a pair to every triple containing it. Insert the union between neighboring pairs to close a cycle. Replace a pair and inspect the other containments.'),
@@ -117,6 +90,6 @@ add('degree',()=>[
  t('次数 ','Degree ')+'$'+deg+'$',
  t('$'+3**(n+1)+'$ 通り中、この次数は $'+bins[deg].length+'$ 通りです。非定数の最小次数は $'+low+'$。上段の1点を変えると、打ち消し合っていた差分が下段まで広がります。','Of $'+3**(n+1)+'$ tables, $'+bins[deg].length+'$ have this degree. The smallest nonconstant degree is $'+low+'$. A single edit can break the cancellations all the way down the triangle.')]
 });
-Object.assign(Figures,{scan,shared});
+Object.assign(Figures,{scan});
 })(Figures);
 

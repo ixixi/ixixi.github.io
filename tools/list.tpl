@@ -32,7 +32,7 @@ html[lang=ja] h3 span[lang=en]{display:block;font:15px/1.45 Georgia,serif;color:
 <a download href="odagiri.bib" data-ja="BibTeXをダウンロード">Download BibTeX</a>
 <div><button data-lang="en">EN</button><button data-lang="ja">日本語</button></div></nav>
 <h1>Yuri Odagiri · <span data-ja="論文一覧">Publications</span></h1>
-<p><span data-ja="プレプリント36本 · 2026年">36 preprints · 2026</span> · <a href="https://orcid.org/0009-0001-2250-1784">ORCID 0009-0001-2250-1784</a></p>
+<p><span data-ja="プレプリント35本 · 2026年">35 preprints · 2026</span> · <a href="https://orcid.org/0009-0001-2250-1784">ORCID 0009-0001-2250-1784</a></p>
 <!--bibliography-->
 <script>
 function localizeList(){

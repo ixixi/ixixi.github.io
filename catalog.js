@@ -11,7 +11,6 @@ const records = [
   {"id":"prices","doi":"25764064","date":"2026-12-29","group":3,"repo":"atg-papers","pdf":"papers/Graphs/graph-prices.pdf","lean":"https://github.com/ixixi/atg-papers/blob/2efa9519bdd411ab9e2cef5069eada4f02934ca4/ATG/Graphs/Classification.lean"},
   {"id":"cancel","doi":"25762717","date":"2026-12-29","group":1,"repo":"atg-papers","pdf":"papers/Cancellation/projective-cancellation.pdf","lean":"https://github.com/ixixi/atg-papers/blob/2efa9519bdd411ab9e2cef5069eada4f02934ca4/ATG/Cancellation/GhzDivisor.lean"},
   {"id":"tt","doi":"25687212","date":"2026-12-27","group":0,"repo":"tt-order-dichotomy","pdf":"paper/main.pdf","lean":"machine/TTOrderMachine/Dichotomy.lean"},
-  {"id":"circuits","doi":"25686926","date":"2026-12-27","group":0,"repo":"mcc-theory","pdf":"paper/main.pdf","lean":"FORMALIZATION.md"},
   {"id":"tests","doi":"25648240","date":"2026-12-26","group":1,"repo":"tensor-flattening-tests","pdf":"paper/main.pdf","lean":"TensorFlatteningTests/Logarithmic.lean"},
   {"id":"gaps","doi":"25648219","date":"2026-12-26","group":1,"repo":"flattening-rank-spectrum","pdf":"paper/main.pdf","lean":"FlatteningRankSpectrum/Consequences.lean"},
   {"id":"fields","doi":"25648231","date":"2026-12-26","group":1,"repo":"quadratic-multiplication-rank","pdf":"paper/main.pdf","lean":"FORMALIZATION.md"},
@@ -39,7 +38,6 @@ const records = [
 ];
 const titles = {
   "tt": "A Complexity Dichotomy for Tensor-Train Axis Ordering at Fixed Width",
-  "circuits": "Optimal Two-Stage Linear Circuits on Trees and Reusable Instruction Libraries",
   "tests": "Testing All Tensor Flattenings for Rank at Most Two with Logarithmically Many Cuts",
   "gaps": "Rank Gaps for Tensors over Finite Fields with All Flattening Ranks at Most Two",
   "fields": "Optimal Multiplication Formulas in Field Extensions and Rank Doubling over Finite Fields",

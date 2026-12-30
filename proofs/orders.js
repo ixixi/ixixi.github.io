@@ -65,6 +65,8 @@ Split the shorter order at a cut realizing this type and remove the candidate $K
 挿入点より前では右の固定群が、後では左の固定群が残る。片側の移動則が、挿入区間外でもランク増加を防ぐ。実際の作用を同定する必要はない。長さ $m$ の順序で、候補、型、挿入点をすべて試しても、検査する順序の数は次の上限に収まる。
 The frozen right group persists before insertion and the left group persists afterwards. The one-sided movement rule therefore controls every cut outside the insertion too. The algorithm can try all candidates, types and gaps in an order of length $m$, checking every prefix of at most this many words without identifying the action.
 =\max(15\cdot3,36\cdot2)(m+1)=72(m+1).
+挿入位置を一つ決めたときに試す内部順序の個数は、許される作用型の分岐と連動する。最悪の係数は両方の最大値の積ではなく、同じ場合で同時に生じ得る候補数の積を比較して得る。
+At a fixed insertion site, the number of internal orders depends on the branch of the action-type analysis. The constant comes from comparing products of counts that can occur in the same case. Multiplying separate worst cases would discard this compatibility.
 
 10:2 634 境界を変えても内部の順序を再利用できる / Reuse orders across different boundaries
 同じ内部を持つ二対の境界の向きを合わせ、左同士と右同士の共通部分が空にならないようにする。境界のランク上界を使って片方の内部切断を他方に移し、逆向きにも比較すると両者のランクは一致する。従って表には内部と反転の有無だけを残せる。
@@ -99,6 +101,8 @@ Two crossings at width five must have different colors. An active item cannot cr
 Read each item consecutively in the supplied order, then traverse the capacity path. While reading an item, store its endpoint label and the pending bit of the selected color. The incoming edge color is locally known, so several labels can share two auxiliary states. On the capacity path three colors and one bit suffice.
 従って各コアは六状態の決定的な局所表で書ける。これは最適順序を知らなくても構成できる入力である。
 Every core is thus a deterministic six-state local table. Constructing the input requires no knowledge of the optimal order.
+帰着で出力するのは、詰め方が未知でも書ける順序の表現である。この順序の状態数を六つに抑えた上で、別の順序の存在からのみ詰め方を読み戻す。入力を生成する段階で充足解が要らないことが、幅差一の困難性に不可欠である。
+The reduction outputs a train in an order available before a packing is known. That order uses at most six states. The packing is read back only from a successful width-five order. Keeping construction independent of the packing is what makes the one-unit gap meaningful.
 
 14:5,13,1 1352 幅5以上でのNP完全性 / NP-completeness from width five
 単項符号化した 3-PARTITION から六状態の入力を多項式時間で書ける。分割の存在と幅5の順序の存在は同値であり、順序そのものが多項式時間で検証できる証明書になる。より大きい固定幅には、切断のランクに一定量を加える独立なラベルを導入して同じ一段の差を移す。
@@ -121,55 +125,7 @@ Unary 3-PARTITION yields a six-state input in polynomial time. The packing equiv
   "13":["分割を知らなくても、帰着に使うテンソルを六状態の決定的なテンソルトレインで表せる。","A deterministic six-state train represents the reduction tensor without a solution to the packing problem.",[["encode_concrete","https://github.com/ixixi/tt-order-dichotomy/blob/d1aeabe12361f669a1e066d909f9b7a4944cc9ee/TTOrder/Cost/Path/Concrete.lean#L75"],["concrete_gap","https://github.com/ixixi/tt-order-dichotomy/blob/d1aeabe12361f669a1e066d909f9b7a4944cc9ee/TTOrder/Cost/Path/Concrete.lean#L86"]]],
   "14":["有理数体と各固定有限体で、固定した $b\\ge5$ に対する幅 $b$ 以下の順序の存在判定はNP完全である。","Over the rationals and each fixed finite field, deciding whether some order has width at most $b$ is NP-complete for every fixed $b\\ge5$.",[["fixed_width_dichotomy","https://github.com/ixixi/tt-order-dichotomy/blob/d1aeabe12361f669a1e066d909f9b7a4944cc9ee/machine/TTOrderMachine/Dichotomy.lean#L58"],["saving_one_state","https://github.com/ixixi/tt-order-dichotomy/blob/d1aeabe12361f669a1e066d909f9b7a4944cc9ee/machine/TTOrderMachine/Complete.lean#L38"]]]
 });
-
-Proofs.add('circuits','b19c30454842c62370e2bdadefb50136da3f4748',{"tree": "paper/tree.tex", "composition": "paper/composition.tex"},String.raw`
-木では一つの頂点集合が二つの資源の下界を同時に達成する。命令の再利用まで許すと、単独なら棄却したはずの計算手順が最適解に戻ってくる。
-On a tree one set of vertices attains two resource bounds simultaneously. Reusable instructions bring back derivations that would lose every comparison in isolation.
-
-1 tree:59 消去を許したまま共有空間を取り出す / Isolate the common subspace despite cancellation
-行 $i$ の専用ゲート数を $g_i$、許す係数誤りを $e_i$ とする。共有出力のうち辺座標だけを零にして専用回路を再評価する。元の出力との差 $q_i$ は共有出力の辺射影の張る空間に属する。変更後の出力の台は高々 $g_i+1$ で、共通座標を失えば誤りを一つ使う。従って根からの道の指示ベクトルに対し
-Give row $i$ a private budget of $g_i$ gates and $e_i$ coefficient errors. Recompute it after zeroing only the edge coordinates of the shared outputs. The difference $q_i$ belongs to their projected span. The modified output has support at most $g_i+1$, and missing the common coordinate already costs one error. For the root path vector this gives
-=\|p_{v_i}-q_i\|_0\le r_i=g_i+e_i.
-
-2 tree:30 球の各層で関係式を切る / Cut a dependence at every radius
-根を避ける互いに素な球 $B(v_i,r_i)$ を取る。非自明な関係式があれば、対応する道の線形結合は各中心に非零の流入を持つ。半径を零から増やすと、各球内で $r_i$ 本の異なる辺に加え、少なくとも一本は全ての球の内部を外れる。誤りの総数ではこの台を消せないので、対応する $q_i$ は独立である。
-Take disjoint balls $B(v_i,r_i)$ missing the root. A dependence would induce a combination of paths with nonzero net inflow at each participating center. The successive spherical cuts force $r_i$ distinct internal edges in each ball and at least one further edge internal to none. The error budget cannot cancel this entire support. Thus the corresponding $q_i$ are independent.
-
-3:1,2 tree:44 同じ中心で二つの下界を達成する / A single choice meets both lower bounds
-根に最も近い点が最深の球から、その点を選んで貫いた球を消す。記録された球は互いに素だから、選点集合 $C$ の大きさは共有空間の次元以下である。さらに選点のうち子孫側の極大点に対応する行 $J$ だけで回路の台を逆にたどる。末尾の道は互いに素であるから、共有ゲート数 $h$ に対し
-Select the deepest of the tops of the remaining balls and delete all balls it hits. The recorded balls are disjoint, bounding the number of centers by the shared dimension. Trace circuit supports backwards for just those rows $J$ whose selected tops have no selected descendant. Their terminal segments are disjoint, so with $h$ shared gates
-=|U(C)|+\sum_{i\in J}r_i||=\Big|\bigcup_{i\in J}[o,v_i]\Big|\le h+\sum_{i\in J}r_i.
-逆に $U(C)$ の各辺で一度ずつ加算し、最寄りの中心か根から専用回路で道を補えばよい。
-Conversely, add once per edge of $U(C)$ and correct each path from its nearest center or the root.
-
-5 composition:4 候補をすべての手順から抽出する / Extract phrases from every alternative
-使用しない名前を除いた最適解では、呼び出す句は必ず採用した手順の連続部分列である。再帰的な二分定義でも子の句は同じ列内に現れる。従って明示した全候補の総長が $N$ なら、長さ二以上の候補は高々 $N(N-1)/2$ 個、二分位置を含めても $O(N^3)$ 通りである。
-In an optimum stripped of unused names, each called phrase is a substring of a selected program. Even descendants of recursive binary definitions occur in that stream. At total explicit length $N$ this gives at most $N(N-1)/2$ candidate phrases of length at least two and $O(N^3)$ possible binary splits.
-ここで単独の最安手順だけに絞ると、再利用時に初めて資源上限を通る手順から候補を拾えない。
-Restricting the search to individually cheapest programs would miss phrases from alternatives that meet the resource cap only after reuse.
-
-6 composition:16 句の接尾辞を境界状態にする / Use the unconsumed suffix as boundary state
-名前を呼び出した瞬間に一トークンを払い、まだ照合していない文字列を状態として保持する。以後は先頭の一致する一文字を消すたびに費用は零である。課金だけの葉は状態を変えない。このため部分木の境界が呼出しの中央を横切っても、残りの接尾辞だけで続きを判定できる。
-Pay one token when a name is called and keep its unmatched suffix as the state. Consuming each required next symbol costs zero. A charge-only leaf preserves the state. Even a subtree boundary inside a call therefore needs only the remaining suffix to test continuations.
-
-4:5,6 composition:19 連結での最小和が厳密になる理由 / Exact minimum cost at a concatenation
-部分木 $X$ の入口 $p$、出口 $q$、トークン数 $t$、資源量 $\mathbf r$ ごとの最小費用を $M_X$ とする。$X=YZ$ での実行は境界の状態 $u$ と左の消費量 $h,\mathbf a$ を一意に定める。
-Let $M_X$ give the least cost for entry $p$, exit $q$, token count $t$ and resources $\mathbf r$. A run on $X=YZ$ determines an intermediate state $u$ and the left consumption $h,\mathbf a$.
-=M_X(p,q,t,\mathbf r)=\min_{u,h,\mathbf a}\bigl\{||M_Y(p,u,h,\mathbf a) ||{}+M_Z(u,q,t-h,\mathbf r-\mathbf a)\bigr\}.
-逆に中間状態の一致する二つの実行はそのまま連結できる。従って部分木に関する帰納法で表は厳密であり、根では入口と出口を空にする。
-Conversely, any two witnesses with matching states concatenate. Induction over the grammar proves exactness. Require empty entry and exit states at the root.
-
-7:4 composition:25 課題をまたぐ辞書選択 / Select the dictionary across tasks
-各名前の最初の使用可能課題で採否を分け、採用費用を一度だけ払う。最後の課題を過ぎたら使用枠の累計だけを残して名前を忘れてよい。過去の違いが将来の費用に影響しうるのは、いま使用可能区間にある名前を通じてだけである。
-Branch on selection at the first eligible task and pay for each selected name once. After its last eligible task forget the name while retaining the cumulative slot count. Only names whose intervals remain live can make past choices affect future program costs.
-従って枠が $k$、区間の最大重複数が $w$ なら辞書側の状態は高々 $(k+1)2^w$ 個になる。各状態で文法の最小費用と代替手順を比較し、選択を逆にたどれば辞書と手順が同時に復元できる。
-For budget $k$ and maximum overlap $w$ the dictionary needs at most $(k+1)2^w$ states. Compare the grammar optimum with the fallback in each state. Backtracking recovers the library and programs jointly.
-`,{
-  "1":["私有ゲート $g_i$ 個、誤り $e_i$ 個の行では、根からの道ベクトルと共有出力の張る空間との距離は高々 $g_i+e_i$ である。","A row using $g_i$ private gates with $e_i$ errors has its path vector within Hamming distance $g_i+e_i$ of the shared span.",[["TwoStage.approximation","https://github.com/ixixi/mcc-theory/blob/b19c30454842c62370e2bdadefb50136da3f4748/MCCTheory/Circuit/Bounds.lean#L165"]]],
-  "2":["根を避ける球が互いに素なら、対応する近似ベクトルは任意の体上で一次独立である。","Disjoint balls avoiding the root force their approximating vectors to be independent over every field.",[["disjoint_balls_independent","https://github.com/ixixi/mcc-theory/blob/b19c30454842c62370e2bdadefb50136da3f4748/MCCTheory/Tree/Separation.lean#L196"]]],
-  "3":["同じ中心集合で、中心数を共有出力数以下に、根と中心を結ぶ辺数を共有ゲート数以下にできる。","One set of centers meets both budgets. Its size is bounded by the shared outputs and its rooted subtree by the shared gates.",[["TwoStage.centers","https://github.com/ixixi/mcc-theory/blob/b19c30454842c62370e2bdadefb50136da3f4748/MCCTheory/Circuit/Certificates.lean#L69"],["twoStage_iff_centers","https://github.com/ixixi/mcc-theory/blob/b19c30454842c62370e2bdadefb50136da3f4748/MCCTheory/Circuit/Characterization.lean#L17"]]],
-  "5":["全候補の展開長の和が $N$ なら、最適な辞書の句は高々 $N(N-1)/2$ 個の部分列候補から選べる。","For total expanded menu length $N$, an optimal dictionary uses only phrases among at most $N(N-1)/2$ candidate substrings.",[]],
-  "6":["呼び出した句の未消費の接尾辞が同じなら、境界を越えて許される続きも同じである。","Parses with the same unconsumed suffix admit exactly the same continuations across a boundary.",[["run_iff_spell","https://github.com/ixixi/mcc-theory/blob/b19c30454842c62370e2bdadefb50136da3f4748/MCCTheory/Grammar/Parser.lean#L96"],["run_append_iff","https://github.com/ixixi/mcc-theory/blob/b19c30454842c62370e2bdadefb50136da3f4748/MCCTheory/Grammar/Parser.lean#L41"]]],
-  "4":["連結した文法規則の最小費用は、境界状態と資源配分を合わせた左右の最小費用の和を最小化した値に等しい。","The minimum cost of a concatenation is the minimum sum of its two subcosts over matching boundary states and resource splits.",[["cells_sound","https://github.com/ixixi/mcc-theory/blob/b19c30454842c62370e2bdadefb50136da3f4748/MCCTheory/Grammar/Cells.lean#L126"],["cells_complete","https://github.com/ixixi/mcc-theory/blob/b19c30454842c62370e2bdadefb50136da3f4748/MCCTheory/Grammar/Cells.lean#L171"]]],
-  "7":["辞書の上限が $k$、利用区間の最大重複が $w$ なら、辞書の状態を高々 $(k+1)2^w$ 個に抑えて手順も同時に最適化できる。","With a dictionary limit $k$ and at most $w$ overlapping eligibility intervals, $(k+1)2^w$ dictionary states suffice to optimize the library and programs jointly.",[["keys_card_le","https://github.com/ixixi/mcc-theory/blob/b19c30454842c62370e2bdadefb50136da3f4748/MCCTheory/Grammar/Frontier.lean#L271"],["joint_isLeast","https://github.com/ixixi/mcc-theory/blob/b19c30454842c62370e2bdadefb50136da3f4748/MCCTheory/Grammar/Joint.lean#L64"]]]
-});
+Proofs.highlight('tt',[
+  ["16","幅4での再挿入の保証","A reinsertion guarantee at width four","幅4のアルゴリズムで指定された二ブロックを除き、長さ $m$ の短縮問題の解を一つ固定します。元に戻すために高々 $72(m+1)$ 通りの挿入を調べれば十分で、短縮問題の全解を保存する必要はありません。","After the prescribed two-block deletion in the width-four algorithm, take any solution of length $m$ to the reduced problem. At most $72(m+1)$ trial insertions suffice for reconstruction. The algorithm can discard all other reduced solutions."],
+  ["13","幅6の入力が最初の難しい場合を含む","The first hard case fits in six states","幅5への並べ替えを問う帰着では、各軸が二値で入力のテンソルトレインが決定的な6状態のものに限っても、判定はNP完全です。","Deciding whether some order has width at most five remains NP-complete for binary axes given by a deterministic six-state train."]
+]);

@@ -26,5 +26,4 @@ const more={
  cycles:['Bo Ning’s original questions · §6','https://arxiv.org/pdf/2608.11132#page=14'],
  joint:['Supplement on logarithmic tests','https://github.com/ixixi/simultaneous-flattening-approximation/blob/main/paper/supplement.pdf'],
  fields:['Supplement on quadratic extensions','https://github.com/ixixi/quadratic-multiplication-rank/blob/main/paper/supplement.pdf'],
- circuits:['Supplement on bit routing','https://github.com/ixixi/mcc-theory/blob/main/routing/main.pdf']
 };

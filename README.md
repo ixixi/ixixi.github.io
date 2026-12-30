@@ -2,13 +2,13 @@
 
 [English](https://ixixi.github.io/?lang=en) · [日本語](https://ixixi.github.io/?lang=ja) · [Selected results](https://ixixi.github.io/#results) · [Interactive figures](https://ixixi.github.io/?figure=cantor&lang=en#explore) · [Visual guides](https://ixixi.github.io/?lang=en#figures) · [Reading paths](https://ixixi.github.io/?lang=en#reading) · [Bibliography](https://ixixi.github.io/publications.html)
 
-The portfolio collects 36 preprints in seven subjects. Each entry explains the setting, motivation, result and scope of a Lean 4 formalization. Follow the declaration name to the corresponding Lean source. The ten selected results, nine featured papers and reading paths are editorial choices. Edges on the map indicate shared questions or techniques.
+The portfolio collects 35 preprints in seven subjects. Each entry explains the setting, motivation, result and scope of a Lean 4 formalization. Follow the declaration name to the corresponding Lean source. The ten selected results, nine featured papers and reading paths are editorial choices. Edges on the map indicate shared questions or techniques.
 
 The DOI links identify editions archived on Zenodo. GitHub-only preprints use the repository URL in the bibliography until an archival DOI is available. PDF links follow the current manuscripts. Each step links to a pinned manuscript line. Where a step has a formal counterpart, the declaration names open the relevant Lean source lines at fixed commits. A single claim can summarize several lemmas, and some steps use a companion repository. The tree describes mathematical dependencies at the level of the paper. It is an editorial guide to the proof. When a source file changes, check the line references in the formalization records. The repositories give assumptions and build instructions.
 
 ## Interactive figures
 
-All 36 studies can be opened in [one figure browser](https://ixixi.github.io/?lang=en&figure=tests#explore) and directly at `/papers/<id>/?lang=en#illustration`. Each has a short sequence to play or step through. Changing a control pauses playback. Switching languages keeps the current construction.
+All 35 studies can be opened in [one figure browser](https://ixixi.github.io/?lang=en&figure=tests#explore) and directly at `/papers/<id>/?lang=en#illustration`. Each has a short sequence to play or step through. Changing a control pauses playback. Switching languages keeps the current construction.
 
 - [Rounded powers](https://ixixi.github.io/papers/hilbert/?lang=en#illustration) factors quintics over finite fields and shows how the cycle types force the full symmetric group. The new studies in `research-figures.js` also include circuit matching, graph obstructions and numerical roots of eigenpolynomials.
 - [Signed digits](https://ixixi.github.io/?lang=en&figure=cantor#explore) lets you edit the same underlying bits for three paths. Compare cancellation inside and outside the sign-reversal block.
@@ -19,7 +19,9 @@ The note under each figure describes which part of the argument it illustrates a
 
 ## Research in 3D
 
-Select a preview, use the arrows, or start the tour. A view links to its corresponding paper by subject. Share a view with the query parameter `view` set to `returns`, `error`, `cycles`, `pisot`, `tt` or `nodes`. For each study, three settings vary one feature of the example. Drag to change perspective and use the expand icon for a closer look.
+Select a preview, use the arrows, or start the tour. A view links to its corresponding paper by subject. Share a view with the query parameter `view` set to `hilbert`, `returns`, `error`, `cycles`, `pisot`, `tt` or `nodes`. For each study, three settings vary one feature of the example. Drag to change perspective and use the expand icon for a closer look.
+
+The [rounded quintic](https://ixixi.github.io/?view=hilbert&variant=38) uses the same normalized complex plane on both sides. The arcs depict allowed root images. The five insets enlarge the geometric changes, all at one scale per exponent. Exact integer floors precede floating-point root finding. Independent modular factorizations certify the permutation groups for the three displayed exponents.
 
 ## Simultaneous approximation on a torus
 
@@ -50,6 +52,8 @@ Serve the repository root with a static web server such as `python3 -m http.serv
 - `paper-core.js` supplies shared links, bibliographic data and citations. `paper.js` and `tools/paper.tpl` render each page. Update `methodology.js` when the scope, assumptions or source references change.
 - `proof.js` renders the outlines. Each page loads its subject file in `proofs/`. Each outline starts with the Japanese and English introductions. Separate steps with a blank line. Start each heading with a stable key, optionally followed by a colon and comma-separated prerequisite keys. Then give the TeX line number (optionally prefixed with a file key) and pair the Japanese and English titles with ` / `. In `7:2,5 391`, step key 7 depends on keys 2 and 5 and refers to line 391. List premises before their uses. The file order determines displayed numbers. Retain existing keys when inserting a lemma so old links still work. Pair paragraphs in the same order. Use dollar signs for inline TeX and a leading equals sign for a shared display. Check the source commit and line numbers together when revising.
 - The final argument of each `Proofs.add` is keyed by the same stable step keys. Each entry is `[Japanese statement, English statement, [[declaration, GitHub permalink], …]]`. Use full propositions with hypotheses and conclusions. Cite the declaration line at a 40-character commit SHA. Check the corresponding Lean statement and its hypotheses before adding a link. An empty list explicitly marks a manuscript-only argument. All appearances of a shared step inherit the same statement and sources.
+- `Proofs.highlight` links secondary statements to stable keys. Its optional final map identifies alternative derivations of a step. The other premises remain shared. Keep the consecutive and arbitrary-exponent proofs on the Hilbert page distinct.
+- Use `tools/figure-layout.html` over HTTP to check for changes in figure height across controls, breakpoints and languages. The mounted figure measures the guided frames in a hidden container at the live width. Independent heights are reserved for chart and controls when they stack.
 - Run `node tools/check.cjs` and commit regenerated `papers/*/index.html`, `odagiri.bib` and `publications.html` with the sources. The checks cover connectedness, reading paths, source link structure, computed minima, figure transitions, reference counts, omitted-test witnesses, exact partitions and storyboard calculations. Lean builds live in the paper repositories.
 - The print page template is `tools/list.tpl`. Open `tools/viewports.html` locally to review mobile and tablet layouts. Pass `?paper=tt` to check an individual paper.
 

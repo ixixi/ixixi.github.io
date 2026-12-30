@@ -1,6 +1,5 @@
 const descriptions={
 tt:{"kind":"def","tex":"w(T)=\\min_\\pi\\max_j\\operatorname{rank} T_{S_j(\\pi)}","body":["例ではペアの左右を分ける数から、必要な中間次元を直接計算できます。主定理が分類するのは、一般の入力について、この最大値を指定した幅以下にする順序の存在判定です。","In this example the number of separated pairs gives the exact bond dimension. The theorem classifies the computational problem of finding whether any ordering keeps that maximum within a prescribed budget on general inputs."]},
-circuits:{"kind":"example","tex":"8+20=28\\quad\\longrightarrow\\quad 9+14=23"},
 tests:{"kind":"theorem","tex":"\\tau(d,h)=\\Theta(\\log d),\\qquad\\tau(64,h)=15"},
 gaps:{"kind":"special","tex":"d=q+2\\quad\\Longrightarrow\\quad\\{0,\\ldots,d\\}\\cup\\{2q+2\\}"},
 fields:{"kind":"bound","tex":"M_n\\ge1+n(d-1)"},

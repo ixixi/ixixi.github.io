@@ -22,6 +22,8 @@ If two other rows agree on $D_{ij}$, their difference support is disjoint from $
 =2^{|D_{ij}|}\ge d-2.
 特に64行でも65行でも距離は六以上である。距離六での射影には二進六桁のほぼ全語が必要になる。
 At both 64 and 65 rows the minimum distance is at least six. A pair at distance six must accommodate almost all six-bit words in its projection.
+行 $i,j$ がすでに一致する列では第一の対を分けられない。異なる列に限ったとき他の二行が一致すれば、その二行を第二の対として同時分離が破れる。従って距離によって残りの行を符号化できるビット数が決まる。
+A column on which rows $i,j$ agree cannot separate the first pair. If two other rows coincide on the remaining columns, they form a second pair that can never be separated simultaneously. Thus the distance of the first pair bounds the bits available to encode all other rows.
 
 6:2,5 822 線形形式で対数本の検査を選ぶ / Select logarithmically many linear tests
 軸を異なる二進ベクトルで表す。分離したい二組の差が同じなら一様な線形形式は確率 $1/2$ で両者を検出し、異なれば独立なので確率 $1/4$ で検出する。従って毎回少なくとも四分の一を除ける。組の組は $O(d^4)$ 個であり、射影の下界と合わせて対数オーダーになる。
@@ -57,6 +59,8 @@ Thus with fifteen columns the two sizes sum to 21 and one is at most ten. On tha
 $z=15-2t$ とし、距離 $t$ の偶奇ごとに異なる三次式を使う。指標の積に展開した係数が非負になるよう選ぶことで核の全和は非負となる。他の非対角項を $-216$ 以下に抑え、距離六だけに余分な $384$ を許すと、対角項を含めた総和から
 Set $z=15-2t$ and use separate cubics for even and odd distances $t$. Nonnegative coefficients in the character expansion ensure a nonnegative total. The off-diagonal bound is $-216$ with an additional allowance of $384$ only at distance six. Including the diagonal yields
 =384N\ge65\cdot6360.
+距離分布の非負性に加え、二値立方体の各次数の指標和を二乗して足すと、行の順序対に対する非負な線形結合を得る。局所上界と同じ統計量を取り出すことが目的なので、対角の65項を別に計上する。
+In addition to nonnegative distance counts, sum squared character sums at each degree of the binary cube. Expanding the squares gives inequalities linear in ordered-pair counts. Isolate the 65 diagonal terms before extracting the same statistic as in the local bound.
 
 11:9,10 1242 65行では15列が足りない / Fifteen columns fail at 65 rows
 局所的な上界は一行あたり平均15個までしか距離六の相手を許さない。大域的な下界が要求する平均は $6360/384>15$。同じ順序対に対する矛盾であり、15列での検査族は存在しない。
@@ -74,6 +78,10 @@ Local packing permits at most fifteen distance-six neighbors per row on average.
   "10":["同じ65行に距離の正定値核を適用すると、距離6の順序対は $384N\\ge65\\cdot6360$ を満たす。","A positive semidefinite distance kernel on those 65 rows forces $384N\\ge65\\cdot6360$ for the same ordered pairs.",[["edge_lower","https://github.com/ixixi/tensor-flattening-tests/blob/ef6d607575fd0ea1e1c28d7d903607fe034b3424/TensorFlatteningTests/Kernel.lean#L156"]]],
   "11":["距離6の対の上下界は両立せず、15列で分離できるのは最大64行である。","The distance-six bounds are incompatible at 65 rows. Fifteen columns separate at most 64 rows, and this is sharp.",[["Four.max_rows","https://github.com/ixixi/tensor-flattening-tests/blob/ef6d607575fd0ea1e1c28d7d903607fe034b3424/TensorFlatteningTests/Kernel.lean#L177"],["fifteen_iff","https://github.com/ixixi/tensor-flattening-tests/blob/ef6d607575fd0ea1e1c28d7d903607fe034b3424/TensorFlatteningTests/Construction.lean#L86"]]]
 });
+Proofs.highlight('tests',[
+  ["2","任意の検査族の必要十分条件","Which lists of cuts work","$d\\ge4$、各次元が2以上とします。どの四軸にも三つの均等分割のうち二つ以上が現れ、さらに各三軸では次元3以上の各軸を残りから分離できることが、ランク2以下の普遍的な検査族となる必要十分条件です。","For $d\\ge4$ and local dimensions at least two, a list is universal exactly if it induces at least two of the three balanced splits on every four axes and isolates each axis of dimension at least three from any other two."],
+  ["11","15検査で扱える軸数の上限","The capacity of fifteen tests","15列では64行が限界です。65行を仮定すると、距離6の順序対の数 $N$ に対する局所的上界と正半定値性からの下界が矛盾します。","Fifteen columns accommodate exactly 64 rows at most. On 65 rows local packing and positivity would give incompatible bounds for the ordered distance-six count $N$.","65\\cdot6360\\le384N\\le384\\cdot65\\cdot15"]
+]);
 
 Proofs.add('gaps','0dee4021e2a9b56798786ddeab12afed00b866f0',{"gaps": "paper/main.tex"},String.raw`
 平坦化の制約は、すべての軸で共通の二次元代数を強制する。階数の欠落は、この代数が体になる場合にだけ生じる。
@@ -85,6 +93,8 @@ Choose two independent columns at an active site $i$. Slice additions and a two-
 残りの添字を動かすと、切断 $\{i,j\}$ の階数制約から行列は $\langle I,H\rangle$ に入る。切断 $\{i,k\}$ を使うと、軸 $k$ の変更が全列に同じ行列で作用する。Cayley–Hamilton と巡回ベクトルにより、次の積表示を得る。
 Varying the remaining indices gives matrices in $\langle I,H\rangle$ by the cut at $\{i,j\}$. The cut at $\{i,k\}$ makes each change at $k$ act by the same matrix on every column. Cayley–Hamilton and a cyclic vector give
 =T(x)=L\left(\prod_i f_i(x_i)\right),\qquad f_i(x_i)\in F[H].
+ある切断にランク2の小行列を固定し、それを単位行列に正規化する。他の軸を一つずつ変えた行列は、この切断の左右への配置を入れ替えても同じ成分を与える。積の順序を交換できることが二次代数の出所である。
+Normalize a rank-two pivot to the identity. Varying the remaining axes one at a time gives matrices whose products compute the same entries when the axes are reassigned between sides. This interchangeability of products is the source of the quadratic algebra.
 
 2:1 399 二次代数の三つの型 / Three quadratic algebras
 能動軸が $s$ 本なら各軸の値は代数を張る。線形切断で引き戻せるので積形式そのものと階数が等しい。分裂型は階数 $2$。双対数では根基を一度だけ使う項への展開で上界 $s$ を得る。逆に単元 $1+c\varepsilon$ を代入して一項消しても $L(\varepsilon)\ne0$ が保たれ、帰納法で下界が一致する。
@@ -98,6 +108,8 @@ In the irreducible case a perfect product pairing gives the multiplication rank 
 For $s-1$ inputs in a quadratic extension, the product of the corresponding linear polynomials has degree at most $s-1$. Count its leading coefficient as evaluation at infinity. This realizes length $s$ for $s\le q+1$. Killing one term per input by nonzero substitutions gives the converse.
 さらに長さ $N$ の分解で一軸を固定すると、$q+1$ 個の核方向のいずれかが少なくとも $\lceil N/(q+1)\rceil$ 項を消す。残りは一軸少ない積を与えるので、整数に丸めれば成長不等式を得る。
 In a length-$N$ decomposition some kernel direction among $q+1$ kills at least $\lceil N/(q+1)\rceil$ terms. The surviving product has one fewer site. Rearranging and rounding gives the growth inequality.
+局所的に一次元の軸を除いても、非零のベクトルとのテンソル積はランクを変えない。従って次元 $d$ のスペクトルを決めるには、活性軸の数 $s$ が小さい拡大体の例も全て残す必要がある。
+Removing a locally one-dimensional axis preserves rank, since tensoring with a nonzero vector has a left inverse by contraction. This is why the order-$d$ spectrum must retain extension examples from smaller active arities $s$.
 
 3:4 496 射影直線を使い切った直後 / Beyond the last projective point
 射影補間で $s\le q+1$ なら $R_s=s$。次の因子を基底展開すれば $R_{q+2}\le2(q+1)$。下界には二次拡大の倍増定理を使う。長さ $N$ の分解の各形式を定数倍を除き $x+z_i(j)x^q$ と書き、$U$ 内の部分集合に対応する $z_i$ の成分積の張る次元を $h(U)$ とする。
@@ -118,6 +130,9 @@ At $d=q+2$ two algebra types and all smaller active sets give ranks at most $d$,
   "3":["射影直線の全点を使い切った次の段では、乗算ランクは $R_{q+2}=2(q+1)$ に倍増する。","At the first step beyond the projective interpolation range, the multiplication rank doubles to $R_{q+2}=2(q+1)$.",[["R_jump","https://github.com/ixixi/flattening-rank-spectrum/blob/0dee4021e2a9b56798786ddeab12afed00b866f0/FlatteningRankSpectrum/Spectrum.lean#L131"],["rank_doubling","https://github.com/ixixi/quadratic-multiplication-rank/blob/9ea73e0757b1caac142fdf2a64d5896d59601478/QuadraticMultiplication/Doubling.lean#L60"]]],
   "5":["$\\mathbb F_q$ 上のランク集合に欠落が生じるのは $d\\ge q+2$ のときに限り、最大値の一つ下は必ず欠ける。","Over $\\mathbb F_q$ the rank spectrum has a gap exactly when $d\\ge q+2$. Then the integer just below its maximum is missing.",[["gap","https://github.com/ixixi/flattening-rank-spectrum/blob/0dee4021e2a9b56798786ddeab12afed00b866f0/FlatteningRankSpectrum/Spectrum.lean#L134"],["interval_iff","https://github.com/ixixi/flattening-rank-spectrum/blob/0dee4021e2a9b56798786ddeab12afed00b866f0/FlatteningRankSpectrum/Consequences.lean#L72"]]]
 });
+Proofs.highlight('gaps',[
+  ["2","無限体と有限体での全スペクトル","The complete rank spectrum","$d\\ge2$、各局所次元が2以上なら、無限体では $0$ から $d$ までの整数が全てです。有限体ではこれに二次拡大上の $s-1$ 入力乗算ランク $R_s$ がちょうど加わります。","For $d\\ge2$ and local dimensions at least two the infinite-field spectrum is exactly the integers from zero through $d$. Over a finite field the only additional candidates are ranks $R_s$ of multiplication of $s-1$ inputs in the quadratic extension, and each occurs.","\\{0,\\ldots,d\\}\\cup\\{R_s:3\\le s\\le d\\}"]
+]);
 
 Proofs.add('fields','9ea73e0757b1caac142fdf2a64d5896d59601478',{"fields": "paper/main.tex"},String.raw`
 最短の乗算公式から、一項だけを残す代入をすべて取り出す。残す項を交換したときの整合性が、補間点の射影直線を逆に決める。
@@ -144,6 +159,8 @@ Fix $d-2$ rows. After a common rescaling the remaining directions lie in their t
 6 893 無限遠点を含む補間公式 / Interpolation including infinity
 $K=F(\theta)$ とし各入力を次数 $d-1$ 以下の多項式で表す。斉次化すると積は次数 $s-1$ の二元形式であり、射影直線上の相異なる $s$ 点での値から一意に復元できる。無限遠での値は最高次係数である。この一座標があるため有限体でも $q=s-1$ まで届く。
 For $K=F(\theta)$ represent each input by a polynomial of degree at most $d-1$. Homogenization makes their product a binary form of degree $s-1$, determined by its values at $s$ distinct projective points. Evaluation at infinity returns the leading coefficient. This extra coordinate permits $q=s-1$ over a finite field.
+原始元で次数 $d-1$ 以下の多項式として各入力を表すと、積を最小多項式で割る前の次数は高々 $n(d-1)$ である。無限遠での評価を最高次係数に取れば、射影直線上の一点も無駄にならない。
+Write each input as a polynomial of degree at most $d-1$ in a primitive element. The unreduced product has degree at most $n(d-1)$. Reading the leading coefficient as evaluation at infinity makes every point of the projective line available.
 
 3:2,6 919 公式を再構成する / Reconstructing the formula
 逆に生成元 $\theta=f/e$ を取り、各入力を定数倍を除いて $P_i(\theta)$ と書く。積の次数は $n(d-1)=s-1$ 以下であり、無限遠を許す相異なる $s$ 点で補間できる。従って必要十分な体の大きさは $|F|\ge s-1$。零点の指定が入力形式を比例まで決め、一行を残す代入が出力の係数を決めるので、行の置換と尺度を除く分類も得られる。
@@ -198,6 +215,8 @@ Both sides then have dimension at least twice their size. Complementary orthogon
 $q$ 入力では射影直線の $q+1$ 点をちょうど使い切る。入力を一つ増やし、最後の因子だけを体の基底二項に展開すれば長さは高々 $2(q+1)$。他方、出力を含めて $t=q+2$ と置いた下界がこの値と一致する。
 At $q$ inputs interpolation uses every one of the $q+1$ projective points. Expand just the extra factor of the next product in a two-element field basis. This gives length at most $2(q+1)$, exactly the lower bound with $t=q+2$ including the output.
 =M_q=q+1,\qquad M_{q+1}=2(q+1).
+評価点が一つ不足するだけでは、補間以外の分解がどれだけ高価になるかは分からない。出力も双対化して $t=q+2$ 軸と見たとき、相補的な積空間の次元下界が $2t-2$ 項を強制し、初めて倍増まで決まる。
+Running out of evaluation points rules out equality but does not price other decompositions. Dualizing the output gives $t=q+2$ axes. The lower bounds for complementary product spaces now force $2t-2$ terms, accounting for the full doubling.
 `,{
   "5":["$d$ 次拡大での $n$ 入力乗算には $1+n(d-1)$ 項以上が必要で、等号なら各入力の任意の $d$ 行が独立となる。","Multiplication of $n$ inputs in degree $d$ needs at least $1+n(d-1)$ terms. At equality any $d$ rows on one input are independent.",[["rank_lower","https://github.com/ixixi/quadratic-multiplication-rank/blob/9ea73e0757b1caac142fdf2a64d5896d59601478/QuadraticMultiplication/Contraction.lean#L102"],["independent_of_minimal_length","https://github.com/ixixi/quadratic-multiplication-rank/blob/9ea73e0757b1caac142fdf2a64d5896d59601478/QuadraticMultiplication/Arcs.lean#L70"]]],
   "1":["等号のとき、$d-1$ 行を消す入力方向は、それらの行の逆出力方向の積で、共通倍率を除いて決まる。","At equality, the input direction killing any $d-1$ rows is the product of their reciprocal output directions up to a fixed multiplier.",[["reserve","https://github.com/ixixi/quadratic-multiplication-rank/blob/9ea73e0757b1caac142fdf2a64d5896d59601478/QuadraticMultiplication/Formula.lean#L190"],["extract","https://github.com/ixixi/quadratic-multiplication-rank/blob/9ea73e0757b1caac142fdf2a64d5896d59601478/QuadraticMultiplication/FormulaData.lean#L119"]]],
@@ -213,6 +232,9 @@ At $q$ inputs interpolation uses every one of the $q+1$ projective points. Expan
   "4":["$t\\ge q+2$ なら、両側で次元が軸数の2倍以上になる分割があり、分解長は $N\\ge2t-2$ を満たす。","For $t\\ge q+2$ some split gives dimension at least twice the number of axes on each side, forcing $N\\ge2t-2$.",[["split_axes","https://github.com/ixixi/quadratic-multiplication-rank/blob/9ea73e0757b1caac142fdf2a64d5896d59601478/QuadraticMultiplication/DoublingSelection.lean#L90"],["rank_after_threshold","https://github.com/ixixi/quadratic-multiplication-rank/blob/9ea73e0757b1caac142fdf2a64d5896d59601478/QuadraticMultiplication/Doubling.lean#L50"]]],
   "12":["$\\mathbb F_{q^2}$ の $\\mathbb F_q$ 上の乗算ランクは入力数を $q$ から $q+1$ に増やすと $q+1$ から $2(q+1)$ に倍増する。","For $\\mathbb F_{q^2}$ over $\\mathbb F_q$, moving from $q$ inputs to $q+1$ doubles the multiplication rank from $q+1$ to $2(q+1)$.",[["multiplication_doubling","https://github.com/ixixi/quadratic-multiplication-rank/blob/9ea73e0757b1caac142fdf2a64d5896d59601478/QuadraticMultiplication/Doubling.lean#L67"],["multiplication_threshold","https://github.com/ixixi/quadratic-multiplication-rank/blob/9ea73e0757b1caac142fdf2a64d5896d59601478/QuadraticMultiplication/Threshold.lean#L105"]]]
 });
+Proofs.highlight('fields',[
+  ["12","二次拡大の乗算ランクが倍になる点","A doubling in quadratic multiplication","$\\mathbb F_{q^2}$ の乗算を $\\mathbb F_q$ 上で行うとき、入力が $q$ 個から $q+1$ 個に増えると必要な項数は $q+1$ から $2(q+1)$ へ増加します。","For multiplication in $\\mathbb F_{q^2}$ over $\\mathbb F_q$, increasing the number of inputs from $q$ to $q+1$ doubles the number of terms from $q+1$ to $2(q+1)$."]
+]);
 
 Proofs.add('paths','ff1264ad5fbb6cb88645344b943f5ffb5937d4d4',{"paths": "paper/flattenings.tex"},String.raw`
 最大階数の小行列を左右に分けて保持すると、中央の行列積を旗に沿う経路で展開できる。各経路の同じ差分式から、極限と補間の二通りで階数を評価する。
@@ -250,6 +272,9 @@ Choose $h+1$ vertices for an $h$-step path. After polarization, inclusion–excl
 =\sum_{h=0}^{q-1}\binom q{h+1}2^h=\frac{3^q-1}{2}.
 共通パラメータを零に送れば境界階数の上界、有限個の値から補間すれば通常階数の上界を得る。実数体では非実固有値の対もまとめて処理する。
 Taking a common parameter to zero bounds border rank. Interpolation at finitely many values bounds ordinary rank, with nonreal conjugate eigenvalues handled together over the reals.
+長さ $h$ の経路は、旗に沿う $h$ 回の厳密な移動を指定する。どれかの移動を使わない積は、その移動を有効にした項と無効にした項の差で消える。経路が通る $h+1$ 個の添字を選んで総和を取る。
+A path of length $h$ specifies $h$ strict advances along the flag. A product omitting any required advance cancels between its enabled and disabled versions. Sum over the choices of the $h+1$ visited indices.
+=\sum_{h=0}^{q-1}\binom q{h+1}2^h=(3^q-1)/2
 
 9:6,3 761 二つの帰納段階を同じ上界で閉じる / Close both branches of the induction
 旗が取れる場合の経路数を重み付きで $A(q)=(3^q-1)/2$ と置く。分裂する場合は小さい方の展開の各項を二つの非対角ブロックで $b$ 座標ずつ使う。従って帰納法に必要な不等式は
@@ -262,6 +287,8 @@ Expanding the right side gives the cross term $2A(a)A(b)$, so $A(b)\ge b$ suffic
 局所階数を $\ell$ 以下とし、両端を合わせて $t=\min(d,2r-2)$ 軸まで取る。各端では最後の一軸をベクトルのまま残せる。従って展開費用は $\ell^{t-2}$。中央の $d-t$ 軸で共通パラメータを使うので、極限なら一回の展開、通常階数には $d-t+1$ 回の評価で足りる。
 Bound local ranks by $\ell$ and take $t=\min(d,2r-2)$ boundary sites in total. Leave one factor at each end unexpanded, paying $\ell^{t-2}$. The $d-t$ central sites share a parameter, so the limit needs one expansion and exact interpolation takes $d-t+1$ evaluations.
 =A(r)=\frac{3^r-1}{2},\qquad \underline R_{\mathbb C}\le\ell^{t-2}A(r),\qquad R_{\mathbb C}\le(d-t+1)\ell^{t-2}A(r).
+極限では求める最低次の項を一度に取り出せる。厳密な分解では同じ多項式族の係数を補間で取り出すので、自由に残した軸の数に一を足した係数が現れる。
+A degeneration extracts the desired leading term in one limit. An exact decomposition extracts a coefficient of the same polynomial family by interpolation, introducing one more sample than the number of remaining free sites.
 
 8:9 810 実数体では非実点でのジェットを移す / Transfer the jet at a nonreal point
 分裂せず実固有値が取れない場合、一軸から $J^2=-I$ を取り出す。他軸は $J$ と可換なので複素次元は半分になる。経路の次数 $h$ に対して、各複素因子を実多項式の $i$ での $h$ 次ジェットとして表す。
@@ -284,6 +311,9 @@ Conversely free the entries of weight at most three on $d=r-2$ binary sites. In 
   "8":["非実固有値から得る半次元の複素表示では、次数 $h$ のジェットを次数 $2h+1$ 以下の実多項式で再現できる。","In the half-dimensional complex representation, a real polynomial of degree at most $2h+1$ realizes each order-$h$ jet at a nonreal point.",[["real_from_complex","https://github.com/ixixi/flattening-border-rank/blob/ff1264ad5fbb6cb88645344b943f5ffb5937d4d4/FlatteningBorderRank/PathReal.lean#L79"],["interpolate_jet","https://github.com/ixixi/flattening-border-rank/blob/ff1264ad5fbb6cb88645344b943f5ffb5937d4d4/FlatteningBorderRank/Interpolation/Lifting.lean#L101"]]],
   "4":["全切断のランクが $r$ 以下でも、複素境界ランクは $(r^2-5r+12)/6$ 以上になり得る。","Even with all cut ranks bounded by $r$, complex border rank can reach at least $(r^2-5r+12)/6$.",[["quadratic","https://github.com/ixixi/flattening-border-rank/blob/ff1264ad5fbb6cb88645344b943f5ffb5937d4d4/FlatteningBorderRank/LocalLower.lean#L304"]]]
 });
+Proofs.highlight('paths',[
+  ["7","軸数に依存しない境界ランク上界","An order-independent border-rank bound","$d\\ge2$、全切断ランクが $r$ 以下、各単軸ランクが $\\ell$ 以下で $r,\\ell\\ge2$ とします。$t=\\min(d,2r-2)$、$A=(3^r-1)/2$ とおくと、複素境界ランクと通常ランクには次の上界があります。","For $d\\ge2$ bound every cut rank by $r$ and each local rank by $\\ell$, with $r,\\ell\\ge2$. Put $t=\\min(d,2r-2)$ and $A=(3^r-1)/2$. The complex border and ordinary ranks satisfy","\\underline R_{\\mathbb C}(X)\\le\\ell^{t-2}A\\qquad R(X)\\le(d-t+1)\\ell^{t-2}A"]
+]);
 
 Proofs.add('minima','45fa5d0daea015bf181fb7d77b6f3b3655ba6073',{"minima": "papers/A/tensor-minima-sharp-recovery-of-principal-blocks-and-planar-price-gaps.tex"},String.raw`
 主分割の密度を指数和の底として読む。標本数の鋭さを示すには、標本点で消える指数和を実在する二つのマトロイドの差にまで持ち上げる必要がある。
@@ -301,6 +331,8 @@ Degenerate to the direct sum of equal-level blocks. Approximate the basis mixtur
 3 734 指数和の零点数 / Zeros of the difference of two profiles
 二つの曲線の差には高々 $2k$ 項しかない。一項の指数関数で割って微分すれば項が一つ減るので、Rolle の定理により相異なる $2k$ 点での一致は恒等的一致を強制する。
 Two profiles differ by at most $2k$ terms. Divide by one exponential and differentiate to remove it. Rolle’s theorem then forces identity from agreement at $2k$ distinct points.
+二つの候補の差で同じ指数を先に併合する。一番小さい指数の指数関数で割って微分すると項数が一つ減る。相異なる零点を一つ失うだけなので、ロルの定理の反復で非零の差が持てる零点数が決まる。
+Merge equal exponents in the difference of two candidates. Divide by the exponential of the least exponent and differentiate. This eliminates one term while Rolle's theorem loses at most one distinct zero. Induction bounds the zero count of a nonzero difference.
 
 6 764 有理水準を列配置で実現する / Realize rational levels by column lists
 水準 $r/m$ を重複度 $m$ で実現したい。別々の行空間に有理数体上の一様な $r\times m$ 行列を置く。直和の基底は各部分からちょうど $r$ 列を選び、逆にそのような選択はすべて基底になる。
@@ -314,6 +346,8 @@ Conversely clear the denominators of $2k-1$ nonnegative rational samples with $D
 =P(X)=\prod_j(1-2^{Ds_j}X),\qquad X=2^{-Ds}.
 係数の絶対値に共通の二冪を掛ければ、水準 $2^{-Di}$ でサイズも階数増分も整数になる。一様マトロイドの直和で両側を実現すれば、全指定点で一致しながら一方だけが水準 $1$ を持つ。
 Scaling the absolute coefficients by a common power of two makes both sizes and rank increments integral at every level $2^{-Di}$. Direct sums of uniform matroids realize both sides. They agree at all prescribed positions, yet only one has level one.
+線形従属だけでは正の重複度をもつ二つの主分割にはならない。符号を両辺に振り分けた後、分母を同時に払い、各水準の列数とランク増分を整数化する。一様マトロイドの直和による実現がこの算術条件を使う。
+A linear dependence alone need not produce two principal partitions with positive multiplicities. Separate the signs and clear denominators simultaneously so that column counts and rank increments at each level are integers. This arithmetic step permits realization by direct sums of uniform matroids.
 
 7:3,4 146 標本数の必要十分性と仮定の範囲 / Sharp recovery and its hypotheses
 恒等的に一致した二つの指数和で、最大の底の冪で割り $s\to\infty$ とすれば、その底と重複度が一致する。これを除いて繰り返す。逆向きの二例があるので、所定の非負有理位置では一標本も減らせない。
@@ -346,6 +380,9 @@ The right side is independent of the size of $\lambda$. Only now choose a suffic
   "9":["平面上の評価則と較正公式のもとで、$k=64$ の二基底構成の評価は $97$ ビットを $0.18088$ ビットより大きく上回る。","Under the planar and calibration hypotheses, the two-basis construction at $k=64$ exceeds 97 bits by more than 0.18088 bits.",[["twoBases64_comparison","https://github.com/ixixi/atg-papers/blob/45fa5d0daea015bf181fb7d77b6f3b3655ba6073/ATG/A/Comparison.lean#L77"],["excess64_bound","https://github.com/ixixi/atg-papers/blob/45fa5d0daea015bf181fb7d77b6f3b3655ba6073/ATG/A/Excess.lean#L45"]]],
   "5":["平面上の評価に関する仮定のもとで、向き付けを保つ任意に小さな有理摂動でも評価の差をいくらでも大きくできる。","Under the planar hypotheses, arbitrarily close rational realizations with the same orientation can have an arbitrarily large price gap.",[["unbounded_gap","https://github.com/ixixi/atg-papers/blob/45fa5d0daea015bf181fb7d77b6f3b3655ba6073/ATG/A/Separation.lean#L142"],["close_pencil","https://github.com/ixixi/atg-papers/blob/45fa5d0daea015bf181fb7d77b6f3b3655ba6073/ATG/A/Separation.lean#L114"]]]
 });
+Proofs.highlight('minima',[
+  ["5","向きが同じでも費用差は有界でない","An unbounded gap at fixed orientation","論文の平面配置に関する仮定の下で、向きのデータが等しく互いにいくらでも近い有理実現でも、費用差はいくらでも大きくなります。","Under the planar hypotheses in the paper, rational realizations with the same orientation can lie arbitrarily close together while their prices differ by an arbitrarily large amount."]
+]);
 
 Proofs.add('digits','45fa5d0daea015bf181fb7d77b6f3b3655ba6073',{"digits": "papers/DE/a-four-digit-threshold-for-two-term-transformations-and-exact-scheduling-on-projective-lines.tex"},String.raw`
 四桁の構成では片方の項で余るラベルを他方と共用する。五桁では両項に同じ縮約を掛けるだけで、ラベル写像の選び方によらず階数が不足する。
@@ -371,6 +408,8 @@ At each stage the use $U_t(w)$ of a word must fit its incoming multiplicity. Wit
 =N_t(w)=N_{t-1}(w)-U_t(w)+V_t(w).
 この検査を通る $q=2,3$ の手順がそれぞれ七段と五段で $q(P^4+Q^4)$ から $qT^4$ を作る。直和で $q\ge2$ のすべてを得る。この論法では一部だけの場合は決まらない。
 Certified schedules convert $q(P^4+Q^4)$ to $qT^4$ in seven stages for $q=2$ and five for $q=3$. Direct sums cover every $q\ge2$, leaving the single-copy case undecided.
+二コピー用と三コピー用の構成は、対角ラベルの互いに素な部分で同時に走らせる。各構成の第一項同士、第二項同士を合わせ、ラベルが異なる交差項が零になることを使う。整数 $q\ge2$ は全て $2a+3b$ と書ける。
+Run the two-copy and three-copy constructions on disjoint groups of diagonal labels. Combine their first terms and their second terms separately. Mixed labels contribute zero. This covers every $q\ge2$ because each is $2a+3b$ for nonnegative integers $a,b$.
 
 7 318 共通の縮約が残すブロック / Count surviving diagonal blocks
 出力と各入力に同じ積汎関数 $z$ を掛け、非零の語の数を $N_z$ とする。対角ラベルの直和では各生存語が独立なブロックを一つずつ与える。左右からラベル写像を掛けてもランクは増えず、二項を足すときは劣加法性を使える。
@@ -382,6 +421,8 @@ Choose $\omega$ attaining maximal slice rank $s>0$ of the returned catalyst. Eac
 =sN_z(y)\le s\sum_i N_z(v_i).
 この一つの不等式から触媒の次元とラベル写像の両方が消える。
 Division removes the catalyst dimension and all label maps from the inequality.
+触媒全体のランクの乗法性を仮定する必要はない。同じ触媒の最大ランクの切片を選べば、残る語ごとにその行列が独立な対角ブロックとして現れる。両辺に共通な正の切片ランクだけを約分できる。
+No multiplicativity of tensor rank for the catalyst is needed. Choose a maximal-rank slice of the same catalyst. Each surviving word carries a separate diagonal matrix block. The common positive slice rank, rather than the tensor rank, cancels.
 
 3:8 411 五桁を三桁と二桁に分配する / Allocating five digits between two terms
 可逆な桁写像なら、射影非同値性により目標の四文字をすべて保ったまま入力の一文字を消せる。第一項に三桁、第二項に二桁を割り当てて積縮約する。触媒の最大切片階数と残りの桁の共通因子を消去すると
@@ -406,6 +447,10 @@ The invertible case gives $1008/1024$ at five digits. A singular digit already g
   "4":["特異な桁写像が一つでもあれば、出力と入力のコピー数の比は $p/q\\le(3/4)^{n-2}$ となる。","One singular digit map bounds the output-to-input copy ratio by $p/q\\le(3/4)^{n-2}$.",[["singular_return_rate","https://github.com/ixixi/atg-papers/blob/45fa5d0daea015bf181fb7d77b6f3b3655ba6073/ATG/E/Multiplicity.lean#L97"]]],
   "9":["射影非同値な四点配置の二項変換では、五桁以上なら触媒を返しても $64p\\le63q$ である。","For two-term transformations of inequivalent quadruples on five or more digits, even a returned catalyst leaves $64p\\le63q$.",[["return_split","https://github.com/ixixi/atg-papers/blob/45fa5d0daea015bf181fb7d77b6f3b3655ba6073/ATG/E/Multiplicity.lean#L107"],["five_rate","https://github.com/ixixi/atg-papers/blob/45fa5d0daea015bf181fb7d77b6f3b3655ba6073/ATG/E/Multiplicity.lean#L134"]]]
 });
+Proofs.highlight('digits',[
+  ["4","特異な一桁が強制する指数的損失","Exponential loss from a singular digit","射影的に同値でない四点組の二項変換で、一つでも桁の写像が特異なら、$n$ 桁での出力対入力の比は次の指数的上界を満たします。","In the two-term transformation between inequivalent projective quadruples, even one singular digit map imposes the following bound on the output-to-input ratio at $n$ digits.","p/q\\le (3/4)^{n-2}"]
+]);
+
 Proofs.add('centers','9fbc8081af45222b7cb7f1719c9b3c9c4937d331',{"centers":"paper/main.tex"},String.raw`
 一つの切断で行列の中心を調べ、テンソルの中心に持ち上がらない場合の脚数を制限します。逆向きは既約性で三点を同時に選びます。
 Analyze matrix centers on a detecting cut and bound the number of legs when a tensor center fails to lift. In the converse direction irreducibility supplies three points simultaneously.
@@ -417,6 +462,8 @@ Compare row and column spaces of the difference matrices. Excluding the common-c
 2 499 軸の削除と分解 / Deleting an axis
 有効な一軸を他方に移しても大きな支持が残れば、隣接切断の因子分解を照合できる。持ち上げの失敗は削除後の支持が小さくなる型に限られる。
 If a support stays large on moving a leg across the cut, compare the factorizations on neighboring cuts. Failure to lift forces the small-support cases after deletion.
+行列中心があるとき、切断の各側では中心を引いた行列を一列と一行の積に書ける。脚を反対側へ移した切断でも同じ成分を与える必要がある。両側の台が十分に残れば、この整合性が一つの脚の因子を切り離し、中心の整合性を強制する。
+With a matrix center, the translated matrix factors as a column times a row. Moving a leg to the other side gives a second factorization of the same entries. Whenever enough support survives, compatibility separates the factor on the moved leg and forces agreement of centers.
 
 3:1,2 699 例外の消滅 / Eliminating exceptions
 中心がなければ先の二場合のいずれでも有効脚の総数は四以下になる。中心が二つある可能性も、異なる脚での分解の整合性により除かれる。
@@ -426,6 +473,8 @@ In either case the lack of a center bounds the total number of active legs by fo
 中心を引いた純テンソルの左右の三つの因子がそれぞれ独立となる開条件を既約性で同時に満たす。係数がすべて非零なら三つの外積の和のランクは三になる。
 Irreducibility intersects the open conditions for independence of the three factors on each side after translation. Three outer products with these independent factors and nonzero coefficients have rank three.
 =w=(x_1-x_2)-\lambda(x_3-x_2),\qquad\lambda\ne0,1
+必要な三点を各切断条件について別々に選ぶだけでは、一つの検出証拠にならない。小行列式の非消滅で書ける各条件が空でない開集合を定めるので、既約性により有限個の条件を同時に満たせる。
+Choosing separate triples for separate cut conditions would not give one witness. Each nonvanishing minor defines an open condition. Once each open is nonempty, irreducibility allows all finitely many conditions to hold for one triple.
 
 5:3,4 718 三点判定と復元 / Three-point test and recovery
 三点の結合は差の線形包に入るので検出性を与える。存在を確認すれば、一般の三点と有効な一脚の切断から線形方程式で中心を復元できる。
@@ -437,6 +486,10 @@ The combination lies in the difference span, hence detects. Once existence holds
   "4":["中心があれば、両側に有効脚が二つ以上ある切断で三点からランク三を得られる。","With a center, three points witness rank three on a cut with two active legs on each side.",[["three_point_detect","https://github.com/ixixi/irreducible-tensor-centers/blob/9fbc8081af45222b7cb7f1719c9b3c9c4937d331/IrreducibleTensorCenters/CenterFrame.lean#L129"]]],
   "5":["指定した切断でランク三以上を示す三点の存在は共通中心の存在と同値になる。","The existence of a successful triple on the specified cut is equivalent to the existence of a common center.",[["center_iff_three_point","https://github.com/ixixi/irreducible-tensor-centers/blob/9fbc8081af45222b7cb7f1719c9b3c9c4937d331/IrreducibleTensorCenters/CenterFrame.lean#L184"],["triple_recover","https://github.com/ixixi/irreducible-tensor-centers/blob/9fbc8081af45222b7cb7f1719c9b3c9c4937d331/IrreducibleTensorCenters/CenterFrame.lean#L200"]]]
 });
+Proofs.highlight('centers',[
+  ["3","中心の一意性に必要な活性脚の数","Three active legs suffice for uniqueness","全ての二点差の全平坦化がランク2以下のザリスキー既約族で、活性脚が三つ以上あれば、存在する中心は一意です。存在判定の五脚という仮定とは異なります。","In a Zariski irreducible family whose pairwise differences have all flattening ranks at most two, three active legs already imply uniqueness whenever a center exists. The five-leg condition concerns detection of existence."]
+]);
+
 Proofs.add('cancel','2efa9519bdd411ab9e2cef5069eada4f02934ca4',{"cancel":"papers/Cancellation/projective-cancellation.tex"},String.raw`
 混合された脚から列の極限を取り戻すと、退化は最小従属集合の分割問題になります。必要性と十分性の両方を同じ離散的な重みで証明します。
 Recovering column limits from mixed legs reduces degeneration to matching circuit splits. The same discrete weight gives both directions of the divisibility criterion.
@@ -444,6 +497,8 @@ Recovering column limits from mixed legs reduces degeneration to matching circui
 1 377 可逆変換での相殺 / Cancellation for isomorphisms
 中心射影で分離した部分空間に入射条件を課す。座標を混ぜた後でも射影点の重複度を復元できるので、可逆な場合には触媒を消去できる。
 Apply incidence tests to subspaces separated by central projections. The projective multiplicities can be recovered even after mixing coordinates, allowing cancellation in the invertible case.
+中心射影が与える成分に分けた上で、部分空間に属する列の個数を比較する。点の重複度はこの入射データの一部である。同じ補助因子から来る寄与を除いた後にも重複度が残るので、単なる台の一致より強い復元ができる。
+Split the record using central projections and compare the counts of columns incident with subspaces. Point multiplicities are encoded in this incidence data. Removing the contribution of the same auxiliary factor preserves the multiplicities, recovering more than just the underlying point sets.
 
 2 875 列への還元 / Recovery of columns
 中心の次元とフレームを追跡し、部分列でラベルを固定する。脚の混合を最初から禁止せずに、必要な列ごとの制約を極限から導く。
@@ -457,6 +512,8 @@ Assign minimal dependent sets to blocks to obtain the allowed splits. Conversely
 長さ $k_j$ に折れ線状の重みを与える。等分割からの変化は中央以外では零で、中央だけが $2m$ を失う。目標の損失は一コピーごとに二である。
 Weight each length by a piecewise linear function. Relative to equal splits, unequal splits away from the center preserve weight. The central split loses $2m$, while the target loses two per copy.
 =h_j=\min(j,2m-j)
+折れ線重みが線形な場所では左右に一単位ずらしても重みの和は変わらない。折れ目をまたぐ分割だけが差を生むので、全長の照合から中央の分割数だけを抽出できる。この段階で $m$ が $q$ を割る必要性が出る。
+Along a linear stretch of the weight, moving one unit in opposite directions leaves the total unchanged. Only a split across the corner contributes. Summing the length equations thus isolates the number of central splits and forces $m$ to divide $q$.
 
 5:3 1164 分割の構成 / Constructing the matching
 中央では $r$ 回、他の行では $r(m-h_j)$ 回を不等分割にする。任意の長さの指示関数を取り、二階差分を重み側に移すと供給と需要が一致する。
@@ -473,3 +530,6 @@ Take direct sums of the blocks to fix the two configurations. When $m=2$, length
   "5":["$q=mr$ なら全ての長さの必要個数を同時に満たせる。","For $q=mr$ all length multiplicities can be supplied simultaneously.",[["packing_iff","https://github.com/ixixi/atg-papers/blob/2efa9519bdd411ab9e2cef5069eada4f02934ca4/ATG/Cancellation/GhzPacking.lean#L157"],["thirty_supplied","https://github.com/ixixi/atg-papers/blob/2efa9519bdd411ab9e2cef5069eada4f02934ca4/ATG/Cancellation/GhzCounting.lean#L102"]]],
   "6":["$8m^2-2$ 点の固定配置対が全次元で整除条件を実現する。","A fixed pair of $8m^2-2$ points realizes the divisibility test in every dimension.",[["standard_divisor","https://github.com/ixixi/atg-papers/blob/2efa9519bdd411ab9e2cef5069eada4f02934ca4/ATG/Cancellation/GhzDivisor.lean#L94"],["thirty","https://github.com/ixixi/atg-papers/blob/2efa9519bdd411ab9e2cef5069eada4f02934ca4/ATG/Cancellation/GhzThirty.lean#L27"]]]
 });
+Proofs.highlight('cancel',[
+  ["1","可逆な局所変換では触媒を消去できる","Cancellation under invertible local maps","可逆な局所写像による同型では、任意の体で同じ非零触媒を両側から消去できます。点の重複も許されます。","For isomorphism under invertible local maps, any common nonzero catalyst cancels over any field. The statement allows repeated points."]
+]);

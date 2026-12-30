@@ -3,7 +3,6 @@
 const ResearchAtlas=(()=>{
  const names={
  tt:['TTの軸順序と計算量','Tensor train ordering'],
- circuits:['線形回路の命令共有','Sharing linear circuits'],
  tests:['行列化の最小検査数','Minimal flattening tests'],
  gaps:['有限体のランクの空白','Rank gaps over finite fields'],
  fields:['拡大体の乗算公式','Extension field products'],
@@ -42,9 +41,9 @@ const ResearchAtlas=(()=>{
   "cancel":["GHZ触媒の整除条件","Divisibility of GHZ catalysts"]
  });
  const layouts={
-  5:'. osculating invariant flags specht centers minima generator prices zeros cancel digits arrays cycles nodes fields tests tt error symmetry gaps paths joint circuits breaking degree signs floors pisot hilbert . fourier mills transfer products . . cantor series returns',
-  3:'cancel digits fields centers minima gaps arrays tests osculating paths tt invariant joint circuits generator error symmetry prices nodes breaking flags zeros specht cycles transfer degree signs products hilbert floors returns mills pisot series cantor fourier',
-  2:'digits cancel fields centers gaps minima tests arrays paths joint tt circuits osculating invariant prices generator cycles flags signs specht degree zeros symmetry nodes breaking error hilbert floors transfer pisot products mills returns fourier series cantor'
+  5:'. osculating invariant flags specht centers minima generator prices zeros cancel digits arrays cycles nodes fields tests tt error symmetry gaps paths joint . breaking degree signs floors pisot hilbert . fourier mills transfer products . . cantor series returns',
+  3:'cancel digits fields centers minima gaps arrays tests osculating paths tt invariant joint . generator error symmetry prices nodes breaking flags zeros specht cycles transfer degree signs products hilbert floors returns mills pisot series cantor fourier',
+  2:'digits cancel fields centers gaps minima tests arrays paths joint tt . osculating invariant prices generator cycles flags signs specht degree zeros symmetry nodes breaking error hilbert floors transfer pisot products mills returns fourier series cantor'
  };
  function positions(width){
    const cols=width<555?2:width<900?3:5;

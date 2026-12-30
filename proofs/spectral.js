@@ -10,6 +10,8 @@ Compare tridiagonal representations in two polynomial bases. The signs of neighb
 2 345 零点の衝突の排除 / Excluding collisions
 仮想的な重根で微分方程式を評価し、残りの根から得られる対数微分の条件と突き合わせる。衝突を許す局所条件が破れるため個数が変わらない。
 Evaluate the differential equation at a putative double root and compare with logarithmic derivatives from the other roots. The necessary local collision condition fails.
+零点数が変わる最初の時刻を考える。端点での消滅は有限次元の結論が排除し、モニックで次数が固定されるので有限区間の変形中に無限遠へ逃げられない。実根が非実共役対になるには、区間内部での衝突が必要になる。
+Consider the first possible change in the count. The finite theorem rules out vanishing at an endpoint. Monicity and fixed degree prevent escape to infinity on a compact parameter interval. A real pair could leave the real line only through an interior collision.
 
 3 410 離れた二つの尺度 / Separated scales
 係数漸化式を二通りに正規化して極限多項式を取り出す。単純な正の根の近くにそれぞれ元の零点を追跡する。
@@ -26,6 +28,8 @@ Integrate the local spectral bands of the tridiagonal matrix. Excluding outliers
 6:4,5 1926 臨界極限の一意性 / Uniqueness at critical scaling
 $z=D^{2/3}(4-X)/12$ として指数因子を除く。部分列極限の正則性、減衰、正の零点数で解を特定すると、どの部分列も同じ極限を与える。
 Use $z=D^{2/3}(4-X)/12$ and remove an exponential factor. Regularity, decay and the number of positive zeros identify the same solution in every subsequential limit.
+局所極限の方程式だけでは、どの固有準位を得たかは分からない。臨界点から離れた部分で余分な零点を排除し、有限次元で数えた節を極限まで追う。この操作がエネルギーの部分列極限を一つに絞る。
+The local limiting equation by itself does not identify a level. Exclude extra zeros away from the critical region and carry the finite nodal count into the limit. This pins all subsequential energy limits to the same level.
 
 7:6 2159 偶奇と準位 / Parity and level selection
 変数を二乗で置き換え、原点での条件から偶奇を定める。正の零点が $j$ 個残るので、反射と原点の零点の有無から全直線の準位が決まる。
@@ -40,3 +44,6 @@ A quadratic substitution and the boundary condition at the origin fix parity. Re
   "6":["臨界拡大で正規化した固有多項式と補正エネルギーは一意な準位に収束する。","At critical scaling the normalized eigenpolynomials and corrected energies converge to a unique level.",[["level_of_limit","https://github.com/ixixi/polynomial-eigenfunction-zeros/blob/c1c0469ab19734777c809367579dac060bd77033/PolynomialEigenfunctionZeros/QuarticLevel.lean#L104"],["critical_limit","https://github.com/ixixi/polynomial-eigenfunction-zeros/blob/c1c0469ab19734777c809367579dac060bd77033/PolynomialEigenfunctionZeros/QuarticConvergence.lean#L106"]]],
   "7":["$\\alpha=1/2,3/2$ で極限解はそれぞれ偶・奇の四次振動子解を与える。","At $\\alpha=1/2,3/2$ the limiting solutions give the even and odd sectors of a quartic oscillator.",[["sector_boundary","https://github.com/ixixi/polynomial-eigenfunction-zeros/blob/c1c0469ab19734777c809367579dac060bd77033/PolynomialEigenfunctionZeros/QuarticRadial.lean#L88"],["critical_tracking","https://github.com/ixixi/polynomial-eigenfunction-zeros/blob/c1c0469ab19734777c809367579dac060bd77033/PolynomialEigenfunctionZeros/QuarticTracking.lean#L80"],["interlace","https://github.com/ixixi/polynomial-eigenfunction-zeros/blob/c1c0469ab19734777c809367579dac060bd77033/PolynomialEigenfunctionZeros/QuarticParity.lean#L202"]]]
 });
+Proofs.highlight('zeros',[
+  ["4","零点の数が固有値の順番を決める","Counting zeros identifies the eigenvalue","論文の作用素で $m>-1$ とし、$e,t$ は実数とします。スペクトルの正値性・単純性などの有限次元の結論と、固有多項式の単純零点が $(0,4)$ に $j$ 個、$(4,\\infty)$ に $D-j$ 個あるという結論が共に成り立つ範囲は、次の不等式で決まります。","For the paper’s operator with $m>-1$ and real $e,t$, the finite spectral conclusions and the zero count hold together precisely in the range below. Eigenpolynomial $j$ has $j$ simple zeros in $(0,4)$ and $D-j$ in $(4,\\infty)$.","t+e(12D+4m+10)+2(3D+m+1)>0"]
+]);

@@ -1,4 +1,4 @@
-/* Keep the six choices visible while the model and its parameters change. */
+/* Keep the seven choices visible while the model and its parameters change. */
 .hero{grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:3.2%;padding-block:22px 33px;align-items:center}
 .hero .intro,.sculpture{min-width:0}
 .hero .intro{padding:12px 0}
@@ -14,7 +14,7 @@ html:lang(ja) #galleryTitle{font:500 15px/1.45 var(--sans);letter-spacing:.055em
 #tour{color:#96b4c9;font-size:13px;min-height:30px;padding-inline:8px 0}
 #tour svg{width:14px;height:14px;stroke-width:1.8}
 #tour:is(:hover,[aria-pressed=true]){color:var(--sea)}
-#artList{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(4px,.5vw,8px)}
+#artList{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:clamp(4px,.5vw,8px)}
 #artList button{position:relative;border:1px solid #90bad634;border-radius:9px;overflow:hidden;background:linear-gradient(145deg,#17304582,#0e1f304a);display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-width:0;padding:6px 0 9px;color:#b2c9d9;font-size:clamp(11px,.9vw,13px);font-weight:500}
 #artList button span{margin-top:5px;line-height:1.25;letter-spacing:0}
 #artList canvas{pointer-events:none;width:100%;height:auto;aspect-ratio:166/130;transition:transform .4s}
@@ -77,7 +77,7 @@ html:lang(ja) .art-title #figName{font:500 clamp(17px,1.45vw,22px)/1.4 var(--san
  .sculpture .knot-note{min-height:auto}
 }
 @media(max-width:990px){
- #choices{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #choices{grid-template-columns:repeat(4,minmax(0,1fr))}
  #choices button{padding-block:10px}
 }
 @media(max-width:450px){
@@ -100,7 +100,7 @@ html:lang(ja) .art-title #figName{font:500 clamp(17px,1.45vw,22px)/1.4 var(--san
  .hero .intro .scope{max-width:100%}
  .hero h1{font-size:7.05vw}
  .hero .actions a{font-size:14px;padding-inline:13px}
- #artList{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ #artList{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
  #artList button{padding:3px 0 7px;font-size:12px}
  #artList canvas{width:min(100%,81px)}
  #artList button span{margin-top:0}
@@ -135,7 +135,7 @@ html:lang(ja) .art-title #figName{font:500 clamp(17px,1.45vw,22px)/1.4 var(--san
  .gallery-head{margin-bottom:6px}
  #galleryTitle,html:lang(ja) #galleryTitle{font-size:14px}
  #tour{font-size:12px}
- #artList{grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}
+ #artList{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
  #artList canvas{width:100%}
  #artList button{padding:3px 0 7px;border-radius:7px;font-size:clamp(9px,2.64vw,12px)}
  #artList button span{margin-top:4px;letter-spacing:-.025em}
@@ -168,7 +168,7 @@ html:lang(ja) .art-title #figName{font:500 clamp(17px,1.45vw,22px)/1.4 var(--san
  #readerIndex{font-size:12px}
 }
 @media(max-width:379px){
- #artList{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #artList{grid-template-columns:repeat(4,minmax(0,1fr))}
  #artList button,#artList button[data-art=error]:lang(en){padding:2px 1px;flex-direction:row;justify-content:center;gap:2px;min-height:39px;font-size:10px}
  #artList canvas{width:41%;flex-shrink:1;min-width:0}
  #artList button span{margin-top:0;white-space:nowrap}

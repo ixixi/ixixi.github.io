@@ -6,8 +6,6 @@ const vocabulary={
  'Cut':'Split the axes into two groups. Combine one set of coordinates into a row address and the other into a column address. This rearrangement of entries is called a flattening.',
  'TT width':'Read the axes in order. At each boundary, measure the matrix rank across a cut between the axes already read and those still to come. The largest of these ranks gives the width for that order.',
  'NP-complete':'A proposed solution can be checked in polynomial time, and every problem in NP can be efficiently translated into this one. An efficient general solution would give efficient solutions to all problems in NP.',
- 'Gate':'A single operation in a computation, such as adding two values. A later operation may use the result again.',
- 'Laminar':'A family of sets in which any pair are disjoint or one contains the other. Think of the sets of files under different folders of the same directory tree.',
  'Finite field':'A finite collection of numbers where addition, subtraction, multiplication and division by a nonzero element work as usual. One example is the three remainders 0, 1 and 2, with arithmetic modulo three.',
  'Field extension':'A larger number system containing a smaller one. The complex numbers form a degree-two extension of the reals because each complex number needs two real coordinates.',
  'Projective line':'All the directions through the origin in a two-dimensional space. Two nonzero coordinate pairs describe the same direction when one is a scalar multiple of the other.',
@@ -43,7 +41,7 @@ const vocabulary={
  'Cantor set':'A nonempty compact set with no isolated points and no nontrivial connected pieces. The classical example is built by repeatedly deleting the open middle third of every remaining interval.'
 };
 const readingTerms={
- tt:['Tensor','Cut','TT width','NP-complete'],circuits:['Gate','Laminar'],tests:['Tensor','Cut','Rank'],
+ tt:['Tensor','Cut','TT width','NP-complete'],tests:['Tensor','Cut','Rank'],
  gaps:['Finite field','Cut','Product term','Rank'],fields:['Field extension','Finite field','Projective line'],paths:['Cut','Product term','Border rank'],
  minima:['Tensor','Principal blocks'],digits:['Projective line','Catalyst'],error:['Binary harmonic tensor','Product term','Frobenius error','Infimum'],
  nodes:['Root','Monic'],symmetry:['Binary harmonic tensor','Symmetric tensor','Coefficient cap'],breaking:['Symmetric tensor','Product term','Coefficient cap','Binary harmonic tensor'],

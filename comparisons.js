@@ -1,11 +1,5 @@
 // Definitions shared by the article and search index.
 const comparisons={
- "circuits": {
-  "context": [
-   "入力を変えて繰り返し実行するとき、同じ命令列は一度だけ保存できても、呼び出すたびに演算が必要です。そこで計算手順を比較するには、実行するゲート数と保存する命令数を分けて数えます。",
-   "A program can store a sequence once and run it many times on different inputs. Each call still performs arithmetic. A design therefore has two counts, the gates it executes and the instructions it stores."
-  ]
- },
  "tests": {
   "context": [
    "例えば4軸なら $12\\mid34$ と $13\\mid24$ で同じ成分を異なる行と列に並べます。検査とは一つの並べ方の行列ランクが2以下かを調べることです。先に検査する切り方を選び、どんな入力でも残りの条件が従うようにしたいのです。",

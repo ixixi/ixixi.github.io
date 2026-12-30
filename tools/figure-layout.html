@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Figure layout checks · Yuri Odagiri</title>
+<style>
+ body{font:16px/1.5 system-ui;color:#193847;background:#f5f7f3;max-width:80rem;margin:auto;padding:2rem}
+ button{font:inherit;padding:.5rem 1rem;background:#13675f;color:white;border-radius:.4rem;border:none}
+ iframe{display:block;border:0;height:900px} .sample{max-width:100%;overflow:auto}
+ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,th{padding:.5rem;text-align:left;border-bottom:1px solid #ccdcd4}tr[data-issue]{background:#ffe1c4}
+</style>
+<h1>Interactive figure layout checks</h1>
+<p>Measures the stage after every stop in the sequence, then tests the other controls on the opening frame. Reports changes of height or overflow in the guided scenes. The sample below the table uses the live homepage.</p>
+<button>Check both languages at four widths</button>
+<p role="status">Ready</p>
+<table><thead><tr><th>Language</th><th>Width</th><th>Figures</th><th>States</th><th>Height changes</th><th>Overflow in tour</th></tr></thead><tbody></tbody></table>
+<div class="sample"><iframe title="Homepage sample" width="390" src="../?lang=en&amp;viewport=29"></iframe></div>
+<script>
+const frame=document.querySelector('iframe'),button=document.querySelector('button'),progress=document.querySelector('[role=status]');
+const next=()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+async function test(lang,width){
+ frame.width=width;
+ await next();
+ const d=frame.contentDocument,pick=d.querySelector('#figurePick');
+ if(!pick?.options.length)throw Error('Figure browser did not load');
+ let states=0;
+ const changed=[],overflow=[];
+ const ids=Array.from(pick.options,o=>o.value);
+ for(const [index,id] of ids.entries()){
+   progress.textContent=lang+' · '+width+'px · '+(index+1)+' / '+ids.length+' · '+id;
+   pick.value=id;pick.dispatchEvent(new Event('change',{bubbles:true}));
+   const pair=d.querySelector('#workbench .w-pair');
+   if(!pair?.classList.contains('w-sized')||pair.closest('[data-figure]')?.dataset.figure!==id)throw Error('Missing layout for '+id);
+   const h=pair.offsetHeight;
+   const check=tour=>{
+     states++;
+     if(!h||pair.offsetHeight!==h)changed.push(id);
+     if(tour)for(const el of pair.children)if(el.scrollHeight>el.clientHeight+3||el.scrollWidth>el.clientWidth+3)overflow.push(id+'/'+el.className)
+   };
+   const buttons=d.querySelectorAll('#workbench [data-stop]');
+   for(const b of buttons){b.click();check(true)}
+   buttons[0].click();
+   const actions=Array.from(pair.querySelectorAll('[data-axis]'),b=>[b.dataset.axis,b.dataset.to]).slice(0,12);
+   for(const [a,v] of actions){
+     const b=Array.from(pair.querySelectorAll('[data-axis]')).find(x=>x.dataset.axis===a&&x.dataset.to===v);
+     if(b){b.click();check(false);buttons[0].click()}
+   }
+   if(index%4===0)await next()
+ }
+ const tr=document.querySelector('tbody').insertRow();
+ if(changed.length||overflow.length)tr.dataset.issue='';
+ for(const field of [lang,width,ids.length,states,...[changed,overflow].map(arr=>Array.from(new Set(arr)).join(', ')||'None')])tr.insertCell().textContent=field
+}
+button.onclick=async()=>{
+ button.disabled=true;
+ document.querySelector('tbody').replaceChildren();
+ try{
+   for(const lang of ['en','ja']){
+     const ready=new Promise(resolve=>frame.onload=resolve);
+     frame.src='../?viewport=29&lang='+lang;
+     await ready;
+     await frame.contentDocument.fonts.ready;
+     for(const width of [1280,768,390,320])await test(lang,width)
+   }
+   progress.textContent='Completed both languages'
+ }catch(e){progress.textContent=e.message}finally{button.disabled=false}
+};
+</script>
+</html>

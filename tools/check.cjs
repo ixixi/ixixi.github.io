@@ -9,7 +9,7 @@ const stale=vm.createContext({
   location:{href:'https://ixixi.github.io/?lang=ja&guide=returns&step=3#figures',replace:u=>redirected=u}
 });
 vm.runInContext(src('paper-core.js')+'\n'+src('app.js'),stale);
-assert.equal(redirected,'https://ixixi.github.io/?lang=ja&guide=returns&step=3&edition=28#figures');
+assert.equal(redirected,'https://ixixi.github.io/?lang=ja&guide=returns&step=3&edition=29#figures');
 const linkContext=vm.createContext({URL,tr:(en,ja)=>ja,location:new URL(redirected)});
 vm.runInContext(src('player.js'),linkContext);
 assert.equal(linkContext.lessonUrl('returns',6,'0.34'),'https://ixixi.github.io/?lang=ja&guide=returns&scene=6&epsilon=0.34#figures');
@@ -18,7 +18,7 @@ const prep=src("paper-core.js")+"\npapers=buildPapers();";
 const context=vm.createContext({console,assert,readTemplate:()=>src('tools/list.tpl'),window:{},document:{compatMode:'CSS1Compat',querySelector:()=>({})},write:(path,str)=>fs.writeFileSync(path,str)});
 vm.runInContext(['math/temml.min.js','typeset.js','ink.js','tensor.js','atlas.js','comparisons.js','scope.js','returns.js','locale.js','catalog.js','notebook.js','translations.js','terms.js','trails.js','illustrations.js','examples.js','expansions.js','algebra.js','geometry.js','discrete.js','orbits.js','research-figures.js','studio.js','forms.js','gallery.js','results.js','methodology.js','lessons.js','projection.js','sequence.js'].map(src).join('\n')+'\n'+prep,context);
 vm.runInContext(`
-assert.equal(new Set(papers.map(p=>p.doi).filter(Boolean)).size,35);
+assert.equal(new Set(papers.map(p=>p.doi).filter(Boolean)).size,34);
 assert.equal(picks[0],'hilbert');
 assert.equal(selectedResults[0][0],'hilbert');
 assert.equal(new Set(picks).size,9);
@@ -100,7 +100,7 @@ for(let w of [290,690,1150]){
 for(let i=0;i<2;i++){
  lang=i;
  const labels=Object.values(ResearchAtlas.names).map(o=>o[i]);
- assert.equal(new Set(labels).size,36);
+ assert.equal(new Set(labels).size,35);
  assert(labels.every(s=>s.length>4&&!/^\\d+$/.test(s)));
  assert(TensorStudy.structure().includes('class="tt-bits"'));
  for(let m=0;m<8;m++){
@@ -124,7 +124,7 @@ for(let i=0;i<2;i++){
    }
  })
 }
-console.log('36 named nodes, three layouts, 8 tensor entries and 15 flattenings checked in both languages');
+console.log('35 named nodes, three layouts, 8 tensor entries and 15 flattenings checked in both languages');
 const digits=s=>!/(NaN|undefined|Infinity)/.test(s);
 for(lang of [0,1]){
  papers=buildPapers();
@@ -142,7 +142,22 @@ const gradient={addColorStop:verify};
 const c=new Proxy({createRadialGradient:()=>gradient,createLinearGradient:()=>gradient},{get:(obj,k)=>obj[k]||verify});
 c.measureText=()=>({width:140});let frames=0;
 // Keep opening views in sync with their paper, parameter choices and captions.
-assert.equal(ResearchGallery.ids.length,6);
+assert.equal(ResearchGallery.ids.length,7);
+assert.equal(ResearchGallery.ids[0],'hilbert');
+let lastShift=1;
+for(const m of Forms.params.hilbert){
+ const {before,after,coefficients,shift,zoom}=Forms.quintic(m);
+ assert(shift>0&&shift<lastShift&&shift*zoom<.29);
+ lastShift=shift;
+ assert.equal(Forms.quintic(m).after.length,5);
+ for(const [j,[x,y]] of after.entries()){
+   let a=0,b=0;
+   for(const n of coefficients)[a,b]=[x*a-y*b+n,y*a+x*b];
+   assert(Math.hypot(a,b)<1e-12&&Math.hypot(x-before[j][0],y-before[j][1])<.03);
+   assert(after.every(([u,v],i)=>i===j||Math.hypot(x-u,y-v)>.9))
+ }
+ for(const slot of [0,1])assert.deepEqual(Figures.quinticWitness(m,slot).parts.map(f=>f.length-1),slot?[2,3]:[5])
+}
 for(const id of ResearchGallery.ids){
   assert(ResearchAtlas.names[id]&&get(id));
   const options=ResearchGallery.choices(id);
@@ -206,7 +221,7 @@ for(const a of Forms.params.nodes){
     for(const ring of rings)for(const [x,y] of ring)assert(Math.abs(Forms.magnitude2(xs,x,y)-level**2)<1e-7)
   }
 }
-console.log('6 models, 18 settings, 36 bilingual captions and geometry checked');
+console.log('7 models, 21 settings, 42 bilingual captions and geometry checked');
 for(const locale of [0,1])for(let i=0;i<lessons.length;i++)for(let j=0;j<=120;j++){
  drawScene(c,i,j/10,locale);
  frames++
@@ -297,7 +312,7 @@ vm.runInContext(String.raw`
 assert.deepStrictEqual(Object.keys(Proofs.entries).sort(),records.map(p=>p.id).sort());
 assert.deepStrictEqual(Object.keys(methods).sort(),records.map(p=>p.id).sort());
 assert.equal(new Set(selectedResults.map(row=>row[0])).size,10);
-assert.equal(new Set(records.map(r=>r.id)).size,36);
+assert.equal(new Set(records.map(r=>r.id)).size,35);
 for(lang of [0,1]){
  papers=buildPapers();
  for(const [id,tex,title,note] of selectedResults){
@@ -308,6 +323,16 @@ for(lang of [0,1]){
  for(const p of papers){
     const m=methods[p.id],html=PaperPage.render(p);
     const proof=Proofs.render(p), {steps,lead,roots,byKey}=Proofs.entries[p.id];
+    const extra=Proofs.highlights(p.id);
+    assert(extra&&html.includes(extra)&&!/(?:\$|temml-error|<merror|NaN|undefined)/.test(extra),p.id);
+    for(const {step} of Proofs.entries[p.id].results)assert(extra.includes('href="#'+step.anchor+'"'),p.id);
+    if(p.id==='hilbert'){
+       assert.equal(steps.length,41);
+       assert.deepEqual(byKey.get('31').alternatives,['24','29','30']);
+       assert.deepEqual(byKey.get('38').alternatives,['35','37']);
+       assert(steps.every(x=>x.lean.length)&&proof.includes('class="pf-routes"'));
+       assert(html.includes('view=hilbert'));
+    }
     assert(lead[lang]&&steps.length>=3&&proof.includes('class="display-math'),p.id);
     for(const prefix of ['href="#','id="']){
       const at=id=>html.indexOf(prefix+id+'"');
@@ -383,5 +408,6 @@ for(const [id,html] of output){
  fs.mkdirSync(folder,{recursive:true});
  fs.writeFileSync(path.join(folder,'index.html'),html)
 }
-console.log(output.length+' standalone papers, 72 proof outlines, 72 methodology sections, 10 bilingual selected results verified');
+const count=(field)=>vm.runInContext('Object.values(Proofs.entries).reduce((sum,e)=>sum+e.'+field+'.length,0)',context);
+console.log(output.length+' standalone papers, '+count('steps')+' proof steps and '+count('results')+' companion results checked in both languages');
 vm.runInContext(src("tools/figures.cjs"),context,{filename:"tools/figures.cjs"});

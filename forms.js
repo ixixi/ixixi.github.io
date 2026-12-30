@@ -1,4 +1,4 @@
-// Geometric models for the five studies accompanying the torus knots.
+// Geometric models for the six studies accompanying the torus knots.
 // All point sets and curves below are generated from the stated example.
 // Only the projections, lighting, and interpolation between samples are visual choices.
 const Forms=(()=>{
@@ -14,8 +14,8 @@ const Forms=(()=>{
  const rgb=(c,l=1,a=1)=>'rgba('+round(c[0]*l)+','+round(c[1]*l)+','+round(c[2]*l)+','+a+')';
  const hot=[255,166,92],violet=[178,133,255],aqua=[79,241,224],pink=[255,113,176],blue=[73,143,255];
  const white=[242,251,255];
- const theme={error:'#3a44a6',cycles:'#235688',tt:'#503aa2',pisot:'#8e3c41',nodes:'#126887'};
- const params={error:[5,3,8],cycles:[8,5,9],pisot:[18,9,27],tt:['ABCABC','ABABCC','AABBCC'],nodes:[0,.24,.48]};
+ const theme={hilbert:'#153677',error:'#3a44a6',cycles:'#235688',tt:'#503aa2',pisot:'#8e3c41',nodes:'#126887'};
+ const params={hilbert:[5,12,38],error:[5,3,8],cycles:[8,5,9],pisot:[18,9,27],tt:['ABCABC','ABABCC','AABBCC'],nodes:[0,.24,.48]};
  const at=(a,k)=>a[(k+a.length)%a.length];
  const lerp3=(a,b,t)=>[mix(a[0],b[0],t),mix(a[1],b[1],t),mix(a[2],b[2],t)];
  function pearl(c,p,size,col,amount=1){
@@ -369,11 +369,128 @@ const Forms=(()=>{
    path(c,shaft,'#ffce9379',1);
    origin.forEach(p=>pearl(c,view(p),max(2,s*5.8),'#ffd18a'))
  }
- const painters={error:harmonic,cycles:boolean,pisot,tt:flow,nodes:polynomial};
+// q = (3/2)^m. Work in z = x/q, so that two plots share the same scale.
+ // Compute floor(q^j)/q^j exactly as a rational before converting to double.
+ function quintic(m){
+   return cached('rph'+m,()=>{
+     const coefficients=seq(6,j=>{
+       const a=3n**BigInt(j*m),b=2n**BigInt(j*m);
+       return Number(a/b*b)/Number(a)
+     });
+     const before=seq(5,i=>i===2?[-1,0,0]:polar(1,PI*(i+1)/3,0));
+     const after=before.map(([x,y])=>{
+       // Simultaneous Horner evaluation of f and f' for complex Newton steps.
+       for(let k=0;k<9;k++){
+         let a=1,b=0,u=0,v=0;
+         for(const term of coefficients.slice(1)){
+           [u,v]=[u*x-v*y+a,u*y+v*x+b];
+           [a,b]=[a*x-b*y+term,a*y+b*x]
+         }
+         const d=u*u+v*v;
+         x-=(a*u+b*v)/d;y-=(b*u-a*v)/d
+       }
+       return [x,y,0]
+     });
+     const delta=after.map(([x,y],i)=>[x-before[i][0],y-before[i][1]]);
+     const shift=max(...delta.map(v=>hypot(...v)));
+     return {coefficients,before,after,delta,shift,zoom:({5:10,12:100,38:3000000})[m]}
+   })
+ }
+// The two planes have the same orientation. Height on a connecting arc
+ // separates paths of the group action from points in the complex plane.
+ function galois(c,w,h,t,m,dx,dy,small,tiny){
+   const {before,after,delta,zoom}=quintic(m);
+   const r=min(w*(tiny?.29:w<420?.16:.175),h*.269),gap=min(w*.212,h*.341);
+   const z0=tiny?0:-h*.025;
+   const rot=rotation(dx+.24*sin(t*.32),dy-.32+.16*cos(t*.43),.05*sin(.37*t));
+   const arc=(u,v,s,side=1)=>{
+     const a=4*s*(1-s),[x,y]=lerp3(u,v,s),k=side*a*.104;
+     return [x+k*(v[1]-u[1]),y-k*(v[0]-u[0]),a*(.34+.26*hypot(v[0]-u[0],v[1]-u[1]))]
+   };
+   const size=clamp((w-250)/370),font=14+size*6;
+   function plane(rounded){
+     const pts=rounded?after:before,bright=rounded?'#78ffe2':'#ffd28e',shade=rounded?'#19b8ca':'#f08955';
+     const cx=tiny?0:rounded?gap:-gap;
+     const project=v=>{const [x,y,z]=rot(v);return [cx+x*r,z0-y*r,z]};
+     const outline=(radius,phase=0,span=tau)=>seq(81,i=>project(polar(radius,phase+i/80*span,0)));
+     glow(c,cx,z0,r*1.55,shade,.21);
+     path(c,outline(1.12),bright+'40',.9,shade+'0c');
+     for(let j=0;j<12;j++){
+       const a=j*tau/12;
+       path(c,[project([0,0,0]),project(polar(1.11,a,0))],j%3?'#cfedff15':'#dbeeff54',.8)
+     }
+     for(const f of [.33,.66,1])path(c,outline(f),bright+(f===1?'90':'33'),f===1?1.25:.8);
+     for(let j=0;j<72;j++){
+       const a=j*tau/72;
+       path(c,[project(polar(1.107,a,0)),project(polar(j%6?1.125:1.16,a,0))],bright+(j%6?'4d':'b9'),1)
+     }
+     // Each allowed image is connected once. The highlighted beads execute
+     // a single permutation at a time (the two swaps on the left are coupled).
+     const edges=[];
+     pts.forEach((u,i)=>pts.forEach((v,j)=>{
+       if(i>=j||(!rounded&&i+j!==4))return;
+       const hue=rounded?(j-i===1||j-i===4?bright:'#78bcff'):bright;
+       const curve=seq(small?25:49,k=>project(arc(u,v,k/(small?24:48))));
+       edges.push({curve,hue,depth:curve[(curve.length-1)/2][2]})
+     }));
+     c.save();c.globalCompositeOperation='lighter';
+     for(const {curve,hue,depth} of edges.sort((a,b)=>a.depth-b.depth)){
+       path(c,curve,hue+'0d',r*.072);
+       path(c,curve,hue+'26',r*.032);
+       path(c,curve,hue+'be',max(.85,r*.011));
+       if(!small)for(let i=1;i<curve.length-1;i+=2){
+         const [x,y]=curve[i];
+         ball(c,x,y,.64+.45*sin(t*3+i*.32+depth*3),hue+'bc')
+       }
+     }
+     c.restore();
+     const cycle=t/2.9+.29,progress=smooth(((cycle%1)-.12)/.78);
+     const perm=rounded?[[1,2,3,4,0],[0,3,2,1,4],[3,0,4,2,1],[2,1,0,3,4]][Math.floor(cycle)%4]:[4,3,2,1,0];
+     pts.forEach((v,i)=>{
+       const p=project(v),[x,y]=p;
+       if(rounded){
+         const q=project(before[i]);
+         c.beginPath();c.arc(...q.slice(0,2),r*.114,0,tau);c.strokeStyle='#ffd28e99';c.lineWidth=1;c.stroke()
+       }
+       glow(c,x,y,r*.37,shade,.61);
+       pearl(c,p,max(3,r*.068),bright)
+     });
+     if(!tiny)pts.forEach((v,i)=>{
+       const j=perm[i],move=s=>project(arc(v,pts[j],s,i<j?1:-1));
+       if(i===j)return;
+       for(let k=10;k>0;k--){
+         const [x,y]=move(max(0,progress-.013*k));
+         ball(c,x,y,r*.035*(1-k/12),bright+'8c')
+       }
+       glint(c,move(progress),r*.034,bright)
+     });
+     if(tiny)return;
+     Studio.text(c,rounded?'$S_5$':'$C_2$',cx,-h*.385,font*1.36,bright);
+     const lab=rounded?tr('Rounded','切り捨て後'):tr('Exact','切り捨て前');
+     Studio.text(c,lab+'  ·  '+(rounded?'$120$':'$2$'),cx,-h*.304,font*.84,bright)
+   }
+   if(!tiny)plane(false);
+   plane(true);
+   if(tiny)return;
+   // Small multiples in the *untilted* complex plane, one common scale.
+   // Each segment starts at its own exact root and ends at its rounded mate.
+   const y=h*.355,d=min(w*.115,h*.17),radius=min(d*.39,r*.299);
+   for(let i=0;i<5;i++){
+     const x=d*(i-2),[a,b]=delta[i],u=x+a*r*zoom,v=y-b*r*zoom;
+     glow(c,x,y,radius*1.25,'#488fbc',.22);
+     c.beginPath();c.arc(x,y,radius,0,tau);c.strokeStyle='#98cded59';c.lineWidth=.9;c.stroke();
+     path(c,[[x-radius,y],[x+radius,y]],'#91bed55c');
+     path(c,[[x,y-radius],[x,y+radius]],'#91bed55c');
+     path(c,[[x,y],[u,v]],'#cfefe8',1.4);
+     ball(c,x,y,max(2,radius*.12),'#ffc473');glint(c,[u,v],max(1.9,radius*.105),'#4bffe2')
+   }
+   Studio.text(c,'$\\times '+zoom+'$',-d*2.57,y,font*.84,'#f3d7ad',500,'right')
+ }
+ const painters={hilbert:galois,error:harmonic,cycles:boolean,pisot,tt:flow,nodes:polynomial};
  function draw(c,w,h,t,id,key,dx=0,dy=0,fine=true,tiny=false){
    base(c,w,h,t,id,tiny);
    painters[id](c,w,h,t,params[id][key],dx,dy,!fine||tiny,tiny);
    c.restore()
  }
- return {params,draw,harmonicPoint,cube,states,alpha,conjugate,roots,sections,magnitude2}
+ return {quintic,params,draw,harmonicPoint,cube,states,alpha,conjugate,roots,sections,magnitude2}
 })();

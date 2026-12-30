@@ -6,7 +6,7 @@ const PaperPage=(()=>{
  const home=(section='')=>'/?lang='+tr('en','ja')+section;
  const outside=(url,label,cls='')=>'<a class="'+cls+'" href="'+url+'" target="_blank" rel="noopener">'+label+ic('out')+'</a>';
  const doi=p=>'10.5281/zenodo.'+p.doi;
- const threeD=['tt','returns','error','cycles','nodes','pisot'];
+ const threeD=['hilbert','tt','returns','error','cycles','nodes','pisot'];
  function method(p){
    const m=methods[p.id],reference=p.root+'/blob/main/'+m.source;
    const badges=[
@@ -35,7 +35,7 @@ const PaperPage=(()=>{
     '</div></div>'
  }
  function contents(p){
-   const views=[['overview','Overview','概要'],['result','Main result','主な結果'],['illustration','Interactive figure','図解と具体例'],['proof','Proof structure','証明の構造'],['methodology','Research methodology','研究方法と検証範囲'],['related','Related papers','関連論文']];
+   const views=[['overview','Overview','概要'],['result','Main results','主な結果'],['illustration','Interactive figure','図解と具体例'],['proof','Proof structure','証明の構造'],['methodology','Research methodology','研究方法と検証範囲'],['related','Related papers','関連論文']];
    const film=lessons.findIndex(m=>m.id===p.id);
    const model=threeD.includes(p.id);
    return '<div class="paper-toc"><div class="paper-wrap" role="navigation" aria-label="'+tr('In this paper','ページ内の目次')+'">'+
@@ -46,7 +46,7 @@ const PaperPage=(()=>{
  }
  function render(p){
    const id=p.id,tt=id==='tt',film=lessons.findIndex(m=>m.id===id),pair=linked(id);
-   const result='<section id="result"><h2>'+tr('Main result','主な結果')+'</h2><p>'+prose(p.result)+'</p>'+paperFormula(id)+
+   const result='<section id="result"><h2>'+tr('Main results','主な結果')+'</h2><p>'+prose(p.result)+'</p>'+paperFormula(id)+
      '<div class="result-links"><a class="method-link" href="#proof">'+tr('Proof structure','証明の構造')+ic('down')+'</a>'+
      '<a class="method-link" href="#methodology">'+tr('Verification, assumptions and novelty','形式化の範囲・仮定・新規性を確認')+ic('down')+'</a></div></section>';
    const setting='<section id="overview"><h2>'+tr('The setting','前提と定義')+'</h2>'+
@@ -61,7 +61,7 @@ const PaperPage=(()=>{
    const related='<section id="related"><div class="section-intro"><h2>'+tr('Related papers','関連論文')+'</h2><a class="text-link" href="'+home('#atlas')+'">'+tr('Research map','研究マップ')+ic('right')+'</a></div><div class="related">'+pair.map(([x,n])=>'<a href="'+anchor(x)+'"><div>'+tag(x)+'<h3>'+x.title+'</h3><p>'+prose(n)+'</p></div>'+ic('right')+'</a>').join('')+'</div></section>';
    return header(p)+contents(p)+'<div class="paper-wrap paper-body">'+
      '<p class="question">'+prose(p.q)+'</p>'+
-     '<div class="paper-columns">'+setting+result+'</div>'+figure+
+     '<div class="paper-columns">'+setting+result+'</div>'+Proofs.highlights(id)+figure+
      argument+supplement+Proofs.render(p)+method(p)+related+'</div>'
  }
  function enhance(p,state,figureState){

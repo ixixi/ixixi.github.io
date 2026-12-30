@@ -144,6 +144,6 @@
   }
  }
  lang=original;
- console.log('36 interactive figures in both languages · '+checked+' rendered states, '+actions+' control transitions and 65,535 decomposition steps checked')
+ console.log('35 interactive figures in both languages · '+checked+' rendered states, '+actions+' control transitions and 65,535 decomposition steps checked')
 })();
 
