@@ -536,3 +536,60 @@ The map from paths to reals is continuous and injective by independence. Compact
   "4":["確率一で全経路に同時に、係数和が非零なら指数は $\\tau$ 以下、さらに消去が有限回なら $2$ 以下となる。","Almost surely, every combination with nonzero coefficient sum has exponent at most $\\tau$, and at most two if cancellation occurs only finitely often.",[["fair_summable","https://github.com/ixixi/cantor-irrationality-spectrum/blob/b91e6b8a8318f489f8dbe651aa44572bccb6ec0a/CantorSpectrum/FairSpectrum.lean#L230"],["ae_spectrum","https://github.com/ixixi/cantor-irrationality-spectrum/blob/b91e6b8a8318f489f8dbe651aa44572bccb6ec0a/CantorSpectrum/FairSpectrum.lean#L258"]]],
   "10":["各 $\\tau\\ge2$ に対し、各点の無理数度が $2$、任意の異なる二点の和では $\\tau$、差では無限大となる代数的独立な Cantor 集合が存在する。","For every $\\tau\\ge2$, an algebraically independent Cantor set exists with exponent two at each point, $\\tau$ for every distinct pair’s sum and infinity for its difference.",[["spectrum_exists","https://github.com/ixixi/cantor-irrationality-spectrum/blob/b91e6b8a8318f489f8dbe651aa44572bccb6ec0a/CantorSpectrum/FairSpectrum.lean#L268"],["Spectrum.single","https://github.com/ixixi/cantor-irrationality-spectrum/blob/b91e6b8a8318f489f8dbe651aa44572bccb6ec0a/CantorSpectrum/Explicit.lean#L75"],["Spectrum.pair","https://github.com/ixixi/cantor-irrationality-spectrum/blob/b91e6b8a8318f489f8dbe651aa44572bccb6ec0a/CantorSpectrum/Explicit.lean#L81"]]]
 });
+Proofs.add('hilbert','a81a22fd75c92364d38327112881fb480e81a4da',{"hilbert":"paper/main.tex"},String.raw`
+局所近似の差を消去してトーラス上の写像を得ます。その幾何学的一般ファイバーと、整数点での被覆の分解を結ぶのが分岐排除です。最後に共役の乗法関係から次元を計算します。
+Eliminating differences of local approximations produces a map from a torus. The key step connects its geometric generic fiber with splitting over integer points by ruling out ramification. Multiplicative relations among conjugates then give the dimension.
+
+1 377 局所近似の商 / The common quotient
+ねじれを周期で消し、剰余類ごとに共役のべきをトーラスの指標で表す。各場所の近似を共通の商に射影すると、残るずれは高さが指数変数に対して劣線形のパラメータに吸収できる。
+Kill torsion by passage to residue classes and express conjugate powers as characters. After projecting the local expansions to the same quotient, the remaining shifts are parameters of height sublinear in the time index.
+
+2:1 480 幾何学的障害 / The obstruction from a cover
+非支配なら像の閉包を使う。支配的なら関数体内の相対代数閉包から非自明な有限被覆を取る。べき写像に合わせて部分列を取り、有界な射影のずれを固定して像を元の体に降下する。
+In the nondominant case take the image closure. Otherwise the relative algebraic closure gives a nontrivial finite cover. Pass to a subsequence compatible with the power map, fix the bounded projected shift and descend the resulting obstruction.
+
+3:1 848 行を交換する一般性の証明 / Genericity by exchanging rows
+無限個の零点を仮定し、自由座標の全次数が最小の関係を選ぶ。場所ごとの近似式を基底に組み込み、行を一つずつ交換する。部分空間定理が強制する関係に最小性を使い、自由座標への依存を消す。
+Assume infinitely many zeros and minimize the total degree in the free coordinates. Insert the local approximations into bases one row at a time. Minimality applied to the relations forced by the Subspace Theorem removes the dependence on the free coordinates.
+
+4 1207 分岐因子の極 / A pole on a ramified divisor
+共通の射影モデルに境界を置き、対数微分の引き戻しで分岐を検出する。切断された数え上げ関数とモデルの高さを比較し、一つの分岐因子に極をもつ関数の分母を制御する。
+On a common projective model the pullback of logarithmic differentials detects ramification. Compare truncated counting with the model heights to control the denominator of a function allowed a pole on one ramified divisor.
+
+5:3,4 1292 高いべきと行の除去 / High powers and omitted rows
+極をもつ関数の高いべきを評価空間に入れる。分母に沿う核を計算して重みの大きい行を除くと、残る局所的な損失は小さい。部分空間定理による非自明な関係は一般性に反するため、余次元一で分岐はなく、純性を適用できる。
+Insert a high power of the function with a pole. Computing the kernel along its denominator lets one omit high-weight rows while controlling local losses. The Subspace Theorem would contradict genericity. Purity upgrades the absence of divisorial ramification.
+
+6:2,5 1541 被覆から特殊化へ / From covers to specialization
+有限エタール被覆を共通べきで分解する。相対代数閉性により、新たに出現した有理根は一般点で既に存在するはずである。トレースで数体の変動を処理し、レゾルベントで置換像の縮小を根の出現に帰着する。
+Split the finite étale cover after a common power. Relative algebraic closedness then forces a putative new rational root to exist generically. Traces handle varying fields and resolvents convert a drop in permutation image into the appearance of a root.
+
+7 2892 共役から残る行 / Surviving rows from conjugates
+指数の最大公約数で指標を取り直す。非単数ピゾ数なら独立、単数なら積が固定、サレム数なら逆数対が同じ座標を与える。従ってトーラスの次元は順に $d,d-1,d/2$ となる。
+Rebase the characters using the gcd of the exponents. The three cases give independent coordinates, coordinates with fixed product, or reciprocal pairs. Their torus dimensions are respectively $d,d-1,d/2$.
+
+8 2498 疎なべき和の閉性 / Relative closure for sparse sums
+対数ヤコビ行列の最大小行列式には指数の相異によって一意な単項式が残る。一列を除いて微分の係数を解き、余った変数で分母を制御する。ローラン環での閉性を示せば、分母を払って正規性を使うことで関数体の結論が従う。
+Distinct exponents distinguish a monomial in each maximal logarithmic minor. Solve for differential coefficients while omitting a column and use the spare variable to control denominators. Clearing denominators and using normality passes the closure calculation to function fields.
+
+9:6,7,8 2920 次元が一致する境界 / The equal-dimension boundary
+例外べきがなければ商に障害は残らない。有限閾値未満なら全剰余類で疎なべき和の補題が使える。類 $0$ では全行が残る。次元が等しければ、支配的な場合にも二乗写像との合成で次数が少なくとも $2^r$ となり幾何条件が破れる。
+With no exceptional power there is no surviving obstruction. Below the finite threshold the sparse lemma applies on every class. Class zero retains every row. At equality even a dominant map becomes generically finite of degree at least $2^r$ after squaring, violating the test.
+=J_c=\{i:h\mid cD_i\},\qquad \max_c\#J_c=k
+
+10:9 3087 丸めた五次式 / The rounded quintic
+一般モニック五次式に特殊化の結論を適用する。一般点の置換像は対称群全体で、底の閾値は無限大である。付録の有限範囲については素数ごとの因数分解型で別に認証している。
+Apply specialization to the generic monic quintic. Its permutation image is the full symmetric group and the base has infinite threshold. The appendix independently certifies a finite interval via factorization patterns modulo primes.
+=f_m(x)=\sum_{j=0}^{5}\lfloor (3/2)^{jm}\rfloor x^{5-j}
+`,{
+  "1":["局所表示の係数差を張る空間で割ると、各場所で同じローラン写像 $P$ が得られる。","Quotienting by the span of local coefficient differences gives a single Laurent map $P$ at every place.",[["frame_coordinates","https://github.com/ixixi/rounded-powers-hilbert/blob/a81a22fd75c92364d38327112881fb480e81a4da/RPH/Projection.lean#L200"]]],
+  "2":["ある $N$ で $P\\circ[N]$ が非支配的か幾何学的一般ファイバーが整でなければ、薄集合を有限回しか訪れないという条件は破れる。","If some $P\\circ[N]$ fails dominance or geometric integrality of the generic fiber, thin-set avoidance fails.",[["geometric_iff","https://github.com/ixixi/rounded-powers-hilbert/blob/a81a22fd75c92364d38327112881fb480e81a4da/RPH/CoverLattice.lean#L42"],["descent","https://github.com/ixixi/rounded-powers-hilbert/blob/a81a22fd75c92364d38327112881fb480e81a4da/RPH/CoverLattice.lean#L59"]]],
+  "3":["移動するパラメータの関数体上の非零ローラン関係は評価点上で最終的に消えない。","Every nonzero Laurent relation over the moving parameter field is eventually nonzero on the evaluation sequence.",[["RPH.Recheck.GenericApplications.generic_rows","https://github.com/ixixi/rounded-powers-hilbert/blob/a81a22fd75c92364d38327112881fb480e81a4da/RPHInputs/Branches.lean#L313"],["RPH.Recheck.GenericTorus.exchange_powers","https://github.com/ixixi/rounded-powers-hilbert/blob/a81a22fd75c92364d38327112881fb480e81a4da/RPHInputs/Branches.lean#L351"]]],
+  "4":["分岐があれば、持ち上げた点における分岐因子の寄与は劣線形に抑えられる。","Under the lifting hypothesis a ramified divisor contributes only sublinear height along the lifts.",[["RPH.Recheck.ModelHeight.pole_bound","https://github.com/ixixi/rounded-powers-hilbert/blob/a81a22fd75c92364d38327112881fb480e81a4da/RPHInputs/Branches.lean#L621"],["proofV","https://github.com/ixixi/rounded-powers-hilbert/blob/a81a22fd75c92364d38327112881fb480e81a4da/RPHInputs/Results.lean#L19"]]],
+  "5":["持ち上げが続くとローラン環の正規化は有限エタールになる。","Persistent lifts force the normalization over the Laurent ring to be finite étale.",[["RPH.Recheck.Box.branch_criterion","https://github.com/ixixi/rounded-powers-hilbert/blob/a81a22fd75c92364d38327112881fb480e81a4da/RPHInputs/Branches.lean#L157"],["RPH.Recheck.Main.etale","https://github.com/ixixi/rounded-powers-hilbert/blob/a81a22fd75c92364d38327112881fb480e81a4da/RPHInputs/Branches.lean#L563"]]],
+  "6":["すべての剰余類と共通べきで幾何条件が成り立てば、許容範囲の特殊化で根への作用は保存される。","The geometric tests on all classes and power maps suffice to preserve the root action under admissible specializations.",[["RPH.Recheck.Splitting.etale_splits","https://github.com/ixixi/rounded-powers-hilbert/blob/a81a22fd75c92364d38327112881fb480e81a4da/RPHInputs/Branches.lean#L1011"],["uniform_iff_root_exclusion","https://github.com/ixixi/rounded-powers-hilbert/blob/a81a22fd75c92364d38327112881fb480e81a4da/RPH/Uniform.lean#L50"],["entryII","https://github.com/ixixi/rounded-powers-hilbert/blob/a81a22fd75c92364d38327112881fb480e81a4da/RPHInputs/Results.lean#L30"]]],
+  "7":["最初の例外べきが $X^h$ なら、類 $c$ に残る添字は $h\\mid cD_i$ を満たすものである。","If $X^h$ is the first exceptional power, precisely the indices satisfying $h\\mid cD_i$ survive on class $c$.",[["survivors","https://github.com/ixixi/rounded-powers-hilbert/blob/a81a22fd75c92364d38327112881fb480e81a4da/RPH/SparseSums.lean#L81"],["goodAt_iff","https://github.com/ixixi/rounded-powers-hilbert/blob/a81a22fd75c92364d38327112881fb480e81a4da/RPH/SparseReduction.lean#L52"]]],
+  "8":["残るべき和の個数がトーラスの次元未満なら、共通べきの後も幾何学的一般ファイバーは整である。","Fewer surviving power sums than torus coordinates give a geometrically integral generic fiber after every common power.",[["rows_result","https://github.com/ixixi/rounded-powers-hilbert/blob/a81a22fd75c92364d38327112881fb480e81a4da/RPH/SparseRows.lean#L89"],["drows_result","https://github.com/ixixi/rounded-powers-hilbert/blob/a81a22fd75c92364d38327112881fb480e81a4da/RPH/SparseTransfer.lean#L12"]]],
+  "9":["任意の有界な丸めについて普遍ヒルベルト性は $k<r(X)$ と同値である。","Every bounded rounding is universally Hilbert exactly when $k<r(X)$.",[["entryI","https://github.com/ixixi/rounded-powers-hilbert/blob/a81a22fd75c92364d38327112881fb480e81a4da/RPHInputs/Results.lean#L23"],["sparse_threshold","https://github.com/ixixi/rounded-powers-hilbert/blob/a81a22fd75c92364d38327112881fb480e81a4da/RPH/SparseThreshold.lean#L26"]]],
+  "10":["$q=(3/2)^m$ の各べきを別々に切り捨てた五次式のガロア群は最終的に $S_5$ である。","Rounding the powers of $q=(3/2)^m$ separately gives Galois group $S_5$ for all sufficiently large $m$.",[["RPH.Recheck.Main.quintics","https://github.com/ixixi/rounded-powers-hilbert/blob/a81a22fd75c92364d38327112881fb480e81a4da/RPHInputs/Branches.lean#L549"],["all_rows","https://github.com/ixixi/rounded-powers-hilbert/blob/a81a22fd75c92364d38327112881fb480e81a4da/RPH/FinitePrimeGroup.lean#L73"]]]
+});

@@ -10,7 +10,7 @@ const PaperPage=(()=>{
  function method(p){
    const m=methods[p.id],reference=p.root+'/blob/main/'+m.source;
    const badges=[
-     outside(p.url,'Zenodo'),
+     outside(p.url,p.doi?'Zenodo':'GitHub'),
      m.hex&&outside('https://hexagonmath.org/abs/'+m.hex,'Hexagon'),
      m.registry&&outside('https://palomar-registry.org/entry.html?id='+m.registry+'&amp;version=1','Palomar')
    ].filter(Boolean).join('');
@@ -19,7 +19,7 @@ const PaperPage=(()=>{
    const note=tr('The scope below follows the linked Lean 4 sources and proof notes. External assumptions distinguish mathematical hypotheses from imported proofs. Novelty describes the contribution claimed in the preprint.','形式化の範囲は、公開されているLean 4の宣言と対応資料に基づきます。外部仮定の欄では、仮定として置いた命題と、ライブラリから読み込む証明を区別します。新規性は論文が提示する貢献をまとめたものです。');
    return '<section class="method" id="methodology" aria-labelledby="methodTitle"><div class="section-intro"><h2 id="methodTitle">'+tr('Research methodology','研究方法と検証範囲')+'</h2><p>'+note+'</p></div>'+
     '<div class="method-grid">'+
-    '<section id="publication"><h3>'+tr('Publication status','公開状況')+'</h3><p>'+tr('Preprint archived on Zenodo on '+p.dateStr+'. ',p.dateStr+'にZenodoで公開したプレプリントです。')+policy+'</p><div class="method-links">'+badges+'</div></section>'+
+    '<section id="publication"><h3>'+tr('Publication status','公開状況')+'</h3><p>'+(p.doi?tr('Preprint archived on Zenodo on '+p.dateStr+'. ',p.dateStr+'にZenodoで公開したプレプリントです。'):tr('Preprint available on GitHub, dated '+p.dateStr+'. ',p.dateStr+'付のプレプリントをGitHubで公開しています。'))+policy+'</p><div class="method-links">'+badges+'</div></section>'+
     '<section id="formal"><h3>'+tr('Formal verification','主要定理の形式化範囲')+'</h3><p>'+info(m.formal)+'</p><div class="method-links">'+outside(p.statement,'Lean 4 <code>'+p.decl+'</code>')+outside(reference,tr('Proof notes','形式化の資料'))+'</div></section>'+
     '<section id="assumptions"><h3>'+tr('External assumptions','外部仮定と依存関係')+'</h3><p>'+info(m.external)+'</p><div class="method-links">'+outside(m.extra||reference,tr('Check dependencies','依存関係を確認'))+'</div></section>'+
     '<section id="novelty"><h3>'+tr('Novelty','新規性')+'</h3><p>'+info(m.novelty)+'</p><div class="method-links">'+outside(p.source,tr('Read the manuscript','論文本文で確認'))+'</div></section>'+
@@ -31,7 +31,7 @@ const PaperPage=(()=>{
    return '<div class="paper-mast"><div class="paper-wrap">'+
      '<div class="paper-meta"><a href="'+home('#papers')+'">'+ic('left')+tr('All papers','論文一覧')+'</a>'+tag(p)+'<span>'+tr('Preprint','プレプリント')+'</span></div>'+
      '<h1 id="paperTitle">'+tr(p.full,p.title)+'</h1>'+tr('','<p lang="en" class="original">'+p.full+'</p>')+
-     '<div class="paper-by"><span>Yuri Odagiri</span><time datetime="'+p.date+'">'+p.dateStr+'</time>'+outside('https://doi.org/'+doi(p),doi(p))+'</div>'+links+
+     '<div class="paper-by"><span>Yuri Odagiri</span><time datetime="'+p.date+'">'+p.dateStr+'</time>'+(p.doi?outside('https://doi.org/'+doi(p),doi(p)):outside(p.url,tr('GitHub preprint','GitHub公開稿')))+'</div>'+links+
     '</div></div>'
  }
  function contents(p){

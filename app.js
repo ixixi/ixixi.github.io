@@ -4,7 +4,7 @@
 // the shared paper, locale, guide, and step.
 const compatible=!!(typeof buildPapers==='function'&&typeof renderResults==='function'&&$('#resultList')&&$('#artList')&&typeof Forms!=='undefined'&&typeof ResearchGallery!=='undefined'&&$('#equation')&&$('#guideReason')&&$('#traceToggle')&&
  typeof ResearchAtlas!=='undefined'&&typeof TensorStudy!=='undefined'&&typeof comparisons!=='undefined'&&typeof MathInk!=='undefined'&&typeof temml!=='undefined'&&typeof drawScene==='function'&&typeof formalization!=='undefined'&&typeof reasoning==='function'&&
- typeof ReturnModel!=='undefined'&&typeof Figures!=='undefined'&&$('#workbench')&&$('#figurePick')&&Object.keys(Figures.all).length===26);
+ typeof ReturnModel!=='undefined'&&typeof Figures!=='undefined'&&$('#workbench')&&$('#figurePick')&&Object.keys(Figures.all).length===36);
 if(compatible)papers=buildPapers();
 languageUI();
 if(compatible){
@@ -12,8 +12,8 @@ if(compatible){
 }
 else {
  const destination=new URL(location.href);
- if(destination.searchParams.get('edition')!=='26'){
-   destination.searchParams.set('edition','26');
+ if(destination.searchParams.get('edition')!=='27'){
+   destination.searchParams.set('edition','27');
    location.replace(destination.href)
  }else{
    const status=document.createElement('p');
@@ -33,12 +33,12 @@ function forwardLegacyPaper(){
  return true
 }
 function startPortfolio(){
-let page=0,chosen='error',filter=-1;
+let page=0,chosen='hilbert',filter=-1;
 const mobile=matchMedia('(max-width:720px)');
 function featured(){
  let n=mobile.matches?1:3;
  page=(page+picks.length)%picks.length;
- let links=seq(n,i=>get(picks[(page+i)%6]));
+ let links=seq(n,i=>get(picks[(page+i)%picks.length]));
  $('#counter').innerHTML=picks.map((id,i)=>'<i class="'+(links.some(p=>p.id===id)?'active':'')+'"></i>').join('');
  $('#counter').setAttribute('aria-label',links.map(p=>p.title).join(' · '));
  $('#features').innerHTML=links.map(p=>'<a class="card" href="'+anchor(p)+'">'+figure(p.id)+'<div class="plate-caption">'+plates[p.id][lang]+'</div><div class="card-body">'+tag(p)+'<h3>'+p.title+'</h3><p>'+prose(p.q)+'</p><div class="card-bottom"><span>'+p.dateStr+'</span>'+ic('right')+'</div></div></a>').join('');
@@ -55,7 +55,7 @@ function archive(){
  let terms=$('#query').value.toLowerCase().trim().split(/\s+/);
  let list=papers.filter(p=>(filter===-1||p.group===filter)&&terms.every(s=>p.keywords.includes(s)));
  const sort=$('#order').value;
- list.sort((a,b)=>sort==='az'?a.full.localeCompare(b.full):sort==='group'?a.n-b.n:sort==='date'?b.date.localeCompare(a.date):a.date.localeCompare(b.date));
+ list.sort((a,b)=>sort==='az'?a.full.localeCompare(b.full):sort==='group'?a.group-b.group||a.n-b.n:sort==='date'?b.date.localeCompare(a.date):a.date.localeCompare(b.date));
  $('#count').textContent=tr(list.length+' of '+papers.length+' preprints','全'+papers.length+'本中 '+list.length+'本を表示');
  $('#list').innerHTML=list.map(p=>'<div class="record"><a class="entry" href="'+anchor(p)+'"><div><div class="labels">'+tag(p)+'<span>'+p.dateStr+'</span></div><h3>'+tr(p.full,p.title)+'</h3>'+(lang?'':'<p class="original" lang="en">'+p.full+'</p>')+'<p>'+prose(p.q)+'</p></div></a><div class="r-links">'+links(p)+'<a href="'+anchor(p)+'" aria-label="'+tr('Explore ','論文を読む　')+p.title+'" class="circle">'+ic('right')+'</a></div></div>').join('')||'<div class="empty">'+tr('No papers match these filters.','該当する論文がありません。')+' <button id="clear">'+tr('Show all papers','全論文を表示')+'</button></div>';
  if($('#clear'))$('#clear').onclick=()=>{$('#query').value='';$('#filters button').click()};
@@ -98,7 +98,7 @@ mobile.addEventListener('change',()=>{page=0;featured();mapBase();toggle(false)}
 featured();mapBase();renderTrails();archive();
 renderResults();
 const picker=$('#figurePick'),study=$('#workbench'),focusId=new URL(location.href).searchParams.get('figure');
-let current=get(focusId)?focusId:'cantor',stopStudy=()=>{};
+let current=get(focusId)?focusId:'hilbert',stopStudy=()=>{};
 function chooseStudy(id,write=false){
  const saved=id===current?study.figureState:null;
  current=id;stopStudy();

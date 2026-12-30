@@ -406,3 +406,70 @@ The invertible case gives $1008/1024$ at five digits. A singular digit already g
   "4":["特異な桁写像が一つでもあれば、出力と入力のコピー数の比は $p/q\\le(3/4)^{n-2}$ となる。","One singular digit map bounds the output-to-input copy ratio by $p/q\\le(3/4)^{n-2}$.",[["singular_return_rate","https://github.com/ixixi/atg-papers/blob/45fa5d0daea015bf181fb7d77b6f3b3655ba6073/ATG/E/Multiplicity.lean#L97"]]],
   "9":["射影非同値な四点配置の二項変換では、五桁以上なら触媒を返しても $64p\\le63q$ である。","For two-term transformations of inequivalent quadruples on five or more digits, even a returned catalyst leaves $64p\\le63q$.",[["return_split","https://github.com/ixixi/atg-papers/blob/45fa5d0daea015bf181fb7d77b6f3b3655ba6073/ATG/E/Multiplicity.lean#L107"],["five_rate","https://github.com/ixixi/atg-papers/blob/45fa5d0daea015bf181fb7d77b6f3b3655ba6073/ATG/E/Multiplicity.lean#L134"]]]
 });
+Proofs.add('centers','9fbc8081af45222b7cb7f1719c9b3c9c4937d331',{"centers":"paper/main.tex"},String.raw`
+一つの切断で行列の中心を調べ、テンソルの中心に持ち上がらない場合の脚数を制限します。逆向きは既約性で三点を同時に選びます。
+Analyze matrix centers on a detecting cut and bound the number of legs when a tensor center fails to lift. In the converse direction irreducibility supplies three points simultaneously.
+
+1 395 行列中心がない場合 / Absence of a matrix center
+差の行列の列空間と行空間を比較する。共通中心を与える場合を除くと両側とも小さい空間に入り、検出性が下から三を要求する。
+Compare row and column spaces of the difference matrices. Excluding the common-center case bounds both supports from above, while detection forces dimension at least three.
+
+2 499 軸の削除と分解 / Deleting an axis
+有効な一軸を他方に移しても大きな支持が残れば、隣接切断の因子分解を照合できる。持ち上げの失敗は削除後の支持が小さくなる型に限られる。
+If a support stays large on moving a leg across the cut, compare the factorizations on neighboring cuts. Failure to lift forces the small-support cases after deletion.
+
+3:1,2 699 例外の消滅 / Eliminating exceptions
+中心がなければ先の二場合のいずれでも有効脚の総数は四以下になる。中心が二つある可能性も、異なる脚での分解の整合性により除かれる。
+In either case the lack of a center bounds the total number of active legs by four. Compatibility of the decompositions on different legs excludes two distinct centers.
+
+4 718 三点の同時選択 / Choosing three points
+中心を引いた純テンソルの左右の三つの因子がそれぞれ独立となる開条件を既約性で同時に満たす。係数がすべて非零なら三つの外積の和のランクは三になる。
+Irreducibility intersects the open conditions for independence of the three factors on each side after translation. Three outer products with these independent factors and nonzero coefficients have rank three.
+=w=(x_1-x_2)-\lambda(x_3-x_2),\qquad\lambda\ne0,1
+
+5:3,4 718 三点判定と復元 / Three-point test and recovery
+三点の結合は差の線形包に入るので検出性を与える。存在を確認すれば、一般の三点と有効な一脚の切断から線形方程式で中心を復元できる。
+The combination lies in the difference span, hence detects. Once existence holds, a general triple gives linear equations recovering the center on an active singleton cut.
+`,{
+  "1":["検出切断に行列中心がなければ両側の支持次元は三に制限される。","Without a matrix center on a detecting cut both support dimensions are three.",[["no_cut_case","https://github.com/ixixi/irreducible-tensor-centers/blob/9fbc8081af45222b7cb7f1719c9b3c9c4937d331/IrreducibleTensorCenters/Exception.lean#L17"]]],
+  "2":["行列中心があってもテンソル中心がなければ、検出切断の両側に残る有効脚は各二つ以下である。","A matrix center without a tensor center leaves at most two active legs on either side of the detecting cut.",[["with_cut_case","https://github.com/ixixi/irreducible-tensor-centers/blob/9fbc8081af45222b7cb7f1719c9b3c9c4937d331/IrreducibleTensorCenters/Exception.lean#L31"]]],
+  "3":["検出切断をもち有効脚が五つ以上なら共通中心は一意に存在する。","Detection with at least five active legs forces a unique center.",[["exceptional","https://github.com/ixixi/irreducible-tensor-centers/blob/9fbc8081af45222b7cb7f1719c9b3c9c4937d331/IrreducibleTensorCenters/Exception.lean#L50"],["common_center","https://github.com/ixixi/irreducible-tensor-centers/blob/9fbc8081af45222b7cb7f1719c9b3c9c4937d331/IrreducibleTensorCenters/Exception.lean#L69"]]],
+  "4":["中心があれば、両側に有効脚が二つ以上ある切断で三点からランク三を得られる。","With a center, three points witness rank three on a cut with two active legs on each side.",[["three_point_detect","https://github.com/ixixi/irreducible-tensor-centers/blob/9fbc8081af45222b7cb7f1719c9b3c9c4937d331/IrreducibleTensorCenters/CenterFrame.lean#L129"]]],
+  "5":["指定した切断でランク三以上を示す三点の存在は共通中心の存在と同値になる。","The existence of a successful triple on the specified cut is equivalent to the existence of a common center.",[["center_iff_three_point","https://github.com/ixixi/irreducible-tensor-centers/blob/9fbc8081af45222b7cb7f1719c9b3c9c4937d331/IrreducibleTensorCenters/CenterFrame.lean#L184"],["triple_recover","https://github.com/ixixi/irreducible-tensor-centers/blob/9fbc8081af45222b7cb7f1719c9b3c9c4937d331/IrreducibleTensorCenters/CenterFrame.lean#L200"]]]
+});
+Proofs.add('cancel','2efa9519bdd411ab9e2cef5069eada4f02934ca4',{"cancel":"papers/Cancellation/projective-cancellation.tex"},String.raw`
+混合された脚から列の極限を取り戻すと、退化は最小従属集合の分割問題になります。必要性と十分性の両方を同じ離散的な重みで証明します。
+Recovering column limits from mixed legs reduces degeneration to matching circuit splits. The same discrete weight gives both directions of the divisibility criterion.
+
+1 377 可逆変換での相殺 / Cancellation for isomorphisms
+中心射影で分離した部分空間に入射条件を課す。座標を混ぜた後でも射影点の重複度を復元できるので、可逆な場合には触媒を消去できる。
+Apply incidence tests to subspaces separated by central projections. The projective multiplicities can be recovered even after mixing coordinates, allowing cancellation in the invertible case.
+
+2 875 列への還元 / Recovery of columns
+中心の次元とフレームを追跡し、部分列でラベルを固定する。脚の混合を最初から禁止せずに、必要な列ごとの制約を極限から導く。
+Track the center dimension and frames and fix the labels on a subsequence. This recovers column constraints in the limit while permitting arbitrary mixing of the original legs.
+
+3:2 1028 分割の対応 / Matching splits
+最小従属集合を各ブロックに割り当てて可能な二分割を得る。逆に長さが合えば各ブロックで対応する極限を作り、目標の列順に並べ直す。
+Assign minimal dependent sets to blocks to obtain the allowed splits. Conversely realize each split by a local limit and permute the resulting columns into target order.
+
+4:3 1153 重みの保存 / A weight obstruction
+長さ $k_j$ に折れ線状の重みを与える。等分割からの変化は中央以外では零で、中央だけが $2m$ を失う。目標の損失は一コピーごとに二である。
+Weight each length by a piecewise linear function. Relative to equal splits, unequal splits away from the center preserve weight. The central split loses $2m$, while the target loses two per copy.
+=h_j=\min(j,2m-j)
+
+5:3 1164 分割の構成 / Constructing the matching
+中央では $r$ 回、他の行では $r(m-h_j)$ 回を不等分割にする。任意の長さの指示関数を取り、二階差分を重み側に移すと供給と需要が一致する。
+Use $r$ unequal splits centrally and $r(m-h_j)$ elsewhere. Transfer the second difference of each length indicator to the weights to verify every multiplicity.
+
+6:4,5 1187 固定配置での整除則 / A fixed pair for each divisor
+ブロックを直和して二配置を固定する。$m=2$ では長さ四の回路を二つずつしか作れないのに目標は各コピーに一つを要求し、偶奇条件になる。
+Take direct sums of the blocks to fix the two configurations. When $m=2$, length-four circuits are produced in pairs but demanded once per copy, giving the parity condition.
+`,{
+  "1":["共通の非零触媒を掛けた記録が同型なら元の記録も同型である。","Isomorphic records after adjoining the same nonzero catalyst were already isomorphic.",[["cancel_local","https://github.com/ixixi/atg-papers/blob/2efa9519bdd411ab9e2cef5069eada4f02934ca4/ATG/Cancellation/Isomorphism.lean#L28"]]],
+  "2":["構成した配置では混合された退化からラベル付きの列の極限が得られる。","For the constructed configurations a mixed degeneration yields a labeled limit of columns.",[["mixed_iff_labelled_of_central","https://github.com/ixixi/atg-papers/blob/2efa9519bdd411ab9e2cef5069eada4f02934ca4/ATG/Cancellation/GhzBoundary.lean#L75"],["labelled_of_frames","https://github.com/ixixi/atg-papers/blob/2efa9519bdd411ab9e2cef5069eada4f02934ca4/ATG/Cancellation/GhzRecover.lean#L63"]]],
+  "3":["退化の存在は $q$ コピーの分割後の長さが目標と重複度込みで一致することと同値になる。","Degeneration is equivalent to matching the multiset of target lengths by splitting the source blocks in $q$ copies.",[["packing_of_deg","https://github.com/ixixi/atg-papers/blob/2efa9519bdd411ab9e2cef5069eada4f02934ca4/ATG/Cancellation/GhzNecessity.lean#L111"],["deg_of_packing","https://github.com/ixixi/atg-papers/blob/2efa9519bdd411ab9e2cef5069eada4f02934ca4/ATG/Cancellation/GhzSufficiency.lean#L105"]]],
+  "4":["中央での不等分割の個数を $u$ とすると $2q=2mu$ となる。","If there are $u$ unequal central splits, matching requires $2q=2mu$.",[["packing_iff","https://github.com/ixixi/atg-papers/blob/2efa9519bdd411ab9e2cef5069eada4f02934ca4/ATG/Cancellation/GhzPacking.lean#L157"]]],
+  "5":["$q=mr$ なら全ての長さの必要個数を同時に満たせる。","For $q=mr$ all length multiplicities can be supplied simultaneously.",[["packing_iff","https://github.com/ixixi/atg-papers/blob/2efa9519bdd411ab9e2cef5069eada4f02934ca4/ATG/Cancellation/GhzPacking.lean#L157"],["thirty_supplied","https://github.com/ixixi/atg-papers/blob/2efa9519bdd411ab9e2cef5069eada4f02934ca4/ATG/Cancellation/GhzCounting.lean#L102"]]],
+  "6":["$8m^2-2$ 点の固定配置対が全次元で整除条件を実現する。","A fixed pair of $8m^2-2$ points realizes the divisibility test in every dimension.",[["standard_divisor","https://github.com/ixixi/atg-papers/blob/2efa9519bdd411ab9e2cef5069eada4f02934ca4/ATG/Cancellation/GhzDivisor.lean#L94"],["thirty","https://github.com/ixixi/atg-papers/blob/2efa9519bdd411ab9e2cef5069eada4f02934ca4/ATG/Cancellation/GhzThirty.lean#L27"]]]
+});

@@ -42,3 +42,20 @@ function paperFormula(id){
  const {kind,tex}=descriptions[id];
  return '<div class="paper-formula"><span>'+roles[kind][lang]+'</span>'+mathBlock(tex)+'</div>'
 }
+Object.assign(descriptions,{
+  "hilbert":{"kind":"theorem","tex":"\\operatorname{UH}((z_m)_m)\\quad\\Longleftrightarrow\\quad k<r(X)"},
+  "specht":{"kind":"theorem","tex":"\\frac{\\log_2 R(T)}{N}=\\sup_\\phi\\min_G\\max_{G(p)=0} b_\\phi(\\alpha,p,m_p/D)+o(1)"},
+  "generator":{"kind":"theorem","tex":"M_N(N^s)=N^{\\Phi(s)+o(1)}"},
+  "invariant":{"kind":"theorem","tex":"X=\\sum_{j\\le\\lfloor\\alpha_K(X)^{1+\\delta_N}\\rfloor}\\ell_j(X)B_j"},
+  "flags":{"kind":"theorem","tex":"\\frac{5L}{72}-C\\le\\log_2\\frac{R(T)}d\\le L+1"},
+  "osculating":{"kind":"theorem","tex":"K=\\max_{\\dim[\\lambda]>T}(\\lambda_1-\\lambda_d),\\qquad R^2=0,\\quad\\operatorname{rank}R=1"},
+  "centers":{"kind":"theorem","tex":"W=\\operatorname{span}(S-S),\\qquad\\max_A\\max_{w\\in W}\\operatorname{rank}F_A(w)\\ge3"},
+  "zeros":{"kind":"theorem","tex":"\\frac{\\lambda_j-4D^3+12\\alpha D^2}{D^{5/3}}\\longrightarrow\\mathcal E_{2j+e}"},
+  "prices":{"kind":"theorem","tex":"H(T_G)-\\max_P D(P)>\\frac{1}{12500\\,M^{7/3}}"},
+  "cancel":{"kind":"theorem","tex":"L_X\\otimes G_q\\ \\rightsquigarrow\\ L_Y\\otimes G_q\\quad\\Longleftrightarrow\\quad m\\mid q"}
+});
+Object.assign(plates,{
+  "hilbert":["根の軌道を比較。切り捨て前は二対と一点、切り捨て後は五点が一つの軌道に入ります。","Root orbits under the Galois group. Two pairs and a singleton merge into one orbit for all large exponents."],
+  "cancel":["三つのブロックを二通りに分割すると、二コピー分の長さが揃います。","Two ways to split three blocks supply exactly two copies of the required circuit lengths."],
+  "zeros":["臨界拡大で現れる四次ポテンシャル。二次の係数が負になると極小点が二つに分かれます。","Quartic potentials at the critical scale. A negative quadratic coefficient splits the minimum into two."]
+});

@@ -61,6 +61,50 @@
  }
  assert.deepStrictEqual(children(2),[11,13,17,19,23]);
  for(const d of [2,3]){const {parts,a,b}=section(2,d);for(const {l,r,w} of parts)assert(l>=a&&r<=b&&l<r&&w>0)}
+// Independently check every modular certificate. A monic polynomial of
+ // degree at most five is irreducible if no linear or quadratic divides it.
+ for(const m of [1,5,12,38])for(const slot of [0,1]){
+   const {p,a,parts}=Figures.quinticWitness(m,slot);
+   assert.deepEqual(parts.map(b=>b.length-1),slot?[2,3]:[5]);
+   let product=[1];
+   for(const b of parts){
+     const c=Array(product.length+b.length-1).fill(0);
+     product.forEach((x,i)=>b.forEach((y,j)=>c[i+j]=(c[i+j]+x*y)%p));
+     product=c;
+     for(let u=0;u<p;u++){
+       assert.notEqual(b.reduce((s,x)=>(s*u+x)%p,0),0);
+       if(slot)continue;
+       for(let v=0;v<p;v++){
+         // Remainder modulo x² - ux - v by Horner's rule
+         let r=0,s=0;
+         for(const x of b)[r,s]=[(s+r*u)%p,(x+r*v)%p];
+         assert(r||s)
+       }
+     }
+   }
+   assert.deepEqual(product,a);
+ }
+ for(let q=1;q<=8;q++){
+   const possible=[];
+   for(let a=0;a<=q;a++)for(let b=0;b<=q;b++)for(let c=0;c<=q;c++)
+     if(Figures.splitCounts(q,[a,b,c]).every(([x,y])=>x===y))possible.push([a,b,c]);
+   assert.equal(possible.length,q%2?0:1)
+ }
+ for(let mask=1;mask<512;mask++){
+   const rows=[mask&7,mask>>3&7,mask>>6&7];
+   const complete=rows.every(a=>rows.every(b=>!(a&b)||a===b));
+   assert.equal(Figures.missingCorners(mask).length===0,complete)
+ }
+ for(const rows of Figures.spectra)rows.forEach(([value,...roots],j)=>{
+   assert.equal(roots.length,4);
+   assert.equal(roots.filter(x=>x<4).length,j);
+   assert(roots.every((x,i)=>x>0&&x!==4&&(!i||roots[i-1]<x)));
+   assert(!j||rows[j-1][0]<value)
+ });
+ for(const s of [4,4.25,4.5,4.75]){
+   const xs=Figures.triangles(s);
+   assert.equal(Math.max(6,...xs.filter(x=>x.ok).map(x=>x.value)),s<4.5?6:49/8);
+ }
  const original=lang;
  let checked=0,actions=0;
  for(lang of [0,1]){
@@ -100,6 +144,6 @@
   }
  }
  lang=original;
- console.log('26 interactive figures in both languages · '+checked+' rendered states, '+actions+' control transitions and 65,535 decomposition steps checked')
+ console.log('36 interactive figures in both languages · '+checked+' rendered states, '+actions+' control transitions and 65,535 decomposition steps checked')
 })();
 

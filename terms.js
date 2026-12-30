@@ -55,3 +55,29 @@ const readingTerms={
 function glossary(id){
  return '<details class="terms"><summary>'+tr('Definitions of key terms','用語の定義')+'</summary><dl>'+readingTerms[id].map(k=>'<dt>'+tr(k,lexicon[k][0])+'</dt><dd>'+prose(tr(vocabulary[k],lexicon[k][1]))+'</dd>').join('')+'</dl></details>'
 }
+Object.assign(readingTerms,{
+  "hilbert":["Thin set","Galois group","Pisot number","Salem number"],
+  "specht":["Finite recurrence","Invariant flag"],
+  "generator":["Asymptotic tensor rank","Product term"],
+  "invariant":["Asymptotic tensor rank","Product term"],
+  "flags":["Invariant flag","Asymptotic tensor rank"],
+  "osculating":["Jet"],
+  "centers":["Detecting cut","Product term"],
+  "zeros":["Eigenpolynomial"],
+  "prices":["Complete bipartite component"],
+  "cancel":["Circuit of columns"]
+});
+Object.assign(vocabulary,{
+  "Thin set":"A subset covered by a proper closed locus and finitely many images of rational points under generically finite dominant maps of degree at least two from integral varieties of the same dimension.",
+  "Galois group":"Automorphisms of the splitting field fixing the base field permute the roots while respecting all algebraic relations over that field.",
+  "Finite recurrence":"A nonzero filter $(g_0,\\ldots,g_a)$ such that every available window satisfies $\\sum_i g_i c_{i+j}=0$.",
+  "Asymptotic tensor rank":"The limit of $R(X^{\\otimes m})^{1/m}$ as $m$ grows, where matching legs of the copies are grouped together.",
+  "Invariant flag":"The nested spans of the first $J+1$ basis forms, ordered by the number of points belonging to each pair alone.",
+  "Jet":"The Taylor data retained at a point up to a prescribed order. A value alone has length one.",
+  "Detecting cut":"A split of the legs on which some linear combination of differences has matrix rank at least three.",
+  "Eigenpolynomial":"A nonzero polynomial $f$ satisfying $\\mathcal P f=\\lambda f$ for a scalar eigenvalue $\\lambda$.",
+  "Complete bipartite component":"Every left vertex of the component is joined to every right vertex of that component.",
+  "Circuit of columns":"A dependent set of columns for which every proper subset is linearly independent. Its length is its cardinality."
+});
+
+vocabulary["Salem number"]="A real algebraic integer greater than one whose other conjugates have modulus at most one, with at least one of modulus one.";

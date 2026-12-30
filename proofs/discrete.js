@@ -210,3 +210,35 @@ Vanishing higher stride-$s$ differences give Newton polynomials on residue class
   "3":["高さが $O(N^\\gamma)$ で標本長が十分大きければ、高次数域を外れた次数は $\\lfloor\\gamma\\rfloor$ 以下である。","At height $O(N^\\gamma)$ and sufficiently large sample size, every degree outside the high range is at most $\\lfloor\\gamma\\rfloor$.",[["recurrence_degree","https://github.com/ixixi/polynomial-degree-gaps/blob/dc03f90c743abf6036d9606d13a0e03be66a79ef/PolynomialDegreeGaps/Transfer.lean#L81"],["degree_dichotomy","https://github.com/ixixi/polynomial-degree-gaps/blob/dc03f90c743abf6036d9606d13a0e03be66a79ef/PolynomialDegreeGaps/Parameters/Dichotomy.lean#L34"]]],
   "4":["線形の余裕があり $N/s$ が十分大きければ、二階以上の差分の消滅が周期性を強制する閾値は最短剰余類の $2B+2$ 項である。","With a fixed linear margin and large $N/s$, vanishing differences of order at least two force periodicity exactly when the shortest class has at least $2B+2$ samples.",[["period_obstruction","https://github.com/ixixi/polynomial-degree-gaps/blob/dc03f90c743abf6036d9606d13a0e03be66a79ef/PolynomialDegreeGaps/Periodicity.lean#L16"],["forced_period_iff","https://github.com/ixixi/polynomial-degree-gaps/blob/dc03f90c743abf6036d9606d13a0e03be66a79ef/PolynomialDegreeGaps/Periodicity.lean#L53"]]]
 });
+Proofs.add('prices','2efa9519bdd411ab9e2cef5069eada4f02934ca4',{"prices":"papers/Graphs/graph-prices.tex"},String.raw`
+等号判定では最適分布で三辺の寄与を拾います。一方、最良係数の証明は一側の情報開示と型クラスを経て、全分布を同じ三辺の極限へ帰着します。
+For equality, expose three edges under the optimizing law. For the sharp coefficient, one-sided disclosure and type classes reduce arbitrary laws to the same three-edge limit.
+
+1 769 完全二部成分 / Complete bipartite components
+同じ成分内の隣接しない左右の頂点を結ぶ最短路を取る。先頭三辺に短絡があれば最短性に反する。完全な成分では積分布と成分の混合で等号を実現する。
+Take a shortest path between nonadjacent opposite vertices of one component. A shortcut across its first three edges contradicts minimality. Products within complete components and a mixture across them attain equality.
+
+2 707 長方形内の超過分 / Excess inside a rectangle
+長い語の出現回数を固定し、長方形内の座標を分ける。局所的な符号化で三辺上の利得を残したまま外側のエントロピー項を回収する。
+Fix counts in long words and separate the positions inside the rectangle. Local encodings retain the three-edge gain while recovering exterior entropy terms.
+
+3:1,2 769 最適化後の差 / Strictness after optimization
+最適分布は全辺で正で、辺と両周辺の確率の積が一定になる。誘導道の三辺に共通な質量を取り出すと利得が消えない。次数に関する評価で差を辺数だけで抑える。
+The maximizing law is positive on all edges and equalizes the product of edge and marginal probabilities. Extracting common mass on the induced path preserves a gain. Degree estimates bound it in terms of edge count alone.
+=P_*(i,j)P_{*,X}(i)P_{*,Z}(j)=e^{-2\max D}
+
+4 1113 三辺極限 / The three-edge limit
+左右の希少事象を分離し、独立な積で同じ型を反復する。三辺上での規格化した利得の極限を相互情報量の主要項と照合する。
+Separate the two rare endpoint events and repeat the type in independent products. Compare the normalized gain limit on the path with the leading mutual information term.
+
+5:4 1220 一般の分布への上界 / The bound for arbitrary laws
+片側の観測を低確率で開示して禁止された列の寄与を評価し、型クラスへの適用で相互情報量を回収する。三辺の極限が係数を下からも固定する。
+Reveal one observation with small probability to price the forbidden columns. Type classes recover mutual information, and the three-edge limit supplies the matching lower bound.
+=\Delta(P)\le\alpha_H\bigl(I(X;Z)-S(C)\bigr)
+`,{
+  "1":["三辺の誘導道がないことは辺をもつ全成分が完全二部であることと同値である。","Absence of an induced three-edge path is equivalent to completeness of every nontrivial bipartite component.",[["no_path_iff","https://github.com/ixixi/atg-papers/blob/2efa9519bdd411ab9e2cef5069eada4f02934ca4/ATG/Graphs/Components.lean#L35"],["biclique_exact","https://github.com/ixixi/atg-papers/blob/2efa9519bdd411ab9e2cef5069eada4f02934ca4/ATG/Graphs/Classification.lean#L23"]]],
+  "2":["長方形内で辺の重みが一様なら、その局所的超過分を質量に比例して全体に加えられる。","For equal edge weights inside a rectangle the local excess lifts in proportion to its mass.",[["rectangle_gain","https://github.com/ixixi/atg-papers/blob/2efa9519bdd411ab9e2cef5069eada4f02934ca4/ATG/Graphs/Rectangle.lean#L86"],["path_gap","https://github.com/ixixi/atg-papers/blob/2efa9519bdd411ab9e2cef5069eada4f02934ca4/ATG/Graphs/Path.lean#L130"]]],
+  "3":["完全二部でない成分があれば最適化しても正の差が残る。","A noncomplete component with edges forces a strict gap even after optimization.",[["graph_classification","https://github.com/ixixi/atg-papers/blob/2efa9519bdd411ab9e2cef5069eada4f02934ca4/ATG/Graphs/Classification.lean#L51"],["graph_number","https://github.com/ixixi/atg-papers/blob/2efa9519bdd411ab9e2cef5069eada4f02934ca4/ATG/Graphs/PathNumber.lean#L51"]]],
+  "4":["辺の質量を $(u,1-2u,u)$ とすると超過分と相互情報量の比が $u\\downarrow0$ で最良係数に近づく。","For masses $(u,1-2u,u)$ the excess to mutual information ratio approaches the optimal coefficient as $u$ decreases to zero.",[["balanced_limit","https://github.com/ixixi/atg-papers/blob/2efa9519bdd411ab9e2cef5069eada4f02934ca4/ATG/Graphs/Alpha.lean#L90"],["balanced_sharp","https://github.com/ixixi/atg-papers/blob/2efa9519bdd411ab9e2cef5069eada4f02934ca4/ATG/Graphs/Alpha.lean#L118"]]],
+  "5":["成分変数 $C$ の情報を除いた相互情報量で全有限分布の超過分を鋭く抑えられる。","After subtracting the component entropy, mutual information sharply controls the excess of every finite law.",[["adjusted_disclosure","https://github.com/ixixi/atg-papers/blob/2efa9519bdd411ab9e2cef5069eada4f02934ca4/ATG/Graphs/Disclosure.lean#L90"],["universal_coefficient","https://github.com/ixixi/atg-papers/blob/2efa9519bdd411ab9e2cef5069eada4f02934ca4/ATG/Graphs/Sharp.lean#L58"]]]
+});

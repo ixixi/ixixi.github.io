@@ -1,6 +1,8 @@
 // These are consequences in a stated setting, not summaries of the illustrations.
 // The compact formula beside a result is a reading aid for that result.
 const selectedResults=[
+ ["hilbert","C_2\\longrightarrow S_5",["係数を切り捨てるとガロア群が変わる","Rounding changes the Galois group"],["$q=(3/2)^m$ とすると、五次式 $\\sum_{j=0}^5 q^j x^{5-j}$ の有理数体上のガロア群は $C_2$ です。各係数を別々に切り捨てると、相対誤差は指数的に小さくなるにもかかわらず、十分大きいすべての $m$ でガロア群は $S_5$ になります。","For $q=(3/2)^m$, the quintic $\\sum_{j=0}^5 q^j x^{5-j}$ has Galois group $C_2$ over the rationals. Round each coefficient down separately and the relative errors decay exponentially, yet the group becomes $S_5$ for every sufficiently large $m$."]],
+ ["cancel","m\\mid q",["触媒を大きくすると退化が不可能になる場合","A larger catalyst can prevent a degeneration"],["ある30点の射影配置対では、次元 $q$ のGHZ触媒を使った退化が可能なのは $q$ が偶数のときに限ります。一般に、任意の $m\\ge2$ に対して、$m$ の倍数の次元でだけ退化できる固定配置対を構成できます。","For one pair of 30-point projective configurations, a GHZ catalyst enables degeneration exactly in even dimensions. For every integer $m\\ge2$, a fixed pair works precisely in dimensions $q$ divisible by $m$."]],
  ['tt','b\\le4,\\quad b\\ge5',
   ['テンソルトレインの軸順序と計算量','A complexity threshold for tensor trains'],
   ['有理数体または固定有限体上の厳密なテンソルトレインで、軸を並べ替えて幅を固定値 $b$ 以下にできるかを考えます。$1\\le b\\le4$ では多項式時間で順序と表現を構成でき、$b\\ge5$ では存在判定がNP完全です。','For an exact tensor train over the rationals or a fixed finite field, consider reordering its axes to reach a fixed width bound $b$. For $1\\le b\\le4$ a polynomial-time algorithm finds an order and representation when possible, while for $b\\ge5$ the decision problem is NP-complete.']],

@@ -9,7 +9,35 @@ const poly=(pts,c,w=1,fill,extra)=>path('M'+pts.map(p=>p.join(',')).join('L'),c,
 const svg=(s,w=420,h=205,attrs='aria-hidden="true"')=>'<svg viewBox="0 0 '+w+' '+h+'" '+attrs+' xmlns="http://www.w3.org/2000/svg">'+s+'</svg>';
 function figure(id){
  let s='',bg='#f5f4ed';
- if(id==='tt'){
+if(id==='hilbert'){
+   bg='#e8f0ed';
+   const pt=(x,n,i)=>[x+72*Math.cos(2*Math.PI*i/n),103+72*Math.sin(2*Math.PI*i/n)];
+   for(const x of [105,315]){
+     const a=arr(5,i=>{const [u,v]=pt(x,6,i+1);return disc(u,v,10,cream)+disc(u,v,6,x===105&&i===2?red:teal)});
+     s+=disc(x,103,72,'none','#9cb4b6',1)+arr(5,i=>arr(i,j=>
+      x===315||i+j===4?line(...pt(x,6,i+1),...pt(x,6,j+1),x===105?teal:ink,1.7):''))+a
+   }
+   s+=path('M187 103h44m-10 -10l10 10-10 10',red,2.4)
+ }else if(id==='zeros'){
+   bg='#e8eff5';
+   for(let i=-4;i<=5;i++){
+     const pts=Array.from({length:161},(_,j)=>{const x=(j-80)/56;return [210+x*125,128-36*(x**4+i*.55*x*x)]});
+     s+=poly(pts,i<0?red:teal,i===0?3:1.25)
+   }
+   s+=line(12,128,408,128,ink,1)+line(210,14,210,193,ink,1)
+ }else if(id==='cancel'){
+   bg='#f1ede3';
+   [[4,4,3,5],[5,5,3,7],[6,6,5,7]].forEach((row,j)=>{
+     let y=51+j*51;
+     for(const [i,x] of [[0,110],[2,310]]){
+       let start=x-(row[i]+row[i+1]-1)*7;
+       s+=arr(row[i]+row[i+1],k=>disc(start+14*k+(k<row[i]?-3:3),y,5.6,k<row[i]?teal:red))
+     }
+   })
+   s+=line(210,26,210,178,pale,1)
+ }
+
+ else if(id==='tt'){
    bg='#eaf0f1';
    const box=(x,y,n)=>{
      let f=n===2?red:ink;

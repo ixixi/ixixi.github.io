@@ -29,10 +29,22 @@ const ResearchAtlas=(()=>{
  series:['床の逆数級数と無理数度','Reciprocal floor series'],
  cantor:['和と差の無理数度','Irrationality of sums and differences']
  };
+ Object.assign(names,{
+  "hilbert":["丸めとヒルベルト集合","Rounded powers and Hilbert sets"],
+  "specht":["Specht不変式のランク指数","Specht rank exponents"],
+  "generator":["共通生成費用の跳び","Jumps in generator cost"],
+  "invariant":["不変テンソルの共通基底","A common rank-one basis"],
+  "flags":["Specht加群のランク差","Rank gaps in Specht modules"],
+  "osculating":["低ランク合同とジェット","Jets and low-rank congruences"],
+  "centers":["差から復元する共通中心","A center from differences"],
+  "zeros":["零点分布と四次振動子","Zeros and the quartic oscillator"],
+  "prices":["二部グラフと情報量","Graph prices and entropy"],
+  "cancel":["GHZ触媒の整除条件","Divisibility of GHZ catalysts"]
+ });
  const layouts={
-  5:'. nodes symmetry breaking . joint error circuits signs degree paths tt arrays cycles floors minima tests gaps pisot transfer digits fields fourier mills products . . cantor series returns',
-  3:'joint minima digits paths tests fields error tt gaps nodes circuits arrays symmetry cycles degree breaking signs floors . pisot transfer fourier mills products cantor series returns',
-  2:'digits fields minima gaps tests arrays joint paths error nodes tt symmetry circuits breaking cycles signs pisot degree mills floors fourier transfer cantor products series returns'
+  5:'. osculating invariant flags specht centers minima generator prices zeros cancel digits arrays cycles nodes fields tests tt error symmetry gaps paths joint circuits breaking degree signs floors pisot hilbert . fourier mills transfer products . . cantor series returns',
+  3:'cancel digits fields centers minima gaps arrays tests osculating paths tt invariant joint circuits generator error symmetry prices nodes breaking flags zeros specht cycles transfer degree signs products hilbert floors returns mills pisot series cantor fourier',
+  2:'digits cancel fields centers gaps minima tests arrays paths joint tt circuits osculating invariant prices generator cycles flags signs specht degree zeros symmetry nodes breaking error hilbert floors transfer pisot products mills returns fourier series cantor'
  };
  function positions(width){
    const cols=width<555?2:width<900?3:5;

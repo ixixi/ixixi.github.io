@@ -9,16 +9,20 @@ const stale=vm.createContext({
   location:{href:'https://ixixi.github.io/?lang=ja&guide=returns&step=3#figures',replace:u=>redirected=u}
 });
 vm.runInContext(src('paper-core.js')+'\n'+src('app.js'),stale);
-assert.equal(redirected,'https://ixixi.github.io/?lang=ja&guide=returns&step=3&edition=26#figures');
+assert.equal(redirected,'https://ixixi.github.io/?lang=ja&guide=returns&step=3&edition=27#figures');
 const linkContext=vm.createContext({URL,tr:(en,ja)=>ja,location:new URL(redirected)});
 vm.runInContext(src('player.js'),linkContext);
 assert.equal(linkContext.lessonUrl('returns',6,'0.34'),'https://ixixi.github.io/?lang=ja&guide=returns&scene=6&epsilon=0.34#figures');
 assert.equal(linkContext.lessonUrl('tt',3,'0.34'),'https://ixixi.github.io/?lang=ja&guide=tt&scene=3#figures');
 const prep=src("paper-core.js")+"\npapers=buildPapers();";
 const context=vm.createContext({console,assert,readTemplate:()=>src('tools/list.tpl'),window:{},document:{compatMode:'CSS1Compat',querySelector:()=>({})},write:(path,str)=>fs.writeFileSync(path,str)});
-vm.runInContext(['math/temml.min.js','typeset.js','ink.js','tensor.js','atlas.js','comparisons.js','scope.js','returns.js','locale.js','catalog.js','notebook.js','translations.js','terms.js','trails.js','illustrations.js','examples.js','expansions.js','algebra.js','geometry.js','discrete.js','orbits.js','studio.js','forms.js','gallery.js','results.js','methodology.js','lessons.js','projection.js','sequence.js'].map(src).join('\n')+'\n'+prep,context);
+vm.runInContext(['math/temml.min.js','typeset.js','ink.js','tensor.js','atlas.js','comparisons.js','scope.js','returns.js','locale.js','catalog.js','notebook.js','translations.js','terms.js','trails.js','illustrations.js','examples.js','expansions.js','algebra.js','geometry.js','discrete.js','orbits.js','research-figures.js','studio.js','forms.js','gallery.js','results.js','methodology.js','lessons.js','projection.js','sequence.js'].map(src).join('\n')+'\n'+prep,context);
 vm.runInContext(`
-assert.equal(new Set(papers.map(p=>p.doi)).size,26)
+assert.equal(new Set(papers.map(p=>p.doi).filter(Boolean)).size,35);
+assert.equal(picks[0],'hilbert');
+assert.equal(selectedResults[0][0],'hilbert');
+assert.equal(new Set(picks).size,9);
+assert(picks.every(id=>get(id)&&plates[id]?.length===2));
 assert.equal(new Set(papers.map(p=>p.id)).size,papers.length);
 assert.equal(new Set(bridges.map(([a,b])=>[a,b].sort().join('/'))).size,bridges.length);
 assert.deepStrictEqual(trails.flatMap(([,,steps])=>steps.map(([id])=>id)).sort(),papers.map(p=>p.id).sort());
@@ -58,7 +62,7 @@ assert.deepEqual([45,40,34,33,24,22,16,2].map(h=>ReturnModel.first(h).q),[1,2,4,
 assert.equal(ReturnModel.at(9).row[3].n,256n*9n);
 assert(Math.abs(ReturnModel.phase(ReturnModel.vStar)-ReturnModel.kappa)<1e-9);
 for(let p of papers){
- assert(p.statement.startsWith('https://github.com/ixixi/')&&p.statement.includes('/blob/main/')&&/[.]lean#L[1-9][0-9]*$/.test(p.statement),p.statement);
+ assert(p.statement.startsWith('https://github.com/ixixi/')&&/\\/blob\\/(main|[a-f0-9]{40})\\//.test(p.statement)&&/[.]lean#L[1-9][0-9]*$/.test(p.statement),p.statement);
  assert(p.decl&&p.scope&&notes[p.id][5].length===2);
 }
 for(let m of lessons)for(let field of ['tab','title','setup','key','result'])assert(m[field].every(Boolean)&&m[field].length===2);
@@ -96,7 +100,7 @@ for(let w of [290,690,1150]){
 for(let i=0;i<2;i++){
  lang=i;
  const labels=Object.values(ResearchAtlas.names).map(o=>o[i]);
- assert.equal(new Set(labels).size,26);
+ assert.equal(new Set(labels).size,36);
  assert(labels.every(s=>s.length>4&&!/^\\d+$/.test(s)));
  assert(TensorStudy.structure().includes('class="tt-bits"'));
  for(let m=0;m<8;m++){
@@ -120,7 +124,7 @@ for(let i=0;i<2;i++){
    }
  })
 }
-console.log('26 named nodes, three layouts, 8 tensor entries and 15 flattenings checked in both languages');
+console.log('36 named nodes, three layouts, 8 tensor entries and 15 flattenings checked in both languages');
 const digits=s=>!/(NaN|undefined|Infinity)/.test(s);
 for(lang of [0,1]){
  papers=buildPapers();
@@ -245,7 +249,7 @@ const dual=(en,ja)=>'<span class="en">'+en+'</span><span class="ja">'+ja+'</span
 lang=0;const japanese=buildPapers();lang=1;
 const body=groups.map((g,i)=>'<section><h2>'+dual(g[1],g[0])+'</h2>'+papers.filter(p=>p.group===i).map(p=>{
  const j=japanese[Number(p.n)-1];
- return '<article><h3><a class="paper" href="/papers/'+p.id+'/" data-paper="'+p.id+'"><span class="ja">'+j.title+'</span><span lang="en">'+p.full+'</span></a></h3><p>'+dual(p.dateStr,j.dateStr)+' · <a href="'+p.url+'">10.5281/zenodo.'+p.doi+'</a> · <a href="'+p.source+'">PDF</a> · <a href="'+p.statement+'">Lean 4</a> · <a href="'+p.root+'">GitHub</a></p></article>'
+ return '<article><h3><a class="paper" href="/papers/'+p.id+'/" data-paper="'+p.id+'"><span class="ja">'+j.title+'</span><span lang="en">'+p.full+'</span></a></h3><p>'+dual(p.dateStr,j.dateStr)+' · <a href="'+p.url+'>'+(p.doi?'10.5281/zenodo.'+p.doi:'Preprint')+'</a> · <a href="'+p.source+'">PDF</a> · <a href="'+p.statement+'">Lean 4</a> · <a href="'+p.root+'">GitHub</a></p></article>'
 }).join('')+'</section>').join('\\n');
 const list=readTemplate().replace('<!--bibliography-->',body);
 write('publications.html',list);
@@ -257,8 +261,8 @@ const home=src('index.html'),tpl=src('tools/paper.tpl');
 const edition=home.match(/src="app.js\?v=(\d+)"/)[1];
 const icons=home.slice(home.indexOf('<svg xmlns='),home.indexOf('<a class="skip"')).trim();
 const css=['math/temml','style','exhibit','reading','guide','paper','inquiry'];
-const proofNames=['orders','rank','approximation','discrete','arithmetic'];
-const modules=['math/temml.min','typeset','ink','scope','catalog','notebook','translations','terms','illustrations','returns','comparisons','examples','expansions','algebra','geometry','discrete','orbits','studio','projection','lessons','sequence','tensor','atlas','paper-core','methodology','proof','proofs/PAPER_PROOF','paper'];
+const proofNames=['orders','rank','approximation','discrete','arithmetic','symmetry','spectral'];
+const modules=['math/temml.min','typeset','ink','scope','catalog','notebook','translations','terms','illustrations','returns','comparisons','examples','expansions','algebra','geometry','discrete','orbits','research-figures','studio','projection','lessons','sequence','tensor','atlas','paper-core','methodology','proof','proofs/PAPER_PROOF','paper'];
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const assets={
  edition,icons,
@@ -277,7 +281,8 @@ assert.equal(mathText('$x$ and $y$'),formula('x')+' and '+formula('y'));
 `,context);
 context.emitPage=(p,content)=>{
  const fields={...assets,title:esc(p.full),summary:esc(p.q.replace(/<[^>]*>/g,'')),id:p.id,doi:p.doi,date:p.date,url:'https://ixixi.github.io/papers/'+p.id+'/',content};
- const html=tpl.replace(/\{\{(\w+)\}\}/g,(_,key)=>{assert(fields[key],key);return key==='scripts'?fields.scripts.replace('PAPER_PROOF',proofNames[p.group]):fields[key]});
+ const template=p.doi?tpl:tpl.replace(/<meta name="citation_doi"[^\n]+\n/,'');
+ const html=template.replace(/\{\{(\w+)\}\}/g,(_,key)=>{assert(fields[key],key);return key==='scripts'?fields.scripts.replace('PAPER_PROOF',proofNames[p.group]):fields[key]});
  assert(!html.includes('#paper/'));
  assert(!/<dialog\b/.test(html));
  output.push([p.id,html])
@@ -291,8 +296,8 @@ vm.runInContext(src('paper.js'),context);
 vm.runInContext(String.raw`
 assert.deepStrictEqual(Object.keys(Proofs.entries).sort(),records.map(p=>p.id).sort());
 assert.deepStrictEqual(Object.keys(methods).sort(),records.map(p=>p.id).sort());
-assert.equal(new Set(selectedResults.map(row=>row[0])).size,8);
-assert.equal(new Set(records.map(r=>r.id)).size,26);
+assert.equal(new Set(selectedResults.map(row=>row[0])).size,10);
+assert.equal(new Set(records.map(r=>r.id)).size,36);
 for(lang of [0,1]){
  papers=buildPapers();
  for(const [id,tex,title,note] of selectedResults){
@@ -365,7 +370,8 @@ for(lang of [0,1]){
     for(const id of ['methodology','publication','formal','assumptions','novelty','result','proof','illustration','related']){
       assert.equal(html.split('id="'+id+'"').length,2,p.id+' '+id)
     }
-    for(const value of [p.statement,p.source,'10.5281/zenodo.'+p.doi,lang?'no plans to submit':'投稿する予定はありません',lang?'Research methodology':'研究方法と検証範囲'])assert(html.includes(value),p.id+' '+value);
+    for(const value of [p.statement,p.source,p.doi?'10.5281/zenodo.'+p.doi:p.url,lang?'no plans to submit':'投稿する予定はありません',lang?'Research methodology':'研究方法と検証範囲'])assert(html.includes(value),p.id+' '+value);
+    assert(!html.includes('zenodo.null')&&!html.includes('records/null')&&!bib(p).includes('zenodo.null'));
     assert(!html.includes('undefined')&&!html.includes('NaN'),p.id);
     for(const [x] of linked(p.id))assert(html.includes(anchor(x)));
     if(lang)emitPage(p,html)
@@ -377,5 +383,5 @@ for(const [id,html] of output){
  fs.mkdirSync(folder,{recursive:true});
  fs.writeFileSync(path.join(folder,'index.html'),html)
 }
-console.log(output.length+' standalone papers, 52 proof outlines, 52 methodology sections, 8 bilingual selected results verified');
+console.log(output.length+' standalone papers, 72 proof outlines, 72 methodology sections, 10 bilingual selected results verified');
 vm.runInContext(src("tools/figures.cjs"),context,{filename:"tools/figures.cjs"});

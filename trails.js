@@ -1,5 +1,6 @@
 // Each reading sequence names its objects and the change of assumptions.
 const trails=[
+ [["置換不変テンソルのランクと係数の相殺","Ranks and cancellation in permutation-invariant tensors"],["語の位置を同時に置換しても値が変わらないテンソルを考えます。入力をまとめて表す費用から始め、二行Specht加群の中で一つの形式の係数列がランクをどう決めるかまで進みます。","Begin with tensors invariant under a common permutation of word positions. Move from the cost of representing an entire family to the rank of one form on a two-row Specht module."],[["invariant","語の文字数を固定し、個別の分解から全入力で共有する順序付き基底へ移ります。","Fix the letter counts and pass from individual decompositions to a single ordered basis."],["generator","次に文字数の制約を外し、生成元を全入力で共有すると初めて現れる分数の閾値を追います。","Release the content constraint and locate the first fractional transition in the cost of sharing generators."],["osculating","低ランク行列の線形包を使うと何が失われるかを、クロネッカーべきへの制限で見ます。","Restrict linear tests to Kronecker powers and locate what is lost by taking the span of low-rank matrices."],["flags","対称群の特定の既約表現に移り、交わりの型がランク比に与える制約を見ます。","Restrict to a single irreducible representation and see how intersection patterns constrain the rank ratio."],["specht","最後の添字による比較を、全係数の漸化式とテイラー展開の最適化へ精密化します。","Refine the last-index estimate by optimizing recurrences of the whole sequence over Taylor expansions."],["zeros","三階作用素の固有多項式で、零点の個数から臨界点近くの振動子の準位を特定します。","Use the zeros of eigenpolynomials of a third-order operator to identify individual oscillator levels at a critical edge."]]],
  [['線形回路とテンソルの表現コスト','Representation cost in linear circuits and tensors'],
   ['同じ計算や同じ数表にも、複数の表現があります。演算の共有、軸の順序、許す誤差の三つを変え、必要な演算数やランクがどう変わるかを調べます。','Different representations give the same linear map or array. Compare what sharing operations, reordering indices and allowing approximation do to the required operation count or rank.'],[
   ['circuits','二つの計算で中間結果や命令列を共有するとき、個々の最適化と全体の最適化がどう違うかを見ます。','See why a shared library changes the optimum for a collection of linear programs.'],
@@ -19,12 +20,15 @@ const trails=[
   ['テンソルの構造をどの情報から復元できるか、どの変換で保存できるかを調べます。特に射影直線で使える点の数が有限になると、乗算公式の長さや可能なランクに制約が現れます。','What can be recovered from a tensor, and which transformations preserve its structure? Over a finite field the number of points on a projective line constrains multiplication formulas and attainable ranks.'],[
   ['minima','行列の基底選択確率のべき和から、元の列の集団の大きさとランク増分を復元します。','Recover column-group sizes and rank increments from power sums of basis-inclusion probabilities.'],
   ['digits','今度は射影直線上の4点から作るテンソルに対し、情報を失わず別の配置へ変換できる範囲を調べます。','For tensors built from four projective points, determine when a conversion can retain every copy.'],
+  ["cancel","射影配置の変換に補助テンソルを許し、極限を取る操作が相殺則にどう影響するかを追います。","Add a catalyst to projective transformations and compare cancellation with its behavior under limits."],
   ['fields','射影直線上の点が十分にあるかが、拡大体の掛け算を最短の式で書けるかに関わります。','Count projective directions available to a shortest multiplication formula in a field extension.'],
   ['gaps','2次拡大体の乗算が、低い行列ランクと高いテンソルランクが両立する例につながります。','Quadratic extension multiplication explains a high tensor rank that remains possible under small cut ranks.'],
-  ['arrays','個々のランクから、任意の2点の差のランクが2以下になる族の大きさに移ります。','Replace a constraint on one tensor by a rank bound on pairwise differences throughout a family.']
+  ['arrays','個々のランクから、任意の2点の差のランクが2以下になる族の大きさに移ります。','Replace a constraint on one tensor by a rank bound on pairwise differences throughout a family.'],
+  ["centers","差を一組ずつ調べる条件を、差の線形包の中に高ランクの方向を探す条件と比較します。","Compare pairwise constraints with the search for higher-rank directions in the span of differences."]
  ]],
- [['部分集合の層、符号行列、整数列の差分','Subset layers, sign matrices and integer differences'],
+ [['二部グラフ、部分集合の層、整数列の差分','Bipartite graphs, subset layers and integer differences'],
   ['同じ大きさの部分集合を一つの層と呼びます。隣の層との包含関係は道を作り、二つの集合の交わりの大きさは置換に不変な行列を数列に帰着させます。','Subsets of a given size form one layer. Inclusions across adjacent layers define paths. The intersection size of two subsets turns parts of a permutation-invariant matrix into sequences.'],[
+  ["prices","辺の支持集合を変え、三辺の道がエントロピーによる価格の決定を妨げる仕組みを見ます。","Change the edge support to see why a three-edge path obstructs an entropy formula for graph price."],
   ['cycles','集合の大きさが一つ違う2層を使い、順路以外に辺を持たない長い道を構成します。','Construct long paths with no extra edges between their vertices in adjacent layers.'],
   ['signs','部分集合を行と列の添字にします。交わりの大きさに沿って符号の差分を取り、整数行列に持ち上げる費用を比較します。','Index rows and columns by subsets. Take differences in the intersection size and compare integer lifts.'],
   ['degree','差分に関する条件を整数列自体の問題として捉え、どの長さで周期性が強制されるかを調べます。','Study differences for bounded integer sequences themselves and determine when periodicity is forced.']
@@ -36,8 +40,9 @@ const trails=[
   ['mills','同じ指数列で常に素数となる数を集め、その集合を保つ解析関数を分類します。','Classify analytic functions preserving the set of numbers that do give primes at every such exponent.'],
   ['fourier','集合の逆数を取り、長さや次元だけでは見えない大きさを測ります。','Pass to reciprocals and find a measuring scale finer than length or dimension alone.']
  ]],
- [['有理数のべき乗とディオファントス近似','Rational powers and Diophantine approximation'],
+ [['べき乗の丸めとディオファントス近似','Rounded powers and Diophantine approximation'],
   ['有理数のべき乗が急成長すると、整数部分と端数の差が小さく見えます。その端数を保った式、切り捨てた式、逆数の列で、整数や分数への近さを定量化します。','For rapidly growing rational powers, small fractional parts affect approximation. Compare expressions retaining them, products after rounding, and sequences of reciprocal powers.'],[
+  ["hilbert","べきを同時に整数に丸めると、一般の多項式のガロア群をいつ保てるか。例外を薄集合として捉えます。","Identify the exceptional specializations of a polynomial as a thin set, then test what survives after rounding several powers at once."],
   ['transfer','整数部分による整除条件を、端数を含む等式に移します。','Translate a divisibility condition on floors into an identity involving fractional parts.'],
   ['products','整数部分を掛けた式から極限を作り、整数係数多項式でどこまで近似できるかを評価します。','Normalize products of floors and quantify polynomial approximation to the limit.'],
   ['returns','逆べきの無限列を、同じ整数倍で一斉に整数に近づけます。精度と最小倍率の関係を求めます。','Find the least multiplier bringing every inverse power within the same tolerance of an integer.'],

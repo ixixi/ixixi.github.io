@@ -1,5 +1,15 @@
-// Source records as published on Zenodo. Dates refer to the linked edition.
+// Source records. A null DOI denotes a GitHub manuscript. Dates refer to the linked edition.
 const records = [
+  {"id":"hilbert","doi":"25785667","date":"2026-12-30","group":4,"repo":"rounded-powers-hilbert","pdf":"paper/main.pdf","lean":"https://github.com/ixixi/rounded-powers-hilbert/blob/a81a22fd75c92364d38327112881fb480e81a4da/RPHInputs/Results.lean"},
+  {"id":"specht","doi":null,"date":"2026-12-30","group":5,"repo":"specht-rank-exponents","pdf":"paper/main.pdf","lean":"https://github.com/ixixi/specht-rank-exponents/blob/9b5a815bbb2b3c144828558a3858c325069e719d/SpechtRankExponents/Variational.lean"},
+  {"id":"generator","doi":"25785499","date":"2026-12-30","group":5,"repo":"common-generator-thresholds","pdf":"paper/main.pdf","lean":"https://github.com/ixixi/common-generator-thresholds/blob/6c4af235b90525c9192c1080edbb9b179cc03366/CommonGeneratorThresholds/VerifiedSpectrum.lean"},
+  {"id":"invariant","doi":"25763441","date":"2026-12-30","group":5,"repo":"invariant-tensor-rank","pdf":"paper/main.pdf","lean":"https://github.com/ixixi/invariant-tensor-rank/blob/da7dbd3d8ccd418fb438140959ef6945a01b24f9/InvariantTensorRank/Ordered.lean"},
+  {"id":"flags","doi":"25763724","date":"2026-12-30","group":5,"repo":"specht-rank-separation","pdf":"paper/main.pdf","lean":"https://github.com/ixixi/specht-rank-separation/blob/9ba80dc70100aa580b4528f15f623ac992f1f717/SpechtRankSeparation/Paper.lean"},
+  {"id":"osculating","doi":"25764466","date":"2026-12-30","group":5,"repo":"osculating-space-congruences","pdf":"paper/main.pdf","lean":"https://github.com/ixixi/osculating-space-congruences/blob/d2609a03e5bcebbd7f4c7a541e76a4558529aaf7/OsculatingCongruences/SchurConclusion.lean"},
+  {"id":"centers","doi":"25764463","date":"2026-12-30","group":1,"repo":"irreducible-tensor-centers","pdf":"paper/main.pdf","lean":"https://github.com/ixixi/irreducible-tensor-centers/blob/9fbc8081af45222b7cb7f1719c9b3c9c4937d331/IrreducibleTensorCenters/CenterFrame.lean"},
+  {"id":"zeros","doi":"25762703","date":"2026-12-29","group":6,"repo":"polynomial-eigenfunction-zeros","pdf":"paper/main.pdf","lean":"https://github.com/ixixi/polynomial-eigenfunction-zeros/blob/c1c0469ab19734777c809367579dac060bd77033/PolynomialEigenfunctionZeros/QuarticConvergence.lean"},
+  {"id":"prices","doi":"25764064","date":"2026-12-29","group":3,"repo":"atg-papers","pdf":"papers/Graphs/graph-prices.pdf","lean":"https://github.com/ixixi/atg-papers/blob/2efa9519bdd411ab9e2cef5069eada4f02934ca4/ATG/Graphs/Classification.lean"},
+  {"id":"cancel","doi":"25762717","date":"2026-12-29","group":1,"repo":"atg-papers","pdf":"papers/Cancellation/projective-cancellation.pdf","lean":"https://github.com/ixixi/atg-papers/blob/2efa9519bdd411ab9e2cef5069eada4f02934ca4/ATG/Cancellation/GhzDivisor.lean"},
   {"id":"tt","doi":"25687212","date":"2026-12-27","group":0,"repo":"tt-order-dichotomy","pdf":"paper/main.pdf","lean":"machine/TTOrderMachine/Dichotomy.lean"},
   {"id":"circuits","doi":"25686926","date":"2026-12-27","group":0,"repo":"mcc-theory","pdf":"paper/main.pdf","lean":"FORMALIZATION.md"},
   {"id":"tests","doi":"25648240","date":"2026-12-26","group":1,"repo":"tensor-flattening-tests","pdf":"paper/main.pdf","lean":"TensorFlatteningTests/Logarithmic.lean"},
@@ -55,3 +65,15 @@ const titles = {
   "series": "Irrationality exponents and algebraic independence of reciprocal floor series",
   "cantor": "Algebraically independent Cantor sets with prescribed irrationality exponents of linear combinations"
 };
+Object.assign(titles,{
+  "hilbert":"Universal Hilbert sets from rounded algebraic powers",
+  "specht":"A Variational Formula for Rank Exponents of Two-Row Specht Invariants",
+  "generator":"Integer and Fractional Rank Thresholds for Common Generators of Permutation-Invariant Tensors",
+  "invariant":"Uniform Rank Bounds and Common Rank-One Bases for Permutation-Invariant Tensors",
+  "flags":"Tensor Rank along the Invariant Flag of Two-Row Specht Modules",
+  "osculating":"Jet Separation and Low-Rank Congruences for Kronecker Powers",
+  "centers":"Common Centers and Extremal Spans of Irreducible Tensor Families",
+  "zeros":"Zero Distributions and a Quartic Oscillator at the Spectral Edge of a Third-Order Differential Operator",
+  "prices":"Equality and sharp information bounds for bipartite graph tensor prices",
+  "cancel":"Catalyst cancellation and GHZ divisibility for projective configurations"
+});
