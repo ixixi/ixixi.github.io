@@ -152,6 +152,14 @@ function checkImages(chosen){
  const remaining=digits5.filter(j=>!chosen.includes(j));
  const groups=RootActions.restrict(chosen);
  const exact=[digits5,[4,3,2,1,0]].filter(row=>chosen.every((j,i)=>row[i]===j));
+ const blocked=RootActions.obstruction(chosen);
+ assert.equal(!!blocked,!exact.length);
+ if(blocked){
+   const {source,allowed}=blocked;
+   const possible=RootActions.restrict(chosen.slice(0,source))[0];
+   assert(possible.length&&!allowed.includes(chosen[source]));
+   assert.deepEqual(allowed.sort(),possible.map(p=>p[source]).sort())
+ }
  assert.deepEqual(groups[0].map(a=>a.join('')).sort(),exact.map(a=>a.join('')).sort());
  const expected=remaining.reduce((x,_,k)=>x*(k+1),1);
  assert.equal(groups[1].length,expected);

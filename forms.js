@@ -18,6 +18,17 @@ const RootActions=(()=>{
    const fits=p=>prefix.every((x,i)=>p[i]===x);
    return [[conjugate,id].filter(fits),ordered.filter(fits)]
  }
+ // First incompatible image, together with the images that were still
+ // possible immediately before it. Once root 1 is chosen, the rest are forced.
+ function obstruction(prefix){
+   let possible=[id,conjugate];
+   for(const [source,image] of prefix.entries()){
+     const next=possible.filter(p=>p[source]===image);
+     if(!next.length)return {source,allowed:possible.map(p=>p[source])};
+     possible=next
+   }
+   return null
+ }
  function cycles(p){
    const seen=new Set(),list=[];
    for(const i of id){
@@ -37,7 +48,7 @@ const RootActions=(()=>{
    const u=still?1:Studio.smooth((time-.58)/2.55);
    return {left,right,u,turn}
  }
- return {ink,restrict,cycles,frame,period}
+ return {ink,restrict,obstruction,cycles,frame,period}
 })();
 
 // Geometric models for the six studies accompanying the torus knots.

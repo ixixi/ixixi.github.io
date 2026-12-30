@@ -107,23 +107,32 @@ const ResearchGallery=(()=>{
    const arrow='<svg aria-hidden="true" width="9" height="12" viewBox="0 0 10 14"><path d="M5 1v11m-3.5-4L5 12l3.5-4" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>';
    function render(){
      locale=lang;painted='';
-     const n=prefix.length,complete=n===4;
+     const n=prefix.length,complete=n===4,blocked=RootActions.obstruction(prefix);
      const title=tr('Choose successive images','行き先を順に指定');
      box.setAttribute('aria-label',title);
      panels.forEach((panel,k)=>{
        const size=options[k].length;
        const text=n?tr(size===1?' match':' matches',' 通り'):tr(' permutations',' 通りの置換');
        panel.classList.toggle('empty',!size);
-       panel.querySelector('strong').innerHTML=(n?tr('','条件に合う置換　'):'')+formula(String(size))+text;
+       panel.querySelector('strong').innerHTML=(n?tr('','残り '):'')+formula(String(size))+text;
        panel.querySelector('.perm-row').innerHTML=ids.map(i=>
-         '<span style="--root:'+RootActions.ink[i]+'" class="'+(i<n?'pinned':complete?'forced':'')+'">'+digit(i)+arrow+'<b></b></span>').join('')
+         '<span style="--root:'+RootActions.ink[i]+'" class="'+(!k&&i===blocked?.source?'conflict':i<n?'pinned':complete?'forced':'')+'">'+digit(i)+arrow+'<b></b></span>').join('')
      });
      const pair=(i,j)=>[i+1,'\\mapsto',j+1].join(' ');
      let info;
      if(!n)info=tr('Read each column down. Try sending $1$ to $5$ in both groups.','各列の下段が行き先です。まず左右とも $1$ を $5$ に移してみてください。');
      else info=tr('Fixed images','指定済み')+'　$'+prefix.map((j,i)=>pair(i,j)).join(',\\;')+'$';
-     message.innerHTML=mathText(info);
-     prompt.innerHTML=complete?mathText(tr('Forced','残りは自動')+'　$'+pair(4,options[1][0][4])+'$'):mathText(tr('Send $'+(n+1)+'$ to','根 $'+(n+1)+'$ の行き先'));
+     let reason='';
+     if(blocked){
+       const {source,allowed}=blocked;
+       const required='$'+pair(source,allowed[0])+'$';
+       reason=source===0?tr('On the left, $1$ can only go to $1$ or $5$.','左では $1$ の行き先は $1$ と $5$ だけです。'):
+         tr('On the left, $1\\mapsto '+(prefix[0]+1)+'$ forces '+required+'.','左では $1\\mapsto '+(prefix[0]+1)+'$ なら必ず '+required+' です。')
+     }else if(n===1&&prefix[0]===4){
+       reason=tr('Now try fixing $2$ as well.','次は $2$ を $2$ に固定してみてください。')
+     }
+     message.innerHTML=mathText(info)+(reason?'<span class="'+(blocked?'reason':'')+'">'+mathText(reason)+'</span>':'');
+     prompt.innerHTML=complete?mathText(tr('Forced','確定')+'　$'+pair(4,options[1][0][4])+'$'):mathText(tr('Send $'+(n+1)+'$ to','根 $'+(n+1)+'$ の行き先'));
      prompt.style.setProperty('--root',RootActions.ink[n]);
      keys.forEach((b,i)=>{
        b.innerHTML=digit(i);
@@ -152,11 +161,12 @@ const ResearchGallery=(()=>{
        painted=model.turn;
        panels.forEach((panel,k)=>{
          const p=k?model.right:model.left;
+         const stopAt=p?null:RootActions.obstruction(prefix).source;
          const row=panel.querySelector('.perm-row');
          const descr=p?p.map((j,i)=>(i+1)+tr(' to ',' から ')+(j+1)).join(', '):tr('No compatible permutation','条件を満たす置換なし');
          row.setAttribute('aria-label',(k?tr('After','切り捨て後'):tr('Before','切り捨て前'))+' · '+descr);
          row.querySelectorAll('b').forEach((cell,i)=>{
-           const j=p?p[i]:prefix[i];
+           const j=p?p[i]:i<=stopAt?prefix[i]:null;
            cell.innerHTML=j==null?'–':digit(j);
            cell.parentElement.classList.toggle('fixed',i===j)
          })
@@ -290,7 +300,13 @@ const ResearchGallery=(()=>{
      view.dataset.model=id;
      actions.show(id==='hilbert');
      $('#artKind').textContent=item.kind;
-     $('#figName').textContent=item.title;
+     const heading=$('#figName');
+     heading.textContent=item.title;
+     if(id==='hilbert'&&!lang){
+       heading.replaceChildren(...item.title.split(/(?<=、)/).map(part=>{
+         const phrase=document.createElement('span');phrase.textContent=part;return phrase
+       }))
+     }
      $('#figSymbol').innerHTML=formula(item.symbol);
      $('#artParams').setAttribute('aria-label',item.control);
      $('#knot').setAttribute('aria-label',item.title+tr('. Drag or use arrow keys to rotate. Double-click to reset.','。ドラッグか矢印キーで回転、ダブルクリックで視点を戻す'));

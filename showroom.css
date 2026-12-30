@@ -39,6 +39,8 @@ html:lang(ja) #galleryTitle{font:500 15px/1.45 var(--sans);letter-spacing:.055em
 .art-title{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:5px 12px;margin:12px 0 4px;text-align:center}
 .art-title #figName{color:#eff6fb;margin:0;font:400 clamp(20px,1.75vw,25px)/1.3 var(--serif);letter-spacing:-.018em}
 .art-view[data-model=hilbert] #figName{text-wrap:balance}
+.art-view[data-model=hilbert] #figName span{display:inline-block;white-space:nowrap}
+.art-view[data-model=hilbert] #artKind{border:0;padding-right:0}
 html:lang(ja) .art-title #figName{font:500 clamp(17px,1.45vw,22px)/1.4 var(--sans);letter-spacing:.035em}
 #artKind{color:#85d5d5;font:12px/1.4 var(--sans);border-right:1px solid #bad6e057;padding-right:12px}
 #artKind:lang(en){text-transform:uppercase;font:11px/1.4 var(--mono);letter-spacing:.085em}
@@ -232,10 +234,18 @@ html:lang(ja) .art-title #figName{font:500 clamp(17px,1.45vw,22px)/1.4 var(--san
 .perm-row b{font-weight:400;height:1em;display:grid;align-content:center;color:#f3fbff}
 .perm-row math{font-size:1.03em;line-height:1}
 .perm-set.empty .perm-row span{opacity:.4}
-.perm-set.empty .perm-row span.pinned{opacity:.91;border-style:dashed;border-color:#ff9780}
-.perm-set.empty .perm-row span.pinned b{color:#ffb6ae}
+.perm-set.empty .perm-row span.pinned{opacity:.68}
+.perm-set.empty .perm-row span.conflict{opacity:1;border-style:dashed;border-color:#ff9780}
+.perm-set.empty .perm-row span.conflict b{color:#ffb6ae}
 #imageStatus{margin:10px 0 6px;line-height:1.55;font-size:clamp(12px,2.4cqw,14px);color:#bad0e0;text-align:center;text-wrap:balance}
 #imageStatus math{color:#f0f9ff}
+#imageStatus>span{display:inline-block;margin-inline-start:1em}
+#imageStatus>span.reason{color:#ffc5b3}
+#imageStatus>span.math-end{margin:0}
+@container(max-width:540px){
+ #imageStatus{min-height:3.1em}
+ #imageStatus>span:not(.math-end){display:block;margin:0}
+}
 .perm-input,#rootTargets,.perm-edit{display:flex;align-items:center;justify-content:center;gap:6px}
 .perm-input{gap:13px;font-size:14px}
 #imagePrompt{color:#d4e8f2;text-align:end;min-width:7em}
