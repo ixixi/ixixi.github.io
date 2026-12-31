@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ja" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google" content="notranslate">
+<title>ミルズ数の逆数を三つ足すと、長さゼロの集合から区間が生まれる — MathLab</title>
+<meta name="description" content="三乗を繰り返すたびに整数部分が素数になる実数を、ミルズ数と呼びます。その逆数を全て集めても、数直線上での長さはゼロです。それでも、逆数を三つ選んで足すと、ある開区間に含まれる実数を一つ残らず表現できます。">
+<meta name="author" content="Yuri Odagiri">
+<link rel="canonical" href="https://ixixi.github.io/learn/fourier/">
+<meta property="og:title" content="ミルズ数の逆数を三つ足すと、長さゼロの集合から区間が生まれる — MathLab">
+<meta property="og:description" content="三乗を繰り返すたびに整数部分が素数になる実数を、ミルズ数と呼びます。その逆数を全て集めても、数直線上での長さはゼロです。それでも、逆数を三つ選んで足すと、ある開区間に含まれる実数を一つ残らず表現できます。">
+<meta property="og:url" content="https://ixixi.github.io/learn/fourier/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://ixixi.github.io/cover.png">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/math/latinmodernmath.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/math/temml.css?v=37">
+<link rel="stylesheet" href="/style.css?v=37">
+<link rel="stylesheet" href="/reading.css?v=37">
+<link rel="stylesheet" href="/inquiry.css?v=37">
+<link rel="stylesheet" href="/learn/reader.css?v=37">
+<script defer src="/math/temml.min.js?v=37"></script>
+<script defer src="/typeset.js?v=37"></script>
+<script defer src="/ink.js?v=37"></script>
+<script defer src="/illustrations.js?v=37"></script>
+<script defer src="/paper-core.js?v=37"></script>
+<script defer src="/examples.js?v=37"></script>
+<script defer src="/orbits.js?v=37"></script>
+<script defer src="/learn/reader.js?v=37"></script>
+</head>
+<body class="study" id="top">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="M17.5 10.25a7.25 7.25 0 1 1-14.5 0 7.25 7.25 0 1 1 14.5 0M16 16l5 5"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></symbol>
+<symbol id="i-net" viewBox="0 0 24 24"><path d="M8 7l7 3M7 8l2 8m3 1 5-4M8 5a2.8 2.8 0 1 1-5.6 0A2.8 2.8 0 1 1 8 5M21.6 11.2a3 3 0 1 1-6 0 3 3 0 1 1 6 0M12.2 19a2.8 2.8 0 1 1-5.6 0 2.8 2.8 0 1 1 5.6 0"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><path d="M8 8h12v13H8zM4 16V3h11"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+<symbol id="i-pdf" viewBox="0 0 24 24"><path d="M7 2h8l5 5v15H5V2h2m7 0v6h6M9 13h6m-6 4h4"/></symbol>
+<symbol id="i-rotate" viewBox="0 0 24 24"><path d="M19 9c1 .5 3 1.9 3 3.5 0 3-4.5 5.5-10 5.5-5.4 0-10-2.5-10-5.5C2 9.3 6.3 7 12 7h2m-4-4 4 4-4 4"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M8 20H3v-5m18 0v5h-5"/></symbol>
+<symbol id="i-collapse" viewBox="0 0 24 24"><path d="M3 9h5V4m8 0v5h5M8 20v-5H3m18 0h-5v5"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14l4-4m-6 1-3 3a4.2 4.2 0 0 0 6 6l3-3M10 7l3-3a4.2 4.2 0 0 1 6 6l-3 3"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M8 4l8 8-8 8"/></symbol></svg>
+<a class="skip" href="#main">本文へ</a>
+<header><div class="bound head">
+<a class="brand" href="/?lang=ja"><img src="/mark.svg" width="34" height="34" alt="">MathLab</a>
+<div class="route"><a href="/learn/"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg>解説一覧</a><a href="/papers/fourier/?lang=ja">論文詳細<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></div>
+</div></header>
+<main id="main" class="bound">
+<article>
+<div class="opening"><div><a class="overline" href="/learn/#topic-1">論文解説 <i></i> 切り捨てと素数</a>
+<h1>ミルズ数の逆数を三つ足すと、長さゼロの集合から区間が生まれる</h1><p class="standfirst">三乗を繰り返すたびに整数部分が素数になる実数を、ミルズ数と呼びます。その逆数を全て集めても、数直線上での長さはゼロです。それでも、逆数を三つ選んで足すと、ある開区間に含まれる実数を一つ残らず表現できます。</p></div>
+<figure><svg class="sketch" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><text x="180" y="18" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#142e43">第一の素数条件を満たす範囲</text><rect x="36" y="38" width="288" height="20" rx="1" fill="#d7ece5" stroke="#12685f"/><foreignObject x="2" y="53.4" width="72" height="51.2"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#142e43;font-size:16px"><math><semantics><msup><mn>3</mn><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>1</mn><mi>/</mi><mn>3</mn></mrow></msup><annotation encoding="application/x-tex">3^{-1/3}</annotation></semantics></math></div></foreignObject><foreignObject x="286" y="53.4" width="72" height="51.2"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#142e43;font-size:16px"><math><semantics><msup><mn>2</mn><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>1</mn><mi>/</mi><mn>3</mn></mrow></msup><annotation encoding="application/x-tex">2^{-1/3}</annotation></semantics></math></div></foreignObject><text x="180" y="113" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#142e43">第二の素数条件も満たす範囲</text><rect x="36" y="133" width="288" height="20" rx="1" fill="#fae1cd" stroke="none"/><rect x="62.21599538088218" y="133" width="9.557565022620324" height="20" rx="1" fill="#12685f" stroke="none"/><text x="66.99477789219233" y="174" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#142e43">23</text><rect x="103.47955794581874" y="133" width="11.760315982553294" height="20" rx="1" fill="#12685f" stroke="none"/><text x="109.35971593709539" y="174" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#142e43">19</text><rect x="127.70895922255032" y="133" width="13.263690652323547" height="20" rx="1" fill="#12685f" stroke="none"/><text x="134.3408045487121" y="174" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#142e43">17</text><rect x="186.6610906961434" y="133" width="17.70050902242079" height="20" rx="1" fill="#12685f" stroke="none"/><text x="195.51134520735377" y="174" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#142e43">13</text><rect x="223.64404324284834" y="133" width="21.15666409794713" height="20" rx="1" fill="#12685f" stroke="none"/><text x="234.2223752918219" y="174" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#142e43">11</text></svg><figcaption>最初の素数を <math><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math> に固定。二回目に現れる五つの素数に対応して、逆数の候補が五つの小区間に分かれます。</figcaption></figure></div>
+<div class="reading-layout">
+<nav aria-label="この解説の目次" class="outline"><a href="#setup"><span>01</span>問題の設定</a><a href="#idea"><span>02</span>考え方</a><a href="#theorem"><span>03</span>主定理</a><a href="#example"><span>04</span>定理の帰結</a><a href="#meaning"><span>05</span>意義と射程</a><a href="#figure"><span>06</span>図で確かめる</a></nav>
+<div class="copy"><section id="setup" class="chapter"><p class="overline">01<i></i>問題の設定</p>
+<h2>素数が一つ決まるたび、候補区間が細くなる</h2><p>ミルズ数 <math><semantics><mrow><mi>A</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">A&gt;1</annotation></semantics></math> とその逆数 <math><semantics><mrow><mi>x</mi><mo>=</mo><mn>1</mn><mi>/</mi><mi>A</mi></mrow><annotation encoding="application/x-tex">x=1/A</annotation></semantics></math> を考えます。最初の素数が <math><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math> なら</p>
+<div class="display-math" tabindex="0"><math display="block" class="tml-display" style="display:block math;"><semantics><mrow><mn>2</mn><mo>≤</mo><msup><mi>A</mi><mn class="tml-lrg-pad">3</mn></msup><mo>&lt;</mo><mn>3</mn><mspace width="1em"></mspace><mo stretchy="false">⟺</mo><mspace width="1em"></mspace><msup><mn>3</mn><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>1</mn><mi>/</mi><mn>3</mn></mrow></msup><mo>&lt;</mo><mi>x</mi><mo>≤</mo><msup><mn>2</mn><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>1</mn><mi>/</mi><mn>3</mn></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">2\le A^3&lt;3\quad\Longleftrightarrow\quad 3^{-1/3}&lt;x\le2^{-1/3}.</annotation></semantics></math></div>
+<p>次に <math><semantics><msup><mi>A</mi><mn class="tml-lrg-pad">9</mn></msup><annotation encoding="application/x-tex">A^9</annotation></semantics></math> の整数部分も素数であるためには、<math><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> は <math><semantics><mn>8</mn><annotation encoding="application/x-tex">8</annotation></semantics></math> 以上 <math><semantics><mn>27</mn><annotation encoding="application/x-tex">27</annotation></semantics></math> 未満の素数 <math><semantics><mn>11,13,17,19,23</mn><annotation encoding="application/x-tex">11,13,17,19,23</annotation></semantics></math> のどれかに対応する小区間に入る必要があります。最初の素数も自由に選び、全ての段の選別に残る逆数を集めたものを <math><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> とします。</p></section>
+<section id="idea" class="chapter"><p class="overline">02<i></i>考え方</p>
+<h2>長さゼロの集合の大きさを測る</h2><p><math><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> が長さゼロであるとは、長さの合計がいくらでも小さくなるような、有限個または可算個の区間で <math><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> を覆えるという意味です。それでも、どれだけ細かく分布しているかによって、長さゼロの集合どうしに違いがあります。</p>
+<p>そこで長さ <math><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> の区間に重み <math><semantics><mrow><mi>h</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>r</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">h(r)</annotation></semantics></math> を与えます。長さ <math><semantics><mi>δ</mi><annotation encoding="application/x-tex">\delta</annotation></semantics></math> 以下の区間だけで集合を覆うとき、重みの合計の下限を求め、<math><semantics><mi>δ</mi><annotation encoding="application/x-tex">\delta</annotation></semantics></math> をゼロに近づけた極限をハウスドルフ測度と呼びます。<math><semantics><mrow><mi>h</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>r</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mi>r</mi></mrow><annotation encoding="application/x-tex">h(r)=r</annotation></semantics></math> なら通常の長さです。</p></section>
+<section id="theorem" class="chapter"><p class="overline">03<i></i>主定理</p>
+<h2>正で有限の測度を与える重みとフーリエ変換</h2><p>論文が特定した重みは、<math><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>r</mi><mo>≤</mo><mn>1</mn><mi>/</mi><mi>e</mi></mrow><annotation encoding="application/x-tex">0&lt;r\le 1/e</annotation></semantics></math> で <math><semantics><mrow><mi>L</mi><mo>=</mo><mrow><mi>log</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mi>/</mi><mi>r</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">L=\log(1/r)</annotation></semantics></math> として</p>
+<div class="display-math" tabindex="0"><math display="block" class="tml-display" style="display:block math;"><semantics><mrow><mi>h</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>r</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mi>r</mi><msqrt><mi>L</mi></msqrt><mrow><mspace width="0.1667em"></mspace><mi>exp</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mrow style="margin-left:-0.1667em;"></mrow><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mfrac><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>L</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>2</mn></msup><mrow><mn>2</mn><mrow><mspace width="0.1667em"></mspace><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mn>3</mn></mrow></mfrac><mo fence="true" form="postfix" stretchy="true">)</mo></mrow></mrow><annotation encoding="application/x-tex">h(r)=r\sqrt L\exp\!\left(\frac{(\log L)^2}{2\log3}\right)</annotation></semantics></math></div>
+<p>です。これなら <math><semantics><mi>K</mi><annotation encoding="application/x-tex">K</annotation></semantics></math> の測度は正で有限です。先頭の素数をいくつか固定して残る空でない部分集合 <math><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> にも同じ結論が成り立ちます。</p>
+<p>この測度を <math><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> 上で合計 <math><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> になるように調整し、確率分布 <math><semantics><mi>ν</mi><annotation encoding="application/x-tex">\nu</annotation></semantics></math> として使います。周波数 <math><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> に応じて、<math><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> に角度 <math><semantics><mrow><mo form="prefix" stretchy="false">−</mo><mn>2</mn><mi>π</mi><mi>f</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">-2\pi f x</annotation></semantics></math> の単位複素数を対応させ、その平均を取ったものがフーリエ変換です。</p>
+<div class="display-math" tabindex="0"><math display="block" class="tml-display" style="display:block math;"><semantics><mrow><mover><mi>ν</mi><mo stretchy="true" class="tml-hat-3" style="math-depth:0;">ˆ</mo></mover><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>f</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><msub><mo movablelimits="false">∫</mo><mi>S</mi></msub><msup><mi>e</mi><mrow class="tml-sml-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>2</mn><mi>π</mi><mi>i</mi><mi>f</mi><mi>x</mi></mrow></msup><mspace width="0.1667em"></mspace><mi>d</mi><mi>ν</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">\widehat\nu(f)=\int_S e^{-2\pi i f x}\,d\nu(x)</annotation></semantics></math></div>
+<p>周波数を上げると、複素数が互いに打ち消し合います。論文では任意の <math><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>α</mi><mo>&lt;</mo><mn>1</mn><mi>/</mi><mn>37</mn></mrow><annotation encoding="application/x-tex">0&lt;\alpha&lt;1/37</annotation></semantics></math> に対して、変換の絶対値は高周波で定数倍の <math><semantics><mrow><mi>|</mi><mi>f</mi><msup><mi>|</mi><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>α</mi></mrow></msup></mrow><annotation encoding="application/x-tex">|f|^{-\alpha}</annotation></semantics></math> 以下になると示します。この減衰の証明はリーマン予想を使った素数分布の評価に依存します。</p></section>
+<section id="example" class="chapter"><p class="overline">04<i></i>定理の帰結</p>
+<h2>三つの和で開区間が現れる理由</h2><p>この分布に従い独立に三つの数を選ぶと、和の分布のフーリエ変換は元の変換の三乗です。指数関数の積が変数の和に対応し、独立な変数について積の平均が平均の積になるからです。</p>
+<p>論文はこの三乗のうち二因子に平均二乗の評価を、残りの一因子に先ほどの減衰を用いて、和の分布が連続な密度を持つと示します。密度の積分は <math><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> なので、どこかで密度は正になり、連続性からその近傍でも正です。実際に <math><semantics><mi>S</mi><annotation encoding="application/x-tex">S</annotation></semantics></math> の中の閉じた有界な部分集合で議論することで、</p>
+<div class="display-math" tabindex="0"><math display="block" class="tml-display" style="display:block math;"><semantics><mrow><mo fence="true" form="prefix" stretchy="false">{</mo><mi>x</mi><mo>+</mo><mi>y</mi><mo>+</mo><mi>z</mi><mo lspace="0.2222em" rspace="0.2222em">:</mo><mi>x</mi><mo separator="true">,</mo><mi>y</mi><mo separator="true">,</mo><mi>z</mi><mo>∈</mo><mi>S</mi><mo fence="true" form="postfix" stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">\{x+y+z:x,y,z\in S\}</annotation></semantics></math></div>
+<p>が開区間を含むことまで分かります。</p></section>
+<section id="meaning" class="chapter"><p class="overline">05<i></i>意義と射程</p>
+<h2>どこまで条件を追加しても残る自由</h2><p>例えば、あるミルズ数が出す初めの百個の素数を固定して、その全てが一致するミルズ数だけを使っても、逆数三つの和が開区間を含みます。区間の中の有理数も無理数も漏れません。二つの和でも同じことが言えるかは、この結論だけからは分かりません。</p></section></div></div>
+<section id="figure"><p class="overline">06<i></i>図で確かめる</p>
+<p class="hint">周波数を <math><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math> から <math><semantics><mn>15</mn><annotation encoding="application/x-tex">15</annotation></semantics></math> に変え、続いて素数条件を二段から三段に増やしましょう。右の折れ線の白い始点から金色の終点までの距離が、フーリエ変換の絶対値の近似です。</p>
+<div id="demo" data-study="fourier" class="inquiry"><a href="/papers/fourier/?lang=ja#illustration">論文詳細の図を開く <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></div></section>
+<section id="source"><h2>原論文と証明</h2><p lang="en">An exact Hausdorff gauge and Fourier decay for reciprocals of Mills numbers</p>
+<div class="destinations"><a href="/papers/fourier/?lang=ja#result">主張と仮定 <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a><a href="/papers/fourier/?lang=ja#proof">証明の流れ <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a><a href="https://github.com/ixixi/mills-hausdorff-fourier/blob/afdebb40127fcfc62b840f1d78964633542159ac/paper/main.tex#L65">原文の該当箇所 <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><a href="https://github.com/ixixi/mills-hausdorff-fourier/blob/main/paper/main.pdf">論文 PDF <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div></section>
+</article>
+<div class="continue"><a href="/learn/#topic-1"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg> 同じテーマの解説</a><a href="/learn/tails/"><span>次に読む</span>切り捨てで生じた誤差の無限積と、その対数は独立か <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></div>
+</main>
+<footer class="bound"><small>© 2026 Yuri Odagiri</small><a href="#top">ページの先頭へ <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a></footer>
+</body></html>

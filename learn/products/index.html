@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ja" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google" content="notranslate">
+<title>べき乗の比を一定に保つ式から、切り捨てだけで超越数を作る — MathLab</title>
+<meta name="description" content="べき乗の比を一定に保つ式から、切り捨てだけで超越数を作る。問題の設定から主定理、計算例、意義までを数式と図で解説します。">
+<meta name="author" content="Yuri Odagiri">
+<link rel="canonical" href="https://ixixi.github.io/learn/products/">
+<meta property="og:title" content="べき乗の比を一定に保つ式から、切り捨てだけで超越数を作る — MathLab">
+<meta property="og:description" content="べき乗の比を一定に保つ式から、切り捨てだけで超越数を作る。問題の設定から主定理、計算例、意義までを数式と図で解説します。">
+<meta property="og:url" content="https://ixixi.github.io/learn/products/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://ixixi.github.io/cover.png">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/math/latinmodernmath.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/math/temml.css?v=37">
+<link rel="stylesheet" href="/style.css?v=37">
+<link rel="stylesheet" href="/reading.css?v=37">
+<link rel="stylesheet" href="/inquiry.css?v=37">
+<link rel="stylesheet" href="/learn/reader.css?v=37">
+<script defer src="/math/temml.min.js?v=37"></script>
+<script defer src="/typeset.js?v=37"></script>
+<script defer src="/ink.js?v=37"></script>
+<script defer src="/illustrations.js?v=37"></script>
+<script defer src="/paper-core.js?v=37"></script>
+<script defer src="/examples.js?v=37"></script>
+<script defer src="/expansions.js?v=37"></script>
+<script defer src="/learn/reader.js?v=37"></script>
+</head>
+<body class="study" id="top">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="M17.5 10.25a7.25 7.25 0 1 1-14.5 0 7.25 7.25 0 1 1 14.5 0M16 16l5 5"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></symbol>
+<symbol id="i-net" viewBox="0 0 24 24"><path d="M8 7l7 3M7 8l2 8m3 1 5-4M8 5a2.8 2.8 0 1 1-5.6 0A2.8 2.8 0 1 1 8 5M21.6 11.2a3 3 0 1 1-6 0 3 3 0 1 1 6 0M12.2 19a2.8 2.8 0 1 1-5.6 0 2.8 2.8 0 1 1 5.6 0"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><path d="M8 8h12v13H8zM4 16V3h11"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+<symbol id="i-pdf" viewBox="0 0 24 24"><path d="M7 2h8l5 5v15H5V2h2m7 0v6h6M9 13h6m-6 4h4"/></symbol>
+<symbol id="i-rotate" viewBox="0 0 24 24"><path d="M19 9c1 .5 3 1.9 3 3.5 0 3-4.5 5.5-10 5.5-5.4 0-10-2.5-10-5.5C2 9.3 6.3 7 12 7h2m-4-4 4 4-4 4"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M8 20H3v-5m18 0v5h-5"/></symbol>
+<symbol id="i-collapse" viewBox="0 0 24 24"><path d="M3 9h5V4m8 0v5h5M8 20v-5H3m18 0h-5v5"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14l4-4m-6 1-3 3a4.2 4.2 0 0 0 6 6l3-3M10 7l3-3a4.2 4.2 0 0 1 6 6l-3 3"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M8 4l8 8-8 8"/></symbol></svg>
+<a class="skip" href="#main">本文へ</a>
+<header><div class="bound head">
+<a class="brand" href="/?lang=ja"><img src="/mark.svg" width="34" height="34" alt="">MathLab</a>
+<div class="route"><a href="/learn/"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg>解説一覧</a><a href="/papers/products/?lang=ja">論文詳細<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></div>
+</div></header>
+<main id="main" class="bound">
+<article>
+<div class="opening"><div><a class="overline" href="/learn/#topic-0">論文解説 <i></i> 数列と整数への近似</a>
+<h1>べき乗の比を一定に保つ式から、切り捨てだけで超越数を作る</h1><p class="standfirst">整数でない <math><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> より大きな有理数を選び、そのべき乗どうしの比が、指数法則によって毎回同じ有理数になるように数列を作ります。各べき乗の小数部分を切り捨ててから比を取ると、各べき乗の相対誤差は急速に小さくなるのに、極限はどんな整数係数の多項式の根にもならない超越数に変わります。ここでゼロ多項式は除きます。</p></div>
+<figure><svg class="sketch" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="42" cy="18" r="4" fill="#12685f"/><text x="99" y="18" text-anchor="middle" dominant-baseline="central" font-size="14" fill="#142e43">そのまま</text><circle cx="190" cy="18" r="4" fill="#ae4022"/><text x="266" y="18" text-anchor="middle" dominant-baseline="central" font-size="14" fill="#142e43">切り捨てあり</text><line x1="50" y1="121.125" x2="310" y2="121.125" stroke="#12685f" stroke-width="2.5" stroke-linecap="round"/><line x1="50" y1="141" x2="180" y2="76.22222222222221" stroke="#ae4022" stroke-width="2.5" stroke-linecap="round"/><line x1="180" y1="76.22222222222221" x2="310" y2="68.29832256078792" stroke="#ae4022" stroke-width="2.5" stroke-linecap="round"/><circle cx="50" cy="121.125" r="4.5" fill="#12685f"/><circle cx="50" cy="141" r="4.5" fill="#ae4022"/><text x="50" y="157" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#ae4022">3</text><text x="50" y="182" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#142e43">第1段</text><circle cx="180" cy="121.125" r="4.5" fill="#12685f"/><circle cx="180" cy="76.22222222222221" r="4.5" fill="#ae4022"/><text x="180" y="57.222222222222214" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#ae4022">4.222</text><text x="180" y="182" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#142e43">第2段</text><circle cx="310" cy="121.125" r="4.5" fill="#12685f"/><circle cx="310" cy="68.29832256078792" r="4.5" fill="#ae4022"/><text x="310" y="49.29832256078792" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#ae4022">4.372</text><text x="310" y="182" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#142e43">第3段</text><text x="247" y="140.125" text-anchor="middle" dominant-baseline="central" font-size="16" fill="#12685f">3.375</text></svg><figcaption>底を <math><semantics><mrow><mn>3</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">3/2</annotation></semantics></math> としたときの比の変化。指数法則による相殺が、各べきの整数部分を取ることで崩れます。</figcaption></figure></div>
+<div class="reading-layout">
+<nav aria-label="この解説の目次" class="outline"><a href="#setup"><span>01</span>問題の設定</a><a href="#idea"><span>02</span>考え方</a><a href="#theorem"><span>03</span>主定理</a><a href="#example"><span>04</span>定理の帰結</a><a href="#meaning"><span>05</span>意義と射程</a><a href="#figure"><span>06</span>図で確かめる</a></nav>
+<div class="copy"><section id="setup" class="chapter"><p class="overline">01<i></i>問題の設定</p>
+<h2>指数法則で一定になる比</h2><p><math><semantics><mrow><mi>A</mi><mo>=</mo><mn>3</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">A=3/2</annotation></semantics></math> を例に取りましょう。分子には最新のべき乗、分母にはそれまでに出てきた数の積を二乗して置きます。</p>
+<div class="display-math" tabindex="0"><math display="block" class="tml-display" style="display:block math;"><semantics><mrow><mfrac><msup><mi>A</mi><mn class="tml-lrg-pad">9</mn></msup><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>A</mi><mn class="tml-lrg-pad">3</mn></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>2</mn></msup></mfrac><mo>=</mo><mfrac><msup><mi>A</mi><mn class="tml-lrg-pad">27</mn></msup><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msup><mi>A</mi><mn class="tml-lrg-pad">3</mn></msup><msup><mi>A</mi><mn class="tml-lrg-pad">9</mn></msup><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>2</mn></msup></mfrac><mo>=</mo><msup><mi>A</mi><mn class="tml-lrg-pad">3</mn></msup></mrow><annotation encoding="application/x-tex">\frac{A^9}{(A^3)^2}=\frac{A^{27}}{(A^3 A^9)^2}=A^3</annotation></semantics></math></div>
+<p>指数を毎回三倍にすれば、いつでも答えは <span class="math-end"><math><semantics><mrow><mn>27</mn><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">27/8</annotation></semantics></math> です。</span></p>
+<p>次に各べき乗の小数部分を切り捨てて <math><semantics><mrow><msub><mi>P</mi><mi>j</mi></msub><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">⌊</mo><msup><mi>A</mi><msup class="tml-lrg-pad"><mn>3</mn><mi>j</mi></msup></msup><mo fence="true" form="postfix" stretchy="false">⌋</mo></mrow></mrow><annotation encoding="application/x-tex">P_j=\lfloor A^{3^j}\rfloor</annotation></semantics></math> とします。<span class="math-end"><math><semantics><mrow><msub><mi>P</mi><mn>1</mn></msub><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">P_1=3</annotation></semantics></math>、</span><math><semantics><mrow><msub><mi>P</mi><mn>2</mn></msub><mo>=</mo><mn>38</mn></mrow><annotation encoding="application/x-tex">P_2=38</annotation></semantics></math> なので、第 <math><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math> 段の比は <span class="math-end"><math><semantics><mrow><mn>38</mn><mi>/</mi><mn>9</mn></mrow><annotation encoding="application/x-tex">38/9</annotation></semantics></math>。</span>その後も比は少しずつ変わります。</p>
+<div class="display-math" tabindex="0"><math display="block" class="tml-display" style="display:block math;"><semantics><mrow><msub><mi>θ</mi><mi>j</mi></msub><mo>=</mo><mfrac><msub><mi>P</mi><mi>j</mi></msub><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>P</mi><mn>1</mn></msub><mi>⋯</mi><msub><mi>P</mi><mrow><mi>j</mi><mo>−</mo><mn>1</mn></mrow></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mn>2</mn></msup></mfrac></mrow><annotation encoding="application/x-tex">\theta_j=\frac{P_j}{(P_1\cdots P_{j-1})^2}</annotation></semantics></math></div></section>
+<section id="idea" class="chapter"><p class="overline">02<i></i>考え方</p>
+<h2>多項式の値をどれほど小さくできるか</h2><p>各段の比は分数ですから、例えば <math><semantics><mrow><mn>9</mn><msub><mi>θ</mi><mn>2</mn></msub><mo>−</mo><mn>38</mn><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">9\theta_2-38=0</annotation></semantics></math> のように、ある整数係数の一次方程式の解になります。極限を <math><semantics><mrow><mi mathvariant="normal">Θ</mi><mspace></mspace></mrow><annotation encoding="application/x-tex">\Theta</annotation></semantics></math> として、今度は <math><semantics><mrow><mi>|</mi><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi mathvariant="normal">Θ</mi><mspace></mspace></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>|</mi></mrow><annotation encoding="application/x-tex">|f(\Theta)|</annotation></semantics></math> ができるだけ小さくなる整数係数の多項式 <math><semantics><mi>f</mi><annotation encoding="application/x-tex">f</annotation></semantics></math> を探します。</p>
+<p>例えば <math><semantics><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mn>3</mn><msup><mi>t</mi><mn class="tml-med-pad">2</mn></msup><mo>−</mo><mn>7</mn><mi>t</mi><mo>+</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">f(t)=3t^2-7t+2</annotation></semantics></math> は二次式で、係数の絶対値の最大値は <span class="math-end"><math><semantics><mrow><mi>H</mi><mo>=</mo><mn>7</mn></mrow><annotation encoding="application/x-tex">H=7</annotation></semantics></math>。</span>大きな整数を使うほど調整しやすくなるので、<math><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> に応じて目標を厳しくし、<math><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>|</mi><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mrow><mi mathvariant="normal">Θ</mi><mspace></mspace></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>|</mi><mo>&lt;</mo><msup><mi>H</mi><mrow class="tml-sml-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>w</mi></mrow></msup></mrow><annotation encoding="application/x-tex">0&lt;|f(\Theta)|&lt;H^{-w}</annotation></semantics></math> を狙います。</p></section>
+<section id="theorem" class="chapter"><p class="overline">03<i></i>主定理</p>
+<h2>次数を一つ上げると、近似の指数も一つ上がる</h2><p><math><semantics><mrow><mi>A</mi><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">A&gt;1</annotation></semantics></math> が整数でない有理数なら、比には極限 <math><semantics><mrow><mi mathvariant="normal">Θ</mi><mspace></mspace></mrow><annotation encoding="application/x-tex">\Theta</annotation></semantics></math> が存在し、これは超越数です。つまり、係数が全てゼロの場合を除き、整数係数の多項式に代入しても決してゼロになりません。</p>
+<p>さらに、次数 <math><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> 以下の整数係数多項式で、先ほどの目標を無限に多くの式で達成できる指数 <math><semantics><mi>w</mi><annotation encoding="application/x-tex">w</annotation></semantics></math> の上限は、どの正整数 <math><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> でもちょうど <span class="math-end"><math><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> です。</span>例えば二次まで許せば <math><semantics><mrow><mi>w</mi><mo>=</mo><mn>1.99</mn></mrow><annotation encoding="application/x-tex">w=1.99</annotation></semantics></math> は無限に達成でき、<math><semantics><mn>2.01</mn><annotation encoding="application/x-tex">2.01</annotation></semantics></math> は有限回しか達成できません。</p></section>
+<section id="example" class="chapter"><p class="overline">04<i></i>定理の帰結</p>
+<h2>百次の項を使っても、項が少なければ限界がある</h2><p>論文のより強い評価は、使えるべきが決まっている場合に効きます。例えば</p>
+<div class="display-math" tabindex="0"><math display="block" class="tml-display" style="display:block math;"><semantics><mrow><mi>f</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>t</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mi>a</mi><mo>+</mo><mi>b</mi><mi>t</mi><mo>+</mo><mi>c</mi><msup><mi>t</mi><mn class="tml-med-pad">100</mn></msup></mrow><annotation encoding="application/x-tex">f(t)=a+bt+ct^{100}</annotation></semantics></math></div>
+<p>だけを許し、整数 <math><semantics><mrow><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo separator="true">,</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">a,b,c</annotation></semantics></math> を変えます。次数は最大 <math><semantics><mn>100</mn><annotation encoding="application/x-tex">100</annotation></semantics></math> ですが、使える項は三つです。すると <math><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> が十分大きくなれば常に</p>
+<div class="display-math" tabindex="0"><math display="block" class="tml-display" style="display:block math;"><semantics><mrow><mi>|</mi><mi>a</mi><mo>+</mo><mi>b</mi><mrow><mi mathvariant="normal">Θ</mi><mspace></mspace></mrow><mo>+</mo><mi>c</mi><msup><mrow><mi mathvariant="normal">Θ</mi><mspace></mspace></mrow><mn>100</mn></msup><mi>|</mi><mo>≥</mo><msup><mi>H</mi><mrow class="tml-sml-pad"><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mn>2.01</mn></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">|a+b\Theta+c\Theta^{100}|\ge H^{-2.01}.</annotation></semantics></math></div>
+<p>指数 <math><semantics><mn>2.01</mn><annotation encoding="application/x-tex">2.01</annotation></semantics></math> の目標を無限に達成したければ、二次の項を百次に置き換えるだけでは足りません。対して三次までの四項を全て許せば、主定理から達成できます。</p></section>
+<section id="meaning" class="chapter"><p class="overline">05<i></i>意義と射程</p>
+<h2>具体的な定数で、全ての次数を見通せる</h2><p>超越性だけでは、多項式の値をどれだけゼロに近づけられるかは分かりません。論文は、各段では必ずある厳密な関係が、係数をどれだけ小さく制限すると消えるかも調べます。例えば係数の絶対値を <math><semantics><msub><mi>P</mi><mi>j</mi></msub><annotation encoding="application/x-tex">P_j</annotation></semantics></math> まで許せば分母を掛けて整数係数の一次方程式が得られますが、<math><semantics><msubsup><mi>P</mi><mi>j</mi><mn class="tml-med-pad">0.99</mn></msubsup><annotation encoding="application/x-tex">P_j^{0.99}</annotation></semantics></math> 以下に抑えると、十分大きい <math><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math> ではそのような方程式が存在しません。極限が超越数になる過程で、有限段階の有理数を表すのに必要な係数が増大する速さまで分かります。</p></section></div></div>
+<section id="figure"><p class="overline">06<i></i>図で確かめる</p>
+<p class="hint">「床なし」で係数 <math><semantics><mn>8</mn><annotation encoding="application/x-tex">8</annotation></semantics></math> を選び、次に <math><semantics><mrow><mi>j</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">j=2</annotation></semantics></math> で係数 <math><semantics><mn>9</mn><annotation encoding="application/x-tex">9</annotation></semantics></math> を選びます。中央の線に乗った点が、同じ係数のまま <math><semantics><mrow><mi>j</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">j=3</annotation></semantics></math> にするとどこに動くかを見てください。</p>
+<div id="demo" data-study="products" class="inquiry"><a href="/papers/products/?lang=ja#illustration">論文詳細の図を開く <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></div></section>
+<section id="source"><h2>原論文と証明</h2><p lang="en">Multiplicative Diophantine approximation for products of integer parts of rational powers</p>
+<div class="destinations"><a href="/papers/products/?lang=ja#result">主張と仮定 <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a><a href="/papers/products/?lang=ja#proof">証明の流れ <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a><a href="https://github.com/ixixi/floor-product-approximation/blob/dee0957c50df7843bdb6ecf100c6eeaabc9961dc/paper/main.tex#L74">原文の該当箇所 <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><a href="https://github.com/ixixi/floor-product-approximation/blob/main/paper/main.pdf">論文 PDF <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div></section>
+</article>
+<div class="continue"><a href="/learn/#topic-0"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg> 同じテーマの解説</a><a href="/learn/returns/"><span>次に読む</span>無限個の有理数を一斉に整数に近づける最小の倍率 <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></div>
+</main>
+<footer class="bound"><small>© 2026 Yuri Odagiri</small><a href="#top">ページの先頭へ <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a></footer>
+</body></html>

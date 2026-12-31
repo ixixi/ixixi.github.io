@@ -34,7 +34,7 @@ const stale=vm.createContext({
   location:{href:'https://ixixi.github.io/?lang=ja&guide=returns&step=3#figures',replace:u=>redirected=u}
 });
 vm.runInContext(src('paper-core.js')+'\n'+src('app.js'),stale);
-assert.equal(redirected,'https://ixixi.github.io/?lang=ja&guide=returns&step=3&edition=36#figures');
+assert.equal(redirected,'https://ixixi.github.io/?lang=ja&guide=returns&step=3&edition=37#figures');
 const linkContext=vm.createContext({URL,tr:(en,ja)=>ja,location:new URL(redirected)});
 vm.runInContext(src('player.js'),linkContext);
 assert.equal(linkContext.lessonUrl('returns',6,'0.34'),'https://ixixi.github.io/?lang=ja&guide=returns&scene=6&epsilon=0.34#figures');
@@ -346,7 +346,7 @@ const dual=(en,ja)=>'<span class="en">'+en+'</span><span class="ja">'+ja+'</span
 lang=0;const japanese=buildPapers();lang=1;
 const body=groups.map((g,i)=>'<section><h2>'+dual(g[1],g[0])+'</h2>'+papers.filter(p=>p.group===i).map(p=>{
  const j=japanese[Number(p.n)-1];
- return '<article><h3><a class="paper" href="/papers/'+p.id+'/" data-paper="'+p.id+'"><span class="ja">'+j.title+'</span><span lang="en">'+p.full+'</span></a></h3><p>'+dual(p.dateStr,j.dateStr)+' · <a href="'+p.url+'">'+(p.doi?'10.5281/zenodo.'+p.doi:'Preprint')+'</a> · <a href="'+p.source+'">PDF</a> · <a href="'+p.statement+'">Lean 4</a> · <a href="'+p.root+'">GitHub</a>'+editionLinks(p,(url,name)=>' · <a href="'+url+'">'+name+'</a>')+'</p></article>'
+ return '<article><h3><a class="paper" href="/papers/'+p.id+'/" data-paper="'+p.id+'"><span class="ja">'+j.title+'</span><span lang="en">'+p.full+'</span></a></h3><p>'+dual(p.dateStr,j.dateStr)+' · <a href="'+p.url+'">'+(p.doi?'10.5281/zenodo.'+p.doi:'Preprint')+'</a> · <a href="/learn/'+p.id+'/" hreflang="ja">'+dual('Introduction (日本語)','入門解説')+'</a> · <a href="'+p.source+'">PDF</a> · <a href="'+p.statement+'">Lean 4</a> · <a href="'+p.root+'">GitHub</a>'+editionLinks(p,(url,name)=>' · <a href="'+url+'">'+name+'</a>')+'</p></article>'
 }).join('')+'</section>').join('\\n');
 const list=readTemplate().replace('<!--bibliography-->',body);
 write('publications.html',list);
@@ -413,6 +413,7 @@ for(lang of [0,1]){
  for(const p of papers){
     const m=methods[p.id],html=PaperPage.render(p);
     const proof=Proofs.render(p), {steps,lead,roots,byKey}=Proofs.entries[p.id];
+    assert(html.includes('href="/learn/'+p.id+'/"'),p.id);
     assert(html.includes('Quot.sound')&&html.includes('Classical.choice')&&html.includes('propext'));
     assert(p.editions.Zenodo===p.url&&p.editions.Hexagon.startsWith('https://hexagonmath.org/abs/'));
     for(const url of Object.values(p.editions))assert(html.includes('href="'+url.replaceAll('&','&amp;')+'"'));
@@ -526,3 +527,5 @@ for(const [id,html] of output){
 const count=(field)=>vm.runInContext('Object.values(Proofs.entries).reduce((sum,e)=>sum+e.'+field+'.length,0)',context);
 console.log(output.length+' standalone papers, '+count('steps')+' proof steps and '+count('results')+' companion results checked in both languages');
 vm.runInContext(src("tools/figures.cjs"),context,{filename:"tools/figures.cjs"});
+
+require('./learn.cjs')(context,assets,esc);

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google" content="notranslate">
+<title>最小二乗近似の結果から、もとの積分解は一意に復元できるか — MathLab</title>
+<meta name="description" content="最小二乗近似の結果から、もとの積分解は一意に復元できるか。問題の設定から主定理、計算例、意義までを数式と図で解説します。">
+<meta name="author" content="Yuri Odagiri">
+<link rel="canonical" href="https://ixixi.github.io/learn/symmetry/">
+<meta property="og:title" content="最小二乗近似の結果から、もとの積分解は一意に復元できるか — MathLab">
+<meta property="og:description" content="最小二乗近似の結果から、もとの積分解は一意に復元できるか。問題の設定から主定理、計算例、意義までを数式と図で解説します。">
+<meta property="og:url" content="https://ixixi.github.io/learn/symmetry/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://ixixi.github.io/cover.png">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/math/latinmodernmath.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/math/temml.css?v=37">
+<link rel="stylesheet" href="/style.css?v=37">
+<link rel="stylesheet" href="/reading.css?v=37">
+<link rel="stylesheet" href="/inquiry.css?v=37">
+<link rel="stylesheet" href="/learn/reader.css?v=37">
+<script defer src="/math/temml.min.js?v=37"></script>
+<script defer src="/typeset.js?v=37"></script>
+<script defer src="/ink.js?v=37"></script>
+<script defer src="/illustrations.js?v=37"></script>
+<script defer src="/paper-core.js?v=37"></script>
+<script defer src="/examples.js?v=37"></script>
+<script defer src="/geometry.js?v=37"></script>
+<script defer src="/learn/reader.js?v=37"></script>
+</head>
+<body class="study" id="top">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="M17.5 10.25a7.25 7.25 0 1 1-14.5 0 7.25 7.25 0 1 1 14.5 0M16 16l5 5"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></symbol>
+<symbol id="i-net" viewBox="0 0 24 24"><path d="M8 7l7 3M7 8l2 8m3 1 5-4M8 5a2.8 2.8 0 1 1-5.6 0A2.8 2.8 0 1 1 8 5M21.6 11.2a3 3 0 1 1-6 0 3 3 0 1 1 6 0M12.2 19a2.8 2.8 0 1 1-5.6 0 2.8 2.8 0 1 1 5.6 0"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><path d="M8 8h12v13H8zM4 16V3h11"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+<symbol id="i-pdf" viewBox="0 0 24 24"><path d="M7 2h8l5 5v15H5V2h2m7 0v6h6M9 13h6m-6 4h4"/></symbol>
+<symbol id="i-rotate" viewBox="0 0 24 24"><path d="M19 9c1 .5 3 1.9 3 3.5 0 3-4.5 5.5-10 5.5-5.4 0-10-2.5-10-5.5C2 9.3 6.3 7 12 7h2m-4-4 4 4-4 4"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M8 20H3v-5m18 0v5h-5"/></symbol>
+<symbol id="i-collapse" viewBox="0 0 24 24"><path d="M3 9h5V4m8 0v5h5M8 20v-5H3m18 0h-5v5"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14l4-4m-6 1-3 3a4.2 4.2 0 0 0 6 6l3-3M10 7l3-3a4.2 4.2 0 0 1 6 6l-3 3"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M8 4l8 8-8 8"/></symbol></svg>
+<a class="skip" href="#main">本文へ</a>
+<header><div class="bound head">
+<a class="brand" href="/?lang=ja"><img src="/mark.svg" width="34" height="34" alt="">MathLab</a>
+<div class="route"><a href="/learn/"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg>解説一覧</a><a href="/papers/symmetry/?lang=ja">論文詳細<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></div>
+</div></header>
+<main id="main" class="bound">
+<article>
+<div class="opening"><div><a class="overline" href="/learn/#topic-4">論文解説 <i></i> 近似誤差と対称性</a>
+<h1>最小二乗近似の結果から、もとの積分解は一意に復元できるか</h1><p class="standfirst">行列を近似する際、二つのベクトルの積 <math><semantics><mrow><mi>u</mi><msup><mi>v</mi><mi class="tml-sml-pad">𝖳</mi></msup></mrow><annotation encoding="application/x-tex">uv^{\mathsf T}</annotation></semantics></math> を何項か足す方法があります。近似行列が決まっても、同じ和を与えるベクトルの選び方は一般に一意ではありません。添字を三つ以上もつ配列で、各項の大きさまで制限すると、この復元の問題に明確な境界が現れます。</p></div>
+<figure><svg class="sketch" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><text x="180" y="20" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#142e43">固定した配列の三項分解</text><text x="91" y="53" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#142e43">四軸の配列</text><text x="269" y="53" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#142e43">五軸の配列</text><foreignObject x="46" y="51.8" width="90" height="54.400000000000006"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#142e43;font-size:17px"><math><semantics><mrow><mi>d</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">d=4</annotation></semantics></math></div></foreignObject><rect x="16" y="98" width="150" height="55" rx="7" fill="#fae1cd" stroke="none"/><path d="M34 135 Q57 97 92 126 T148 115" stroke="#ae4022" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="92" cy="126" r="5" fill="#ae4022"/><text x="91" y="177" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#ae4022">自由度は一つ</text><foreignObject x="224" y="51.8" width="90" height="54.400000000000006"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#142e43;font-size:17px"><math><semantics><mrow><mi>d</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">d=5</annotation></semantics></math></div></foreignObject><rect x="194" y="98" width="150" height="55" rx="7" fill="#d7ece5" stroke="none"/><circle cx="269" cy="125" r="6" fill="#12685f"/><text x="269" y="177" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#12685f">分解は一意</text></svg><figcaption>係数上限が十分大きいときの三項近似。最適な配列を固定し、上限を少し緩めた後の分解の自由度を比べます。</figcaption></figure></div>
+<div class="reading-layout">
+<nav aria-label="この解説の目次" class="outline"><a href="#setup"><span>01</span>問題の設定</a><a href="#idea"><span>02</span>考え方</a><a href="#theorem"><span>03</span>主定理</a><a href="#example"><span>04</span>定理の帰結</a><a href="#meaning"><span>05</span>意義と射程</a><a href="#figure"><span>06</span>図で確かめる</a></nav>
+<div class="copy"><section id="setup" class="chapter"><p class="overline">01<i></i>問題の設定</p>
+<h2>最適な配列の一意性と、分解の一意性</h2><p>多次元配列をテンソル、各添字の位置を軸と呼びます。目標の配列 <math><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math> を積の和 <math><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math> で近似し、全成分について差の二乗和を最小にします。</p>
+<p>ここには二つの異なる問題があります。第一に、誤差を最小にする配列 <math><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math> は何個あるか。第二に、そのうち一つを固定して、全成分を変えずに <math><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math> を積の和に分解する方法が何通りあるかです。同じ誤差の配列が無数にあっても、それぞれの分解は一意かもしれません。</p></section>
+<section id="idea" class="chapter"><p class="overline">02<i></i>考え方</p>
+<h2>対称な配列を、大きさを制限した積の和で近似する</h2><p>各添字 <math><semantics><mrow><msub><mi>x</mi><mn>1</mn></msub><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><msub><mi>x</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">x_1,\ldots,x_d</annotation></semantics></math> が <math><semantics><mn>0,1</mn><annotation encoding="application/x-tex">0,1</annotation></semantics></math> を取り、<math><semantics><mrow><mi>m</mi><mo>=</mo><msub><mi>x</mi><mn>1</mn></msub><mo>+</mo><mi>⋯</mi><mo>+</mo><msub><mi>x</mi><mi>d</mi></msub></mrow><annotation encoding="application/x-tex">m=x_1+\cdots+x_d</annotation></semantics></math> とします。目標は、<math><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> が <math><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math> から増えるにつれ <math><semantics><mrow><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo separator="true">,</mo><mo form="prefix" stretchy="false">−</mo><mi>a</mi><mo separator="true">,</mo><mo form="prefix" stretchy="false">−</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">a,b,-a,-b</annotation></semantics></math> を繰り返す配列です。これを調和テンソルと呼び、全体の倍率を調整して <math><semantics><mrow><msup><mi>a</mi><mn>2</mn></msup><mo>+</mo><msup><mi>b</mi><mn>2</mn></msup><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">a^2+b^2=1</annotation></semantics></math> とします。例えば <math><semantics><mrow><mi>a</mi><mo>=</mo><mn>1</mn><mo separator="true">,</mo><mi>b</mi><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">a=1,b=0</annotation></semantics></math> なら <span class="math-end"><math><semantics><mrow><mi>T</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mrow><mi>cos</mi><mo>⁡</mo></mrow><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>π</mi><mi>m</mi><mi>/</mi><mn>2</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">T(x)=\cos(\pi m/2)</annotation></semantics></math> です。</span>添字をどう並べ替えても <math><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> は同じなので、この配列は対称です。</p>
+<p>近似に使う一項は、各軸で実数の単位ベクトル <math><semantics><mrow><msub><mi>u</mi><mi>i</mi></msub><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>u</mi><mi>i</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>0</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo separator="true">,</mo><msub><mi>u</mi><mi>i</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">u_i=(u_i(0),u_i(1))</annotation></semantics></math> を選び、</p>
+<div class="display-math" tabindex="0"><math display="block" class="tml-display" style="display:block math;"><semantics><mrow><mi>P</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mi>λ</mi><mspace width="0.1667em"></mspace><msub><mi>u</mi><mn>1</mn></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>x</mi><mn>1</mn></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>⋯</mi><msub><mi>u</mi><mi>d</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>x</mi><mi>d</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">P(x)=\lambda\,u_1(x_1)\cdots u_d(x_d)</annotation></semantics></math></div>
+<p>とします。全成分の二乗和は <math><semantics><msup><mi>λ</mi><mn>2</mn></msup><annotation encoding="application/x-tex">\lambda^2</annotation></semantics></math> になります。従って <math><semantics><mrow><mi>|</mi><mi>λ</mi><mi>|</mi><mo>≤</mo><mi>A</mi></mrow><annotation encoding="application/x-tex">|\lambda|\le A</annotation></semantics></math> とすれば各項の大きさが制限され、巨大な正負の項の相殺を抑えられます。こうした項を <math><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> 個足して <math><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math> を作ります。</p></section>
+<section id="theorem" class="chapter"><p class="overline">03<i></i>主定理</p>
+<h2>最適な配列は無数にあり、各配列の分解は一通り</h2><p><math><semantics><mrow><mn>2</mn><mo>≤</mo><mi>k</mi><mo>&lt;</mo><mi>d</mi></mrow><annotation encoding="application/x-tex">2\le k&lt;d</annotation></semantics></math> とします。<math><semantics><mrow><mi>k</mi><mo>=</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">k=2</annotation></semantics></math> なら任意の <math><semantics><mrow><mi>A</mi><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">A&gt;0</annotation></semantics></math> で、<math><semantics><mrow><mi>k</mi><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">k\ge3</annotation></semantics></math> なら十分大きな <math><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> で、最適な配列は無数にあり、そのうち対称なものはちょうど <math><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> 個あります。</p>
+<p>これらの解は、一つの対称な解から各軸のベクトルを回転させて作れます。回転角の総和が一周の整数倍であれば、目標の配列が変わらず、近似誤差も保存されるからです。</p>
+<p>一方、最適な <math><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math> をどれか一つ固定すれば、元の係数上限を守る <math><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> 項分解は一通りです。項の順番や、一項の中で符号の変更を相殺するだけの違いは数えません。</p></section>
+<section id="example" class="chapter"><p class="overline">04<i></i>定理の帰結</p>
+<h2>三項近似では、四軸と五軸の間で復元可能性が変わる</h2><p><math><semantics><mi>Y</mi><annotation encoding="application/x-tex">Y</annotation></semantics></math> はそのままにして、係数上限だけを緩めます。論文は、<math><semantics><mrow><mi>d</mi><mo>≥</mo><mn>2</mn><mi>k</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">d\ge2k-1</annotation></semantics></math> なら上限を完全に外しても分解が一意であることを示します。<math><semantics><mrow><mi>d</mi><mo>≤</mo><mn>2</mn><mi>k</mi><mo>−</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">d\le2k-2</annotation></semantics></math> なら、上限を少しでも緩めると同じ配列を作る分解に <math><semantics><mrow><mn>2</mn><mi>k</mi><mo>−</mo><mi>d</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2k-d-1</annotation></semantics></math> 個の自由度が生まれます。</p>
+<p>例えば <math><semantics><mrow><mi>k</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">k=3</annotation></semantics></math> で元の上限が十分大きいとします。<math><semantics><mrow><mi>d</mi><mo>=</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">d=4</annotation></semantics></math> なら自由度は <span class="math-end"><math><semantics><mrow><mn>6</mn><mo>−</mo><mn>4</mn><mo>−</mo><mn>1</mn><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">6-4-1=1</annotation></semantics></math>。</span>全 <math><semantics><mn>16</mn><annotation encoding="application/x-tex">16</annotation></semantics></math> 成分を固定したまま、分解を連続的に変えられます。<math><semantics><mrow><mi>d</mi><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">d=5</annotation></semantics></math> では上限を外しても分解が一意です。</p></section>
+<section id="meaning" class="chapter"><p class="overline">05<i></i>意義と射程</p>
+<h2>係数上限は復元に必要な情報にもなる</h2><p>四軸の例で、最適な配列の全成分に一致する三項の式を見つけても、それだけでは元の因子を復元できたと保証できません。元の係数上限を満たすことまで確認すれば保証できます。近似の数値的な安定性のために設けた制約が、近似後に因子を識別できるかどうかにも影響するのです。</p></section></div></div>
+<section id="figure"><p class="overline">06<i></i>図で確かめる</p>
+<p class="hint">図の二項近似で、最初の二軸を <math><semantics><msup><mn>30</mn><mo>∘</mo></msup><annotation encoding="application/x-tex">30^\circ</annotation></semantics></math> と <math><semantics><mrow><mo form="prefix" stretchy="false">−</mo><msup><mn>30</mn><mo>∘</mo></msup></mrow><annotation encoding="application/x-tex">-30^\circ</annotation></semantics></math> 回します。誤差は同じでも軸を交換したときの差が変わります。これは別の最適な配列へ移動する操作です。</p>
+<div id="demo" data-study="symmetry" class="inquiry"><a href="/papers/symmetry/?lang=ja#illustration">論文詳細の図を開く <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></div></section>
+<section id="source"><h2>原論文と証明</h2><p lang="en">Symmetry and Uniqueness in Coefficient-Constrained Approximation of Binary Harmonic Tensors</p>
+<div class="destinations"><a href="/papers/symmetry/?lang=ja#result">主張と仮定 <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a><a href="/papers/symmetry/?lang=ja#proof">証明の流れ <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a><a href="https://github.com/ixixi/flattening-border-rank/blob/ff1264ad5fbb6cb88645344b943f5ffb5937d4d4/paper/symmetry.tex#L198">原文の該当箇所 <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><a href="https://github.com/ixixi/flattening-border-rank/blob/main/paper/symmetry.pdf">論文 PDF <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div></section>
+</article>
+<div class="continue"><a href="/learn/#topic-4"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg> 同じテーマの解説</a><a href="/learn/breaking/"><span>次に読む</span>対称な関数を近似するとき、最適な近似が必ず非対称になる場合 <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></div>
+</main>
+<footer class="bound"><small>© 2026 Yuri Odagiri</small><a href="#top">ページの先頭へ <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a></footer>
+</body></html>

@@ -8,6 +8,12 @@ All 38 preprints link to their Zenodo editions. The [Specht paper](https://ixixi
 
 The archive includes links to Hexagon, Palomar, Zenodo and ResearchGate where available. The Lean 4 label concerns the linked declaration and the transitive subset of propext, Classical.choice and Quot.sound. For rational floors this is the one-step proof for 7/5. See the individual verification notes for hypotheses and alternative proofs.
 
+## Japanese introductions
+
+[数学論文を具体例から読む](https://ixixi.github.io/learn/) links to one standalone introduction per paper at `/learn/<id>/`. Each starts from an explicit mathematical problem, introduces its notation, and works through the theorem, consequences and scope. The opening SVG and Temml MathML are generated at build time. The interactive study uses the same model as the corresponding paper. The reader is in Japanese regardless of the portfolio language.
+
+Edit the `lesson` blocks in `learn/{number,tensor,algebra,explorations}.js` and the corresponding drawings in `learn/*-art.cjs`. Each block starts with a title and lead, followed by five sections marked with `##` and a final figure prompt starting with `@`. Use dollar signs for inline TeX and `=` at the start of a line for display math. Topic order and the page renderer are in `tools/learn.cjs`. Run `node tools/check.cjs` to verify coverage, math and standalone diagram dependencies and regenerate the HTML.
+
 ## Interactive figures
 
 All 38 studies can be opened in [one figure browser](https://ixixi.github.io/?lang=en&figure=tests#explore) and directly at `/papers/<id>/?lang=en#illustration`. Each has a short sequence to play or step through. Changing a control pauses playback. Switching languages keeps the current construction.

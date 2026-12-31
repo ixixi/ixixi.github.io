@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="ja" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google" content="notranslate">
+<title>行列の基底を選ぶ確率から、列の従属関係をどこまで復元できるか — MathLab</title>
+<meta name="description" content="行列に同じ列が二本あると、列から基底を選ぶ際、どちらを残しても構いません。一方、ほかの列から作れない列は、どの基底にも入ります。各列が基底に入る確率には、元の行列のどんな情報が残っているでしょうか。">
+<meta name="author" content="Yuri Odagiri">
+<link rel="canonical" href="https://ixixi.github.io/learn/minima/">
+<meta property="og:title" content="行列の基底を選ぶ確率から、列の従属関係をどこまで復元できるか — MathLab">
+<meta property="og:description" content="行列に同じ列が二本あると、列から基底を選ぶ際、どちらを残しても構いません。一方、ほかの列から作れない列は、どの基底にも入ります。各列が基底に入る確率には、元の行列のどんな情報が残っているでしょうか。">
+<meta property="og:url" content="https://ixixi.github.io/learn/minima/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://ixixi.github.io/cover.png">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/math/latinmodernmath.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/math/temml.css?v=37">
+<link rel="stylesheet" href="/style.css?v=37">
+<link rel="stylesheet" href="/reading.css?v=37">
+<link rel="stylesheet" href="/inquiry.css?v=37">
+<link rel="stylesheet" href="/learn/reader.css?v=37">
+<script defer src="/math/temml.min.js?v=37"></script>
+<script defer src="/typeset.js?v=37"></script>
+<script defer src="/ink.js?v=37"></script>
+<script defer src="/illustrations.js?v=37"></script>
+<script defer src="/paper-core.js?v=37"></script>
+<script defer src="/examples.js?v=37"></script>
+<script defer src="/algebra.js?v=37"></script>
+<script defer src="/learn/reader.js?v=37"></script>
+</head>
+<body class="study" id="top">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="M17.5 10.25a7.25 7.25 0 1 1-14.5 0 7.25 7.25 0 1 1 14.5 0M16 16l5 5"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></symbol>
+<symbol id="i-net" viewBox="0 0 24 24"><path d="M8 7l7 3M7 8l2 8m3 1 5-4M8 5a2.8 2.8 0 1 1-5.6 0A2.8 2.8 0 1 1 8 5M21.6 11.2a3 3 0 1 1-6 0 3 3 0 1 1 6 0M12.2 19a2.8 2.8 0 1 1-5.6 0 2.8 2.8 0 1 1 5.6 0"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><path d="M8 8h12v13H8zM4 16V3h11"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+<symbol id="i-pdf" viewBox="0 0 24 24"><path d="M7 2h8l5 5v15H5V2h2m7 0v6h6M9 13h6m-6 4h4"/></symbol>
+<symbol id="i-rotate" viewBox="0 0 24 24"><path d="M19 9c1 .5 3 1.9 3 3.5 0 3-4.5 5.5-10 5.5-5.4 0-10-2.5-10-5.5C2 9.3 6.3 7 12 7h2m-4-4 4 4-4 4"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M8 20H3v-5m18 0v5h-5"/></symbol>
+<symbol id="i-collapse" viewBox="0 0 24 24"><path d="M3 9h5V4m8 0v5h5M8 20v-5H3m18 0h-5v5"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14l4-4m-6 1-3 3a4.2 4.2 0 0 0 6 6l3-3M10 7l3-3a4.2 4.2 0 0 1 6 6l-3 3"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M8 4l8 8-8 8"/></symbol></svg>
+<a class="skip" href="#main">本文へ</a>
+<header><div class="bound head">
+<a class="brand" href="/?lang=ja"><img src="/mark.svg" width="34" height="34" alt="">MathLab</a>
+<div class="route"><a href="/learn/"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg>解説一覧</a><a href="/papers/minima/?lang=ja">論文詳細<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></div>
+</div></header>
+<main id="main" class="bound">
+<article>
+<div class="opening"><div><a class="overline" href="/learn/#topic-3">論文解説 <i></i> 行列から多次元配列へ</a>
+<h1>行列の基底を選ぶ確率から、列の従属関係をどこまで復元できるか</h1><p class="standfirst">行列に同じ列が二本あると、列から基底を選ぶ際、どちらを残しても構いません。一方、ほかの列から作れない列は、どの基底にも入ります。各列が基底に入る確率には、元の行列のどんな情報が残っているでしょうか。</p></div>
+<figure><svg class="sketch" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><text x="89" y="20" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#142e43">基底 １</text><line x1="40" y1="123" x2="156" y2="123" stroke="#80959c" stroke-width="1.5" stroke-linecap="round"/><line x1="89" y1="55" x2="89" y2="151" stroke="#80959c" stroke-width="1.5" stroke-linecap="round"/><line x1="89" y1="123" x2="145" y2="123" stroke="#12685f" stroke-width="2" stroke-linecap="round"/><line x1="145" y1="123" x2="138.92526574225644" y2="119.52183903509385" stroke="#12685f" stroke-width="2" stroke-linecap="round"/><line x1="145" y1="123" x2="138.92526574225644" y2="126.47816096490615" stroke="#12685f" stroke-width="2" stroke-linecap="round"/><line x1="89" y1="123" x2="89" y2="50" stroke="#ae4022" stroke-width="2" stroke-linecap="round"/><line x1="89" y1="50" x2="85.52183903509385" y2="56.07473425774355" stroke="#ae4022" stroke-width="2" stroke-linecap="round"/><line x1="89" y1="50" x2="92.47816096490615" y2="56.07473425774355" stroke="#ae4022" stroke-width="2" stroke-linecap="round"/><circle cx="89" cy="123" r="4" fill="#142e43"/><text x="128" y="55" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#ae4022">第三列</text><text x="124" y="147" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#12685f">第一列</text><foreignObject x="34" y="151.8" width="110" height="54.400000000000006"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#142e43;font-size:17px"><math><semantics><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1,0,1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1,0,1)</annotation></semantics></math></div></foreignObject><text x="271" y="20" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#142e43">基底 ２</text><line x1="222" y1="123" x2="338" y2="123" stroke="#80959c" stroke-width="1.5" stroke-linecap="round"/><line x1="271" y1="55" x2="271" y2="151" stroke="#80959c" stroke-width="1.5" stroke-linecap="round"/><line x1="271" y1="123" x2="327" y2="123" stroke="#12685f" stroke-width="2" stroke-linecap="round"/><line x1="327" y1="123" x2="320.92526574225644" y2="119.52183903509385" stroke="#12685f" stroke-width="2" stroke-linecap="round"/><line x1="327" y1="123" x2="320.92526574225644" y2="126.47816096490615" stroke="#12685f" stroke-width="2" stroke-linecap="round"/><line x1="271" y1="123" x2="271" y2="50" stroke="#ae4022" stroke-width="2" stroke-linecap="round"/><line x1="271" y1="50" x2="267.5218390350938" y2="56.07473425774355" stroke="#ae4022" stroke-width="2" stroke-linecap="round"/><line x1="271" y1="50" x2="274.4781609649062" y2="56.07473425774355" stroke="#ae4022" stroke-width="2" stroke-linecap="round"/><circle cx="271" cy="123" r="4" fill="#142e43"/><text x="310" y="55" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#ae4022">第三列</text><text x="306" y="147" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#12685f">第二列</text><foreignObject x="216" y="151.8" width="110" height="54.400000000000006"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#142e43;font-size:17px"><math><semantics><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>0,1,1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(0,1,1)</annotation></semantics></math></div></foreignObject><line x1="180" y1="14" x2="180" y2="185" stroke="#80959c" stroke-width="1" stroke-linecap="round" stroke-dasharray="3 4"/></svg><figcaption>第一列と第二列は同じ方向を向いています。基底をどちらに選んでも、第三列は必ず含まれます。</figcaption></figure></div>
+<div class="reading-layout">
+<nav aria-label="この解説の目次" class="outline"><a href="#setup"><span>01</span>問題の設定</a><a href="#idea"><span>02</span>考え方</a><a href="#theorem"><span>03</span>主定理</a><a href="#example"><span>04</span>定理の帰結</a><a href="#meaning"><span>05</span>意義と射程</a><a href="#figure"><span>06</span>図で確かめる</a></nav>
+<div class="copy"><section id="setup" class="chapter"><p class="overline">01<i></i>問題の設定</p>
+<h2>三列の行列で、二つの基底を比べる</h2><p>最初の二列が等しく、三列目だけが独立な行列を考えます。</p>
+<div class="display-math" tabindex="0"><math display="block" class="tml-display" style="display:block math;"><semantics><mrow><mi>Z</mi><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="true">(</mo><mtable><mtr><mtd style="padding-left:0em;padding-right:5.9776pt;"><mn>1</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>1</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:0em;"><mn>0</mn></mtd></mtr><mtr><mtd style="padding-left:0em;padding-right:5.9776pt;"><mn>0</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:5.9776pt;"><mn>0</mn></mtd><mtd style="padding-left:5.9776pt;padding-right:0em;"><mn>1</mn></mtd></mtr></mtable><mo fence="true" form="postfix" stretchy="true">)</mo></mrow><mi>.</mi></mrow><annotation encoding="application/x-tex">Z=\begin{pmatrix}1&amp;1&amp;0\\0&amp;0&amp;1\end{pmatrix}.</annotation></semantics></math></div>
+<p>全ての列を足し算と定数倍で作れる最小の列の組を基底と呼びます。基底を等確率で一組選ぶと、各列の採用確率は <span class="math-end"><math><semantics><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mi>/</mi><mn>2,1</mn><mi>/</mi><mn>2,1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(1/2,1/2,1)</annotation></semantics></math>。</span>では、個々の確率を伏せ、平方根の和 <math><semantics><mrow><mn>1</mn><mo>+</mo><msqrt><mn>2</mn></msqrt></mrow><annotation encoding="application/x-tex">1+\sqrt{2}</annotation></semantics></math> だけを知っていたら、元の確率を逆算できるでしょうか。</p></section>
+<section id="idea" class="chapter"><p class="overline">02<i></i>考え方</p>
+<h2>採用の偏りを小さくする</h2><p>一般の行列では基底を選ぶ確率を自由に調整します。列 <math><semantics><mi>i</mi><annotation encoding="application/x-tex">i</annotation></semantics></math> の採用確率を <span class="math-end"><math><semantics><msub><mi>u</mi><mi>i</mi></msub><annotation encoding="application/x-tex">u_i</annotation></semantics></math>、</span>足す前のべき指数を <math><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>s</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;s&lt;1</annotation></semantics></math> として、</p>
+<div class="display-math" tabindex="0"><math display="block" class="tml-display" style="display:block math;"><semantics><mrow><mi>G</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>=</mo><mrow><mi>max</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mrow><munder><mo movablelimits="false">∑</mo><mi>i</mi></munder></mrow><msubsup><mi>u</mi><mi>i</mi><mi class="tml-sml-pad">s</mi></msubsup></mrow><annotation encoding="application/x-tex">G(s)=\max\sum_i u_i^s</annotation></semantics></math></div>
+<p>を測ります。上の例で第一列と第二列の確率を <math><semantics><mrow><mi>p</mi><mo separator="true">,</mo><mn>1</mn><mo>−</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">p,1-p</annotation></semantics></math> とすると、平方根の和 <math><semantics><mrow><msqrt><mi>p</mi></msqrt><mo>+</mo><msqrt><mrow><mn>1</mn><mo>−</mo><mi>p</mi></mrow></msqrt></mrow><annotation encoding="application/x-tex">\sqrt p+\sqrt{1-p}</annotation></semantics></math> は <math><semantics><mrow><mi>p</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>2</mn></mrow><annotation encoding="application/x-tex">p=1/2</annotation></semantics></math> で最大です。一般の <math><semantics><mrow><mn>0</mn><mo>&lt;</mo><mi>s</mi><mo>&lt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">0&lt;s&lt;1</annotation></semantics></math> でも、<math><semantics><msup><mi>u</mi><mi class="tml-sml-pad">s</mi></msup><annotation encoding="application/x-tex">u^s</annotation></semantics></math> のグラフが上に凸なので、互いに置き換えられる列の採用確率は均等なほど有利です。</p>
+<p>最適な採用確率が同じ正の値になる列をまとめます。これが「主ブロック」です。列の本数が <span class="math-end"><math><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>、</span>そこで新たに得られる独立な方向が <math><semantics><mi>r</mi><annotation encoding="application/x-tex">r</annotation></semantics></math> 個なら、一列の確率は <math><semantics><mrow><mi>r</mi><mi>/</mi><mi>m</mi></mrow><annotation encoding="application/x-tex">r/m</annotation></semantics></math> で、集計値に <math><semantics><mrow><mi>m</mi><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>r</mi><mi>/</mi><mi>m</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>s</mi></msup></mrow><annotation encoding="application/x-tex">m(r/m)^s</annotation></semantics></math> を加えます。</p></section>
+<section id="theorem" class="chapter"><p class="overline">03<i></i>主定理</p>
+<h2>主ブロックが二つなら、四点での値があればよい</h2><p>論文は、行列を三次元の表に埋め込み、軸ごとの線形変換で増えないことなどの条件を課した評価値の最小が、この確率の最大化で計算できると示します。さらに、正の主ブロックが高々 <math><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> 個なら、異なる任意の <math><semantics><mrow><mn>2</mn><mi>k</mi></mrow><annotation encoding="application/x-tex">2k</annotation></semantics></math> 個の指数で <math><semantics><mrow><mi>G</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>s</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">G(s)</annotation></semantics></math> を正確に知ると、全ての組 <math><semantics><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>m</mi><mo separator="true">,</mo><mi>r</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">(m,r)</annotation></semantics></math> が分かります。</p>
+<p>例えば二群なら四回です。異なる二つの候補の差は、高々四種類の指数関数の和です。同じ底をまとめてから一つの項で割り、微分すると項数が一つ減ります。零点の間に導関数の零点があることを繰り返し使うと、差が恒等的にゼロでない限り四回の一致は起きません。</p></section>
+<section id="example" class="chapter"><p class="overline">04<i></i>定理の帰結</p>
+<h2>八本で初めて起こる取り違え</h2><p><math><semantics><mrow><mi>s</mi><mo>=</mo><mn>1</mn><mi>/</mi><mn>3</mn></mrow><annotation encoding="application/x-tex">s=1/3</annotation></semantics></math> に固定します。全て同じ向きの八本なら、使える独立な方向は一つ。四本の列が線形独立なら、四本とも必要です。それでも、</p>
+<div class="display-math" tabindex="0"><math display="block" class="tml-display" style="display:block math;"><semantics><mrow><mn>8</mn><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>1</mn><mi>/</mi><mn>8</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow></msup><mo>=</mo><mn>4</mn><mo>=</mo><mn>4</mn><msup><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>4</mn><mi>/</mi><mn>4</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mrow><mn>1</mn><mi>/</mi><mn>3</mn></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">8(1/8)^{1/3}=4=4(4/4)^{1/3}.</annotation></semantics></math></div>
+<p>測定値は一致します。論文の一回測定の定理によれば、両候補とも七本以下ならこの指数で取り違えは一切起きません。上の例は初めて失敗するサイズそのものです。</p></section>
+<section id="meaning" class="chapter"><p class="overline">05<i></i>意義と射程</p>
+<h2>忘れてよい情報、復元できない情報</h2><p>列に付けた名前や実際の方向は失われます。ゼロ列の本数も残りません。一方、独立な方向を何本で分け合うかは、少数の正確な合計値から復元できます。固定した有理数の指数だけを使い、本数に上限がなければ <math><semantics><mrow><mn>2</mn><mi>k</mi></mrow><annotation encoding="application/x-tex">2k</annotation></semantics></math> 回は最良です。測定誤差があるときの安定性は別の問題です。</p></section></div></div>
+<section id="figure"><p class="overline">06<i></i>図で確かめる</p>
+<p class="hint">「2ブロック」を選び、測定点を <math><semantics><mrow><mn>2</mn><mi>/</mi><mn>8,4</mn><mi>/</mi><mn>8,6</mn><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">2/8,4/8,6/8</annotation></semantics></math> と移します。三回一致した後で <math><semantics><mrow><mn>5</mn><mi>/</mi><mn>8</mn></mrow><annotation encoding="application/x-tex">5/8</annotation></semantics></math> を選ぶと、どちらの合計が大きくなりますか。</p>
+<div id="demo" data-study="minima" class="inquiry"><a href="/papers/minima/?lang=ja#illustration">論文詳細の図を開く <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></div></section>
+<section id="source"><h2>原論文と証明</h2><p lang="en">Tensor minima, sharp recovery of principal blocks and planar price gaps</p>
+<div class="destinations"><a href="/papers/minima/?lang=ja#result">主張と仮定 <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a><a href="/papers/minima/?lang=ja#proof">証明の流れ <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a><a href="https://github.com/ixixi/atg-papers/blob/45fa5d0daea015bf181fb7d77b6f3b3655ba6073/papers/A/tensor-minima-sharp-recovery-of-principal-blocks-and-planar-price-gaps.tex#L115">原文の該当箇所 <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><a href="https://github.com/ixixi/atg-papers/blob/main/papers/A/tensor-minima-sharp-recovery-of-principal-blocks-and-planar-price-gaps.pdf">論文 PDF <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div></section>
+</article>
+<div class="continue"><a href="/learn/#topic-3"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg> 同じテーマの解説</a><a href="/learn/centers/"><span>次に読む</span>同じ定数項を引けば全ての配列が一つの積になるか <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></div>
+</main>
+<footer class="bound"><small>© 2026 Yuri Odagiri</small><a href="#top">ページの先頭へ <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a></footer>
+</body></html>

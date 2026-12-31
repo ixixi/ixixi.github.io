@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ja" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google" content="notranslate">
+<title>切り捨てで生じた誤差の無限積と、その対数は独立か — MathLab</title>
+<meta name="description" content="切り捨てで生じた誤差の無限積と、その対数は独立か。問題の設定から主定理、計算例、意義までを数式と図で解説します。">
+<meta name="author" content="Yuri Odagiri">
+<link rel="canonical" href="https://ixixi.github.io/learn/tails/">
+<meta property="og:title" content="切り捨てで生じた誤差の無限積と、その対数は独立か — MathLab">
+<meta property="og:description" content="切り捨てで生じた誤差の無限積と、その対数は独立か。問題の設定から主定理、計算例、意義までを数式と図で解説します。">
+<meta property="og:url" content="https://ixixi.github.io/learn/tails/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://ixixi.github.io/cover.png">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/math/latinmodernmath.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/math/temml.css?v=37">
+<link rel="stylesheet" href="/style.css?v=37">
+<link rel="stylesheet" href="/reading.css?v=37">
+<link rel="stylesheet" href="/inquiry.css?v=37">
+<link rel="stylesheet" href="/learn/reader.css?v=37">
+<script defer src="/math/temml.min.js?v=37"></script>
+<script defer src="/typeset.js?v=37"></script>
+<script defer src="/ink.js?v=37"></script>
+<script defer src="/illustrations.js?v=37"></script>
+<script defer src="/paper-core.js?v=37"></script>
+<script defer src="/examples.js?v=37"></script>
+<script defer src="/research-figures.js?v=37"></script>
+<script defer src="/learn/reader.js?v=37"></script>
+</head>
+<body class="study" id="top">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="M17.5 10.25a7.25 7.25 0 1 1-14.5 0 7.25 7.25 0 1 1 14.5 0M16 16l5 5"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></symbol>
+<symbol id="i-net" viewBox="0 0 24 24"><path d="M8 7l7 3M7 8l2 8m3 1 5-4M8 5a2.8 2.8 0 1 1-5.6 0A2.8 2.8 0 1 1 8 5M21.6 11.2a3 3 0 1 1-6 0 3 3 0 1 1 6 0M12.2 19a2.8 2.8 0 1 1-5.6 0 2.8 2.8 0 1 1 5.6 0"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><path d="M8 8h12v13H8zM4 16V3h11"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+<symbol id="i-pdf" viewBox="0 0 24 24"><path d="M7 2h8l5 5v15H5V2h2m7 0v6h6M9 13h6m-6 4h4"/></symbol>
+<symbol id="i-rotate" viewBox="0 0 24 24"><path d="M19 9c1 .5 3 1.9 3 3.5 0 3-4.5 5.5-10 5.5-5.4 0-10-2.5-10-5.5C2 9.3 6.3 7 12 7h2m-4-4 4 4-4 4"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M8 20H3v-5m18 0v5h-5"/></symbol>
+<symbol id="i-collapse" viewBox="0 0 24 24"><path d="M3 9h5V4m8 0v5h5M8 20v-5H3m18 0h-5v5"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14l4-4m-6 1-3 3a4.2 4.2 0 0 0 6 6l3-3M10 7l3-3a4.2 4.2 0 0 1 6 6l-3 3"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M8 4l8 8-8 8"/></symbol></svg>
+<a class="skip" href="#main">本文へ</a>
+<header><div class="bound head">
+<a class="brand" href="/?lang=ja"><img src="/mark.svg" width="34" height="34" alt="">MathLab</a>
+<div class="route"><a href="/learn/"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg>解説一覧</a><a href="/papers/tails/?lang=ja">論文詳細<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></div>
+</div></header>
+<main id="main" class="bound">
+<article>
+<div class="opening"><div><a class="overline" href="/learn/#topic-1">論文解説 <i></i> 切り捨てと素数</a>
+<h1>切り捨てで生じた誤差の無限積と、その対数は独立か</h1><p class="standfirst">数を整数に丸めると、元の値の何割が残るでしょうか。たとえば <math><semantics><mn>2.6</mn><annotation encoding="application/x-tex">2.6</annotation></semantics></math> を <math><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math> に切り捨てたときは <span class="math-end"><math><semantics><mrow><mn>2</mn><mi>/</mi><mn>2.6</mn></mrow><annotation encoding="application/x-tex">2/2.6</annotation></semantics></math> です。</span>毎回の「残った割合」を掛け合わせれば、何度もの切り捨てが積全体にどれだけ響いたかを、一つの数で記録できます。</p></div>
+<figure><svg class="sketch" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><text x="55" y="27" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#142e43">一回目</text><foreignObject x="157.5" y="-0.20000000000000284" width="195" height="54.400000000000006"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#142e43;font-size:17px"><math><semantics><mrow><mn>2.618</mn><mi>…</mi><mo>→</mo><mn>2</mn></mrow><annotation encoding="application/x-tex">2.618\ldots\to2</annotation></semantics></math></div></foreignObject><rect x="41" y="48" width="278" height="19" rx="0" fill="#fae1cd" stroke="none"/><rect x="41" y="48" width="212.37310225505846" height="19" rx="0" fill="#12685f" stroke="none"/><line x1="253.37310225505846" y1="44" x2="253.37310225505846" y2="71" stroke="#ae4022" stroke-width="2" stroke-linecap="round"/><text x="180" y="87" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#12685f">約 76.4％ 残る</text><text x="55" y="118" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#142e43">二回目</text><foreignObject x="157.5" y="90.8" width="195" height="54.400000000000006"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#142e43;font-size:17px"><math><semantics><mrow><mn>122.992</mn><mi>…</mi><mo>→</mo><mn>122</mn></mrow><annotation encoding="application/x-tex">122.992\ldots\to122</annotation></semantics></math></div></foreignObject><rect x="41" y="139" width="278" height="19" rx="0" fill="#fae1cd" stroke="none"/><rect x="41" y="139" width="275.75806572114806" height="19" rx="0" fill="#12685f" stroke="none"/><line x1="316.75806572114806" y1="135" x2="316.75806572114806" y2="162" stroke="#ae4022" stroke-width="2" stroke-linecap="round"/><text x="180" y="178" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#12685f">約 99.2％ 残る</text></svg><figcaption>棒全体を丸める前の値とすると、緑が残った割合です。二回目には、切り捨てる部分がもうほとんど見えません。</figcaption></figure></div>
+<div class="reading-layout">
+<nav aria-label="この解説の目次" class="outline"><a href="#setup"><span>01</span>問題の設定</a><a href="#idea"><span>02</span>考え方</a><a href="#theorem"><span>03</span>主定理</a><a href="#example"><span>04</span>定理の帰結</a><a href="#meaning"><span>05</span>意義と射程</a><a href="#figure"><span>06</span>図で確かめる</a></nav>
+<div class="copy"><section id="setup" class="chapter"><p class="overline">01<i></i>問題の設定</p>
+<h2>大きな数ほど、切り捨ての影響は小さい</h2><p><math><semantics><mrow><mi>γ</mi><mo>=</mo><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mn>3</mn><mo>+</mo><msqrt><mn>5</mn></msqrt><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>/</mi><mn>2</mn><mo>≈</mo><mn>2.618</mn></mrow><annotation encoding="application/x-tex">\gamma=(3+\sqrt5)/2\approx2.618</annotation></semantics></math> を出発点に、その <math><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math> 乗、さらにその <math><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math> 乗と、急に大きくなる数を並べます。<math><semantics><mrow><mo fence="true" form="prefix" stretchy="false">⌊</mo><mi>x</mi><mo fence="true" form="postfix" stretchy="false">⌋</mo></mrow><annotation encoding="application/x-tex">\lfloor x\rfloor</annotation></semantics></math> は <math><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math> 以下で最大の整数です。指数が <math><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> のときの割合を <math><semantics><msub><mi>a</mi><mi>m</mi></msub><annotation encoding="application/x-tex">a_m</annotation></semantics></math> と書くと、</p>
+<div class="display-math" tabindex="0"><math display="block" class="tml-display" style="display:block math;"><semantics><mrow><msub><mi>a</mi><mi>m</mi></msub><mo>=</mo><mfrac><mrow><mo fence="true" form="prefix" stretchy="false">⌊</mo><msup><mi>γ</mi><mi>m</mi></msup><mo fence="true" form="postfix" stretchy="false">⌋</mo></mrow><msup><mi>γ</mi><mi>m</mi></msup></mfrac><mo separator="true">,</mo><mspace width="2em"></mspace><mn>0</mn><mo>≤</mo><mn>1</mn><mo>−</mo><msub><mi>a</mi><mi>m</mi></msub><mo>&lt;</mo><msup><mi>γ</mi><mrow><mo form="prefix" stretchy="false" lspace="0em" rspace="0em">−</mo><mi>m</mi></mrow></msup><mi>.</mi></mrow><annotation encoding="application/x-tex">a_m=\frac{\lfloor\gamma^m\rfloor}{\gamma^m},\qquad 0\le 1-a_m&lt;\gamma^{-m}.</annotation></semantics></math></div>
+<p>初回は約 <span class="math-end"><math><semantics><mn>0.764</mn><annotation encoding="application/x-tex">0.764</annotation></semantics></math>。</span>次は <math><semantics><mrow><msup><mi>γ</mi><mn>5</mn></msup><mo>≈</mo><mn>122.992</mn></mrow><annotation encoding="application/x-tex">\gamma^5\approx122.992</annotation></semantics></math> なので約 <span class="math-end"><math><semantics><mn>0.992</mn><annotation encoding="application/x-tex">0.992</annotation></semantics></math> です。</span>失う割合は急速に小さくなり、その和は有限です。このため、どこまでも掛け続けた値は正の数に収束します。</p></section>
+<section id="idea" class="chapter"><p class="overline">02<i></i>考え方</p>
+<h2>最初の何回かを取り除く</h2><p>指数 <math><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math> から始めた無限積を <math><semantics><msub><mi>M</mi><mi>m</mi></msub><annotation encoding="application/x-tex">M_m</annotation></semantics></math> とします。一つ後ろへずらした積と比べると、違いは冒頭の一因子だけです。</p>
+<div class="display-math" tabindex="0"><math display="block" class="tml-display" style="display:block math;"><semantics><mrow><msub><mi>M</mi><mi>m</mi></msub><mo>=</mo><msub><mi>a</mi><mi>m</mi></msub><msub><mi>M</mi><mrow><mn>5</mn><mi>m</mi></mrow></msub><mo separator="true">,</mo><mspace width="2em"></mspace><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><msub><mi>M</mi><mi>m</mi></msub><mo>−</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><msub><mi>M</mi><mrow><mn>5</mn><mi>m</mi></mrow></msub><mo>=</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><msub><mi>a</mi><mi>m</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">M_m=a_m M_{5m},\qquad \log M_m-\log M_{5m}=\log a_m.</annotation></semantics></math></div>
+<p>ここで <math><semantics><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><annotation encoding="application/x-tex">\log</annotation></semantics></math> は自然対数です。積を足し算に変えるので、隣同士の対数の差は一回の切り捨てに由来します。積同士には最初から単純な関係があり、しかも対数同士も深く結び付いています。それでも独立な量をどれくらい取り出せるでしょうか。</p></section>
+<section id="theorem" class="chapter"><p class="overline">03<i></i>主定理</p>
+<h2>各列で外す対数は、多くても一つ</h2><p><math><semantics><mn>5</mn><annotation encoding="application/x-tex">5</annotation></semantics></math> で割れない正整数 <math><semantics><mi>d</mi><annotation encoding="application/x-tex">d</annotation></semantics></math> ごとに、<math><semantics><mrow><msub><mi>M</mi><mi>d</mi></msub><mo separator="true">,</mo><msub><mi>M</mi><mrow><mn>5</mn><mi>d</mi></mrow></msub><mo separator="true">,</mo><msub><mi>M</mi><mrow><mn>25</mn><mi>d</mi></mrow></msub><mo separator="true">,</mo><mi>…</mi></mrow><annotation encoding="application/x-tex">M_d,M_{5d},M_{25d},\ldots</annotation></semantics></math> を一列にします。積からは各列の先頭だけを残します。対数の方は、各列から多くても一つをうまく除けば、残り全部と先頭の積全部がまとめて代数的に独立になります。</p>
+<p>つまり、残した数を有限個選び、整数係数のどんな多項式に入れても、全係数がゼロの式を除いて値はゼロになりません。整数係数の方程式の根も係数に使えます。証明では、丸めた整数に新しく現れる素因数を手がかりに差を区別し、差ごとに左右どちらかの端の対数を選び直します。</p></section>
+<section id="example" class="chapter"><p class="overline">04<i></i>定理の帰結</p>
+<h2>候補が二つあれば、少なくとも一方は成功する</h2><p><math><semantics><mrow><mi>d</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">d=1</annotation></semantics></math> の列で、<math><semantics><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><msub><mi>M</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">\log M_1</annotation></semantics></math> と <math><semantics><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><msub><mi>M</mi><mn>5</mn></msub></mrow><annotation encoding="application/x-tex">\log M_5</annotation></semantics></math> が両方とも除かれることはありません。しかも <math><semantics><mrow><msub><mi>M</mi><mn>5</mn></msub><mo>=</mo><msub><mi>M</mi><mn>1</mn></msub><mi>/</mi><msub><mi>a</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">M_5=M_1/a_1</annotation></semantics></math> で、<math><semantics><mrow><msub><mi>a</mi><mn>1</mn></msub><mo>=</mo><mn>2</mn><mi>/</mi><mi>γ</mi></mrow><annotation encoding="application/x-tex">a_1=2/\gamma</annotation></semantics></math> はゼロでない代数的な数。<math><semantics><msub><mi>M</mi><mn>1</mn></msub><annotation encoding="application/x-tex">M_1</annotation></semantics></math> を <math><semantics><msub><mi>M</mi><mn>5</mn></msub><annotation encoding="application/x-tex">M_5</annotation></semantics></math> に置き換えても、関係式があれば代入して元に戻せます。</p>
+<p>したがって <math><semantics><mrow><mi>m</mi><mo>=</mo><mn>1,5</mn></mrow><annotation encoding="application/x-tex">m=1,5</annotation></semantics></math> の少なくとも一方で <math><semantics><msub><mi>M</mi><mi>m</mi></msub><annotation encoding="application/x-tex">M_m</annotation></semantics></math> と <math><semantics><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><msub><mi>M</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">\log M_m</annotation></semantics></math> は代数的に独立です。論文は係数の範囲をさらに広げ、同じ候補の少なくとも一方で次の五つがまとめて独立になることも導きます。</p>
+<div class="display-math" tabindex="0"><math display="block" class="tml-display" style="display:block math;"><semantics><mrow><mi>π</mi><mo separator="true">,</mo><mspace width="1em"></mspace><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>γ</mi><mo separator="true">,</mo><mspace width="1em"></mspace><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mn>5</mn><mo separator="true">,</mo><mspace width="1em"></mspace><msub><mi>M</mi><mi>m</mi></msub><mo separator="true">,</mo><mspace width="1em"></mspace><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><msub><mi>M</mi><mi>m</mi></msub><mi>.</mi></mrow><annotation encoding="application/x-tex">\pi,\quad\log\gamma,\quad\log 5,\quad M_m,\quad\log M_m.</annotation></semantics></math></div></section>
+<section id="meaning" class="chapter"><p class="overline">05<i></i>意義と射程</p>
+<h2>関数で結び付いていても、多項式では結べない</h2><p>対数を取れば片方からもう片方を計算できます。にもかかわらず、有限回の足し算や掛け算で作る等式では両者を結べません。切り捨てという単純な操作から、この違いが実際に現れる候補を二つにまで絞れたのです。どちらの候補を選べばよいかや、両方とも成功するかまでは、この結論だけでは決まりません。</p></section></div></div>
+<section id="figure"><p class="overline">06<i></i>図で確かめる</p>
+<p class="hint">図の上は隣同士の差、下は元の対数です。「衝突」の赤い点から右側の矢印を順に反転し、使わない点が一つだけになる並べ方を探してください。</p>
+<div id="demo" data-study="tails" class="inquiry"><a href="/papers/tails/?lang=ja#illustration">論文詳細の図を開く <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></div></section>
+<section id="source"><h2>原論文と証明</h2><p lang="en">Joint algebraic independence of rounded-power products and logarithmic tails</p>
+<div class="destinations"><a href="/papers/tails/?lang=ja#result">主張と仮定 <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a><a href="/papers/tails/?lang=ja#proof">証明の流れ <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a><a href="https://github.com/ixixi/rounded-power-logarithmic-tails/blob/206425e4d8ef95e2b5048347291cc7ec2907c8b8/paper/main.tex#L77">原文の該当箇所 <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><a href="https://github.com/ixixi/rounded-power-logarithmic-tails/blob/main/paper/main.pdf">論文 PDF <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div></section>
+</article>
+<div class="continue"><a href="/learn/#topic-1"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg> 同じテーマの解説</a><a href="/learn/floors/"><span>次に読む</span>等比数列の整数部分を、ある項から先ずっと素数にできるか <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></div>
+</main>
+<footer class="bound"><small>© 2026 Yuri Odagiri</small><a href="#top">ページの先頭へ <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a></footer>
+</body></html>

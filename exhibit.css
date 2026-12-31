@@ -586,3 +586,17 @@ article .multiples div strong{font-size:13px}
  .multiples div b{width:61px;font-size:15px}
  .multiples div strong{font-size:14px}
 }
+
+/* The introduction, visual guides and paper archive are separate entry points. */
+.hero .actions{flex-wrap:wrap;gap:9px}
+.hero .actions a{padding-inline:14px;gap:7px;font-size:14px}
+.hero .primary[href="/learn/"] .icon{fill:none;stroke-width:1.8}
+.record .r-links a.intro-link{color:#10655e;font-weight:700}
+.record .r-links a.intro-link:hover{color:var(--accent)}
+@media(max-width:1120px){
+  .hero .actions a{padding-inline:11px;font-size:13px}
+}
+@media(max-width:940px){
+  .hero .actions a:first-child{flex-basis:100%}
+  .hero .actions a:not(:first-child){flex:1}
+}

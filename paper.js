@@ -41,7 +41,7 @@ const PaperPage=(()=>{
     '</div></section>'
  }
  function header(p){
-   const links='<div class="paper-resources">'+outside(p.source,tr('Read PDF','論文PDF'),'paper-pdf')+outside(p.statement,tr('Lean 4 statement','Lean 4 の宣言'))+outside(p.root,'GitHub')+'</div><div class="paper-resources paper-editions">'+editionLinks(p,outside)+
+   const links='<div class="paper-resources"><a class="paper-pdf" href="/learn/'+p.id+'/" hreflang="ja">'+tr('Introduction (日本語)','入門解説を読む')+ic('right')+'</a>'+outside(p.source,tr('Read PDF','論文PDF'),'paper-pdf')+outside(p.statement,tr('Lean 4 statement','Lean 4 の宣言'))+outside(p.root,'GitHub')+'</div><div class="paper-resources paper-editions">'+editionLinks(p,outside)+
       '<button id="cite">BibTeX '+ic('copy')+'</button><button id="share">'+tr('Copy link','リンクをコピー')+' '+ic('link')+'</button><span id="notice" role="status"></span></div>';
    return '<div class="paper-mast"><div class="paper-wrap">'+
      '<div class="paper-meta"><a href="'+home('#papers')+'">'+ic('left')+tr('All papers','論文一覧')+'</a>'+tag(p)+'<span>'+tr('Preprint','プレプリント')+'</span><a class="verified" href="#formal">'+verifiedLabel(p)+ic('down')+'</a></div>'+

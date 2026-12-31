@@ -12,8 +12,8 @@ if(compatible){
 }
 else {
  const destination=new URL(location.href);
- if(destination.searchParams.get('edition')!=='36'){
-   destination.searchParams.set('edition','36');
+ if(destination.searchParams.get('edition')!=='37'){
+   destination.searchParams.set('edition','37');
    location.replace(destination.href)
  }else{
    const status=document.createElement('p');
@@ -58,7 +58,7 @@ function archive(){
  const sort=$('#order').value;
  list.sort((a,b)=>sort==='az'?a.full.localeCompare(b.full):sort==='group'?a.group-b.group||a.n-b.n:sort==='date'?b.date.localeCompare(a.date):a.date.localeCompare(b.date));
  $('#count').textContent=tr(list.length+' of '+papers.length+' preprints','全'+papers.length+'本中 '+list.length+'本を表示');
- $('#list').innerHTML=list.map(p=>'<div class="record"><a class="entry" href="'+anchor(p)+'"><div><div class="labels">'+tag(p)+'<span>'+p.dateStr+'</span><span class="index-verified">'+verifiedLabel(p)+'</span></div><h3>'+tr(p.full,p.title)+'</h3>'+(lang?'':'<p class="original" lang="en">'+p.full+'</p>')+'<p>'+prose(p.q)+'</p></div></a><div class="r-links">'+links(p)+editionLinks(p,(url,name)=>'<a class="resource" href="'+url+'" target="_blank" rel="noopener">'+name+ic('out')+'</a>')+'<a href="'+anchor(p)+'" aria-label="'+tr('Explore ','論文を読む　')+p.title+'" class="circle">'+ic('right')+'</a></div></div>').join('')||'<div class="empty">'+tr('No papers match these filters.','該当する論文がありません。')+' <button id="clear">'+tr('Show all papers','全論文を表示')+'</button></div>';
+ $('#list').innerHTML=list.map(p=>'<div class="record"><a class="entry" href="'+anchor(p)+'"><div><div class="labels">'+tag(p)+'<span>'+p.dateStr+'</span><span class="index-verified">'+verifiedLabel(p)+'</span></div><h3>'+tr(p.full,p.title)+'</h3>'+(lang?'':'<p class="original" lang="en">'+p.full+'</p>')+'<p>'+prose(p.q)+'</p></div></a><div class="r-links"><a class="resource intro-link" href="/learn/'+p.id+'/" hreflang="ja">'+tr('Intro (日本語)','入門解説')+ic('right')+'</a>'+links(p)+editionLinks(p,(url,name)=>'<a class="resource" href="'+url+'" target="_blank" rel="noopener">'+name+ic('out')+'</a>')+'<a href="'+anchor(p)+'" aria-label="'+tr('Explore ','論文を読む　')+p.title+'" class="circle">'+ic('right')+'</a></div></div>').join('')||'<div class="empty">'+tr('No papers match these filters.','該当する論文がありません。')+' <button id="clear">'+tr('Show all papers','全論文を表示')+'</button></div>';
  if($('#clear'))$('#clear').onclick=()=>{$('#query').value='';$('#filters button').click()};
  $$('#filters button').forEach((b,i)=>b.setAttribute('aria-pressed',i-1===filter))
 }

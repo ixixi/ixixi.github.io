@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google" content="notranslate">
+<title>対称な行列を低ランクで表すとき、対称性を保つと損をするか — MathLab</title>
+<meta name="description" content="行列の行と列に同じ並べ替えを施しても値が変わらないとき、その対称性を利用すれば、扱う変数を減らせます。では、成分を一定の規則で書き換えてランクを下げたいときも、対称性を保つ変形だけを探せば十分でしょうか。">
+<meta name="author" content="Yuri Odagiri">
+<link rel="canonical" href="https://ixixi.github.io/learn/signs/">
+<meta property="og:title" content="対称な行列を低ランクで表すとき、対称性を保つと損をするか — MathLab">
+<meta property="og:description" content="行列の行と列に同じ並べ替えを施しても値が変わらないとき、その対称性を利用すれば、扱う変数を減らせます。では、成分を一定の規則で書き換えてランクを下げたいときも、対称性を保つ変形だけを探せば十分でしょうか。">
+<meta property="og:url" content="https://ixixi.github.io/learn/signs/">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://ixixi.github.io/cover.png">
+<link rel="icon" href="/mark.svg" type="image/svg+xml">
+<link rel="preload" href="/math/latinmodernmath.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/math/temml.css?v=37">
+<link rel="stylesheet" href="/style.css?v=37">
+<link rel="stylesheet" href="/reading.css?v=37">
+<link rel="stylesheet" href="/inquiry.css?v=37">
+<link rel="stylesheet" href="/learn/reader.css?v=37">
+<script defer src="/math/temml.min.js?v=37"></script>
+<script defer src="/typeset.js?v=37"></script>
+<script defer src="/ink.js?v=37"></script>
+<script defer src="/illustrations.js?v=37"></script>
+<script defer src="/paper-core.js?v=37"></script>
+<script defer src="/examples.js?v=37"></script>
+<script defer src="/discrete.js?v=37"></script>
+<script defer src="/learn/reader.js?v=37"></script>
+</head>
+<body class="study" id="top">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="i-left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
+<symbol id="i-out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><path d="M17.5 10.25a7.25 7.25 0 1 1-14.5 0 7.25 7.25 0 1 1 14.5 0M16 16l5 5"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 6h20M2 12h20M2 18h20"/></symbol>
+<symbol id="i-net" viewBox="0 0 24 24"><path d="M8 7l7 3M7 8l2 8m3 1 5-4M8 5a2.8 2.8 0 1 1-5.6 0A2.8 2.8 0 1 1 8 5M21.6 11.2a3 3 0 1 1-6 0 3 3 0 1 1 6 0M12.2 19a2.8 2.8 0 1 1-5.6 0 2.8 2.8 0 1 1 5.6 0"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><path d="M8 8h12v13H8zM4 16V3h11"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></symbol>
+<symbol id="i-pdf" viewBox="0 0 24 24"><path d="M7 2h8l5 5v15H5V2h2m7 0v6h6M9 13h6m-6 4h4"/></symbol>
+<symbol id="i-rotate" viewBox="0 0 24 24"><path d="M19 9c1 .5 3 1.9 3 3.5 0 3-4.5 5.5-10 5.5-5.4 0-10-2.5-10-5.5C2 9.3 6.3 7 12 7h2m-4-4 4 4-4 4"/></symbol>
+<symbol id="i-expand" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M8 20H3v-5m18 0v5h-5"/></symbol>
+<symbol id="i-collapse" viewBox="0 0 24 24"><path d="M3 9h5V4m8 0v5h5M8 20v-5H3m18 0h-5v5"/></symbol>
+<symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14l4-4m-6 1-3 3a4.2 4.2 0 0 0 6 6l3-3M10 7l3-3a4.2 4.2 0 0 1 6 6l-3 3"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M8 4l8 8-8 8"/></symbol></svg>
+<a class="skip" href="#main">本文へ</a>
+<header><div class="bound head">
+<a class="brand" href="/?lang=ja"><img src="/mark.svg" width="34" height="34" alt="">MathLab</a>
+<div class="route"><a href="/learn/"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg>解説一覧</a><a href="/papers/signs/?lang=ja">論文詳細<svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></div>
+</div></header>
+<main id="main" class="bound">
+<article>
+<div class="opening"><div><a class="overline" href="/learn/#topic-5">論文解説 <i></i> 集合・置換・グラフ</a>
+<h1>対称な行列を低ランクで表すとき、対称性を保つと損をするか</h1><p class="standfirst">行列の行と列に同じ並べ替えを施しても値が変わらないとき、その対称性を利用すれば、扱う変数を減らせます。では、成分を一定の規則で書き換えてランクを下げたいときも、対称性を保つ変形だけを探せば十分でしょうか。</p></div>
+<figure><svg class="sketch" viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><text x="63" y="23" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#142e43">共通なし</text><text x="18" y="68" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#142e43">Ａ</text><circle cx="51" cy="68" r="16" fill="#12685f"/><text x="51" y="68" text-anchor="middle" dominant-baseline="central" font-size="16" fill="white">1</text><circle cx="87" cy="68" r="16" fill="#12685f"/><text x="87" y="68" text-anchor="middle" dominant-baseline="central" font-size="16" fill="white">2</text><text x="18" y="111" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#142e43">Ｂ</text><circle cx="51" cy="111" r="16" fill="#12685f"/><text x="51" y="111" text-anchor="middle" dominant-baseline="central" font-size="16" fill="white">3</text><circle cx="87" cy="111" r="16" fill="#12685f"/><text x="87" y="111" text-anchor="middle" dominant-baseline="central" font-size="16" fill="white">4</text><foreignObject x="32" y="130.8" width="62" height="70.4"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#12685f;font-size:22px"><math><semantics><mrow><mo form="prefix" stretchy="false">+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math></div></foreignObject><text x="180" y="23" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#142e43">一つ共通</text><text x="135" y="68" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#142e43">Ａ</text><circle cx="168" cy="68" r="16" fill="#12685f"/><text x="168" y="68" text-anchor="middle" dominant-baseline="central" font-size="16" fill="white">1</text><circle cx="204" cy="68" r="16" fill="#ae4022"/><text x="204" y="68" text-anchor="middle" dominant-baseline="central" font-size="16" fill="white">2</text><text x="135" y="111" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#142e43">Ｂ</text><circle cx="168" cy="111" r="16" fill="#ae4022"/><text x="168" y="111" text-anchor="middle" dominant-baseline="central" font-size="16" fill="white">2</text><circle cx="204" cy="111" r="16" fill="#12685f"/><text x="204" y="111" text-anchor="middle" dominant-baseline="central" font-size="16" fill="white">3</text><foreignObject x="149" y="130.8" width="62" height="70.4"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#ae4022;font-size:22px"><math><semantics><mrow><mo form="prefix" stretchy="false">−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math></div></foreignObject><text x="297" y="23" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#142e43">二つ共通</text><text x="252" y="68" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#142e43">Ａ</text><circle cx="285" cy="68" r="16" fill="#ae4022"/><text x="285" y="68" text-anchor="middle" dominant-baseline="central" font-size="16" fill="white">1</text><circle cx="321" cy="68" r="16" fill="#ae4022"/><text x="321" y="68" text-anchor="middle" dominant-baseline="central" font-size="16" fill="white">2</text><text x="252" y="111" text-anchor="middle" dominant-baseline="central" font-size="15" fill="#142e43">Ｂ</text><circle cx="285" cy="111" r="16" fill="#ae4022"/><text x="285" y="111" text-anchor="middle" dominant-baseline="central" font-size="16" fill="white">1</text><circle cx="321" cy="111" r="16" fill="#ae4022"/><text x="321" y="111" text-anchor="middle" dominant-baseline="central" font-size="16" fill="white">2</text><foreignObject x="266" y="130.8" width="62" height="70.4"><div xmlns="http://www.w3.org/1999/xhtml" style="color:#12685f;font-size:22px"><math><semantics><mrow><mo form="prefix" stretchy="false">+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math></div></foreignObject></svg><figcaption>集合 <math><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math> を固定し、集合 <math><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> だけを変えます。共通要素数に応じて行列の成分が決まります。</figcaption></figure></div>
+<div class="reading-layout">
+<nav aria-label="この解説の目次" class="outline"><a href="#setup"><span>01</span>問題の設定</a><a href="#idea"><span>02</span>考え方</a><a href="#theorem"><span>03</span>主定理</a><a href="#example"><span>04</span>定理の帰結</a><a href="#meaning"><span>05</span>意義と射程</a><a href="#figure"><span>06</span>図で確かめる</a></nav>
+<div class="copy"><section id="setup" class="chapter"><p class="overline">01<i></i>問題の設定</p>
+<h2>添字が集合である行列</h2><p><math><semantics><mrow><mo fence="true" form="prefix" stretchy="false">{</mo><mn>1</mn><mo separator="true">,</mo><mi>…</mi><mo separator="true">,</mo><mi>N</mi><mo fence="true" form="postfix" stretchy="false">}</mo></mrow><annotation encoding="application/x-tex">\{1,\ldots,N\}</annotation></semantics></math> の部分集合を、空集合も含めて行と列に並べます。各成分は <math><semantics><mrow><mo form="prefix" stretchy="false">+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">+1</annotation></semantics></math> か <span class="math-end"><math><semantics><mrow><mo form="prefix" stretchy="false">−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">-1</annotation></semantics></math> です。</span>行を表す集合 <span class="math-end"><math><semantics><mi>A</mi><annotation encoding="application/x-tex">A</annotation></semantics></math>、</span>列を表す集合 <math><semantics><mi>B</mi><annotation encoding="application/x-tex">B</annotation></semantics></math> に対し、符号が <math><semantics><mrow><mi>|</mi><mi>A</mi><mi>|</mi><mo separator="true">,</mo><mi>|</mi><mi>B</mi><mi>|</mi><mo separator="true">,</mo><mi>|</mi><mi>A</mi><mo>∩</mo><mi>B</mi><mi>|</mi></mrow><annotation encoding="application/x-tex">|A|,|B|,|A\cap B|</annotation></semantics></math> だけで決まるとします。すると元の番号を一斉に置換しても、三つの個数は変わらず、符号も保存されます。</p>
+<p>例えば <math><semantics><mrow><mi>A</mi><mo separator="true">,</mo><mi>B</mi></mrow><annotation encoding="application/x-tex">A,B</annotation></semantics></math> がともに二要素の場合、共通要素数が <math><semantics><mn>0,1,2</mn><annotation encoding="application/x-tex">0,1,2</annotation></semantics></math> の順に <math><semantics><mrow><mo form="prefix" stretchy="false">+</mo><mn>1</mn><mo separator="true">,</mo><mo form="prefix" stretchy="false">−</mo><mn>1</mn><mo separator="true">,</mo><mo form="prefix" stretchy="false">+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">+1,-1,+1</annotation></semantics></math> を割り当てます。二要素とも共通なら、行列の対角成分です。</p></section>
+<section id="idea" class="chapter"><p class="overline">02<i></i>考え方</p>
+<h2>符号を復元できれば、数字は書き換えてよい</h2><p>どのマスにも <math><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math> の整数倍を加えてよいとします。例えば <math><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> は <math><semantics><mrow><mo form="prefix" stretchy="false">−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">-3</annotation></semantics></math> に替えられます。<math><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math> で割った余りを読めば元の符号を識別できるからです。このように書き換えた整数の表を「持ち上げ」と呼びます。</p>
+<p>表の複雑さは、全ての行を有理数倍と足し算で作るのに必要な、基底となる行の最小本数で測ります。これがランクです。先ほどの三つの値は、最後だけを <math><semantics><mrow><mo form="prefix" stretchy="false">−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">-3</annotation></semantics></math> に替えると <span class="math-end"><math><semantics><mrow><mn>1</mn><mo separator="true">,</mo><mo form="prefix" stretchy="false">−</mo><mn>1</mn><mo separator="true">,</mo><mo form="prefix" stretchy="false">−</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">1,-1,-3</annotation></semantics></math>。</span>共通要素数が一つ増すごとに <math><semantics><mn>2</mn><annotation encoding="application/x-tex">2</annotation></semantics></math> ずつ減る一次式になり、行を共通の部品から組み立てやすくなります。</p></section>
+<section id="theorem" class="chapter"><p class="overline">03<i></i>主定理</p>
+<h2>同じ条件で比較するために</h2><p>二集合の大きさを固定し、共通要素数ごとの値を並べます。連続する三つを <math><semantics><mrow><mi>a</mi><mo separator="true">,</mo><mi>b</mi><mo separator="true">,</mo><mi>c</mi></mrow><annotation encoding="application/x-tex">a,b,c</annotation></semantics></math> としたときの変化の差 <math><semantics><mrow><mi>c</mi><mo>−</mo><mn>2</mn><mi>b</mi><mo>+</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">c-2b+a</annotation></semantics></math> が、どの並びでも <math><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math> の倍数で、少なくとも一つはゼロでない表を考えます。先ほどの三つならこの差は <span class="math-end"><math><semantics><mn>4</mn><annotation encoding="application/x-tex">4</annotation></semantics></math> です。</span></p>
+<p>この範囲で一番手ごわい表でも、どこまでランクを下げられるか。<math><semantics><mrow><mi>N</mi><mo>≥</mo><mn>4</mn></mrow><annotation encoding="application/x-tex">N\ge4</annotation></semantics></math> で、持ち上げにも対称性を求める場合、全ての表に保証できる最小の上限は</p>
+<div class="display-math" tabindex="0"><math display="block" class="tml-display" style="display:block math;"><semantics><mrow><mi>R</mi><mo>=</mo><mi>N</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>N</mi><mo>−</mo><mn>1</mn><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>+</mo><mn>2.</mn></mrow><annotation encoding="application/x-tex">R=N(N-1)+2.</annotation></semantics></math></div>
+<p>元の番号に応じて別々に変形してよければ、<math><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> が偶数のときはこの値から <math><semantics><mrow><mi>N</mi><mi>/</mi><mn>2</mn><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">N/2-1</annotation></semantics></math> を引けます。<math><semantics><mi>N</mi><annotation encoding="application/x-tex">N</annotation></semantics></math> が奇数なら同じ上限です。いずれも、これより低くはできない表が存在します。</p></section>
+<section id="example" class="chapter"><p class="overline">04<i></i>定理の帰結</p>
+<h2>偶数と奇数で分かれる最悪の場合</h2><p><math><semantics><mrow><mi>N</mi><mo>=</mo><mn>12</mn></mrow><annotation encoding="application/x-tex">N=12</annotation></semantics></math> なら部分集合の数は <span class="math-end"><math><semantics><mrow><msup><mn>2</mn><mn>12</mn></msup><mo>=</mo><mn>4096</mn></mrow><annotation encoding="application/x-tex">2^{12}=4096</annotation></semantics></math>。</span>その正方形の表について、対称性を保つ場合の上限は <span class="math-end"><math><semantics><mrow><mn>12</mn><mo>⋅</mo><mn>11</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>134</mn></mrow><annotation encoding="application/x-tex">12\cdot11+2=134</annotation></semantics></math>、</span>外す場合は <span class="math-end"><math><semantics><mrow><mn>134</mn><mo>−</mo><mn>5</mn><mo>=</mo><mn>129</mn></mrow><annotation encoding="application/x-tex">134-5=129</annotation></semantics></math> です。</span>特に、対称性を保つ方法ではランクを <math><semantics><mn>134</mn><annotation encoding="application/x-tex">134</annotation></semantics></math> 未満にできない例でも、制約を外すと <math><semantics><mn>129</mn><annotation encoding="application/x-tex">129</annotation></semantics></math> 以下にできます。</p>
+<p><math><semantics><mrow><mi>N</mi><mo>=</mo><mn>13</mn></mrow><annotation encoding="application/x-tex">N=13</annotation></semantics></math> なら、どちらも <span class="math-end"><math><semantics><mrow><mn>13</mn><mo>⋅</mo><mn>12</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>158</mn></mrow><annotation encoding="application/x-tex">13\cdot12+2=158</annotation></semantics></math>。</span>これは最悪の場合の保証が同じという意味で、個別の表で改善がないとは限りません。</p></section>
+<section id="meaning" class="chapter"><p class="overline">05<i></i>意義と射程</p>
+<h2>問題の対称性と、表現に課す対称性</h2><p>同じ条件のマスをまとめて扱えば、探索は楽になります。しかし番号の置換に対して不変な変形に限ると、別の場所にあるパターンを共有する機会まで失うことがあります。偶奇による差を正確に求めたことで、この簡略化にどれだけの代償があり得るかを事前に計算できます。ここで節約するのはランクであり、整数を書くためのビット数は別に考える必要があります。</p></section></div></div>
+<section id="figure"><p class="overline">06<i></i>図で確かめる</p>
+<p class="hint">「1マス変更」と「全対角を変更」を比較してください。後者ではどの二要素集合にも同じ書き換えが起こり、二階差分がゼロになります。表示は二要素集合だけを抜き出した部分です。</p>
+<div id="demo" data-study="signs" class="inquiry"><a href="/papers/signs/?lang=ja#illustration">論文詳細の図を開く <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></div></section>
+<section id="source"><h2>原論文と証明</h2><p lang="en">Harmonic Cutoffs and the Rank Cost of Symmetry in Lifting Sign Matrices</p>
+<div class="destinations"><a href="/papers/signs/?lang=ja#result">主張と仮定 <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a><a href="/papers/signs/?lang=ja#proof">証明の流れ <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a><a href="https://github.com/ixixi/sign-matrix-thresholds/blob/269a1188291952941327b063b30d6e4db5afec4a/paper/main.tex#L159">原文の該当箇所 <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><a href="https://github.com/ixixi/sign-matrix-thresholds/blob/main/paper/main.pdf">論文 PDF <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div></section>
+</article>
+<div class="continue"><a href="/learn/#topic-5"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg> 同じテーマの解説</a><a href="/learn/prices/"><span>次に読む</span>二つの変数の情報量だけで、行列の構造をどこまで測れるか <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></div>
+</main>
+<footer class="bound"><small>© 2026 Yuri Odagiri</small><a href="#top">ページの先頭へ <svg class="icon" aria-hidden="true"><use href="#i-up"/></svg></a></footer>
+</body></html>
