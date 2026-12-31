@@ -16,7 +16,7 @@ assert.equal(linkContext.lessonUrl('returns',6,'0.34'),'https://ixixi.github.io/
 assert.equal(linkContext.lessonUrl('tt',3,'0.34'),'https://ixixi.github.io/?lang=ja&guide=tt&scene=3#figures');
 const prep=src("paper-core.js")+"\npapers=buildPapers();";
 const context=vm.createContext({console,assert,readTemplate:()=>src('tools/list.tpl'),window:{},document:{compatMode:'CSS1Compat',querySelector:()=>({})},write:(path,str)=>fs.writeFileSync(path,str)});
-vm.runInContext(['math/temml.min.js','typeset.js','ink.js','tensor.js','atlas.js','comparisons.js','scope.js','returns.js','locale.js','catalog.js','notebook.js','translations.js','terms.js','trails.js','illustrations.js','examples.js','expansions.js','algebra.js','geometry.js','discrete.js','orbits.js','research-figures.js','quintic.js','studio.js','forms.js','gallery.js','results.js','methodology.js','lessons.js','projection.js','sequence.js'].map(src).join('\n')+'\n'+prep,context);
+vm.runInContext(['math/temml.min.js','typeset.js','ink.js','tensor.js','atlas.js','comparisons.js','scope.js','returns.js','locale.js','catalog.js','notebook.js','translations.js','terms.js','trails.js','illustrations.js','examples.js','expansions.js','algebra.js','geometry.js','discrete.js','orbits.js','research-figures.js','quintic.js','studio.js','forms.js','gallery.js','results.js','methodology.js','contributions.js','lessons.js','projection.js','sequence.js'].map(src).join('\n')+'\n'+prep,context);
 vm.runInContext(`
 assert.equal(new Set(papers.map(p=>p.doi).filter(Boolean)).size,38);
 assert.equal(papers[0].id,'champer');
@@ -326,12 +326,14 @@ const edition=home.match(/src="app.js\?v=(\d+)"/)[1];
 const icons=home.slice(home.indexOf('<svg xmlns='),home.indexOf('<a class="skip"')).trim();
 const css=['math/temml','style','exhibit','reading','guide','paper','inquiry'];
 const proofNames=['orders','rank','approximation','discrete','arithmetic','symmetry','spectral'];
-const modules=['math/temml.min','typeset','ink','scope','catalog','notebook','translations','terms','illustrations','returns','comparisons','examples','expansions','algebra','geometry','discrete','orbits','research-figures','studio','projection','lessons','sequence','tensor','atlas','paper-core','methodology','proof','proofs/PAPER_PROOF','paper'];
+const modules=['math/temml.min','typeset','ink','scope','catalog','notebook','translations','terms','illustrations','returns','comparisons','examples','expansions','algebra','geometry','discrete','orbits','research-figures','studio','projection','lessons','sequence','tensor','atlas','paper-core','methodology','contributions','proof','proofs/PAPER_PROOF','paper'];
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+// Paper-only changes need not invalidate all shared assets on the front page.
+const version=f=>['contributions','paper','methodology'].includes(f)?Math.max(34,Number(edition)):edition;
 const assets={
  edition,icons,
- styles:css.map(f=>'<link rel="stylesheet" href="/'+f+'.css?v='+edition+'">').join('\n'),
- scripts:modules.map(f=>'<script src="/'+f+'.js?v='+edition+'"></script>').join('\n')
+ styles:css.map(f=>'<link rel="stylesheet" href="/'+f+'.css?v='+version(f)+'">').join('\n'),
+ scripts:modules.map(f=>'<script src="/'+f+'.js?v='+version(f)+'"></script>').join('\n')
 };
 assert(!home.includes('id="reader"'));
 assert(home.indexOf('id="results"')>0&&home.indexOf('id="results"')<home.indexOf('id="figures"'));
@@ -403,7 +405,7 @@ for(lang of [0,1]){
     assert(lead[lang]&&steps.length>=3&&proof.includes('class="display-math'),p.id);
     for(const prefix of ['href="#','id="']){
       const at=id=>html.indexOf(prefix+id+'"');
-      assert(at('illustration')>=0&&at('illustration')<at('proof')&&at('proof')<at('methodology'),p.id)
+      assert(at('result')>=0&&at('result')<at('contributions')&&at('contributions')<at('illustration')&&at('illustration')<at('proof')&&at('proof')<at('methodology'),p.id)
     }
     assert(html.includes(proof+'<section class="method"'),p.id);
     assert(roots.length>1||steps.some(s=>s.needs.length>1),p.id);
@@ -455,11 +457,23 @@ for(lang of [0,1]){
       assert.equal(proof.split('id="'+step.anchor+'"').length,2);
       assert(step.body.some(b=>b.words?.[lang]?.length>30),p.id)
     }
-    for(const key of ['formal','external','novelty']){
+    const c=contributions[p.id],block=html.slice(html.indexOf('id="contributions"'),html.indexOf('id="illustration"'));
+    assert(!('novelty' in m)&&!/(?:\$|temml-error|<merror|NaN|undefined)/.test(block),p.id);
+    const paragraphs=[c.novelty,c.interest,c.technique].map(pair=>pair[lang]);
+    assert.equal(new Set(paragraphs).size,3,p.id);
+    for(const t of paragraphs)assert(t.length>35&&block.includes('<p>'+mathText(t)+'</p>'),p.id);
+    assert.equal(c.lines.length,c.companion?3:2,p.id);
+    assert.equal(new Set(c.lines).size,c.lines.length,p.id);
+    for(const n of c.lines){
+      assert(Number.isInteger(n)&&n>0);
+      assert(block.includes('href="'+p.root+steps[0].path.split('#')[0]+'#L'+n+'"'),p.id)
+    }
+    assert(block.includes('href="#'+byKey.get(c.step).anchor+'"'),p.id);
+    for(const key of ['formal','external']){
       assert(m[key][lang].length>20);
       assert(!mathText(m[key][lang]).includes('$'))
     }
-    for(const id of ['methodology','publication','formal','assumptions','novelty','result','proof','illustration','related']){
+    for(const id of ['methodology','publication','formal','assumptions','contributions','novelty','interest','proof-idea','result','proof','illustration','related']){
       assert.equal(html.split('id="'+id+'"').length,2,p.id+' '+id)
     }
     for(const value of [p.statement,p.source,p.doi?'10.5281/zenodo.'+p.doi:p.url,lang?'no plans to submit':'投稿する予定はありません',lang?'Research methodology':'研究方法と検証範囲'])assert(html.includes(value),p.id+' '+value);

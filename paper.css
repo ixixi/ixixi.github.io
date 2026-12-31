@@ -374,3 +374,31 @@ html:lang(ja) #reader :is(.pf-results,.pf-routes) p{max-width:none;line-height:1
 .paper-page .axiom-note p{font-size:15px;line-height:1.7;margin:5px 0}
 .paper-page .axiom-note .axiom-keys{margin:12px 0}
 
+
+/* Keep the three readings of a result in view, with independent permalinks. */
+.paper-page:has(#contributions:target,#contributions :target) .paper-toc a[href="#contributions"]{border-color:var(--leaf);color:var(--leaf)}
+#reader #contributions{margin:clamp(34px,4vw,72px) 0 0;border-top:2px solid var(--leaf)}
+#reader :is(.contrib-intro,.contrib-row){display:grid;grid-template-columns:minmax(245px,25%) minmax(0,1fr);align-items:baseline;gap:10px clamp(26px,4vw,78px);padding:clamp(22px,2vw,36px) 0}
+#reader .contrib-intro h2,#reader .contrib-intro h2:lang(ja){margin:0}
+#reader .contrib-intro p{margin:0;color:#475f67;font:clamp(15px,1.08vw,18px)/1.8 var(--sans)}
+#reader .contrib-row{border-top:1px solid var(--paper-line)}
+#reader .contrib-row h3,#reader .contrib-row h3:lang(ja){color:var(--leaf);font:600 clamp(18px,1.42vw,23px)/1.42 var(--sans);letter-spacing:0;margin:0;text-wrap:balance}
+#reader .contrib-row p{color:#203b45;font:clamp(17px,1.25vw,21px)/1.76 var(--sans);text-wrap:pretty;margin:0}
+#reader .contrib-row p:lang(ja){line-height:1.94;line-break:strict}
+#reader .contrib-links{display:flex;gap:7px 24px;flex-wrap:wrap;margin-top:12px}
+#reader .contrib-links a{display:inline-block;font:600 14px/1.65 var(--sans);color:var(--leaf);text-underline-offset:.28em}
+#reader .contrib-links a:hover{color:var(--accent);text-decoration:underline}
+#reader .contrib-links svg{height:1em;width:1em;margin-inline-start:6px;vertical-align:-.14em}
+#reader #contributions+.figure-panel{margin-top:0}
+#reader .method-grid .axiom-note p,#reader .method-grid .axiom-note p:lang(ja),#reader .method-grid .axiom-note code{color:#144c47}
+@media(min-width:931px){
+ #reader .method-grid #formal{grid-area:1/2/3/3}
+}
+@media(max-width:930px){
+ #reader :is(.contrib-intro,.contrib-row){grid-template-columns:100%;gap:9px}
+ #reader .contrib-row p{font-size:16px}
+ #reader .contrib-intro p{font-size:14px}
+}
+@media print{
+ #reader :is(.contrib-intro,.contrib-row){break-inside:avoid;display:block}
+}
