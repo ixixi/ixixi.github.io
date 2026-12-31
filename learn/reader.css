@@ -11,6 +11,10 @@ html{scroll-padding-top:94px}
 .study .route{gap:28px}
 .route .icon,.destinations .icon{width:17px}
 .study header a:hover{color:var(--sea)}
+.study article{padding:0}
+.study .chapter p:not(.overline){font:inherit;color:inherit}
+.study h1 span,.pick h3 span{display:inline-block;max-width:100%}
+.study :is(.chapter h2,.study-row h3){word-break:auto-phrase}
 .study h1{margin:18px 0 20px;white-space:normal;letter-spacing:.01em;font:700 clamp(30px,3.2vw,45px)/1.45 var(--sans);text-wrap:balance}
 .overline{display:flex;align-items:center;gap:13px;width:fit-content;letter-spacing:.06em;font:600 14px/1.6 var(--sans);color:var(--green)}
 .overline i{width:32px;height:1px;background:currentColor}
@@ -53,8 +57,8 @@ html{scroll-padding-top:94px}
 .picks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:35px}
 .pick{display:block;padding:15px 0 20px;border-block:1px solid var(--line)}
 .pick .sketch{margin:0 auto 18px;max-width:360px}
-.pick span{display:block;color:var(--green);font-size:14px;margin:10px 0}
-.pick h3{font-size:clamp(17px,1.5vw,21px);line-height:1.65}
+.pick>span{display:block;color:var(--green);font-size:14px;margin:10px 0}
+.pick h3{font-size:clamp(17px,1.5vw,21px);line-height:1.65;text-wrap:balance}
 .pick:hover{border-bottom-color:var(--accent)}
 .index-head{justify-content:space-between;gap:18px;margin-top:67px}
 .index-head h2{margin:0}
@@ -73,8 +77,8 @@ html{scroll-padding-top:94px}
 #topics{margin-bottom:64px}
 .study [hidden]{display:none!important}
 @media(max-width:860px){
-  .opening{grid-template-columns:1fr;gap:26px}
-  .opening figure{max-width:420px;margin-inline:auto}
+  .opening{grid-template-columns:minmax(0,1fr);gap:26px}
+  .opening figure{width:100%;max-width:420px;margin-inline:auto}
   .reading-layout{grid-template-columns:minmax(0,1fr);gap:35px;padding-top:24px}
   .study .outline{position:static;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
   .outline a{padding:10px;font-size:14px}
@@ -103,7 +107,7 @@ html{scroll-padding-top:94px}
   .picks{grid-template-columns:minmax(0,1fr);gap:0}
   .pick{display:grid;grid-template-columns:38% minmax(0,1fr);column-gap:16px;align-items:center;border-bottom:0;padding-block:20px}
   .pick .sketch{grid-row:1/3;margin:0}
-  .pick span{margin:0 0 7px;font-size:13px;align-self:end}
+  .pick>span{margin:0 0 7px;font-size:13px;align-self:end}
   .pick h3{align-self:start}
   .pick .icon{display:none}
   .directory{padding:34px 0 26px}

@@ -2,6 +2,7 @@
 const fs = require('node:fs');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
+const readerVersion = require('node:crypto').createHash('sha256').update(fs.readFileSync('learn/reader.css')).digest('hex').slice(0,10);
 const topics = [
   ['数列と整数への近似', 'returns relative series cantor products'],
   ['切り捨てと素数', 'floors transfer pisot mills fourier tails'],
@@ -53,7 +54,10 @@ module.exports = function build(context, {edition, icons}, esc) {
   function lesson(id, text){
     assert(!articles.has(id),id);
     const lines=text.trim().split('\n').map(s=>s.trim()).filter(Boolean);
-    const title=lines.shift(),lead=lines.shift(),tip=lines.pop();
+    // Break long Japanese headings at phrase boundaries. Metadata and search
+    // use the uninterrupted title, even when widths change on small screens.
+    const parts=lines.shift().split('|'), title=parts.join(''),lead=lines.shift(),tip=lines.pop();
+    const headline=parts.map(part=>'<span>'+esc(part)+'</span>').join('');
     assert(!title.includes('$') && lead.length>=35 && tip.startsWith('@'),id);
     const sections=[];
     for(const s of lines){
@@ -64,7 +68,7 @@ module.exports = function build(context, {edition, icons}, esc) {
     assert(sections.every(s=>s.title && s.body.length),id);
     const p=papers.find(p=>p.id===id);
     const topic=topics.find(t=>t.ids.includes(id));
-    articles.set(id,{...p,heading:title,lead,sections,tip:inline(tip.slice(1)),topic})
+    articles.set(id,{...p,heading:title,headline,lead,sections,tip:inline(tip.slice(1)),topic})
   }
   function add(id,caption,drawing){
     assert(!openings.has(id),id);
@@ -120,7 +124,7 @@ module.exports = function build(context, {edition, icons}, esc) {
 <meta property="og:image" content="https://ixixi.github.io/cover.png">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
 <link rel="preload" href="/math/latinmodernmath.woff2" as="font" type="font/woff2" crossorigin>
-${styles.map(f=>'<link rel="stylesheet" href="/'+f+'.css?v='+edition+'">').join('\n')}
+${styles.map(f=>'<link rel="stylesheet" href="/'+f+'.css?v='+(f==='learn/reader'?readerVersion:edition)+'">').join('\n')}
 ${scripts.map(f=>'<script defer src="/'+f+'.js?v='+edition+'"></script>').join('\n')}
 </head>
 <body class="study" id="top">
@@ -145,7 +149,7 @@ ${body}
   const choices=['returns','tt','degree'];
   const entry=id=>{
     const a=articles.get(id);
-    return `<a class="pick" href="${guide(id)}">${openings.get(id).svg}<span>${a.topic.name}</span><h3>${esc(a.heading)} ${arrow}</h3></a>`
+    return `<a class="pick" href="${guide(id)}">${openings.get(id).svg}<span>${a.topic.name}</span><h3>${a.headline.replace(/<\/span>$/,arrow+'</span>')}</h3></a>`
   };
   const row=id=>{
     const p=articles.get(id);
@@ -175,7 +179,7 @@ ${topics.map((t,i)=>`<section class="subject" id="topic-${i}"><h2>${t.name}</h2>
     }).join('\n');
     const body=`<article>
 <div class="opening"><div><a class="overline" href="/learn/#topic-${topics.indexOf(t)}">論文解説 <i></i> ${t.name}</a>
-<h1>${esc(p.heading)}</h1><p class="standfirst">${inline(p.lead)}</p></div>
+<h1>${p.headline}</h1><p class="standfirst">${inline(p.lead)}</p></div>
 <figure>${svg}<figcaption>${caption}</figcaption></figure></div>
 <div class="reading-layout">
 <nav aria-label="この解説の目次" class="outline">${contents}</nav>
