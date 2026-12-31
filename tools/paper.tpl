@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate" id="translation-policy">
+<script src="/locale.js?v=35"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{{title}} — Yuri Odagiri</title>
 <meta name="description" content="{{summary}}">
@@ -22,7 +24,7 @@
 <link rel="preload" href="/fonts/fraunces/regular.woff" as="font" type="font/woff" crossorigin>
 <link rel="preload" href="/math/latinmodernmath.woff2" as="font" type="font/woff2" crossorigin>
 {{styles}}
-<script src="/locale.js?v={{edition}}"></script>
+
 </head>
 <body class="paper-page" id="top">
 {{icons}}

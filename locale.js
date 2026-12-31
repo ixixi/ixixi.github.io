@@ -13,10 +13,31 @@ function initialLanguage(){
 }
 let lang=initialLanguage();
 const tr=(en,ja)=>lang?en:ja;
-if(typeof document!=='undefined'&&document.documentElement)document.documentElement.lang=tr('en','ja');
+// Apply before the static English body is parsed, and on every language switch.
+// The Japanese edition includes English titles and should keep its own wording.
+function applyDocumentLanguage(){
+  const root=document.documentElement;
+  root.lang=tr('en','ja');
+  const policy=document.getElementById('translation-policy');
+  root.classList.toggle('notranslate',!lang);
+  if(lang){
+    root.removeAttribute('translate');
+    policy?.remove();
+  }else{
+    root.translate=false;
+    if(!policy){
+      const meta=document.createElement('meta');
+      meta.id='translation-policy';
+      meta.name='google';
+      meta.content='notranslate';
+      document.head.append(meta)
+    }
+  }
+}
+if(typeof document!=='undefined'&&document.documentElement)applyDocumentLanguage();
 function languageUI(){
   const code=tr('en','ja');
-  document.documentElement.lang=code;
+  applyDocumentLanguage();
   document.title=tr('MathLab — Mathematics & Computer Science','MathLab — 数学と計算機科学');
   document.querySelectorAll('[data-ja]').forEach(el=>{
     if(el.dataset.en==null)el.dataset.en=el.innerHTML;

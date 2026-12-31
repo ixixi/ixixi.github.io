@@ -2,10 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate" id="translation-policy">
+<script src="locale.js?v=35"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Publications · Yuri Odagiri</title>
 <link rel="icon" href="mark.svg">
-<script src="locale.js?v=18"></script>
+
 <style>
 body{margin:4vw auto;max-width:815px;padding:0 5vw;color:#172836;background:#faf9f5;font:17px/1.45 Georgia,'Yu Mincho',serif}
 h1,h2,h3{font-weight:400}

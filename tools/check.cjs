@@ -2,6 +2,27 @@ const fs=require("fs"),assert=require('assert'),vm=require("vm")
 const path=require('node:path');
 process.chdir(path.join(__dirname, '..'));
 const src=f=>fs.readFileSync(f,"utf8");
+// Keep the Japanese translation policy ahead of language detection on every entry point.
+for(const file of ['index.html','tools/list.tpl','tools/paper.tpl']){
+  const head=src(file).split('</head>')[0];
+  assert(/<meta name="google" content="notranslate" id="translation-policy">\s*<script src="\/?locale\.js\?v=\d+"><\/script>/.test(head),file);
+}
+for(const [search,saved,initial] of [['?lang=ja','en','ja'],['','ja','ja'],['?lang=en','ja','en'],['',null,'en']]){
+  let policy={content:'notranslate',remove(){policy=null}},blocked=false;
+  const root={classList:{toggle(name,on){assert.equal(name,'notranslate');blocked=on}},
+    removeAttribute(key){if(key==='translate')delete this.translate}};
+  const context=vm.createContext({URLSearchParams,location:{search},localStorage:{getItem:()=>saved},
+    document:{documentElement:root,getElementById:()=>policy,createElement:()=>({remove(){policy=null}}),
+      head:{append(el){assert.equal(el.name,'google');policy=el}},querySelectorAll:()=>[]}});
+  vm.runInContext(src('locale.js'),context);
+  for(const [i,code] of [initial,'en','ja','ja','en'].entries()){
+    if(i)vm.runInContext('lang='+Number(code==='en')+';languageUI()',context);
+    assert.equal(root.lang,code);
+    assert.equal(blocked,code==='ja');
+    assert.equal(policy?.content,code==='ja'?'notranslate':undefined);
+    assert.equal(root.translate,code==='ja'?false:undefined);
+  }
+}
 // A stale HTML document must refresh only once, keeping shared state.
 let redirected;
 const stale=vm.createContext({
