@@ -9,7 +9,31 @@ const poly=(pts,c,w=1,fill,extra)=>path('M'+pts.map(p=>p.join(',')).join('L'),c,
 const svg=(s,w=420,h=205,attrs='aria-hidden="true"')=>'<svg viewBox="0 0 '+w+' '+h+'" '+attrs+' xmlns="http://www.w3.org/2000/svg">'+s+'</svg>';
 function figure(id){
  let s='',bg='#f5f4ed';
-if(id==='hilbert'){
+if(id==='champer'){
+   bg='#e8efee';
+   for(let i=1;i<=15;i++){
+     const bits=i.toString(2),pad=bits.length%2,x=48+(i-1)*23;
+     for(let a=0;a<2;a++){
+       const b=a&&pad?'0'+bits:bits;
+       s+=arr(b.length,j=>disc(x,a?125+16*j:80-16*(b.length-1-j),6,a&&pad&&!j?red:b[j]==='1'?ink:cream,teal,.5))
+     }
+     s+=line(x,93,x,112,pad?red:pale,pad?2:1)
+   }
+ }else if(id==='tails'){
+   bg='#f3efe4';
+   for(let j=0;j<4;j++){
+     const y=38+j*43,k=j+1;
+     s+=arr(7,i=>path('M'+(43+48*i)+' '+y+'q24 -33 48 0',teal,1.45)+disc(43+48*i+(i<k?9:39),y-10,3.7,ink));
+     s+=arr(8,i=>disc(43+48*i,y,7,i===k?cream:teal,i===k?red:teal,2))
+   }
+ }else if(id==='relative'){
+   bg='#e8efee';
+   for(let j=0;j<18;j++){
+     const a=j*Math.PI/9,x=72*Math.cos(a),y=72*Math.sin(a);
+     s+=line(210+x,103+y,210-y,103+x,j%3?teal:ink,1.3)+disc(210+x,103+y,4,j%3?ink:red);
+   }
+   s+=disc(210,103,72,'none',ink,1.2);
+ }else if(id==='hilbert'){
    bg='#e8f0ed';
    const pt=(x,n,i)=>[x+72*Math.cos(2*Math.PI*i/n),103+72*Math.sin(2*Math.PI*i/n)];
    for(const x of [105,315]){

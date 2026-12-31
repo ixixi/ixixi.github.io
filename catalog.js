@@ -1,5 +1,9 @@
 // Source records. A null DOI denotes a GitHub manuscript. Dates refer to the linked edition.
 const records = [
+  {"id":"champer","doi":"25823126","date":"2026-12-31","group":4,"repo":"champernowne-independence","pdf":"paper/main.pdf","lean":"https://github.com/ixixi/champernowne-independence/blob/dd3f9c044ee6bdd2642260c9a140434fc9b38266/Champernowne/Main/Independence.lean"},
+  {"id":"tails","doi":"25821001","date":"2026-12-31","group":4,"repo":"rounded-power-logarithmic-tails","pdf":"paper/main.pdf","lean":"https://github.com/ixixi/rounded-power-logarithmic-tails/blob/206425e4d8ef95e2b5048347291cc7ec2907c8b8/TailProof/Arithmetic/DiffFinal.lean"},
+  {"id":"relative","doi":"25820993","date":"2026-12-31","group":4,"repo":"relative-subspace-approximation","pdf":"paper/main.pdf","lean":"https://github.com/ixixi/relative-subspace-approximation/blob/07829694def4074ddc30f5040720c644f36cea7d/OrbitProof/RealPlanes/Final.lean"},
+
   {"id":"specht","doi":"25794959","date":"2026-12-30","group":5,"repo":"specht-rank-exponents","pdf":"paper/main.pdf","lean":"https://github.com/ixixi/specht-rank-exponents/blob/89dbe7e6ce8efc2e12a25a74834e04ebe7a73793/SpechtRankExponents/SparseLimit.lean"},
   {"id":"hilbert","doi":"25785667","date":"2026-12-30","group":4,"repo":"rounded-powers-hilbert","pdf":"paper/main.pdf","lean":"https://github.com/ixixi/rounded-powers-hilbert/blob/a81a22fd75c92364d38327112881fb480e81a4da/RPHInputs/Results.lean"},
   {"id":"generator","doi":"25785499","date":"2026-12-30","group":5,"repo":"common-generator-thresholds","pdf":"paper/main.pdf","lean":"https://github.com/ixixi/common-generator-thresholds/blob/6c4af235b90525c9192c1080edbb9b179cc03366/CommonGeneratorThresholds/VerifiedSpectrum.lean"},
@@ -75,3 +79,51 @@ Object.assign(titles,{
   "prices":"Equality and sharp information bounds for bipartite graph tensor prices",
   "cancel":"Catalyst cancellation and GHZ divisibility for projective configurations"
 });
+
+Object.assign(titles,{
+  "champer":"Algebraic independence of Champernowne constants over fields of digit and Mahler values",
+  "tails":"Joint algebraic independence of rounded-power products and logarithmic tails",
+  "relative":"A relative subspace theorem and sharp multiplicative approximation with sparse perturbations"
+});
+
+// Public entries only. A missing key means no item URL is listed.
+const publicationIds={
+  champer:{"hex":"2612.12991v1","rg":"420093276_Algebraic_independence_of_Champernowne_constants_over_fields_of_digit_and_Mahler_values"},
+  tails:{"hex":"2612.12917v1"},
+  relative:{"hex":"2612.12916v1","rg":"420107764_A_relative_subspace_theorem_and_sharp_multiplicative_approximation_with_sparse_perturbations"},
+  specht:{"hex":"2612.12330v1"},
+  hilbert:{"hex":"2612.12131v1","rg":"420073297_Universal_Hilbert_sets_from_rounded_algebraic_powers"},
+  generator:{"hex":"2612.12127v1"},
+  invariant:{"hex":"2612.11431v1","rg":"420017024_Uniform_Rank_Bounds_and_Common_Rank-One_Bases_for_Permutation-Invariant_Tensors"},
+  flags:{"hex":"2612.11439v1","rg":"420016946_Tensor_Rank_along_the_Invariant_Flag_of_Two-Row_Specht_Modules"},
+  osculating:{"hex":"2612.11471v1"},
+  centers:{"hex":"2612.11468v1"},
+  zeros:{"hex":"2612.11423v1","rg":"420014597_Zero_Distributions_and_a_Quartic_Oscillator_at_the_Spectral_Edge_of_a_Third-Order_Differential_Operator"},
+  prices:{"hex":"2612.11454v1","rg":"420014771_Equality_and_sharp_information_bounds_for_bipartite_graph_tensor_prices"},
+  cancel:{"hex":"2612.11427v1","rg":"420014769_Catalyst_cancellation_and_GHZ_divisibility_for_projective_configurations"},
+  tt:{"hex":"2612.09303v1","rg":"419949421_A_Complexity_Dichotomy_for_Tensor-Train_Axis_Ordering_at_Fixed_Width"},
+  tests:{"hex":"2612.08203v2","rg":"419907559_Testing_All_Tensor_Flattenings_for_Rank_at_Most_Two_with_Logarithmically_Many_Cuts"},
+  gaps:{"hex":"2612.08196v2","rg":"419923336_Rank_Gaps_for_Tensors_over_Finite_Fields_with_All_Flattening_Ranks_at_Most_Two"},
+  fields:{"hex":"2612.08207v2","rg":"419907468_Optimal_Multiplication_Formulas_in_Field_Extensions_and_Rank_Doubling_over_Finite_Fields"},
+  paths:{"hex":"2612.10428v1"},
+  minima:{"hex":"2612.10399v1","rg":"419966290_Tensor_minima_sharp_recovery_of_principal_blocks_and_planar_price_gaps"},
+  digits:{"hex":"2612.10401v1","rg":"419966867_A_four-digit_threshold_for_two-term_transformations_and_exact_scheduling_on_projective_lines"},
+  error:{"hex":"2612.10420v1","rg":"419969819_Exact_Low-Rank_Approximation_Errors_for_Real_Binary_Harmonic_Tensors"},
+  nodes:{"hex":"2612.10423v1","rg":"419965293_Maximizing_the_Minimum_Absolute_Derivative_at_the_Roots_of_a_Polynomial"},
+  symmetry:{"hex":"2612.10425v1"},
+  breaking:{"hex":"2612.10427v1"},
+  joint:{"hex":"2612.09302v3","rg":"419949715_Simultaneous_Approximation_by_Tensors_of_Bounded_Flattening_Rank"},
+  cycles:{"hex":"2612.10400v1","rg":"419969030_Dense_induced_paths_in_the_Boolean_lattice_the_second_term_for_clique_covers_and_optimal_cycle_filtering"},
+  arrays:{"hex":"2612.08204v1","rg":"419907560_Sharp_Occupancy_Bounds_for_Permutation_Arrays_and_Tensor_Families_with_a_Common_Block"},
+  signs:{"hex":"2612.08202v1","rg":"419907090_Harmonic_Cutoffs_and_the_Rank_Cost_of_Symmetry_in_Lifting_Sign_Matrices"},
+  degree:{"hex":"2612.08199v1","rg":"419907816_Polynomial_Degree_Gaps_and_a_Sharp_Periodicity_Threshold_for_Integer_Sequences"},
+  floors:{"hex":"2611.01039v1","pal":"PALOMAR-2026-11-26-000026&version=1"},
+  pisot:{"hex":"2612.06913v1","pal":"PALOMAR-2026-12-24-000180&version=1","rg":"419835194_Composite_integer_parts_of_Pisot_powers_with_dominant_nonreal_conjugates"},
+  mills:{"hex":"2612.06255v2","pal":"PALOMAR-2026-12-25-000046&version=1","rg":"419783929_Analytic_rigidity_and_dimension_of_sets_of_prime-representing_constants"},
+  fourier:{"hex":"2612.06909v1","pal":"PALOMAR-2026-12-25-000046&version=1","rg":"419835233_An_exact_Hausdorff_gauge_and_Fourier_decay_for_reciprocals_of_Mills_numbers"},
+  transfer:{"hex":"2612.06853v1","pal":"PALOMAR-2026-12-24-000200&version=1","rg":"419782995_Multiscale_rigidity_and_congruence_transfer_for_integer_parts_of_rational_powers"},
+  products:{"hex":"2612.06873v1","pal":"PALOMAR-2026-12-24-000308&version=1","rg":"419783186_Multiplicative_Diophantine_approximation_for_products_of_integer_parts_of_rational_powers"},
+  returns:{"hex":"2612.06912v1","pal":"PALOMAR-2026-12-24-000189&version=1","rg":"419835079_Exact_simultaneous_approximation_exponents_for_lacunary_sequences_of_rational_powers"},
+  series:{"hex":"2612.06855v1","pal":"PALOMAR-2026-12-24-000306&version=1","rg":"419783286_Irrationality_exponents_and_algebraic_independence_of_reciprocal_floor_series"},
+  cantor:{"hex":"2612.06863v1","pal":"PALOMAR-2026-12-24-000178&version=1","rg":"419782998_Algebraically_independent_Cantor_sets_with_prescribed_irrationality_exponents_of_linear_combinations"}
+};

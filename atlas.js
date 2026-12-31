@@ -2,6 +2,9 @@
 // Links are undirected editorial connections, independent of publication dates.
 const ResearchAtlas=(()=>{
  const names={
+  champer:["異なる底の連結定数","Champernowne constants"],
+  tails:["無限積と対数の独立性","Products and logarithmic tails"],
+  relative:["摂動と乗法的近似","Relative approximation"],
  tt:['TTの軸順序と計算量','Tensor train ordering'],
  tests:['行列化の最小検査数','Minimal flattening tests'],
  gaps:['有限体のランクの空白','Rank gaps over finite fields'],
@@ -41,9 +44,9 @@ const ResearchAtlas=(()=>{
   "cancel":["GHZ触媒の整除条件","Divisibility of GHZ catalysts"]
  });
  const layouts={
-  5:'. osculating invariant flags specht centers minima generator prices zeros cancel digits arrays cycles nodes fields tests tt error symmetry gaps paths joint . breaking degree signs floors pisot hilbert . fourier mills transfer products . . cantor series returns',
-  3:'cancel digits fields centers minima gaps arrays tests osculating paths tt invariant joint . generator error symmetry prices nodes breaking flags zeros specht cycles transfer degree signs products hilbert floors returns mills pisot series cantor fourier',
-  2:'digits cancel fields centers gaps minima tests arrays paths joint tt . osculating invariant prices generator cycles flags signs specht degree zeros symmetry nodes breaking error hilbert floors transfer pisot products mills returns fourier series cantor'
+  5:'. osculating invariant flags specht centers minima generator prices zeros cancel digits arrays cycles nodes fields tests tt error symmetry gaps paths joint . breaking degree signs floors pisot hilbert champer fourier mills transfer products tails relative cantor series returns',
+  3:'cancel digits fields centers minima gaps arrays tests osculating paths tt invariant joint . generator error symmetry prices nodes breaking flags zeros specht cycles transfer degree signs products hilbert floors returns mills pisot series cantor fourier champer relative tails',
+  2:'digits cancel fields centers gaps minima tests arrays paths joint tt . osculating invariant prices generator cycles flags signs specht degree zeros symmetry nodes breaking error hilbert floors transfer pisot products mills returns fourier series cantor champer relative tails .'
  };
  function positions(width){
    const cols=width<555?2:width<900?3:5;

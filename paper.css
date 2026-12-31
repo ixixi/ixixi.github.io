@@ -367,3 +367,10 @@ html:lang(ja) #reader :is(.pf-results,.pf-routes) p{max-width:none;line-height:1
 @media(max-width:790px){
  #reader .pf-results>div,#reader .pf-paths{grid-template-columns:minmax(0,1fr)}
 }
+
+.paper-meta .verified{font-size:13px;padding:5px 10px}
+.paper-editions{margin-top:10px}
+.paper-page .axiom-note{background:#e5f2ee;border-radius:10px;margin:16px 0;padding:18px;overflow-wrap:anywhere;color:#104f49}
+.paper-page .axiom-note p{font-size:15px;line-height:1.7;margin:5px 0}
+.paper-page .axiom-note .axiom-keys{margin:12px 0}
+

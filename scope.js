@@ -58,3 +58,14 @@ Object.assign(plates,{
   "cancel":["三つのブロックを二通りに分割すると、二コピー分の長さが揃います。","Two ways to split three blocks supply exactly two copies of the required circuit lengths."],
   "zeros":["臨界拡大で現れる四次ポテンシャル。二次の係数が負になると極小点が二つに分かれます。","Quartic potentials at the critical scale. A negative quadratic coefficient splits the minimum into two."]
 });
+Object.assign(descriptions,{
+  "champer":{"kind":"theorem","tex":"\\operatorname{trdeg}_K K(\\pi,C_{b_1},\\ldots,C_{b_s})=s+1"},
+  "tails":{"kind":"theorem","tex":"\\operatorname{trdeg}_{\\overline{\\mathbb Q}}\\overline{\\mathbb Q}(\\pi,\\log\\gamma,\\log 5,M_m,\\log M_m)=5"},
+  "relative":{"kind":"theorem","tex":"w_d\\!\\left(\\pi+\\sum_{j\\ge1}10^{-j!}\\right)=d\\quad(d\\ge1)"}
+});
+Object.assign(plates,{
+  "champer":["同じ整数までの桁列。二進法の各整数に先頭のゼロを補うと、四進法の桁との対応が見えます。","Binary words for consecutive integers, with the leading padding needed to pair bits into base-four digits."],
+  "tails":["各点は対数、各辺は隣接差。各辺から異なる端点を選ぶ組合せ構造を描いています。","Points are logarithms and edges are differences. The drawing shows distinct choices of endpoints along each row."],
+  "relative":["実平面上の回転と拡大。複素数に拡張すると、二つの共通固有方向に分かれます。","A rotation and dilation on a real plane. Over the complex numbers two common eigendirections appear."]
+});
+

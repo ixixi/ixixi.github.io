@@ -9,7 +9,7 @@ const stale=vm.createContext({
   location:{href:'https://ixixi.github.io/?lang=ja&guide=returns&step=3#figures',replace:u=>redirected=u}
 });
 vm.runInContext(src('paper-core.js')+'\n'+src('app.js'),stale);
-assert.equal(redirected,'https://ixixi.github.io/?lang=ja&guide=returns&step=3&edition=29#figures');
+assert.equal(redirected,'https://ixixi.github.io/?lang=ja&guide=returns&step=3&edition=33#figures');
 const linkContext=vm.createContext({URL,tr:(en,ja)=>ja,location:new URL(redirected)});
 vm.runInContext(src('player.js'),linkContext);
 assert.equal(linkContext.lessonUrl('returns',6,'0.34'),'https://ixixi.github.io/?lang=ja&guide=returns&scene=6&epsilon=0.34#figures');
@@ -18,12 +18,14 @@ const prep=src("paper-core.js")+"\npapers=buildPapers();";
 const context=vm.createContext({console,assert,readTemplate:()=>src('tools/list.tpl'),window:{},document:{compatMode:'CSS1Compat',querySelector:()=>({})},write:(path,str)=>fs.writeFileSync(path,str)});
 vm.runInContext(['math/temml.min.js','typeset.js','ink.js','tensor.js','atlas.js','comparisons.js','scope.js','returns.js','locale.js','catalog.js','notebook.js','translations.js','terms.js','trails.js','illustrations.js','examples.js','expansions.js','algebra.js','geometry.js','discrete.js','orbits.js','research-figures.js','quintic.js','studio.js','forms.js','gallery.js','results.js','methodology.js','lessons.js','projection.js','sequence.js'].map(src).join('\n')+'\n'+prep,context);
 vm.runInContext(`
-assert.equal(new Set(papers.map(p=>p.doi).filter(Boolean)).size,35);
-assert.equal(papers[0].id,'specht');
+assert.equal(new Set(papers.map(p=>p.doi).filter(Boolean)).size,38);
+assert.equal(papers[0].id,'champer');
 assert.equal(get('specht').doi,'25794959');
 assert.equal(picks[0],'hilbert');
+assert(!papers.some(p=>p.repo==='mcc-theory'));
+assert.deepEqual(['Hexagon','Palomar','Zenodo','ResearchGate'].map(name=>papers.filter(p=>p.editions[name]).length),[38,9,38,29]);
 assert.equal(selectedResults[0][0],'hilbert');
-assert.equal(new Set(picks).size,9);
+assert.equal(new Set(picks).size,12);
 assert(picks.every(id=>get(id)&&plates[id]?.length===2));
 assert.equal(new Set(papers.map(p=>p.id)).size,papers.length);
 assert.equal(new Set(bridges.map(([a,b])=>[a,b].sort().join('/'))).size,bridges.length);
@@ -102,7 +104,7 @@ for(let w of [290,690,1150]){
 for(let i=0;i<2;i++){
  lang=i;
  const labels=Object.values(ResearchAtlas.names).map(o=>o[i]);
- assert.equal(new Set(labels).size,35);
+ assert.equal(new Set(labels).size,38);
  assert(labels.every(s=>s.length>4&&!/^\\d+$/.test(s)));
  assert(TensorStudy.structure().includes('class="tt-bits"'));
  for(let m=0;m<8;m++){
@@ -126,7 +128,7 @@ for(let i=0;i<2;i++){
    }
  })
 }
-console.log('35 named nodes, three layouts, 8 tensor entries and 15 flattenings checked in both languages');
+console.log('38 named nodes, three layouts, 8 tensor entries and 15 flattenings checked in both languages');
 const digits=s=>!/(NaN|undefined|Infinity)/.test(s);
 for(lang of [0,1]){
  papers=buildPapers();
@@ -310,7 +312,7 @@ const dual=(en,ja)=>'<span class="en">'+en+'</span><span class="ja">'+ja+'</span
 lang=0;const japanese=buildPapers();lang=1;
 const body=groups.map((g,i)=>'<section><h2>'+dual(g[1],g[0])+'</h2>'+papers.filter(p=>p.group===i).map(p=>{
  const j=japanese[Number(p.n)-1];
- return '<article><h3><a class="paper" href="/papers/'+p.id+'/" data-paper="'+p.id+'"><span class="ja">'+j.title+'</span><span lang="en">'+p.full+'</span></a></h3><p>'+dual(p.dateStr,j.dateStr)+' · <a href="'+p.url+'>'+(p.doi?'10.5281/zenodo.'+p.doi:'Preprint')+'</a> · <a href="'+p.source+'">PDF</a> · <a href="'+p.statement+'">Lean 4</a> · <a href="'+p.root+'">GitHub</a></p></article>'
+ return '<article><h3><a class="paper" href="/papers/'+p.id+'/" data-paper="'+p.id+'"><span class="ja">'+j.title+'</span><span lang="en">'+p.full+'</span></a></h3><p>'+dual(p.dateStr,j.dateStr)+' · <a href="'+p.url+'">'+(p.doi?'10.5281/zenodo.'+p.doi:'Preprint')+'</a> · <a href="'+p.source+'">PDF</a> · <a href="'+p.statement+'">Lean 4</a> · <a href="'+p.root+'">GitHub</a>'+editionLinks(p,(url,name)=>' · <a href="'+url+'">'+name+'</a>')+'</p></article>'
 }).join('')+'</section>').join('\\n');
 const list=readTemplate().replace('<!--bibliography-->',body);
 write('publications.html',list);
@@ -343,13 +345,10 @@ assert.equal(mathText('$x$ and $y$'),formula('x')+' and '+formula('y'));
 `,context);
 context.emitPage=(p,content)=>{
  const fields={...assets,title:esc(p.full),summary:esc(p.q.replace(/<[^>]*>/g,'')),id:p.id,doi:p.doi,date:p.date,url:'https://ixixi.github.io/papers/'+p.id+'/',content};
- // Renew shared records in the paper and the two pages that cite it.
- if(['specht','flags','zeros'].includes(p.id)){
-   fields.scripts=fields.scripts.replace(/(atlas|catalog|comparisons|notebook|scope|methodology|research-figures|proofs\/PAPER_PROOF)\.js\?v=\d+/g,'$1.js?v=32')
- }
  if(p.id==='hilbert'){
-   fields.styles+='\n<link rel="stylesheet" href="/quintic.css?v=31.1">';
-   fields.scripts=fields.scripts.replace('examples.js?v=29','examples.js?v=31').replace('research-figures.js?v=29"></script>','research-figures.js?v=31"></script>\n<script src="/quintic.js?v=31.1"></script>')
+   fields.styles+='\n<link rel="stylesheet" href="/quintic.css?v='+edition+'">';
+   const figures='<script src="/research-figures.js?v='+edition+'"></script>';
+   fields.scripts=fields.scripts.replace(figures,figures+'\n<script src="/quintic.js?v='+edition+'"></script>')
  }
  const template=p.doi?tpl:tpl.replace(/<meta name="citation_doi"[^\n]+\n/,'');
  const html=template.replace(/\{\{(\w+)\}\}/g,(_,key)=>{assert(fields[key],key);return key==='scripts'?fields.scripts.replace('PAPER_PROOF',proofNames[p.group]):fields[key]});
@@ -366,8 +365,8 @@ vm.runInContext(src('paper.js'),context);
 vm.runInContext(String.raw`
 assert.deepStrictEqual(Object.keys(Proofs.entries).sort(),records.map(p=>p.id).sort());
 assert.deepStrictEqual(Object.keys(methods).sort(),records.map(p=>p.id).sort());
-assert.equal(new Set(selectedResults.map(row=>row[0])).size,10);
-assert.equal(new Set(records.map(r=>r.id)).size,35);
+assert.equal(new Set(selectedResults.map(row=>row[0])).size,13);
+assert.equal(new Set(records.map(r=>r.id)).size,38);
 for(lang of [0,1]){
  papers=buildPapers();
  for(const [id,tex,title,note] of selectedResults){
@@ -378,6 +377,13 @@ for(lang of [0,1]){
  for(const p of papers){
     const m=methods[p.id],html=PaperPage.render(p);
     const proof=Proofs.render(p), {steps,lead,roots,byKey}=Proofs.entries[p.id];
+    assert(html.includes('Quot.sound')&&html.includes('Classical.choice')&&html.includes('propext'));
+    assert(p.editions.Zenodo===p.url&&p.editions.Hexagon.startsWith('https://hexagonmath.org/abs/'));
+    for(const url of Object.values(p.editions))assert(html.includes('href="'+url.replaceAll('&','&amp;')+'"'));
+    if(['champer','relative','tails'].includes(p.id)){
+      assert(picks.includes(p.id)&&selectedResults.some(row=>row[0]===p.id));
+      assert(steps.length>=9&&steps.every(s=>s.lean.length));
+    }
     const extra=Proofs.highlights(p.id);
     assert(extra&&html.includes(extra)&&!/(?:\$|temml-error|<merror|NaN|undefined)/.test(extra),p.id);
     for(const {step} of Proofs.entries[p.id].results)assert(extra.includes('href="#'+step.anchor+'"'),p.id);

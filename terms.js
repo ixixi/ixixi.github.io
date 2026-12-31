@@ -79,3 +79,9 @@ Object.assign(vocabulary,{
 });
 
 vocabulary["Salem number"]="A real algebraic integer greater than one whose other conjugates have modulus at most one, with at least one of modulus one.";
+Object.assign(readingTerms,{
+  "champer":["Algebraic independence","Field extension"],
+  "tails":["Floor","Algebraic independence"],
+  "relative":["Degree","Irrationality exponent"]
+});
+

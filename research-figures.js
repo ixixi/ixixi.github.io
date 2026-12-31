@@ -292,3 +292,69 @@ add('osculating',()=>[
    t('零点同士が衝突したり、端点を横切ったりしない限り、各区間の個数は変わりません。大きな変形で二群を分けて数え、元に戻す証明の要点です。','The count cannot change unless roots collide or cross an endpoint. This is why the proof can separate and count the two groups at large deformation, then continue them back.')]
  });
 })();
+// Companion studies. The controls isolate a precise step of each argument.
+(()=>{
+ const {add,t,F,A,note,eq,label,choose,sea,gold,rose,ice,dim,fog,rect,L,dot,fig,at,ring}=Figures;
+ add('champer',()=>[
+  t('減衰率が一致しても、極がずれる','Equal decay rates, different poles'),
+  t('二進と四進の桁の区間を比較します。まず両方が同じ整数で終わることを確認し、次に四進の項と同じ分母を持つ二進の項を探します。','Compare binary and base-four blocks. Start at their common final integer, then find the first binary term whose denominator matches the base-four one.'),
+  t('論文第4節の二つの底の例です。大きい重みの項ほど速く減衰します。実際の証明では、他の底が同じ極に到達する前に主部を取り出し、仮定した多項式関係を排除します。','This is the two-base calculation in Section 4. Larger weights mean faster decay. In the proof the principal part can be extracted before contributions from smaller bases reach the same pole.')
+ ],[[[0],'桁の区間','Blocks'],[[1],'同じ重み','Equal weight'],[[2],'最初の一致','First match'],[[3],'もう一つの一致','Second match']],([m])=>{
+   const buttons=choose(0,m,t('比較する箇所','Compare'),[t('桁数','Digits'),'$s=2t$','$s=2t+1$','$s=2t+2$']);
+   if(!m){
+     const row=(b,y)=>at(32,y,'C_'+b)+A(15,i=>{
+       const n=i+1,c=n>=(b===4?4:8)?(b===4?gold:sea):dim;
+       return rect(57+28*i,y-18,25,36,c,3,.16)+at(70+28*i,y,String(n),c,16,26)
+     });
+     return [label(t('各マスは整数の十進表記。色は最後の桁数区間。','Cells show integers in decimal. Color marks the final block.'))+
+       fig(row(4,62)+row(2,146)+L(477,24,477,182,ice,1.5,'4 3')+at(325,22,'4^1\\le n<4^2',gold,17,220)+at(385,187,'2^3\\le n<2^4',sea,17,188),214)+
+       eq('4^j-1=2^{2j}-1'),buttons,t('末尾は同じでも先頭は異なる','Same endpoint, different beginnings'),
+       t('ここでは $j=2$ です。四進で二桁の整数は4から15、二進で四桁の整数は8から15です。この共通の末尾に合わせると、両方の展開に同じ変数 $Z$ が現れます。','Here $j=2$. Two-digit base-four integers run from 4 to 15, and four-bit integers from 8 to 15. Aligning the endpoints gives a common variable $Z$ in the two expansions.')];
+   }
+   const x=[109,217,433],i=m-1,c=i?gold:rose;
+   return [label(t('横軸は重み。金色は分母が一致する位置。','Horizontal axis shows weight. Gold marks a denominator match.'))+
+     fig(A(3,k=>L(x[k],36,x[k],183,fog,1)+at(x[k],18,['\\lambda','2\\lambda','4\\lambda'][k],ice,18,78))+
+       at(33,66,'C_4',gold)+at(33,156,'C_2',sea)+L(85,66,464,66,fog)+L(85,156,464,156,fog)+
+       L(109,66,x[i],156,c,2.6,'6 4')+dot(109,66,7,gold)+at(134,62,'t',gold,18,35)+
+       A(3,k=>dot(x[k],156,6,k===i?c:dim)+at(x[k],195,['2t','2t+1','2t+2'][k],k===i?c:dim,17,90))+
+       ring(x[i],156,13,c,2),218)+eq('4^{t+1}Z-1'+['\\ne 2^{2t+1}Z-1','=2^{(2t+1)+1}Z-1','=2^{2t+2}Z-1'][i]),buttons,
+       [t('同じ重みでは分母が一致しない','A tie in weight misses the pole'),t('一段遅れて初めて極が一致','The first match comes one step later'),t('もう一方の分母では二段遅れる','The other denominator lags by two steps')][i],
+       t('二進の分母の候補は $2^sZ-1$ と $2^{s+1}Z-1$。四進の極に届くには指数が $2t+2$ でなければなりません。','The binary denominators are $2^sZ-1$ and $2^{s+1}Z-1$. To reach the base-four pole their exponent must equal $2t+2$.')+
+       [t('重みが同じときは、どちらの指数も足りません。',' At equal weight both exponents fall short.'),t('後者が初めて一致する重みは2倍です。',' The second denominator first matches at twice the weight.'),t('前者が一致する重みは4倍です。',' The first denominator matches at four times the weight.')][i]]
+ });
+ add('tails',()=>[
+  t('隣接差を、互いに異なる端点へ戻す','Replacing differences by distinct endpoints'),
+  t('一列の連続する五つの対数を $Y_0,\\ldots,Y_4$ と略記します。差 $D_r=Y_r-Y_{r+1}$ ごとに左右どちらか一つを選び、四つの別々の対数に対応させます。','Write five successive logarithms in one row as $Y_0,\\ldots,Y_4$. For each difference $D_r=Y_r-Y_{r+1}$ choose its left or right endpoint. Try to cover four distinct logarithms.'),
+  t('ここで見ているのは第5節の選択補題の組合せ部分です。重複がないことだけでは代数的独立性は従いません。証明では独立性を保てる端点を選んでから、コンパクト性で無限の列に移ります。','This models the combinatorial part of the selection lemma in Section 5. Distinctness alone does not imply independence. The proof chooses replacements preserving independence and uses compactness to pass to infinitely many rows.')
+ ],[[[0],'左に揃える','All left'],[[2],'衝突','Collision'],[[14],'衝突を解消','Repair'],[[12],'空きの移動','Move gap']],([bits])=>{
+   const dest=Array.from({length:4},(_,i)=>i+(bits>>i&1)),cnt=Array.from({length:5},(_,i)=>dest.filter(j=>j===i).length);
+   const x=i=>50+i*100,hi=i=>cnt[i]===2?rose:cnt[i]?sea:gold,ok=!cnt.includes(2);
+   const links=A(4,i=>L(x(i+.5),60,x(i),169,fog,1,'4 4')+L(x(i+.5),60,x(i+1),169,fog,1,'4 4')+
+     L(x(i+.5),60,x(dest[i]),169,hi(dest[i]),3)+dot(x(i+.5),60,5,ice)+at(x(i+.5),29,'D_'+i,ice,18,72));
+   const points=A(5,i=>ring(x(i),169,13,hi(i),2)+dot(x(i),169,7,cnt[i]?hi(i):fog)+at(x(i),205,'Y_'+i,hi(i),18,69));
+   const tools=label(t('差を選ぶと接続先が反転します','Choose a difference to flip its endpoint'))+'<div class="w-choices">'+A(4,i=>Figures.tap(0,bits^(1<<i),bits>>i&1,F('D_'+i+(bits>>i&1?'\\to':'\\gets'))))+'</div>';
+   return [eq('D_r=\\log a_{d5^r}')+fig(links+points,234)+note(t('緑は一度、赤は二度選ばれた点。金の輪は未選択。','Green is used once, red twice. Gold rings are unused.')),tools,
+    ok?t('選ばれなかったのは $Y_'+cnt.indexOf(0)+'$ だけ','Only $Y_'+cnt.indexOf(0)+'$ is unused'):t('二つの差が同じ端点を使っています','Two differences share an endpoint'),
+    ok?t('右を選んだ直後に左を選ぶと衝突します。したがって、重複のない並びは左から右への切り替えが高々一度で、その境目の対数だけが残ります。','A right choice followed by a left choice would collide. Every collision-free pattern switches from left to right at most once. Only the logarithm at that cut is missed.'):
+    t('赤い点の右側にある差を反転し、衝突がなくなるまで続けてください。同じ対数を二回選んでも、独立な二つの差の代わりにはなりません。','Flip the difference immediately to the right of a red endpoint. Repeat until the collision disappears. The same logarithm twice cannot replace two independent differences.')]
+ });
+ add('relative',()=>[
+  t('実数の検査で見えない複素直線','A complex line invisible to real tests'),
+  t('論文の例で $X=xI+x^2J$ と書くと、$J$ は直角回転です。$u=(1,z)$ とし、二列 $Xu,-u$ が同一直線上にくるか、$z$ を実数から複素数に変えて調べます。','In the paper’s example $X=xI+x^2J$ with $J$ a quarter turn. Set $u=(1,z)$. Can the columns $Xu,-u$ become collinear? Move the slope $z$ off the real line.'),
+  t('例8.3の反例を構成する二列です。この族だけで実平面の検査を尽くすことはできません。全実平面での非消滅は、証明の構造にある小行列式の関係式から従います。','These two columns witness the obstruction in Example 8.3. They sample only one family of planes. The proof for all real planes uses the relation between minors in the proof tree.')
+ ],[[[0],'実数の傾き','Real slope'],[[1],'実軸上の最小値','Real minimum'],[[2],'虚軸へ','Imaginary axis'],[[3],'固有方向','Eigenline']],([i])=>{
+   const z=['1','0','i/2','i','-i'],v=['2','1','3/4','0','0'],u=[1,0,0,0,0][i],w=[0,0,.5,1,-1][i],f=1+u*u-w*w;
+   const axes=x=>L(x-96,115,x+96,115,dim)+L(x,25,x,206,dim)+ring(x,115,x===113?68:44,fog,1)+dot(x,115,3,dim);
+   return [eq('\\det[Xu,-u]=x^2(1+z^2)')+fig(axes(113)+axes(374)+at(113,13,'z',sea)+at(374,13,'1+z^2',gold)+
+     at(113,226,z[i],sea)+at(374,226,v[i],gold)+at(242,114,'\\mapsto',ice,23,47)+
+     ring(113,47,10,rose,1.5)+ring(113,183,10,rose,1.5)+
+     L(113,115,113+68*u,115-68*w,sea,3)+dot(113+68*u,115-68*w,6,sea)+
+     L(374,115,374+44*f,115,gold,3)+dot(374+44*f,115,7,gold),247)+
+     note(t('左右とも横軸が実部、縦軸が虚部。赤い輪は零点の位置です。','Real parts run horizontally, imaginary parts vertically. Red rings mark the two zeros.')),
+     choose(0,i,t('傾き','Slope'),z.map(s=>'$z='+s+'$')),
+     f===0?t('二列が同じ複素直線に入る','Both columns lie on a single complex line'):i<2?t('実軸上で零にはならない','No zero on the real axis'):t('虚数の二乗が符号を変える','Squaring changes the sign'),
+     f===0?t('$Ju=-zu$ なので $Xu=(x-zx^2)u$。独立な二列 $(u,0),(0,u)$ が写像 $[X,-I]$ の下で従属になります。','Since $Ju=-zu$, we have $Xu=(x-zx^2)u$. The independent columns $(u,0),(0,u)$ become dependent under $[X,-I]$.'):
+     i<2?t('実数なら $1+z^2\\ge1$ です。複素数に拡張して $z=i$ を選ぶと何が起こるでしょうか。','For real slopes $1+z^2\\ge1$. Extend scalars and try the slope $z=i$.'):t('$z=i/2$ では二乗が負になり、像は原点へ近づきます。','At $z=i/2$ the square is negative and the image moves toward zero.')]
+ });
+})();
+

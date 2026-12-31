@@ -853,3 +853,235 @@ Proofs.highlight('hilbert',[
   ["10","係数の切り捨てと根号による可解性","Rounding and solvability by radicals","$q=(3/2)^m$ の五次式の係数を各項で切り捨てると、十分大きな $m$ でガロア群は $C_2$ から $S_5$ に変わり、根号で解けなくなります。別途 $1\\le m\\le10{,}000$ でも $S_5$ が検証されています。","Flooring the coefficients of the geometric quintic for $q=(3/2)^m$ changes its group from $C_2$ to $S_5$ for all sufficiently large $m$, ruling out solution by radicals. There is also a separate finite verification of $S_5$ for $1\\le m\\le10{,}000$."],
   ["38","対称群の同時実現","Simultaneous symmetric groups","$2\\le k<r(X)$ とします。各次数 $2\\le d\\le k$ で $\\prod_{i=1}^d(x-iX^m)$ の各係数を切り捨てます。十分大きな $m$ では積の全ての根が相異なる実数で、ガロア群は各次数の対称群の直積です。","For $2\\le k<r(X)$, floor the coefficients of $\\prod_{i=1}^d(x-iX^m)$ separately for each $2\\le d\\le k$. Eventually the product has distinct real roots and its Galois group is the full direct product.","\\operatorname{Gal}\\cong S_2\\times S_3\\times\\cdots\\times S_k"]
 ],{"31":["24","29","30"],"38":["35","37"]});
+
+Proofs.add('champer','dd3f9c044ee6bdd2642260c9a140434fc9b38266',{"champer":"paper/main.tex"},String.raw`
+証明では二種類の消去を区別します。異なるブロックの形式的な相殺は極で排除し、非零の形式級数が評価後に小さくなりすぎる可能性は、台の大きさによらない部分空間定理の評価で排除します。
+Two kinds of cancellation have to be excluded. Poles prevent a formal identity among the blocks. An estimate uniform in the support prevents a nonzero formal expansion from becoming too small after evaluation.
+
+1 228 共通の尺度 / Common scales
+数体と許容する素点、線形の高さを持つ有限個の行を精度より先に固定します。積には行の積を使えばよく、精度を上げても行を際限なく追加する必要がありません。
+Fix the number field, allowed places and finitely many rows of linear height before choosing precision. Products use pairwise products of rows. Improving precision need not enlarge this list.
+
+2:1 886 低い部分語複雑度 / Low factor complexity
+長い接頭語に同じ部分語が繰り返し現れます。重なる部分を周期的に延長し、幾何級数の分母を払うことで、誤差と高さを同じ尺度で管理します。
+Repeated factors in long prefixes give periodic extensions of the overlapping portions. Clearing the geometric denominators controls both the height and the error on the chosen scale.
+
+3:1 956 特異な軌道 / Singular orbits
+原点に近い正則な軌道上では必要な導関数を座標ごとに表現します。元の点に戻る際には分母を払った式を微分し、零の位数に応じた係数から値を回収します。
+Represent each required jet coordinate on the regular tail near zero. Back at the evaluation point, differentiate the cleared equation to the order of vanishing needed to recover the value.
+
+4 399 台に一様な評価 / Uniformity in the support
+単数の分数体上で独立な $s$ 行を固定します。最小重みを $a$、高さの上限を $Hn$ とし、指数の箱を広げて境界の寄与を吸収します。下の条件を満たす $t$ ごとに非零の和を下から評価できます。
+Fix $s$ rows independent over the unit fraction field. Let $a$ be the least weight and $Hn$ the height bound. Enlarging the exponent boxes absorbs boundary terms. The lower estimate then depends on the rows but no longer on the number of translates.
+=t>a+(1+s(s+1))H/\delta\ \Longrightarrow\ \lvert f(n)\rvert>e^{-tn}
+
+5 509 桁数でまとめる / Expanding digit blocks
+桁数が固定なら位置 $D_b(m)$ は $m$ の一次式です。重み $m^r$ に有限差分を繰り返すと次数が下がり、区間内部の項が消えて両端の分母が残ります。
+Within one digit length the position is affine in $m$. Finite differences reduce the degree of the weight $m^r$. Telescoping removes the interior terms but retains the endpoint denominators.
+
+6:5 663 最大の底の極 / The first available pole
+最大の底を $b$ とします。小さい底 $c$ で分母が一致するなら重みは元の $b$ 倍または $b/c$ 倍です。どちらも固定幅を越えるため、指数的な大きさだけでは同順位の項も区別できます。
+For a smaller base $c$, equality of denominators forces the weight to increase by a factor of $b$ or $b/c$. Both exceed one. At large weights neither collision fits inside a fixed additive offset.
+
+7 1440 反転の符号化 / Encoding reversals
+整数内部の桁は保ち、桁数ごとに列挙順だけを反転します。有限個のラベルを区別する接頭語を選ぶと、零行と各単位ベクトルに対応するパターンが有界間隔で再現します。
+Reverse the order of integers of a fixed length without reversing their digits. Prefixes separating a finite selection of labels ensure bounded gaps between occurrences of the zero pattern and each singleton pattern.
+
+8:6,7 715 主部による分離 / Separation by principal parts
+次数最小の関係を仮定し、関与する最大の底で一次変分を取ります。窓の全階数により偏微分との組合せが非零となる位置を選べます。そこで現れる主部は他の項から相殺できません。
+Vary a minimal-degree relation at the largest active base. Window rank supplies a position where the pairing with the partial derivatives is nonzero. Its principal part cannot be cancelled by any other term.
+
+9:4,8 790 数値評価への移行 / Transfer to numerical values
+精度を選ぶ前に共通分母を決めます。二つの近似の差に一様評価を適用して各重みまでの展開を安定化します。評価値があらゆる指数より小さければ形式的な係数もすべて消え、独立性に反します。
+Choose the common denominator before precision. The uniform estimate on differences stabilizes each weight cutoff. Superexponential smallness would force all formal coefficients to vanish, contradicting independence for a surviving coefficient.
+= \max_{j,\mu}\lvert b_{j\mu}(n)\rvert\ge e^{-Dn}\ \Longrightarrow\ \left\lvert\sum_j\kappa_jP_{j,n}(\mathbf C)\right\rvert\ge e^{-An}
+
+10:2,3,9 100 定理Aの特殊化 / Specializing Theorem A
+二つの係数体の合成体を比較体に埋め込みます。係数を固定すれば非零係数は十分大きな尺度で下界を満たすので、定理Dにより多項式関係が排除されます。
+Embed the two coefficient fields together in the comparison field. A fixed nonzero coefficient eventually meets the threshold in Theorem D, ruling out every nonzero polynomial relation.
+
+11:10 114 曲線周期を加える / Adjoining curve periods
+曲線周期体に対して一素点の仮定を満たす証明を適用します。周期体と右側の体の線形無関連性を使い、円周率を独立な変数として加えます。
+Use the single-place theorem for the curve-period field. Linear disjointness from the right-hand field lets the transcendental period $\pi$ enter as an additional independent coordinate.
+
+12:9 1440 反転条件の必要性 / Necessity of window rank
+階数の落ちる窓がいくらでも長ければ、有限個の行型から共通の消去関係を取り出せます。モーメントで残りを補正し、動く係数の下界に反する関係を作ります。
+Arbitrarily long deficient windows admit a common annihilator after passing to a subsequence of the finitely many row types. The moments correct the residual part and produce a violation of the moving bound.
+
+13:10 1363 近似指数への帰結 / Exact exponents
+連結定数を相対部分空間定理の摂動体に入れます。体の交わりを計算すると円周率との和は摂動体の外に残り、剰余行列の系を適用できます。
+Place the constants in the perturbation field of the relative theorem. The field intersection keeps the sum with $\pi$ outside that field, so the remainder-matrix corollary applies.
+`,{
+  "1":["共通の尺度で表現された数は積を取っても表現できる。","Representations on a common scale are closed under multiplication.",[["Represented.mul","https://github.com/ixixi/champernowne-independence/blob/dd3f9c044ee6bdd2642260c9a140434fc9b38266/Champernowne/Core/Scale.lean#L48"]]],
+  "2":["線形複雑度の数字列の値は比較体に入る。","Values of linear-complexity words belong to the comparison field.",[["Digits.IsDigitSeries.represented","https://github.com/ixixi/champernowne-independence/blob/dd3f9c044ee6bdd2642260c9a140434fc9b38266/Champernowne/Digits/Representation.lean#L142"]]],
+  "3":["途中の反復点が極でも許されたマーラー値は表現できる。","The specified Mahler values admit representations even when intermediate iterates are poles.",[["IsMahlerValue.represented","https://github.com/ixixi/champernowne-independence/blob/dd3f9c044ee6bdd2642260c9a140434fc9b38266/Champernowne/Values/Mahler.lean#L60"]]],
+  "4":["単数によるシフトの個数を増やしても指数の損失は有界である。","The exponential loss is bounded independently of the number of unit shifts.",[["Support.two_sided","https://github.com/ixixi/champernowne-independence/blob/dd3f9c044ee6bdd2642260c9a140434fc9b38266/Champernowne/Support/TwoSided.lean#L47"]]],
+  "5":["一つの桁数区間の寄与は両端で評価した有理関数の差になる。","Each block contributes a difference of rational expressions at its endpoints.",[["Blocks.rationalBlock_eq","https://github.com/ixixi/champernowne-independence/blob/dd3f9c044ee6bdd2642260c9a140434fc9b38266/Champernowne/Blocks/Finite.lean#L86"]]],
+  "6":["最大の底の初端の極は重みの有界幅内では他の項と衝突しない。","The initial pole at the largest base is unique within a bounded weight offset.",[["Blocks.first_collision","https://github.com/ixixi/champernowne-independence/blob/dd3f9c044ee6bdd2642260c9a140434fc9b38266/Champernowne/Blocks/Collision.lean#L35"],["Transfer.TwoFour.match_iff","https://github.com/ixixi/champernowne-independence/blob/dd3f9c044ee6bdd2642260c9a140434fc9b38266/Champernowne/Transfer/TwoFour.lean#L76"]]],
+  "7":["構成した反転マスクの任意の有限選択は有界長の窓で全階数を持つ。","Each finite selection of coded masks has full rank on bounded windows.",[["codeMask_fullRank","https://github.com/ixixi/champernowne-independence/blob/dd3f9c044ee6bdd2642260c9a140434fc9b38266/Champernowne/Order/Code.lean#L129"]]],
+  "8":["窓の階数条件の下でブロックの形式級数は所定の分数体上で代数的に独立である。","Window rank implies formal independence over the specified fraction field.",[["Blocks.series_independent","https://github.com/ixixi/champernowne-independence/blob/dd3f9c044ee6bdd2642260c9a140434fc9b38266/Champernowne/Blocks/Pole.lean#L105"]]],
+  "9":["固定の台と高さ制約の下で、係数が残れば評価値には指数的下界がある。","For fixed support and height data a surviving coefficient forces an exponential lower bound.",[["Transfer.stable_difference","https://github.com/ixixi/champernowne-independence/blob/dd3f9c044ee6bdd2642260c9a140434fc9b38266/Champernowne/Transfer/Stable.lean#L28"],["theoremD","https://github.com/ixixi/champernowne-independence/blob/dd3f9c044ee6bdd2642260c9a140434fc9b38266/Champernowne/Main/Moving.lean#L20"]]],
+  "10":["全整数底の連結定数は数字列とマーラー値の生成体上で代数的に独立である。","The concatenation constants for all integer bases are independent over the digit and Mahler fields together.",[["DM_le_B","https://github.com/ixixi/champernowne-independence/blob/dd3f9c044ee6bdd2642260c9a140434fc9b38266/Champernowne/Main/Independence.lean#L19"],["theoremA_classical","https://github.com/ixixi/champernowne-independence/blob/dd3f9c044ee6bdd2642260c9a140434fc9b38266/Champernowne/Main/Independence.lean#L32"],["theoremA","https://github.com/ixixi/champernowne-independence/blob/dd3f9c044ee6bdd2642260c9a140434fc9b38266/Champernowne/Main/Independence.lean#L35"]]],
+  "11":["$\\pi,C_2,C_4,C_{10}$ は同じ係数体上で代数的に独立である。","The tuple $\\pi,C_2,C_4,C_{10}$ is algebraically independent over the same field.",[["period_independent","https://github.com/ixixi/champernowne-independence/blob/dd3f9c044ee6bdd2642260c9a140434fc9b38266/Champernowne/Main/Period.lean#L19"],["pi_two_four_ten","https://github.com/ixixi/champernowne-independence/blob/dd3f9c044ee6bdd2642260c9a140434fc9b38266/Champernowne/Main/Period.lean#L49"]]],
+  "12":["全モーメントを含む族では窓条件と動く係数の評価が同値である。","With every moment present the window condition is equivalent to the moving estimate.",[["theoremE","https://github.com/ixixi/champernowne-independence/blob/dd3f9c044ee6bdd2642260c9a140434fc9b38266/Champernowne/Order/TheoremE.lean#L14"]]],
+  "13":["すべての正次数で $w_d(\\pi+C_b)=d$ が成り立つ。","One has $w_d(\\pi+C_b)=d$ in every positive degree.",[["oldInclusion","https://github.com/ixixi/champernowne-independence/blob/dd3f9c044ee6bdd2642260c9a140434fc9b38266/Champernowne/Old/Inclusion.lean#L75"],["pi_add_moment_exact","https://github.com/ixixi/champernowne-independence/blob/dd3f9c044ee6bdd2642260c9a140434fc9b38266/Champernowne/Old/Exact.lean#L91"]]]
+});
+Proofs.highlight('champer',[
+  ["11","円周率と三つの底","Pi and three bases","二進、四進、十進の定数に円周率を加えた四つ組にも同じ独立性が成り立ちます。","The independence statement includes the binary, base-four and decimal constants together with pi.","\\pi,\\ C_2,\\ C_4,\\ C_{10}"],
+  ["12","整数の列挙順を変える","Reversing blocks","桁数ごとに昇順と降順を選ぶとき、全モーメントを含む族に対する定理Dの下界を窓の階数で特徴づけます。","For reversals within each digit length, window rank characterizes the moving estimate with all moments included. Necessity for independence alone is left open."],
+  ["13","和の近似指数","Approximation of a sum","連結定数単独には各次数での有限性を示し、円周率との和には指数の正確な値を与えます。","The exponents are finite in each degree for the constant alone. Adding pi gives an exact value.","w_d(\\pi+C_b)=d"]
+]);
+
+Proofs.add('tails','206425e4d8ef95e2b5048347291cc7ec2907c8b8',{"tails":"paper/main.tex"},String.raw`
+代表積には二次体のノルムを使い、対数には因子の新しい素数を使います。二つの経路が交わるのは、対数差の独立性を積の生成体上に持ち上げる段階です。
+The product argument uses a quadratic norm. The logarithm argument uses a new prime for each factor. They meet when independence of the differences is transferred to the field of representatives.
+
+1 230 先頭因子の分離 / Removing a factor
+共役 $\alpha=\gamma^{-1}$ とトレースの整数性から $a_n=1-\alpha^n+\alpha^{2n}$ を得ます。正の収束積を一段ずらすと、対数の差に因子一つだけが残ります。
+The conjugate $\alpha=\gamma^{-1}$ and the integral trace give $a_n=1-\alpha^n+\alpha^{2n}$. Shifting the positive convergent product by one step leaves just one factor in the difference of logarithms.
+=M_m=a_m M_{5m},\quad Y_{d,r}-Y_{d,r+1}=\log a_{d5^r}
+
+2:1 334 一の根での障害 / Obstruction at roots of unity
+最短の関係と五乗置換した関係から一項を消去します。残りも消えるには乗数の比が有理関数の五乗置換による商となる必要があり、一の根での位数を追うと矛盾します。
+Eliminate a term between a minimal relation and its fifth-power shift. For all remaining terms to cancel, a ratio of multipliers would have to be a rational coboundary. Orders at roots of unity obstruct that identity.
+
+3:1 425 有限シフトとノルム / Finite shifts and norms
+仮定した関係の倍数を数えると単項式の箱の像は低次元です。そこで補間し、有限シフトで打切り長を変えずに消滅次数を稼ぎます。一の根での障害を有限積に適用して非零性を確保すると、共役との積が絶対値1未満の非零整数になります。
+Multiples of a putative relation force a dimension deficit in a box of monomials. Interpolate, then use a finite shift to raise the vanishing order without increasing truncation length. The roots-of-unity obstruction for truncations ensures nonvanishing. The bound on the conjugate makes the nonzero integer norm smaller than one.
+= \dim V\le (D+1)^s-(D-h+1)^s
+
+4:1 277 積の係数体 / The product field
+切断した積と残りの因子に異なる高さ制約を使い、積が摂動体 $E$ に属することを示します。関連論文の分離定理をその部分体 $K_0$ に制限します。
+Use different height bounds for the initial product and its tail approximation to put every product in the perturbation field $E$. Restrict the companion separation theorem to its subfield $K_0$.
+
+5 521 初出の素数 / Primitive prime divisors
+最初の二項には2と3を使います。以降は円分因子から二次単数の位数が $6m$ になる素数を取り、より早い項にその素数が現れる可能性を排除します。
+Use 2 and 3 for the first two terms. Thereafter a cyclotomic factor gives a prime at which the quadratic unit has order $6m$, excluding divisibility at any earlier index.
+
+6:5 603 付値から独立性へ / From valuations to independence
+有理係数の関係の分母を払い指数関数を取ります。最大添字に初出の素数の付値は、その添字の係数を零にします。指数関数の値が代数的なので、ここで対数の独立性定理を適用できます。
+Clear denominators and exponentiate a rational relation. Valuation at the new prime for the greatest index forces its coefficient to vanish. The logarithm theorem applies because the exponentials of these differences are algebraic.
+
+7:1,4,6 635 係数体の拡張 / Extending scalars
+差の単項式を曲線周期体内の元と見ます。線形無関連性でその線形独立性を摂動体上に移し、異なる列や位置を同一視せずに差の族の独立性を得ます。
+View monomials in the differences as elements of the curve-period field. Disjointness preserves their linear independence over the perturbation field, including all distinct row and time labels.
+
+8:7 654 端点への交換 / Endpoint exchange
+他の全成分の生成体上で差が超越的なら、両端の少なくとも一方も超越的です。有限回の交換をコンパクト性で同時化します。同じ点を二度選べないので、右端を選んだ後は右端しか選べません。
+If a difference is transcendental over the other entries, at least one endpoint is too. Compactness globalizes the finite exchanges. Repetition is impossible, so a right choice forces all later choices in that row to be right choices.
+
+9:3,8 77 代表積との合流 / Adjoining representatives
+選んだ端点は $K_0$ 上で独立です。代表積の単項式を先にまとめて係数とすれば、その係数が零になるのは元の多項式が零の場合だけです。
+The selected endpoints are independent over $K_0$. Collect the monomials in the representative products as coefficients. Independence of the representatives makes a nontrivial coefficient survive.
+
+10:9 89 欠損の総和 / Summing deficits
+時刻を固定すると各積は代表積の非零代数倍です。したがってその時刻の欠損はそこで除いた対数の個数以下です。列ごとに一度しか除けないので総和も抑えられます。
+At any time each product is a nonzero algebraic multiple of its representative. Its time slice loses at most as many dimensions as there are omissions at that time. Each row contributes at most once.
+= \sum_{r\ge0}(2s-h_r)\le s
+
+11:7 757 閾値ごとの係数体 / Decomposing coefficient fields
+ノルムの素数付値を対数空間の線形汎関数として使います。初出素数に関する三角性が、係数体を拡張する際に新しく必要な差を特定します。
+Prime valuations of norms act as linear functionals on logarithms. Triangularity at the primitive primes identifies exactly which differences need to be adjoined at each threshold.
+
+12:3,8,11 874 全閾値での選択 / One choice for all cutoffs
+大きい添字から差を端点に交換します。小さい添字の差がまだ係数として使える順序なので、各閾値で必要な独立性を同時に保てます。有限条件を再びコンパクト性でまとめます。
+Exchange larger indices first. Smaller differences are still available as coefficients when the larger endpoints are chosen. Impose the resulting finite independence conditions for every cutoff and apply compactness again.
+
+13:12 146 五数の選言 / The five-number alternative
+最初の列の二時刻のうち一方は必ず残ります。閾値1の係数体には単数の対数や指定の周期が入るので、同じ添字で任意の代数的単数による倍率と対数の枝も許されます。
+One of the first two times in the first row survives. The threshold-one field contains the prescribed periods and logarithms of units, so the same index also works for every algebraic unit multiplier and logarithm branch.
+`,{
+  "1":["隣接する二つの対数の差は代数的数の対数である。","Adjacent logarithms differ by a logarithm of an algebraic number.",[["M_step","https://github.com/ixixi/rounded-power-logarithmic-tails/blob/206425e4d8ef95e2b5048347291cc7ec2907c8b8/TailProof/Products/Floor.lean#L154"],["Y_diff","https://github.com/ixixi/rounded-power-logarithmic-tails/blob/206425e4d8ef95e2b5048347291cc7ec2907c8b8/TailProof/Products/Floor.lean#L177"]]],
+  "2":["異なる代表添字の積関数は有理関数係数の多項式関係を持たない。","The product functions for distinct representatives satisfy no polynomial relation over rational functions.",[["functionAI_ratFunc","https://github.com/ixixi/rounded-power-logarithmic-tails/blob/206425e4d8ef95e2b5048347291cc7ec2907c8b8/TailProof/Products/Function.lean#L123"]]],
+  "3":["代表積 $M_d$ は代数的数上で同時に代数的独立である。","The representatives $M_d$ are jointly independent over the algebraic numbers.",[["productAI_finite","https://github.com/ixixi/rounded-power-logarithmic-tails/blob/206425e4d8ef95e2b5048347291cc7ec2907c8b8/TailProof/Products/Value.lean#L16"],["productAI","https://github.com/ixixi/rounded-power-logarithmic-tails/blob/206425e4d8ef95e2b5048347291cc7ec2907c8b8/TailProof/Products/Value.lean#L35"]]],
+  "4":["代表積の体と曲線周期体は線形無関連である。","The representative field is linearly disjoint from the curve-period field.",[["product_mem_field","https://github.com/ixixi/rounded-power-logarithmic-tails/blob/206425e4d8ef95e2b5048347291cc7ec2907c8b8/TailProof/Products/Orbit.lean#L80"],["productSeparation","https://github.com/ixixi/rounded-power-logarithmic-tails/blob/206425e4d8ef95e2b5048347291cc7ec2907c8b8/TailProof/Arithmetic/DiffFinal.lean#L14"]]],
+  "5":["各 $B_m$ にはそれ以前の項を割らない素因子がある。","Each $B_m$ has a prime divisor absent from all earlier terms.",[["newPrime","https://github.com/ixixi/rounded-power-logarithmic-tails/blob/206425e4d8ef95e2b5048347291cc7ec2907c8b8/TailProof/Arithmetic/Prime.lean#L50"]]],
+  "6":["因子の対数は代数的数上で代数的に独立である。","The factor logarithms are algebraically independent over the algebraic numbers.",[["independent_logs","https://github.com/ixixi/rounded-power-logarithmic-tails/blob/206425e4d8ef95e2b5048347291cc7ec2907c8b8/TailProof/Arithmetic/DiffK.lean#L108"],["logFactorAI","https://github.com/ixixi/rounded-power-logarithmic-tails/blob/206425e4d8ef95e2b5048347291cc7ec2907c8b8/TailProof/Arithmetic/DiffBase.lean#L12"]]],
+  "7":["隣接差は積の体を含む摂動体上でも独立である。","The differences remain independent over the perturbation field containing the products.",[["differences","https://github.com/ixixi/rounded-power-logarithmic-tails/blob/206425e4d8ef95e2b5048347291cc7ec2907c8b8/TailProof/Arithmetic/DiffFinal.lean#L20"],["differences_over_orbit","https://github.com/ixixi/rounded-power-logarithmic-tails/blob/206425e4d8ef95e2b5048347291cc7ec2907c8b8/TailProof/Arithmetic/DiffFinal.lean#L25"]]],
+  "8":["独立な差から独立な端点を選べ、各列で未選択の位置は高々一つである。","Independent differences admit independent endpoints missing at most one position per row.",[["independentEndpoints","https://github.com/ixixi/rounded-power-logarithmic-tails/blob/206425e4d8ef95e2b5048347291cc7ec2907c8b8/TailProof/Choice/Select.lean#L68"],["omittedTimes","https://github.com/ixixi/rounded-power-logarithmic-tails/blob/206425e4d8ef95e2b5048347291cc7ec2907c8b8/TailProof/Choice/Select.lean#L120"]]],
+  "9":["各列から高々一つの対数を除けば、全代表積と残りの対数が同時に独立になる。","All representatives and the retained logarithms are jointly independent after at most one omission per row.",[["joint","https://github.com/ixixi/rounded-power-logarithmic-tails/blob/206425e4d8ef95e2b5048347291cc7ec2907c8b8/TailProof/Arithmetic/DiffFinal.lean#L32"]]],
+  "10":["$s$ 列の超越次数の欠損は全時刻を通じて高々 $s$ である。","The total transcendence-degree deficit over all times is at most $s$ for $s$ rows.",[["totalDeficit","https://github.com/ixixi/rounded-power-logarithmic-tails/blob/206425e4d8ef95e2b5048347291cc7ec2907c8b8/TailProof/Deficit/Total.lean#L77"]]],
+  "11":["閾値を上げた体は初期の差を添加することで得られる。","The field at a higher cutoff is obtained by adjoining initial differences.",[["mixedField_eq","https://github.com/ixixi/rounded-power-logarithmic-tails/blob/206425e4d8ef95e2b5048347291cc7ec2907c8b8/TailProof/Coefficients/Decomposition.lean#L138"]]],
+  "12":["すべての閾値で同じ除外位置を使うことができる。","One choice of omissions works for every threshold.",[["orderedEndpoints","https://github.com/ixixi/rounded-power-logarithmic-tails/blob/206425e4d8ef95e2b5048347291cc7ec2907c8b8/TailProof/Ordered/Select.lean#L112"],["orderedJoint","https://github.com/ixixi/rounded-power-logarithmic-tails/blob/206425e4d8ef95e2b5048347291cc7ec2907c8b8/TailProof/Ordered/Final.lean#L69"]]],
+  "13":["$m=1,5$ の少なくとも一方で指定した五数は代数的に独立である。","At least one of the indices $1,5$ gives the independent five-tuple.",[["fiveIndependent","https://github.com/ixixi/rounded-power-logarithmic-tails/blob/206425e4d8ef95e2b5048347291cc7ec2907c8b8/TailProof/Five/Final.lean#L23"]]]
+});
+Proofs.highlight('tails',[
+  ["10","同じ時刻で全列が独立になる","A common time for all rows","任意の $s$ 列について、最初の $s+1$ 時刻のどこかで積と対数の全 $2s$ 個が同時に独立になります。","For any $s$ rows, all $2s$ products and logarithms are independent at some common time among the first $s+1$ times."],
+  ["12","一つの選択を繰り返し使う","A choice that survives larger fields","任意の列集合 $R$ に対して除外を固定できます。閾値 $N$ で下の条件を満たす未除外の対数は $E L_{R,N}$ 上で独立です。","For any row set $R$ fix the omissions once. At threshold $N$ the retained logarithms satisfying this condition are independent over $E L_{R,N}$.","d5^{\\max(r-1,0)}\\ge N"]
+]);
+
+Proofs.add('relative','07829694def4074ddc30f5040720c644f36cea7d',{"relative":"paper/main.tex"},String.raw`
+近似が良すぎる列から一つの実部分空間を抽出します。同じ空間で、重みの不等式が基底ごとの予算を与え、階数落ちが必要な誤差行をその基底に入れられることを保証します。
+Extract a real plane from a sequence violating the desired estimate. On this same plane a weight inequality controls each basis, and a rank defect makes room in a basis for all the necessary error rows.
+
+1 341 極限平面の抽出 / Extracting a limiting plane
+可算個の関係について対角的に部分列を選び、有限次数の単項式が張る空間の次元を比較します。相対的な次元増加の小さい段階で補小行列式を最大化し、一つの座標表示を固定します。
+Stabilize countably many relations along a diagonal subsequence. Compare dimensions of successive monomial spans. At a stage of small relative growth a maximal complementary minor fixes one chart for the lift.
+
+2 584 二段階の高さ / Two height scales
+第一群の次数と高さを先に固定します。置き換える列を選び、共役を加えても全列の高さの損失を共通に抑えます。部分空間定理の例外空間に入る場合は次元を下げます。
+Fix the degree and height data of the first block. Choose replacement columns and control their joint height after adding conjugates. Membership in an exceptional subspace of the projective theorem lowers dimension.
+
+3:2 633 係数体を分離する / Separating the coefficient fields
+乗法写像の核に非零テンソルがあると仮定し、右側の有限個の係数を共通分母で同時近似します。関係式は評価を任意に小さくしますが、左側の独立な係数に対するスカラー評価がこれを禁じます。
+Given a nonzero tensor in the kernel of multiplication, approximate its finitely many right coefficients with a shared denominator. The relation gives arbitrary precision, contradicting the scalar lower bound for the independent left coefficients.
+= \Omega\otimes_{\overline{\mathbb Q}} E\hookrightarrow\mathbb C
+
+4:3 650 二つの埋め込み / Splitting the embeddings
+線形無関連性で合成体の元をテンソルの分数として扱えます。極限平面の座標は右に入れます。これで数値代入の偶然の従属と形式的な階数を切り分けられます。
+Disjointness expresses elements of the compositum as fractions of tensors. Put plane coordinates on the right. Rank can now be tested before numerical evaluation introduces additional dependencies.
+
+5:1,2,4 689 重みと階数の同時制約 / Simultaneous constraints
+形式的な基底の行列式を展開して主要項を保持します。正の重みを持つ誤差行と成長指数が1未満の座標だけで基底を作れるなら、余因子評価がスカラー下界に反します。ここで $B$ は任意の座標基底です。
+Retain the leading term of the formal basis determinant. If positive-weight errors and coordinates growing below exponent one spanned the plane, a cofactor estimate would violate the scalar bound. Here $B$ is any coordinate basis.
+= \sum_{i\in I}\lambda_i+\sum_{j\in J}(1-t_j)+\sum_{j\in B}(t_j-\beta_j)\le r
+
+6:4 939 実平面への降下 / Real descent
+小行列式の非消滅を保存しながら、有限個の係数が満たす関係を実閉体上へ特殊化します。複素共役に関する閉性により、実部と虚部を別々の条件として扱えます。
+Specialize relations on finitely many coefficients to a real closed field while preserving a nonzero minor. Closure under conjugation allows separate conditions on the real and imaginary parts.
+
+7:5,6 987 全分子に一様な下界 / All numerators at once
+大きい誤差の行を捨てても正の指数差が残ります。低成長座標を消した部分空間では補助変数も消えます。階数落ちと実検査により残った誤差行を基底に入れると、重み不等式が指数差を否定します。$\Pi$ は指定素数の因子を除いた座標の積で零座標の寄与は1です。
+Discard large error rows while retaining positive exponent slack. Killing the slow coordinates also kills the auxiliary variables. Rank loss and the real test fit all surviving errors into a basis. The weight bound contradicts the slack. In $\Pi$ strip the chosen primes and count a zero coordinate as one.
+= \Pi(q)\Pi(h)\Pi(p)\prod_i\lvert(Xq+Yh+b-p)_i\rvert\ge H^{n-\epsilon}
+
+8:6 1117 複素検査との差 / A strict difference
+$X=xI+x^2J$ とし $J$ を直角回転とします。形式的な行列式の係数を消すとプリュッカー関係は平方和の消滅に帰着し、実数なら全小行列式が消えます。一方、複素固有方向が反例を与えます。
+Take $X=xI+x^2J$ for a quarter turn $J$. Vanishing coefficients reduce the Plücker relation to a sum of squares. Over the reals this forces every minor to vanish. A complex eigenline instead gives a counterplane.
+=p_{13}^2+p_{14}^2=0
+
+9:3,7 1028 剰余行列 / Remainder matrices
+$(Z-x)^n$ による剰余を $x$ での導関数に書き換えます。独立な多項式のロンスキー行列式は標数零で恒等的には消えず、分離から従う超越性により評価点でも消えません。
+Convert reduction modulo $(Z-x)^n$ to evaluation of jets. In characteristic zero the Wronskian of independent polynomials is nonzero. Transcendence from separation prevents it vanishing at the evaluation point.
+
+10 207 曲線周期への特殊化 / Curve periods
+ライブラリから曲線周期に関する射影的定理を取り込み、正規化を合わせます。一次元の場合を積公式で補うことで一般論への入力が揃います。
+Import the projective theorem for curve periods and align its normalization with the scalar estimates. The product formula supplies the one-dimensional case.
+
+11:9,10 1086 すべての次数の指数 / Every degree bound
+階乗級数は摂動体に入り、円周率は分離により外に残ります。一行のべきの行列に適用し、定数項を含む高さで上界を得ます。逆向きは鳩の巣原理で与えられます。
+The factorial series belongs to the perturbation field while disjointness keeps pi outside. Apply the single power row and bound height including the constant term. Pigeonholing yields the opposite inequality.
+
+12:7 1216 同時最適性 / Simultaneous sharpness
+平行移動を零とし、全行列に斉次下界を仮定します。重み付きの箱で鳩の巣原理を使うと各誤差に上界が付きます。積の下界が全因子を同時に飽和させるため、素数集合を後から選べます。
+Set the shift to zero and assume the homogeneous bound for the full matrix. Weighted boxes give simultaneous upper bounds by pigeonholing. The product bound forces every factor to saturate, allowing the prime set to be chosen afterwards.
+`,{
+  "1":["安定化した部分列上で有限次数のブロックを同じ平面に持ち上げられる。","Stabilization gives a common plane for the bounded-degree blocks.",[["stabilize_inputs","https://github.com/ixixi/relative-subspace-approximation/blob/07829694def4074ddc30f5040720c644f36cea7d/OrbitProof/Filtration/Result.lean#L19"],["filtered_plane","https://github.com/ixixi/relative-subspace-approximation/blob/07829694def4074ddc30f5040720c644f36cea7d/OrbitProof/Filtration/Result.lean#L55"]]],
+  "2":["スカラー評価の閾値は第二群の変数や係数より先に選べる。","The scalar threshold precedes the second block of variables and coefficients.",[["scalarEstimate","https://github.com/ixixi/relative-subspace-approximation/blob/07829694def4074ddc30f5040720c644f36cea7d/OrbitProof/Estimates/Scalar.lean#L34"]]],
+  "3":["$\\Omega$ と $E$ は代数的数上で線形無関連である。","The fields $\\Omega$ and $E$ are linearly disjoint over the algebraic numbers.",[["separation_of_scalar","https://github.com/ixixi/relative-subspace-approximation/blob/07829694def4074ddc30f5040720c644f36cea7d/OrbitProof/Algebra/Separation.lean#L83"],["separationFull","https://github.com/ixixi/relative-subspace-approximation/blob/07829694def4074ddc30f5040720c644f36cea7d/OrbitProof/Algebra/Full.lean#L12"]]],
+  "4":["合成体の形式的な像では $\\Omega$ を左、$E$ を右に置ける。","The formal embedding places $\\Omega$ on the left and $E$ on the right.",[["sharp_left","https://github.com/ixixi/relative-subspace-approximation/blob/07829694def4074ddc30f5040720c644f36cea7d/OrbitProof/Algebra/Sharp.lean#L100"],["sharp_right","https://github.com/ixixi/relative-subspace-approximation/blob/07829694def4074ddc30f5040720c644f36cea7d/OrbitProof/Algebra/Sharp.lean#L118"]]],
+  "5":["同じ実平面で重み不等式が成り立ち、正の重みを持つ行は全階数に達しない。","One real plane supports the weight bound and a rank defect for all positively weighted rows.",[["weightAndRank","https://github.com/ixixi/relative-subspace-approximation/blob/07829694def4074ddc30f5040720c644f36cea7d/OrbitProof/Estimates/WeightPlus.lean#L12"],["WeightBound.rankForm","https://github.com/ixixi/relative-subspace-approximation/blob/07829694def4074ddc30f5040720c644f36cea7d/OrbitProof/Estimates/RankForm.lean#L67"]]],
+  "6":["実係数での数値検査と右側の実平面に対する形式的検査が同値になる。","The numerical real test is equivalent to the formal test on right real planes.",[["realTests_iff","https://github.com/ixixi/relative-subspace-approximation/blob/07829694def4074ddc30f5040720c644f36cea7d/OrbitProof/RealPlanes/Final.lean#L59"]]],
+  "7":["実行列式条件の下で積の下界はすべての整数分子に一様である。","The real determinant test yields a product bound uniform in all integer numerators.",[["R0Real.parameters","https://github.com/ixixi/relative-subspace-approximation/blob/07829694def4074ddc30f5040720c644f36cea7d/OrbitProof/RealPlanes/Final.lean#L62"]]],
+  "8":["実検査に合格しても複素検査に失敗する二次正方行列がある。","A two-by-two matrix passes the real test but fails the complex test.",[["twist_real","https://github.com/ixixi/relative-subspace-approximation/blob/07829694def4074ddc30f5040720c644f36cea7d/OrbitProof/RealExample/Final.lean#L18"],["explicit_twist","https://github.com/ixixi/relative-subspace-approximation/blob/07829694def4074ddc30f5040720c644f36cea7d/OrbitProof/RealExample/Final.lean#L33"]]],
+  "9":["$F\\setminus E$ の実数における剰余行列は行列式検査を満たす。","Remainder matrices at real points of $F\\setminus E$ pass the determinant test.",[["wronskian_R0","https://github.com/ixixi/relative-subspace-approximation/blob/07829694def4074ddc30f5040720c644f36cea7d/OrbitProof/Examples/Numerical.lean#L22"],["shifted_remainders","https://github.com/ixixi/relative-subspace-approximation/blob/07829694def4074ddc30f5040720c644f36cea7d/OrbitProof/Examples/Applications.lean#L19"]]],
+  "10":["曲線周期体は必要な射影的部分空間定理を満たす。","The curve-period field satisfies the required projective subspace theorem.",[["periodST","https://github.com/ixixi/relative-subspace-approximation/blob/07829694def4074ddc30f5040720c644f36cea7d/OrbitProof/Library.lean#L21"],["periodSeparation","https://github.com/ixixi/relative-subspace-approximation/blob/07829694def4074ddc30f5040720c644f36cea7d/OrbitProof/Library.lean#L24"]]],
+  "11":["$\\pi+\\Lambda$ の多項式近似指数はどの正次数でも次数に等しい。","For $\\pi+\\Lambda$ the approximation exponent equals each positive degree bound.",[["power_approximation","https://github.com/ixixi/relative-subspace-approximation/blob/07829694def4074ddc30f5040720c644f36cea7d/OrbitProof/Examples/Applications.lean#L44"],["explicit_power","https://github.com/ixixi/relative-subspace-approximation/blob/07829694def4074ddc30f5040720c644f36cea7d/OrbitProof/Corollaries.lean#L15"]]],
+  "12":["全行列への仮定の下で、どの座標の指数を弱めても同じ列が反例を与える。","Under the full-matrix hypothesis the same sequence witnesses failure for each weakened coordinate power.",[["optimal","https://github.com/ixixi/relative-subspace-approximation/blob/07829694def4074ddc30f5040720c644f36cea7d/OrbitProof/Simultaneous/Final.lean#L21"],["R0Real.simultaneous","https://github.com/ixixi/relative-subspace-approximation/blob/07829694def4074ddc30f5040720c644f36cea7d/OrbitProof/Corollaries.lean#L37"],["Optimal.sharp","https://github.com/ixixi/relative-subspace-approximation/blob/07829694def4074ddc30f5040720c644f36cea7d/OrbitProof/OptimalFamily/Sharp.lean#L152"]]]
+});
+Proofs.highlight('relative',[
+  ["7","小さい変数を許した近似","Allowing smaller variables","実行列式条件を主行列 $X$ に課すと、$0<\\tau\\le1$ の下で補助変数とすべての整数分子に一様な乗法的下界を得ます。","A determinant condition on $X$ suffices for a uniform multiplicative bound with auxiliary variables and all integer numerators, for $0<\\tau\\le1$.","\\lvert h_j\\rvert\\le H^{1-\\tau}"],
+  ["8","実数と複素数の検査を分ける例","Separating the two tests","$x=\\pi+\\Lambda$ としたこの行列では、実平面の検査だけが通ります。","At $x=\\pi+\\Lambda$ this matrix passes the real test and fails the complex one.","X=\\begin{pmatrix}x&-x^2\\\\x^2&x\\end{pmatrix}"],
+  ["12","一つの列で鋭さを示す","One sequence witnesses sharpness","全行列が条件を満たし、平行移動がなく、$0<\\tau<1$ のとき、非負の誤差指数の和を $m+k_0(1-\\tau)$ に指定できます。","With the condition on the full matrix, zero shift and $0<\\tau<1$, any nonnegative error weights summing to $m+k_0(1-\\tau)$ can be realized simultaneously."]
+]);
+
