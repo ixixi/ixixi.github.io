@@ -8,7 +8,11 @@ for(const dir of ['.', 'proofs']) for(const file of fs.readdirSync(dir).filter(f
 }
 // Keep the Japanese translation policy ahead of language detection on every entry point.
 for(const file of ['index.html','tools/list.tpl','tools/paper.tpl']){
-  const head=src(file).split('</head>')[0];
+  const entry=src(file),head=entry.split('</head>')[0];
+  assert(head.includes('<title data-ja="')&&head.includes('</title>\n<script>languageUI()</script>'),file);
+  const body=entry.split('<body')[1];
+  const beforeModules=body.split(/<script src=|\{\{scripts\}\}|<!--bibliography-->/)[0];
+  assert(beforeModules.lastIndexOf('languageUI()')>beforeModules.lastIndexOf('data-ja="'),file);
   assert(/<meta name="google" content="notranslate" id="translation-policy">\s*<script src="\/?locale\.js\?v=\d+"><\/script>/.test(head),file);
 }
 for(const [search,saved,initial] of [['?lang=ja','en','ja'],['','ja','ja'],['?lang=en','ja','en'],['',null,'en']]){
@@ -352,8 +356,8 @@ const list=readTemplate().replace('<!--bibliography-->',body);
 write('publications.html',list);
 `,context);
 
-// Generate one static, indexable HTML document per paper. Keep English text,
-// formulas, source links and methodology readable before enhancement.
+// One bilingual document per paper, with English as the no-script fallback.
+// Select the pre-rendered edition before downloading interactive modules.
 const home=src('index.html'),tpl=src('tools/paper.tpl');
 assert(home.includes('<h1 lang="en">MathLab</h1>')&&home.includes('id="rootActions"'));
 const edition=home.match(/src="app.js\?v=(\d+)"/)[1];
@@ -363,7 +367,7 @@ const proofNames=['orders','rank','approximation','discrete','arithmetic','symme
 const modules=['math/temml.min','typeset','ink','scope','catalog','notebook','translations','terms','illustrations','returns','comparisons','examples','expansions','algebra','geometry','discrete','orbits','research-figures','studio','projection','lessons','sequence','tensor','atlas','paper-core','methodology','contributions','proof','proofs/PAPER_PROOF','paper'];
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 // Paper-only changes need not invalidate all shared assets on the front page.
-const version=f=>['contributions','paper','methodology'].includes(f)?Math.max(34,Number(edition)):edition;
+const version=f=>f==='paper'?Math.max(38,Number(edition)):edition;
 const assets={
  edition,icons,
  styles:css.map(f=>'<link rel="stylesheet" href="/'+f+'.css?v='+version(f)+'">').join('\n'),
@@ -379,8 +383,15 @@ for(const stop of ['、','。',' です。','）、']){
 }
 assert.equal(mathText('$x$ and $y$'),formula('x')+' and '+formula('y'));
 `,context);
-context.emitPage=(p,content)=>{
- const fields={...assets,title:esc(p.full),summary:esc(p.q.replace(/<[^>]*>/g,'')),id:p.id,doi:p.doi,date:p.date,url:'https://ixixi.github.io/papers/'+p.id+'/',content};
+const japanesePages=new Map();
+context.emitPage=(p,content,language)=>{
+ if(language===0){
+   japanesePages.set(p.id,{jaTitle:esc(p.title),jaContent:content});
+   return
+ }
+ const ja=japanesePages.get(p.id);
+ assert(ja?.jaContent.includes('<h1 id="paperTitle">'+ja.jaTitle+'</h1>'),p.id);
+ const fields={...assets,...ja,title:esc(p.full),summary:esc(p.q.replace(/<[^>]*>/g,'')),id:p.id,doi:p.doi,date:p.date,url:'https://ixixi.github.io/papers/'+p.id+'/',content};
  if(p.id==='hilbert'){
    fields.styles+='\n<link rel="stylesheet" href="/quintic.css?v='+edition+'">';
    const figures='<script src="/research-figures.js?v='+edition+'"></script>';
@@ -389,6 +400,10 @@ context.emitPage=(p,content)=>{
  const template=p.doi?tpl:tpl.replace(/<meta name="citation_doi"[^\n]+\n/,'');
  const html=template.replace(/\{\{(\w+)\}\}/g,(_,key)=>{assert(fields[key],key);return key==='scripts'?fields.scripts.replace('PAPER_PROOF',proofNames[p.group]):fields[key]});
  assert(!html.includes('#paper/'));
+ assert(html.indexOf('<template id="paper-ja">')>html.indexOf('data-rendered="en"'));
+ assert(html.indexOf('reader.replaceChildren(ja.content)')>html.indexOf('</template>'));
+ assert(html.indexOf('reader.replaceChildren(ja.content)')<html.indexOf('<script src="/math/temml.min.js'));
+ assert(html.includes('<title data-ja="'+ja.jaTitle+' — Yuri Odagiri">'));
  assert(!/<dialog\b/.test(html));
  output.push([p.id,html])
 };
@@ -515,7 +530,7 @@ for(lang of [0,1]){
     assert(!html.includes('zenodo.null')&&!html.includes('records/null')&&!bib(p).includes('zenodo.null'));
     assert(!html.includes('undefined')&&!html.includes('NaN'),p.id);
     for(const [x] of linked(p.id))assert(html.includes(anchor(x)));
-    if(lang)emitPage(p,html)
+    emitPage(p,html,lang)
  }
 }
 `,context);

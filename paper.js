@@ -1,6 +1,6 @@
 'use strict';
-// The same renderer writes the static English edition and builds the Japanese
-// edition in the browser. All paper URLs work as ordinary document links.
+// Both editions are rendered at build time. The first mount only adds
+// interactions to the selected HTML. An explicit language change re-renders it.
 const PaperPage=(()=>{
  let stopDiagram=()=>{};
  const home=(section='')=>'/?lang='+tr('en','ja')+section;
@@ -112,9 +112,11 @@ const PaperPage=(()=>{
       const canvas=$('.film canvas');
       if(canvas&&!first)MathInk.release(canvas.getContext('2d'));
       detachProof();stopDiagram();
-      if(!first||lang!==1||!$('#paperTitle'))reader.innerHTML=render(p);
+      if(!first||reader.dataset.rendered!==tr('en','ja')||!$('#paperTitle')){
+        reader.innerHTML=render(p);
+        reader.dataset.rendered=tr('en','ja')
+      }
       $('.brand').href=home();
-      document.title=tr(p.full,p.title)+' — Yuri Odagiri';
       enhance(p,state,figureState);
       $('.terms').open=terms;
       detachProof=Proofs.follow(id);

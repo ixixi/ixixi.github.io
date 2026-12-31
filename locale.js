@@ -13,7 +13,7 @@ function initialLanguage(){
 }
 let lang=initialLanguage();
 const tr=(en,ja)=>lang?en:ja;
-// Apply before the static English body is parsed, and on every language switch.
+// Select the initial edition before the title and body are parsed.
 // The Japanese edition includes English titles and should keep its own wording.
 function applyDocumentLanguage(){
   const root=document.documentElement;
@@ -38,10 +38,11 @@ if(typeof document!=='undefined'&&document.documentElement)applyDocumentLanguage
 function languageUI(){
   const code=tr('en','ja');
   applyDocumentLanguage();
-  document.title=tr('MathLab — Mathematics & Computer Science','MathLab — 数学と計算機科学');
+  // Static labels and the tab title are plain text. Calls during parsing are
+  // idempotent, so the app can attach its controls without replacing visible text.
   document.querySelectorAll('[data-ja]').forEach(el=>{
-    if(el.dataset.en==null)el.dataset.en=el.innerHTML;
-    if(lang)el.innerHTML=el.dataset.en;else el.textContent=el.dataset.ja
+    if(el.dataset.en==null)el.dataset.en=el.textContent;
+    if(el.textContent!==el.dataset[code])el.textContent=el.dataset[code]
   });
   for(const [attr,k] of [['aria-label','Label'],['placeholder','Placeholder']]){
     document.querySelectorAll('[data-ja-'+k.toLowerCase()+']').forEach(el=>{
@@ -51,7 +52,9 @@ function languageUI(){
   }
   document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===code));
   const print=document.getElementById('printLink');
-  if(print)print.href='publications.html?lang='+code
+  if(print)print.href='publications.html?lang='+code;
+  const scope=document.getElementById('floorScope');
+  if(scope)scope.href='/papers/floors/?lang='+code+'#formal';
 }
 function saveLanguage(code){
   const url=new URL(location.href);

@@ -3,9 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="google" content="notranslate" id="translation-policy">
-<script src="locale.js?v=35"></script>
+<script src="locale.js?v=38"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Publications · Yuri Odagiri</title>
+<title data-ja="論文一覧 · Yuri Odagiri">Publications · Yuri Odagiri</title>
+<script>languageUI()</script>
+<style>
+/* A network chunk can end in the middle of a label. Only mask unlocalized copy. */
+html[lang=ja] [data-ja]:not([data-en]),html[lang=ja] [data-ja-placeholder]:not([data-en-placeholder]){visibility:hidden}
+</style>
 <link rel="icon" href="mark.svg">
 
 <style>
@@ -35,11 +40,11 @@ html[lang=ja] h3 span[lang=en]{display:block;font:15px/1.45 Georgia,serif;color:
 <div><button data-lang="en">EN</button><button data-lang="ja">日本語</button></div></nav>
 <h1>Yuri Odagiri · <span data-ja="論文一覧">Publications</span></h1>
 <p><span data-ja="プレプリント38本 · 2026年">38 preprints · 2026</span> · <a href="https://orcid.org/0009-0001-2250-1784">ORCID 0009-0001-2250-1784</a></p>
+<script>languageUI()</script>
 <!--bibliography-->
 <script>
 function localizeList(){
  languageUI();
- document.title=tr('Publications','論文一覧')+' · Yuri Odagiri';
  document.querySelector('nav a').href='./?lang='+tr('en','ja')+'#papers';
  document.querySelectorAll('.paper').forEach(a=>a.href=a.pathname+'?lang='+tr('en','ja'));
 }
