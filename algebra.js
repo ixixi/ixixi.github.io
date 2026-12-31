@@ -129,7 +129,7 @@ function match(edges){
 add('paths',()=>[
  t('成分が増えても行列ランクを制限する帯','A dense support with a small row and column cover'),
  t('二値7軸を行と列に分け、1が合計3個までの添字にだけ非零成分を許します。行も列も1が少ない順です。左上の帯を覆いに使い、帯の外に許されるマスが残るか見てください。','Split seven binary axes between rows and columns. Allow a nonzero entry only if the index contains at most three ones. Sort both sides by the number of ones. Cover all rows or columns with at most one one. What lies outside those strips?'),
- t('帯の行数と列数の和は軸数に2を足した数です。金の点だけを1にすれば独立な行と列が得られます。これは一分割の達成例です。論文では全分割を同時に最大にするテンソルと、境界ランクの二次の下界を得ます。','The strips cost the axis count plus two. Setting just the gold cells to one realizes the matching size on this cut. The paper attains all cut maxima simultaneously and obtains a quadratic border-rank lower bound.')
+ t('帯の行数と列数の和は軸数に2を足した数です。金の点だけを1にすれば独立な行と列が得られます。これは一分割の達成例です。論文では全分割を同時に最大にするテンソルと、border rank の二次の下界を得ます。','The strips cost the axis count plus two. Setting just the gold cells to one realizes the matching size on this cut. The paper attains all cut maxima simultaneously and obtains a quadratic border-rank lower bound.')
 ],[[[3,3],'3対4','3 vs 4'],[[2,3],'切り直す','Move cut'],[[3,4],'1を四つ許す','Allow four ones']],([k,d])=>{
  const order=m=>seq(1<<m,i=>i).sort((a,b)=>pop(a)-pop(b));
  const a=order(k),b=order(7-k),edges=a.map(i=>b.map(j=>pop(i)+pop(j)<=d)),pick=match(edges);

@@ -3,7 +3,7 @@
 add('cycles',()=>[
  t('一周できても、誘導閉路とは限らない','A closed walk can hide a chord'),
  t('小さい点は2元集合、大きい点は3元集合です。包含関係があれば必ず辺を引きます。隣り合う小さい集合の和集合を間に置いて閉路を作り、一つの集合を取り替えてください。','Small vertices are pairs, large ones triples. Join a pair to every triple containing it. Insert the union between neighboring pairs to close a cycle. Replace a pair and inspect the other containments.'),
- t('ここでの成否は、選んだ頂点間の全ての辺を調べて決まります。論文はさらに、大きなブール格子の隣接2層で、層の大きさに比例する長さまで誘導閉路を作ります。','Checking all edges settles this particular cycle. The paper constructs induced cycles up to a positive fraction of a level in large Boolean lattices in the stated density range.')
+ t('ここでの成否は、選んだ頂点間の全ての辺を調べて決まります。論文はさらに、大きなブール束の隣接2層で、層の大きさに比例する長さまで誘導閉路を作ります。','Checking all edges settles this particular cycle. The paper constructs induced cycles up to a positive fraction of a level in large Boolean lattices in the stated density range.')
 ],[[[0,0],'余分な辺なし','Induced'],[[1,0],'一組入れ替え','Replace a pair'],[[1,1],'全辺を照合','Check all edges'],[[0,1],'弦を消す','Remove chord']],([replace,matrix])=>{
  const a=['12','13','14',replace?'24':'45','25'],b=a.map((s,i)=>[...new Set(s+a[(i+1)%5])].sort().join(''));
  const has=(i,j)=>[...a[i]].every(x=>b[j].includes(x)),adj=(i,j)=>i===j||i===(j+1)%5;
@@ -48,7 +48,7 @@ const sets=['12','13','14','23','24','34'];
 add('signs',()=>[
  t('一つのマスを直すか、同じ交わりの全てを直すか','Edit one entry or its entire orbit?'),
  t('行と列は4要素から選ぶ2元集合です。交わりの大きさが1のときだけ成分を負にします。符号を法4で保つため4の倍数を足しても、行列の有理数体上のランクは変わり得ます。','Rows and columns are pairs from four elements. An entry is negative exactly when the intersection has size one. Adding multiples of four preserves the residues but may change the rational rank.'),
- t('固定した重みのブロックで二階差分が消える仕組みです。全ブール格子での最悪値の節約には、別の重みのブロックも含めた議論が必要です。','This is the second-difference mechanism inside a single weight block. The worst-case savings for the whole Boolean lattice require the other blocks as well.')
+ t('固定した重みのブロックで二階差分が消える仕組みです。全ブール束での最悪値の節約には、別の重みのブロックも含めた議論が必要です。','This is the second-difference mechanism inside a single weight block. The worst-case savings for the whole Boolean lattice require the other blocks as well.')
 ],[[[0,0],'元の符号','Original'],[[1,0],'1マス変更','One edit'],[[2,0],'全対角を変更','Whole diagonal'],[[2,1],'差分の検査','Test vector']],([mode,show])=>{
  const rows=sets.map((s,i)=>sets.map((v,j)=>1-2*Number([...v].filter(a=>s.includes(a)).length===1)-4*Number(i===j&&(mode===2||mode===1&&!i))));
  const u=[1,-1,0,0,-1,1],r=rows.map(row=>sum(row.map((v,i)=>v*u[i])));

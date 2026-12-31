@@ -44,7 +44,7 @@ for(let k=3;k<=3**8;k++)traces.push((traces[k-2]+traces[k-3])%9);
 add('pisot',()=>[
  t('整数に近づく向きだけで床が変わる','Approaching an integer from opposite sides'),
  t('方程式 $X^3=X+1$ の実根 $\\alpha$ と、非実根 $\\beta,\\bar\\beta$ を使います。三つの $n$ 乗の和は整数 $T_n$ です。$\\beta^n$ の向きが右半円なら $\\alpha^n$ は整数の左、左半円なら右に来ます。三乗を重ねて実部の符号と床の剰余を追います。','For the real root $\\alpha$ of $X^3=X+1$ and conjugates $\\beta,\\bar\\beta$, the sum of the three powers is an integer $T_n$. A direction in the right semicircle for $\\beta^n$ puts $\\alpha^n$ just below that integer. Cube repeatedly and track which side and residue occur.'),
- t('図ではトレースの剰余を $T_n=T_{n-2}+T_{n-3}$ で計算し、角度は数値で示します。論文では最大絶対値の非実共役があるピゾ数について、補正がいずれの向きにも無限に現れることを合成数の証明に用います。','The residue uses $T_n=T_{n-2}+T_{n-3}$, and angles are numerical. For Pisot numbers with a dominant nonreal conjugate among the other roots, the paper uses both signs recurring infinitely often to force infinitely many composite floors.')
+ t('図ではトレースの剰余を $T_n=T_{n-2}+T_{n-3}$ で計算し、角度は数値で示します。論文では最大絶対値の非実共役がある Pisot 数について、補正がいずれの向きにも無限に現れることを合成数の証明に用います。','The residue uses $T_n=T_{n-2}+T_{n-3}$, and angles are numerical. For Pisot numbers with a dominant nonreal conjugate among the other roots, the paper uses both signs recurring infinitely often to force infinitely many composite floors.')
 ],[[[2],'整数の右','Above'],[[5],'実部が小さい段階','Near the axis'],[[6],'整数の左','Below'],[[7],'再び反転','Back again']],([j])=>{
  const n=3**j,v=n*angle,c=Math.cos(v),t0=traces[n],r=t0-+(c>0),col=c>0?gold:sea,E=Math.log10(2*Math.abs(c))-n*Math.log10(alpha)/2,p=Math.floor(E);
  const g=fig(A(2,i=>{

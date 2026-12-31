@@ -11,7 +11,7 @@ Index rows by axes and columns by tests. Write $D_{ij}$ for the coordinates wher
 For pairs sharing $i$ the analogous condition is forced when its dimension is at least three. A three-axis witness has rank three only on the cut isolating that axis.
 
 2 595 交差する二分割から残りを生成する / Generate new cuts at a crossing
-単軸ランク1の因子を除く。二つの合格分割が有効軸上で交差すると、四つの交わりをそれぞれ切り出すランクは少なくとも2になる。二次のピボットを固定し、三次小行列式の消滅から各ブロックを双線形積 $g(P_b,Q_c)$ で復元する。この二次元の積には両側単位元がある。単位元を含む基底で見れば可換なので、因子を逆順にして第三の分割も得られる。
+その軸だけを行側に取った行列化のランクが1になる因子を除く。検査を通る二つの分割が有効な軸上で交差すると、四つの交わりをそれぞれ切り出すランクは少なくとも2になる。二次のピボットを固定し、三次小行列式の消滅から各ブロックを双線形積 $g(P_b,Q_c)$ で復元する。この二次元の積には両側単位元がある。単位元を含む基底で見れば可換なので、因子を逆順にして第三の分割も得られる。
 Remove factors of one-axis rank one. Where two passing cuts cross on the active axes, each of the four regions has cut rank at least two. A pivot of order two and vanishing minors of order three recover each block as a bilinear product $g(P_b,Q_c)$. This two-dimensional product has a two-sided unit, hence is commutative by inspection in a basis containing the unit. Reversing the factors yields the third pairing.
 四領域の任意の和集合が合格する。分離条件とこの閉性から、指定した二点を含み別の二点を除く側を作り、共通部分で二点集合を、和で全分割を作る。三軸以下の例外は共有端点の条件で閉じる。
 Every union of regions now passes. Separation and closure give a side including two prescribed points and excluding two others. Intersections isolate pairs and unions generate arbitrary sides. The shared-endpoint condition handles the cases with at most three active axes.
@@ -67,9 +67,9 @@ In addition to nonnegative distance counts, sum squared character sums at each d
 Local packing permits at most fifteen distance-six neighbors per row on average. The global lower bound requires an average of $6360/384>15$. The same ordered pairs cannot meet both requirements, excluding fifteen tests.
 `,{
   "1":["万能なランク2検査族では、互いに素な二組の軸を同時に分ける検査が必ずある。共有端点の次元が3以上ならその場合も同様である。","Universal rank-two tests must split each two disjoint pairs simultaneously. The same holds for pairs sharing an axis of dimension at least three.",[["Detects.four","https://github.com/ixixi/tensor-flattening-tests/blob/ef6d607575fd0ea1e1c28d7d903607fe034b3424/TensorFlatteningTests/Obstructions.lean#L96"],["Detects.triple","https://github.com/ixixi/tensor-flattening-tests/blob/ef6d607575fd0ea1e1c28d7d903607fe034b3424/TensorFlatteningTests/Triple.lean#L74"]]],
-  "2":["有効軸上で交差する二分割のランクがともに2以下なら、四領域の任意の和集合による分割もランク2以下となる。","If two crossing cuts of the active axes have rank at most two, so does every cut formed by a union of the four regions.",[["combine_four","https://github.com/ixixi/tensor-flattening-tests/blob/ef6d607575fd0ea1e1c28d7d903607fe034b3424/TensorFlatteningTests/Crossing.lean#L115"],["all_cuts","https://github.com/ixixi/tensor-flattening-tests/blob/ef6d607575fd0ea1e1c28d7d903607fe034b3424/TensorFlatteningTests/Closure.lean#L143"]]],
+  "2":["有効な軸上で交差する二分割のランクがともに2以下なら、四領域の任意の和集合による分割もランク2以下となる。","If two crossing cuts of the active axes have rank at most two, so does every cut formed by a union of the four regions.",[["combine_four","https://github.com/ixixi/tensor-flattening-tests/blob/ef6d607575fd0ea1e1c28d7d903607fe034b3424/TensorFlatteningTests/Crossing.lean#L115"],["all_cuts","https://github.com/ixixi/tensor-flattening-tests/blob/ef6d607575fd0ea1e1c28d7d903607fe034b3424/TensorFlatteningTests/Closure.lean#L143"]]],
   "5":["二行の差の台 $D_{ij}$ への射影は残りの全行を区別する。従って $2^{|D_{ij}|}\\ge d-2$ である。","Projection onto the differing columns $D_{ij}$ separates all other rows, so $2^{|D_{ij}|}\\ge d-2$.",[["Four.project","https://github.com/ixixi/tensor-flattening-tests/blob/ef6d607575fd0ea1e1c28d7d903607fe034b3424/TensorFlatteningTests/Labels.lean#L73"]]],
-  "6":["二進線形形式の貪欲選択で必要な分割が得られ、万能検査の最小個数は $\\Theta(\\log d)$ となる。","Greedy binary linear tests achieve the required separations. The minimum number of universal tests is $\\Theta(\\log d)$.",[["parity_cover","https://github.com/ixixi/tensor-flattening-tests/blob/ef6d607575fd0ea1e1c28d7d903607fe034b3424/TensorFlatteningTests/Parity.lean#L114"],["minimum_theta","https://github.com/ixixi/tensor-flattening-tests/blob/ef6d607575fd0ea1e1c28d7d903607fe034b3424/TensorFlatteningTests/Growth.lean#L92"]]],
+  "6":["2元体上の線形形式を貪欲に選ぶことで必要な分割が得られ、万能検査の最小個数は $\\Theta(\\log d)$ となる。","Greedy binary linear tests achieve the required separations. The minimum number of universal tests is $\\Theta(\\log d)$.",[["parity_cover","https://github.com/ixixi/tensor-flattening-tests/blob/ef6d607575fd0ea1e1c28d7d903607fe034b3424/TensorFlatteningTests/Parity.lean#L114"],["minimum_theta","https://github.com/ixixi/tensor-flattening-tests/blob/ef6d607575fd0ea1e1c28d7d903607fe034b3424/TensorFlatteningTests/Growth.lean#L92"]]],
   "3":["5座標の外符号と3ビットの内符号を連接すると、64軸上の任意の二組を同時に分ける15列が得られる。","Concatenating a five-coordinate outer code and a three-bit inner code gives fifteen columns simultaneously separating any two pairs on 64 axes.",[["example_strong","https://github.com/ixixi/tensor-flattening-tests/blob/ef6d607575fd0ea1e1c28d7d903607fe034b3424/TensorFlatteningTests/Construction.lean#L73"]]],
   "7":["64行を14列で分離できるなら、各行から距離 $6,8,10$ にある行数はそれぞれ $42,7,14$ に限られる。","For 64 rows separated by fourteen columns, every row would have exactly $42,7,14$ neighbors at distances $6,8,10$ respectively.",[["distribution","https://github.com/ixixi/tensor-flattening-tests/blob/ef6d607575fd0ea1e1c28d7d903607fe034b3424/TensorFlatteningTests/Equality.lean#L163"]]],
   "4":["距離6の組を固定すると、少なくとも34行が26通りの射影に入るため、14列で64行を分離することはできない。","A distance-six pair forces at least 34 rows into 26 possible projections, ruling out fourteen columns for 64 rows.",[["Four.impossible14","https://github.com/ixixi/tensor-flattening-tests/blob/ef6d607575fd0ea1e1c28d7d903607fe034b3424/TensorFlatteningTests/Capacity.lean#L15"]]],
@@ -84,20 +84,20 @@ Proofs.highlight('tests',[
 ]);
 
 Proofs.add('gaps','0dee4021e2a9b56798786ddeab12afed00b866f0',{"gaps": "paper/main.tex"},String.raw`
-平坦化の制約は、すべての軸で共通の二次元代数を強制する。階数の欠落は、この代数が体になる場合にだけ生じる。
+行列化の制約は、すべての軸で共通の二次元代数を強制する。階数の欠落は、この代数が体になる場合にだけ生じる。
 The cut constraints force all sites to use the same two-dimensional algebra. Gaps in the spectrum arise precisely from the field case.
 
 1 275 二本の列から積を復元する / Recovering multiplication from two columns
-能動軸 $i$ に独立な二列を取る。スライスの加算と二次の小行列式の恒等式により、二列の添字がただ一つの軸 $j$ で異なる場合に帰着する。独立性を検出する二行でこの小行列を単位行列に正規化する。
+有効な軸 $i$ に独立な二列を取る。スライスの加算と二次の小行列式の恒等式により、二列の添字がただ一つの軸 $j$ で異なる場合に帰着する。独立性を検出する二行でこの小行列を単位行列に正規化する。
 Choose two independent columns at an active site $i$. Slice additions and a two-by-two determinant identity reduce their indices to a pair differing only at $j$. Normalize the minor on two witnessing rows to the identity.
-残りの添字を動かすと、切断 $\{i,j\}$ の階数制約から行列は $\langle I,H\rangle$ に入る。切断 $\{i,k\}$ を使うと、軸 $k$ の変更が全列に同じ行列で作用する。Cayley–Hamilton と巡回ベクトルにより、次の積表示を得る。
+残りの添字を動かすと、カット $\{i,j\}$ の階数制約から行列は $\langle I,H\rangle$ に入る。カット $\{i,k\}$ を使うと、軸 $k$ の変更が全列に同じ行列で作用する。Cayley–Hamilton と巡回ベクトルにより、次の積表示を得る。
 Varying the remaining indices gives matrices in $\langle I,H\rangle$ by the cut at $\{i,j\}$. The cut at $\{i,k\}$ makes each change at $k$ act by the same matrix on every column. Cayley–Hamilton and a cyclic vector give
 =T(x)=L\left(\prod_i f_i(x_i)\right),\qquad f_i(x_i)\in F[H].
-ある切断にランク2の小行列を固定し、それを単位行列に正規化する。他の軸を一つずつ変えた行列は、この切断の左右への配置を入れ替えても同じ成分を与える。積の順序を交換できることが二次代数の出所である。
+あるカットにランク2の小行列を固定し、それを単位行列に正規化する。他の軸を一つずつ変えた行列は、このカットの左右への配置を入れ替えても同じ成分を与える。積の順序を交換できることが二次代数の出所である。
 Normalize a rank-two pivot to the identity. Varying the remaining axes one at a time gives matrices whose products compute the same entries when the axes are reassigned between sides. This interchangeability of products is the source of the quadratic algebra.
 
 2:1 399 二次代数の三つの型 / Three quadratic algebras
-能動軸が $s$ 本なら各軸の値は代数を張る。線形切断で引き戻せるので積形式そのものと階数が等しい。分裂型は階数 $2$。双対数では根基を一度だけ使う項への展開で上界 $s$ を得る。逆に単元 $1+c\varepsilon$ を代入して一項消しても $L(\varepsilon)\ne0$ が保たれ、帰納法で下界が一致する。
+有効な軸が $s$ 本なら各軸の値は代数を張る。線形な右逆写像で引き戻せるので積形式そのものと階数が等しい。分裂型は階数 $2$。双対数では根基を一度だけ使う項への展開で上界 $s$ を得る。逆に単元 $1+c\varepsilon$ を代入して一項消しても $L(\varepsilon)\ne0$ が保たれ、帰納法で下界が一致する。
 The values on each of the $s$ active sites span the algebra. Linear sections pull the form back, so its rank is unchanged. The split form has rank two. For dual numbers, expanding with one radical input gives $s$ terms. Conversely a unit $1+c\varepsilon$ eliminates a summand while preserving $L(\varepsilon)\ne0$, giving the matching induction.
 既約型では非退化な積対を通じて二次拡大の乗算階数 $R_s$ を得る。各型に実現例があり、スペクトルは次の集合になる。
 In the irreducible case a perfect product pairing gives the multiplication rank $R_s$ of a quadratic extension. Realizing each type yields
@@ -108,7 +108,7 @@ In the irreducible case a perfect product pairing gives the multiplication rank 
 For $s-1$ inputs in a quadratic extension, the product of the corresponding linear polynomials has degree at most $s-1$. Count its leading coefficient as evaluation at infinity. This realizes length $s$ for $s\le q+1$. Killing one term per input by nonzero substitutions gives the converse.
 さらに長さ $N$ の分解で一軸を固定すると、$q+1$ 個の核方向のいずれかが少なくとも $\lceil N/(q+1)\rceil$ 項を消す。残りは一軸少ない積を与えるので、整数に丸めれば成長不等式を得る。
 In a length-$N$ decomposition some kernel direction among $q+1$ kills at least $\lceil N/(q+1)\rceil$ terms. The surviving product has one fewer site. Rearranging and rounding gives the growth inequality.
-局所的に一次元の軸を除いても、非零のベクトルとのテンソル積はランクを変えない。従って次元 $d$ のスペクトルを決めるには、活性軸の数 $s$ が小さい拡大体の例も全て残す必要がある。
+局所的に一次元の軸を除いても、非零のベクトルとのテンソル積はランクを変えない。従って次元 $d$ のスペクトルを決めるには、有効な軸の数 $s$ が小さい拡大体の例も全て残す必要がある。
 Removing a locally one-dimensional axis preserves rank, since tensoring with a nonzero vector has a left inverse by contraction. This is why the order-$d$ spectrum must retain extension examples from smaller active arities $s$.
 
 3:4 496 射影直線を使い切った直後 / Beyond the last projective point
@@ -121,7 +121,7 @@ Vanishing of mixed terms gives weighted orthogonality after deleting one generat
 This pins down the first jump. The recurrence $R_{s+1}\ge R_s+\lceil R_s/q\rceil$ keeps a gap just below the maximum thereafter.
 
 5:2,3 483 スペクトルの最初の欠落とその後 / The first gap and its persistence
-$d=q+2$ では三型のうち二型と低い能動軸数が与える値は $d$ 以下で、残る値は $2q+2$ だけである。以後 $R_{s+1}-R_s\ge2$ となり、$R_d-1$ は小さい能動軸数でも他の型でも実現できない。一方で $d\le q+1$ なら全ての項が既存の整数区間内に入る。
+$d=q+2$ では三つの代数の型のうち二つではランクは $d$ 以下になる。残る型でも有効な軸が $d$ 本未満ならランクは $d$ 以下であり、$d$ を超える値は $2q+2$ に限られる。以後 $R_{s+1}-R_s\ge2$ となり、有効な軸の本数を減らしても代数の型を変えても $R_d-1$ は実現できない。一方で $d\le q+1$ なら全ての項が既存の整数区間内に入る。
 At $d=q+2$ two algebra types and all smaller active sets give ranks at most $d$, leaving just $2q+2$ above it. Subsequent increments satisfy $R_{s+1}-R_s\ge2$. Neither fewer active sites nor another algebra type can realize $R_d-1$. Through $d=q+1$ all contributions stay inside the integer interval.
 `,{
   "1":["全行列化のランクが2以下なら、テンソルは二次元代数での積に線形形式を施して表せる。","A tensor with every flattening of rank at most two is a linear functional of a product in a two-dimensional algebra.",[["model_iff","https://github.com/ixixi/flattening-rank-spectrum/blob/0dee4021e2a9b56798786ddeab12afed00b866f0/FlatteningRankSpectrum/Consequences.lean#L158"],["plane_model","https://github.com/ixixi/flattening-rank-spectrum/blob/0dee4021e2a9b56798786ddeab12afed00b866f0/FlatteningRankSpectrum/Algebra.lean#L39"]]],
@@ -241,13 +241,13 @@ Proofs.add('paths','ff1264ad5fbb6cb88645344b943f5ffb5937d4d4',{"paths": "paper/f
 Keep the two ends of a maximal minor separate. The intervening matrix product expands along paths in a flag, and one finite difference per path gives both a limiting decomposition and an exact one.
 
 5 405 用いる軸を重み付き消去で選ぶ / Select sites by weighted elimination
-切断の片側の $q$ 次元の台に、座標ごとの重みの和が互いに異なる順序を入れる。消去後の先頭語は $q$ 個あり、二語がまだ区別できないたびに違いのある軸を一つ加えれば、高々 $q-1$ 軸で全語を区別できる。
+カットの片側の $q$ 次元の台に、座標ごとの重みの和が互いに異なる順序を入れる。消去後の先頭語は $q$ 個あり、二語がまだ区別できないたびに違いのある軸を一つ加えれば、高々 $q-1$ 軸で全語を区別できる。
 Order coordinates on one side by distinct additive weights. Elimination in its $q$-dimensional support gives $q$ leading words. Each time two words remain indistinguishable, add one site separating them. At most $q-1$ sites suffice.
 残る軸を重みに応じた $\tau$ の冪で縮約する。行と列を先頭項で規格化すると、定数項は単位行列で他の項には正の冪が付く。十分小さい非零の $\tau$ で階数は落ちない。反対側も同様に処理できる。
 Contract the remaining sites against powers of $\tau$ dictated by the weights. Normalize rows and columns at their leading terms. The constant matrix is the identity and all other terms carry positive powers. Small nonzero $\tau$ preserves rank. Repeat on the opposite side.
 
 1:5 361 最大階数を保つ縮約 / A contraction preserving maximal rank
-最大切断階数を $q$ とする。両側それぞれ高々 $q-1$ 軸を残し、他を積汎関数で縮約して可逆な $q$ 次小行列を得る。軸を切断の反対側に移しても同じ小行列が基底を与えるので、残りの各軸の変更を左右どちらからでも挿入できる。従って
+行列化の最大ランクを $q$ とする。両側それぞれ高々 $q-1$ 軸を残し、他を積汎関数で縮約して可逆な $q$ 次小行列を得る。軸をカットの反対側に移しても同じ小行列が基底を与えるので、残りの各軸の変更を左右どちらからでも挿入できる。従って
 Let $q$ be the maximum cut rank. Contract by product functionals down to at most $q-1$ sites on each side while retaining an invertible minor of size $q$. It still supplies bases as a site crosses the cut. A change there can thus be inserted from either side, giving
 =X(a)=u(a_P)^{\mathsf T}\Bigl(\prod_{i\notin P\cup Q}T_i(a_i)\Bigr)v(a_Q).
 異なる軸の作用は可換だが、同じ軸の選択肢には可換性を仮定できない。
@@ -267,10 +267,10 @@ If all singular elements at a site are nilpotent, they form a two-sided ideal. A
 On a simple common subquotient consider the nonzero space annihilated by the ideal at one site. Commutation with the other sites makes it common invariant and hence the entire subquotient. Thus all nonscalar parts are strictly upper triangular along one flag.
 
 3:2 595 経路ごとの係数抽出 / Coefficient extraction on each path
-$h$ 歩の経路には $h+1$ 個の頂点を選ぶ。偏極後、各辺を含むかどうかの交代和により次数 $h$ 未満が消え、$h$ 次係数が経路の寄与になる。各経路の両端は階数一なので、境界の展開費用を別に計上できる。
+$h$ 歩の経路には $h+1$ 個の頂点を選ぶ。偏極後、各辺を含むかどうかの交代和により次数 $h$ 未満が消え、$h$ 次係数が経路の寄与になる。各経路の両端はランク1なので、境界の展開費用を別に計上できる。
 Choose $h+1$ vertices for an $h$-step path. After polarization, inclusion–exclusion over edges cancels degrees below $h$ and leaves the path contribution in degree $h$. Each path has a rank-one endpoint matrix, so the two boundary expansions cost separately.
 =\sum_{h=0}^{q-1}\binom q{h+1}2^h=\frac{3^q-1}{2}.
-共通パラメータを零に送れば境界階数の上界、有限個の値から補間すれば通常階数の上界を得る。実数体では非実固有値の対もまとめて処理する。
+共通パラメータを零に送れば border rank の上界、有限個の値から補間すれば通常階数の上界を得る。実数体では非実固有値の対もまとめて処理する。
 Taking a common parameter to zero bounds border rank. Interpolation at finitely many values bounds ordinary rank, with nonreal conjugate eigenvalues handled together over the reals.
 長さ $h$ の経路は、旗に沿う $h$ 回の厳密な移動を指定する。どれかの移動を使わない積は、その移動を有効にした項と無効にした項の差で消える。経路が通る $h+1$ 個の添字を選んで総和を取る。
 A path of length $h$ specifies $h$ strict advances along the flag. A product omitting any required advance cancels between its enabled and disabled versions. Sum over the choices of the $h+1$ visited indices.
@@ -297,26 +297,26 @@ In the unsplit case without a real eigenvalue, extract $J^2=-I$ from one site. O
 Correct coefficient $j$ by $(a+bZ)(Z^2+1)^j$ without disturbing lower coefficients. Degree at most $2h+1$ suffices. The smaller path count in half the dimension absorbs the extra real samples.
 
 4 1132 重み三の台に残る自由度 / Free coordinates at weight three
-逆に $d=r-2$ 本の二値軸で重み三以下の成分を自由にする。どの切断でも重み一以下の行と列、計 $d+2$ 本で台を覆える。一方、一つの積の自由度は $d+1$ なので、閉包を取っても次の比を下回る項数では全成分を埋められない。
+逆に $d=r-2$ 本の二値軸で重み三以下の成分を自由にする。どのカットでも重み一以下の行と列、計 $d+2$ 本で台を覆える。一方、一つの積の自由度は $d+1$ なので、閉包を取っても次の比を下回る項数では全成分を埋められない。
 Conversely free the entries of weight at most three on $d=r-2$ binary sites. In any cut, $d+2$ rows and columns of weight at most one cover the support. One product has only $d+1$ parameters. Even after closure, the number of products needed to cover the family is at least
 =\left\lceil\frac{\sum_{j=0}^3\binom dj}{d+1}\right\rceil||=\left\lceil\frac{r^2-5r+12}{6}\right\rceil.
 `,{
-  "5":["ランク $q$ の切断では、左右それぞれ高々 $q-1$ 軸を残す積縮約でランクを保てる。","A rank-$q$ cut retains its rank after suitable product contractions leaving at most $q-1$ sites on either side.",[["compress","https://github.com/ixixi/flattening-border-rank/blob/ff1264ad5fbb6cb88645344b943f5ffb5937d4d4/FlatteningBorderRank/Support.lean#L105"],["shrink_pivot","https://github.com/ixixi/flattening-border-rank/blob/ff1264ad5fbb6cb88645344b943f5ffb5937d4d4/FlatteningBorderRank/Pivot.lean#L108"]]],
-  "1":["最大切断ランク $q$ のピボットから、異なる軸の作用が可換な $q$ 次行列の積表示が得られる。","A pivot of maximal cut rank $q$ yields a product of $q$-dimensional matrices commuting across distinct sites.",[["exists_pivot","https://github.com/ixixi/flattening-border-rank/blob/ff1264ad5fbb6cb88645344b943f5ffb5937d4d4/FlatteningBorderRank/Pivot.lean#L150"],["presentation","https://github.com/ixixi/flattening-border-rank/blob/ff1264ad5fbb6cb88645344b943f5ffb5937d4d4/FlatteningBorderRank/Upstream.lean#L126"]]],
+  "5":["ランク $q$ のカットでは、左右それぞれ高々 $q-1$ 軸を残す積縮約でランクを保てる。","A rank-$q$ cut retains its rank after suitable product contractions leaving at most $q-1$ sites on either side.",[["compress","https://github.com/ixixi/flattening-border-rank/blob/ff1264ad5fbb6cb88645344b943f5ffb5937d4d4/FlatteningBorderRank/Support.lean#L105"],["shrink_pivot","https://github.com/ixixi/flattening-border-rank/blob/ff1264ad5fbb6cb88645344b943f5ffb5937d4d4/FlatteningBorderRank/Pivot.lean#L108"]]],
+  "1":["行列化の最大ランク $q$ のピボットから、異なる軸の作用が可換な $q$ 次行列の積表示が得られる。","A pivot of maximal cut rank $q$ yields a product of $q$-dimensional matrices commuting across distinct sites.",[["exists_pivot","https://github.com/ixixi/flattening-border-rank/blob/ff1264ad5fbb6cb88645344b943f5ffb5937d4d4/FlatteningBorderRank/Pivot.lean#L150"],["presentation","https://github.com/ixixi/flattening-border-rank/blob/ff1264ad5fbb6cb88645344b943f5ffb5937d4d4/FlatteningBorderRank/Upstream.lean#L126"]]],
   "6":["非冪零な特異元があれば安定核と安定像に分裂し、両方の非対角項に同じ展開を使える。","A nonnilpotent singular operator gives a stable kernel–image split in which both off-diagonal terms use one common expansion.",[["fitting_split","https://github.com/ixixi/flattening-border-rank/blob/ff1264ad5fbb6cb88645344b943f5ffb5937d4d4/FlatteningBorderRank/PathSplit.lean#L127"],["blocks","https://github.com/ixixi/flattening-border-rank/blob/ff1264ad5fbb6cb88645344b943f5ffb5937d4d4/FlatteningBorderRank/PathSplit.lean#L96"]]],
   "2":["複素数体上で分裂が起きなければ、各軸のすべての作用が一つの旗に沿って三角化される。","Over the complex numbers, if no split is possible, all choices at all sites are triangular along one flag.",[["local_triangular","https://github.com/ixixi/flattening-border-rank/blob/ff1264ad5fbb6cb88645344b943f5ffb5937d4d4/FlatteningBorderRank/PathFlag.lean#L177"]]],
   "3":["$h$ 辺の経路は $2^h$ 項の差分で抽出でき、全経路の重みの和は $(3^q-1)/2$ となる。","A path of length $h$ is extracted by a $2^h$-term difference. Summing the weights over all paths gives $(3^q-1)/2$.",[["triangular","https://github.com/ixixi/flattening-border-rank/blob/ff1264ad5fbb6cb88645344b943f5ffb5937d4d4/FlatteningBorderRank/PathTriangle.lean#L96"],["total_paths","https://github.com/ixixi/flattening-border-rank/blob/ff1264ad5fbb6cb88645344b943f5ffb5937d4d4/FlatteningBorderRank/PathCount.lean#L52"]]],
   "9":["二ブロックに分裂する場合も、展開の重みは旗がある場合と同じ $A(q)=(3^q-1)/2$ 以下である。","The split case obeys the same weight bound $A(q)=(3^q-1)/2$ as the common-flag case.",[["paths_split","https://github.com/ixixi/flattening-border-rank/blob/ff1264ad5fbb6cb88645344b943f5ffb5937d4d4/FlatteningBorderRank/PathCount.lean#L42"],["complex_matrix","https://github.com/ixixi/flattening-border-rank/blob/ff1264ad5fbb6cb88645344b943f5ffb5937d4d4/FlatteningBorderRank/PathMatrix.lean#L61"]]],
-  "7":["局所ランクが $\\ell$ 以下なら複素境界ランクは $\\ell^{t-2}A(r)$ 以下で、通常ランクの上界にはさらに $d-t+1$ を掛ければよい。","With local ranks at most $\\ell$, complex border rank is at most $\\ell^{t-2}A(r)$. Ordinary rank needs at most a further factor $d-t+1$.",[["path_border","https://github.com/ixixi/flattening-border-rank/blob/ff1264ad5fbb6cb88645344b943f5ffb5937d4d4/FlatteningBorderRank/PathRanks.lean#L54"],["path_complex","https://github.com/ixixi/flattening-border-rank/blob/ff1264ad5fbb6cb88645344b943f5ffb5937d4d4/FlatteningBorderRank/PathRanks.lean#L67"]]],
+  "7":["局所ランクが $\\ell$ 以下なら複素数体上の border rank は $\\ell^{t-2}A(r)$ 以下で、通常ランクの上界にはさらに $d-t+1$ を掛ければよい。","With local ranks at most $\\ell$, complex border rank is at most $\\ell^{t-2}A(r)$. Ordinary rank needs at most a further factor $d-t+1$.",[["path_border","https://github.com/ixixi/flattening-border-rank/blob/ff1264ad5fbb6cb88645344b943f5ffb5937d4d4/FlatteningBorderRank/PathRanks.lean#L54"],["path_complex","https://github.com/ixixi/flattening-border-rank/blob/ff1264ad5fbb6cb88645344b943f5ffb5937d4d4/FlatteningBorderRank/PathRanks.lean#L67"]]],
   "8":["非実固有値から得る半次元の複素表示では、次数 $h$ のジェットを次数 $2h+1$ 以下の実多項式で再現できる。","In the half-dimensional complex representation, a real polynomial of degree at most $2h+1$ realizes each order-$h$ jet at a nonreal point.",[["real_from_complex","https://github.com/ixixi/flattening-border-rank/blob/ff1264ad5fbb6cb88645344b943f5ffb5937d4d4/FlatteningBorderRank/PathReal.lean#L79"],["interpolate_jet","https://github.com/ixixi/flattening-border-rank/blob/ff1264ad5fbb6cb88645344b943f5ffb5937d4d4/FlatteningBorderRank/Interpolation/Lifting.lean#L101"]]],
-  "4":["全切断のランクが $r$ 以下でも、複素境界ランクは $(r^2-5r+12)/6$ 以上になり得る。","Even with all cut ranks bounded by $r$, complex border rank can reach at least $(r^2-5r+12)/6$.",[["quadratic","https://github.com/ixixi/flattening-border-rank/blob/ff1264ad5fbb6cb88645344b943f5ffb5937d4d4/FlatteningBorderRank/LocalLower.lean#L304"]]]
+  "4":["すべてのカットのランクが $r$ 以下でも、複素数体上の border rank は $(r^2-5r+12)/6$ 以上になり得る。","Even with all cut ranks bounded by $r$, complex border rank can reach at least $(r^2-5r+12)/6$.",[["quadratic","https://github.com/ixixi/flattening-border-rank/blob/ff1264ad5fbb6cb88645344b943f5ffb5937d4d4/FlatteningBorderRank/LocalLower.lean#L304"]]]
 });
 Proofs.highlight('paths',[
-  ["7","軸数に依存しない境界ランク上界","An order-independent border-rank bound","$d\\ge2$、全切断ランクが $r$ 以下、各単軸ランクが $\\ell$ 以下で $r,\\ell\\ge2$ とします。$t=\\min(d,2r-2)$、$A=(3^r-1)/2$ とおくと、複素境界ランクと通常ランクには次の上界があります。","For $d\\ge2$ bound every cut rank by $r$ and each local rank by $\\ell$, with $r,\\ell\\ge2$. Put $t=\\min(d,2r-2)$ and $A=(3^r-1)/2$. The complex border and ordinary ranks satisfy","\\underline R_{\\mathbb C}(X)\\le\\ell^{t-2}A\\qquad R(X)\\le(d-t+1)\\ell^{t-2}A"]
+  ["7","軸数に依存しない border rank の上界","An order-independent border-rank bound","$d\\ge2$、すべての行列化のランクが $r$ 以下、各単軸ランクが $\\ell$ 以下で $r,\\ell\\ge2$ とします。$t=\\min(d,2r-2)$、$A=(3^r-1)/2$ とおくと、複素数体上の border rank と通常ランクには次の上界があります。","For $d\\ge2$ bound every cut rank by $r$ and each local rank by $\\ell$, with $r,\\ell\\ge2$. Put $t=\\min(d,2r-2)$ and $A=(3^r-1)/2$. The complex border and ordinary ranks satisfy","\\underline R_{\\mathbb C}(X)\\le\\ell^{t-2}A\\qquad R(X)\\le(d-t+1)\\ell^{t-2}A"]
 ]);
 
 Proofs.add('minima','45fa5d0daea015bf181fb7d77b6f3b3655ba6073',{"minima": "papers/A/tensor-minima-sharp-recovery-of-principal-blocks-and-planar-price-gaps.tex"},String.raw`
-主分割の密度を指数和の底として読む。標本数の鋭さを示すには、標本点で消える指数和を実在する二つのマトロイドの差にまで持ち上げる必要がある。
+principal partition の密度を指数和の底として読む。標本数の鋭さを示すには、標本点で消える指数和を実在する二つのマトロイドの差にまで持ち上げる必要がある。
 Principal densities become the bases of an exponential sum. Sharpness requires lifting a sum that vanishes at prescribed samples to the difference of two realizable matroid profiles.
 
 1 292 最適な基底分布の水準 / Levels of an optimal distribution on bases
@@ -346,13 +346,13 @@ Conversely clear the denominators of $2k-1$ nonnegative rational samples with $D
 =P(X)=\prod_j(1-2^{Ds_j}X),\qquad X=2^{-Ds}.
 係数の絶対値に共通の二冪を掛ければ、水準 $2^{-Di}$ でサイズも階数増分も整数になる。一様マトロイドの直和で両側を実現すれば、全指定点で一致しながら一方だけが水準 $1$ を持つ。
 Scaling the absolute coefficients by a common power of two makes both sizes and rank increments integral at every level $2^{-Di}$. Direct sums of uniform matroids realize both sides. They agree at all prescribed positions, yet only one has level one.
-線形従属だけでは正の重複度をもつ二つの主分割にはならない。符号を両辺に振り分けた後、分母を同時に払い、各水準の列数とランク増分を整数化する。一様マトロイドの直和による実現がこの算術条件を使う。
+線形従属だけでは正の重複度をもつ二つの principal partition にはならない。符号を両辺に振り分けた後、分母を同時に払い、各水準の列数とランク増分を整数化する。一様マトロイドの直和による実現がこの算術条件を使う。
 A linear dependence alone need not produce two principal partitions with positive multiplicities. Separate the signs and clear denominators simultaneously so that column counts and rank increments at each level are integers. This arithmetic step permits realization by direct sums of uniform matroids.
 
 7:3,4 146 標本数の必要十分性と仮定の範囲 / Sharp recovery and its hypotheses
 恒等的に一致した二つの指数和で、最大の底の冪で割り $s\to\infty$ とすれば、その底と重複度が一致する。これを除いて繰り返す。逆向きの二例があるので、所定の非負有理位置では一標本も減らせない。
 For identical exponential sums divide by the largest base to the power $s$ and let $s\to\infty$. The base and its multiplicity agree. Remove that term and repeat. The two realizations show that no sample can be dropped for prescribed nonnegative rational positions.
-ここでの入力は主分割から定めた曲線そのものである。汎関数の最小値をこの曲線と同定する段階だけが量子汎関数に関する仮定を使う。
+ここでの入力は principal partition から定めた曲線そのものである。汎関数の最小値をこの曲線と同定する段階だけが量子汎関数に関する仮定を使う。
 Recovery takes the curve of the principal partition as its input. The quantum-functional assumption enters the identification of a functional minimum with that curve.
 
 8 1136 小行列式の符号が安定な始点 / Construct a stable starting realization
@@ -371,7 +371,7 @@ For $A=PS$, first choose the exponent in $V=U^{\otimes a}$ large enough for the 
 The right side is independent of the size of $\lambda$. Only now choose a sufficiently small rational $\lambda$ to preserve all minor signs and meet the prescribed proximity.
 `,{
   "1":["最適な基底分布の各水準 $t$ では、階数の増分がその水準の列数 $m(t)$ の $t$ 倍になる。","At each level $t$ of an optimal basis distribution, the rank increment is $t$ times the column count $m(t)$.",[["triangular","https://github.com/ixixi/atg-papers/blob/45fa5d0daea015bf181fb7d77b6f3b3655ba6073/ATG/A/Principal.lean#L153"],["principal_value","https://github.com/ixixi/atg-papers/blob/45fa5d0daea015bf181fb7d77b6f3b3655ba6073/ATG/A/Flag.lean#L141"]]],
-  "2":["量子汎関数についての仮定のもとで、最小値の曲線は主分割から得る指数和 $G_Z(s)=\\sum_t m(t)t^s$ に一致する。","Under the quantum-functional hypotheses, the minimum curve equals the principal-partition sum $G_Z(s)=\\sum_t m(t)t^s$.",[["column_minimum","https://github.com/ixixi/atg-papers/blob/45fa5d0daea015bf181fb7d77b6f3b3655ba6073/ATG/A/Minimum.lean#L18"],["full_curve","https://github.com/ixixi/atg-papers/blob/45fa5d0daea015bf181fb7d77b6f3b3655ba6073/ATG/A/Recovery.lean#L165"]]],
+  "2":["量子汎関数についての仮定のもとで、最小値の曲線は principal partition から得る指数和 $G_Z(s)=\\sum_t m(t)t^s$ に一致する。","Under the quantum-functional hypotheses, the minimum curve equals the principal-partition sum $G_Z(s)=\\sum_t m(t)t^s$.",[["column_minimum","https://github.com/ixixi/atg-papers/blob/45fa5d0daea015bf181fb7d77b6f3b3655ba6073/ATG/A/Minimum.lean#L18"],["full_curve","https://github.com/ixixi/atg-papers/blob/45fa5d0daea015bf181fb7d77b6f3b3655ba6073/ATG/A/Recovery.lean#L165"]]],
   "3":["二つの $k$ 項以下の指数和が異なるなら、一致する実数点は高々 $2k-1$ 個である。","Two distinct exponential sums of at most $k$ terms each agree at no more than $2k-1$ real points.",[["distinct_zeros","https://github.com/ixixi/atg-papers/blob/45fa5d0daea015bf181fb7d77b6f3b3655ba6073/ATG/A/Probes.lean#L45"]]],
   "6":["水準 $r/m$ を重複度 $m$ で指定した有限リストは、有理数体上の一様マトロイドの直和で実現できる。","A finite list of levels $r/m$ with multiplicities $m$ is realized by a direct sum of uniform matroids over the rationals.",[["realize_blocks","https://github.com/ixixi/atg-papers/blob/45fa5d0daea015bf181fb7d77b6f3b3655ba6073/ATG/A/BlockLists.lean#L149"]]],
   "4":["任意に指定した $2k-1$ 個の非負有理点で一致する、異なる二つの $k$ 水準の曲線が存在する。","At any prescribed $2k-1$ nonnegative rational positions, two different $k$-level curves can have identical samples.",[["rational_collision","https://github.com/ixixi/atg-papers/blob/45fa5d0daea015bf181fb7d77b6f3b3655ba6073/ATG/A/RationalCollision.lean#L105"],["prescribed_polynomial","https://github.com/ixixi/atg-papers/blob/45fa5d0daea015bf181fb7d77b6f3b3655ba6073/ATG/A/ProbePolynomial.lean#L85"]]],
@@ -452,7 +452,7 @@ Proofs.highlight('digits',[
 ]);
 
 Proofs.add('centers','9fbc8081af45222b7cb7f1719c9b3c9c4937d331',{"centers":"paper/main.tex"},String.raw`
-一つの切断で行列の中心を調べ、テンソルの中心に持ち上がらない場合の脚数を制限します。逆向きは既約性で三点を同時に選びます。
+一つのカットで行列の中心を調べ、テンソルの中心に持ち上がらない場合の軸の数を制限します。逆向きは既約性で三点を同時に選びます。
 Analyze matrix centers on a detecting cut and bound the number of legs when a tensor center fails to lift. In the converse direction irreducibility supplies three points simultaneously.
 
 1 395 行列中心がない場合 / Absence of a matrix center
@@ -460,38 +460,38 @@ Analyze matrix centers on a detecting cut and bound the number of legs when a te
 Compare row and column spaces of the difference matrices. Excluding the common-center case bounds both supports from above, while detection forces dimension at least three.
 
 2 499 軸の削除と分解 / Deleting an axis
-有効な一軸を他方に移しても大きな支持が残れば、隣接切断の因子分解を照合できる。持ち上げの失敗は削除後の支持が小さくなる型に限られる。
+有効な一軸を他方に移しても大きな支持が残れば、隣接カットの因子分解を照合できる。持ち上げの失敗は削除後の支持が小さくなる型に限られる。
 If a support stays large on moving a leg across the cut, compare the factorizations on neighboring cuts. Failure to lift forces the small-support cases after deletion.
-行列中心があるとき、切断の各側では中心を引いた行列を一列と一行の積に書ける。脚を反対側へ移した切断でも同じ成分を与える必要がある。両側の台が十分に残れば、この整合性が一つの脚の因子を切り離し、中心の整合性を強制する。
+行列中心があるとき、カットの各側では中心を引いた行列を一列と一行の積に書ける。軸を反対側へ移したカットでも同じ成分を与える必要がある。両側の台が十分に残れば、この整合性が一つの軸の因子を切り離し、中心の整合性を強制する。
 With a matrix center, the translated matrix factors as a column times a row. Moving a leg to the other side gives a second factorization of the same entries. Whenever enough support survives, compatibility separates the factor on the moved leg and forces agreement of centers.
 
 3:1,2 699 例外の消滅 / Eliminating exceptions
-中心がなければ先の二場合のいずれでも有効脚の総数は四以下になる。中心が二つある可能性も、異なる脚での分解の整合性により除かれる。
+中心がなければ先の二場合のいずれでも有効な軸の総数は四以下になる。中心が二つある可能性も、異なる軸での分解の整合性により除かれる。
 In either case the lack of a center bounds the total number of active legs by four. Compatibility of the decompositions on different legs excludes two distinct centers.
 
 4 718 三点の同時選択 / Choosing three points
 中心を引いた純テンソルの左右の三つの因子がそれぞれ独立となる開条件を既約性で同時に満たす。係数がすべて非零なら三つの外積の和のランクは三になる。
 Irreducibility intersects the open conditions for independence of the three factors on each side after translation. Three outer products with these independent factors and nonzero coefficients have rank three.
 =w=(x_1-x_2)-\lambda(x_3-x_2),\qquad\lambda\ne0,1
-必要な三点を各切断条件について別々に選ぶだけでは、一つの検出証拠にならない。小行列式の非消滅で書ける各条件が空でない開集合を定めるので、既約性により有限個の条件を同時に満たせる。
+必要な三点を各カット条件について別々に選ぶだけでは、一つの検出証拠にならない。小行列式の非消滅で書ける各条件が空でない開集合を定めるので、既約性により有限個の条件を同時に満たせる。
 Choosing separate triples for separate cut conditions would not give one witness. Each nonvanishing minor defines an open condition. Once each open is nonempty, irreducibility allows all finitely many conditions to hold for one triple.
 
 5:3,4 718 三点判定と復元 / Three-point test and recovery
-三点の結合は差の線形包に入るので検出性を与える。存在を確認すれば、一般の三点と有効な一脚の切断から線形方程式で中心を復元できる。
+三点の結合は差の線形包に入るので検出性を与える。存在を確認すれば、一般の三点と有効な軸を1本だけ行側に取るカットから線形方程式で中心を復元できる。
 The combination lies in the difference span, hence detects. Once existence holds, a general triple gives linear equations recovering the center on an active singleton cut.
 `,{
-  "1":["検出切断に行列中心がなければ両側の支持次元は三に制限される。","Without a matrix center on a detecting cut both support dimensions are three.",[["no_cut_case","https://github.com/ixixi/irreducible-tensor-centers/blob/9fbc8081af45222b7cb7f1719c9b3c9c4937d331/IrreducibleTensorCenters/Exception.lean#L17"]]],
-  "2":["行列中心があってもテンソル中心がなければ、検出切断の両側に残る有効脚は各二つ以下である。","A matrix center without a tensor center leaves at most two active legs on either side of the detecting cut.",[["with_cut_case","https://github.com/ixixi/irreducible-tensor-centers/blob/9fbc8081af45222b7cb7f1719c9b3c9c4937d331/IrreducibleTensorCenters/Exception.lean#L31"]]],
-  "3":["検出切断をもち有効脚が五つ以上なら共通中心は一意に存在する。","Detection with at least five active legs forces a unique center.",[["exceptional","https://github.com/ixixi/irreducible-tensor-centers/blob/9fbc8081af45222b7cb7f1719c9b3c9c4937d331/IrreducibleTensorCenters/Exception.lean#L50"],["common_center","https://github.com/ixixi/irreducible-tensor-centers/blob/9fbc8081af45222b7cb7f1719c9b3c9c4937d331/IrreducibleTensorCenters/Exception.lean#L69"]]],
-  "4":["中心があれば、両側に有効脚が二つ以上ある切断で三点からランク三を得られる。","With a center, three points witness rank three on a cut with two active legs on each side.",[["three_point_detect","https://github.com/ixixi/irreducible-tensor-centers/blob/9fbc8081af45222b7cb7f1719c9b3c9c4937d331/IrreducibleTensorCenters/CenterFrame.lean#L129"]]],
-  "5":["指定した切断でランク三以上を示す三点の存在は共通中心の存在と同値になる。","The existence of a successful triple on the specified cut is equivalent to the existence of a common center.",[["center_iff_three_point","https://github.com/ixixi/irreducible-tensor-centers/blob/9fbc8081af45222b7cb7f1719c9b3c9c4937d331/IrreducibleTensorCenters/CenterFrame.lean#L184"],["triple_recover","https://github.com/ixixi/irreducible-tensor-centers/blob/9fbc8081af45222b7cb7f1719c9b3c9c4937d331/IrreducibleTensorCenters/CenterFrame.lean#L200"]]]
+  "1":["detecting cut に行列中心がなければ両側の支持次元は三に制限される。","Without a matrix center on a detecting cut both support dimensions are three.",[["no_cut_case","https://github.com/ixixi/irreducible-tensor-centers/blob/9fbc8081af45222b7cb7f1719c9b3c9c4937d331/IrreducibleTensorCenters/Exception.lean#L17"]]],
+  "2":["行列中心があってもテンソル中心がなければ、detecting cut の両側に残る有効な軸はそれぞれ2本以下である。","A matrix center without a tensor center leaves at most two active legs on either side of the detecting cut.",[["with_cut_case","https://github.com/ixixi/irreducible-tensor-centers/blob/9fbc8081af45222b7cb7f1719c9b3c9c4937d331/IrreducibleTensorCenters/Exception.lean#L31"]]],
+  "3":["detecting cut をもち有効な軸が5本以上なら共通中心は一意に存在する。","Detection with at least five active legs forces a unique center.",[["exceptional","https://github.com/ixixi/irreducible-tensor-centers/blob/9fbc8081af45222b7cb7f1719c9b3c9c4937d331/IrreducibleTensorCenters/Exception.lean#L50"],["common_center","https://github.com/ixixi/irreducible-tensor-centers/blob/9fbc8081af45222b7cb7f1719c9b3c9c4937d331/IrreducibleTensorCenters/Exception.lean#L69"]]],
+  "4":["中心があれば、両側に有効な軸が2本以上あるカットで三点からランク三を得られる。","With a center, three points witness rank three on a cut with two active legs on each side.",[["three_point_detect","https://github.com/ixixi/irreducible-tensor-centers/blob/9fbc8081af45222b7cb7f1719c9b3c9c4937d331/IrreducibleTensorCenters/CenterFrame.lean#L129"]]],
+  "5":["指定したカットでランク三以上を示す三点の存在は共通中心の存在と同値になる。","The existence of a successful triple on the specified cut is equivalent to the existence of a common center.",[["center_iff_three_point","https://github.com/ixixi/irreducible-tensor-centers/blob/9fbc8081af45222b7cb7f1719c9b3c9c4937d331/IrreducibleTensorCenters/CenterFrame.lean#L184"],["triple_recover","https://github.com/ixixi/irreducible-tensor-centers/blob/9fbc8081af45222b7cb7f1719c9b3c9c4937d331/IrreducibleTensorCenters/CenterFrame.lean#L200"]]]
 });
 Proofs.highlight('centers',[
-  ["3","中心の一意性に必要な活性脚の数","Three active legs suffice for uniqueness","全ての二点差の全平坦化がランク2以下のザリスキー既約族で、活性脚が三つ以上あれば、存在する中心は一意です。存在判定の五脚という仮定とは異なります。","In a Zariski irreducible family whose pairwise differences have all flattening ranks at most two, three active legs already imply uniqueness whenever a center exists. The five-leg condition concerns detection of existence."]
+  ["3","有効な軸が3本あれば中心は高々一つ","Three active legs suffice for uniqueness","どの2点の差もすべての行列化でランクが2以下になるザリスキー既約族で、有効な軸が3本以上あれば、存在する中心は一意です。存在判定で用いる「有効な軸が5本以上」という仮定とは異なります。","In a Zariski irreducible family whose pairwise differences have all flattening ranks at most two, three active legs already imply uniqueness whenever a center exists. The five-leg condition concerns detection of existence."]
 ]);
 
 Proofs.add('cancel','2efa9519bdd411ab9e2cef5069eada4f02934ca4',{"cancel":"papers/Cancellation/projective-cancellation.tex"},String.raw`
-混合された脚から列の極限を取り戻すと、退化は最小従属集合の分割問題になります。必要性と十分性の両方を同じ離散的な重みで証明します。
+混合された軸から列の極限を取り戻すと、退化は最小従属集合の分割問題になります。必要性と十分性の両方を同じ離散的な重みで証明します。
 Recovering column limits from mixed legs reduces degeneration to matching circuit splits. The same discrete weight gives both directions of the divisibility criterion.
 
 1 377 可逆変換での相殺 / Cancellation for isomorphisms
@@ -501,7 +501,7 @@ Apply incidence tests to subspaces separated by central projections. The project
 Split the record using central projections and compare the counts of columns incident with subspaces. Point multiplicities are encoded in this incidence data. Removing the contribution of the same auxiliary factor preserves the multiplicities, recovering more than just the underlying point sets.
 
 2 875 列への還元 / Recovery of columns
-中心の次元とフレームを追跡し、部分列でラベルを固定する。脚の混合を最初から禁止せずに、必要な列ごとの制約を極限から導く。
+中心の次元とフレームを追跡し、部分列でラベルを固定する。軸の混合を最初から禁止せずに、必要な列ごとの制約を極限から導く。
 Track the center dimension and frames and fix the labels on a subsequence. This recovers column constraints in the limit while permitting arbitrary mixing of the original legs.
 
 3:2 1028 分割の対応 / Matching splits
@@ -520,7 +520,7 @@ Along a linear stretch of the weight, moving one unit in opposite directions lea
 Use $r$ unequal splits centrally and $r(m-h_j)$ elsewhere. Transfer the second difference of each length indicator to the weights to verify every multiplicity.
 
 6:4,5 1187 固定配置での整除則 / A fixed pair for each divisor
-ブロックを直和して二配置を固定する。$m=2$ では長さ四の回路を二つずつしか作れないのに目標は各コピーに一つを要求し、偶奇条件になる。
+ブロックを直和して二配置を固定する。$m=2$ では4列からなる極小従属集合を二つずつしか作れないのに目標は各コピーに一つを要求し、偶奇条件になる。
 Take direct sums of the blocks to fix the two configurations. When $m=2$, length-four circuits are produced in pairs but demanded once per copy, giving the parity condition.
 `,{
   "1":["共通の非零触媒を掛けた記録が同型なら元の記録も同型である。","Isomorphic records after adjoining the same nonzero catalyst were already isomorphic.",[["cancel_local","https://github.com/ixixi/atg-papers/blob/2efa9519bdd411ab9e2cef5069eada4f02934ca4/ATG/Cancellation/Isomorphism.lean#L28"]]],

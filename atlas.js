@@ -2,27 +2,27 @@
 // Links are undirected editorial connections, independent of publication dates.
 const ResearchAtlas=(()=>{
  const names={
-  champer:["異なる底の連結定数","Champernowne constants"],
+  champer:["チャンパーノウン定数","Champernowne constants"],
   tails:["無限積と対数の独立性","Products and logarithmic tails"],
   relative:["摂動と乗法的近似","Relative approximation"],
  tt:['TTの軸順序と計算量','Tensor train ordering'],
  tests:['行列化の最小検査数','Minimal flattening tests'],
- gaps:['有限体のランクの空白','Rank gaps over finite fields'],
+ gaps:['有限体上のランクの制約','Rank gaps over finite fields'],
  fields:['拡大体の乗算公式','Extension field products'],
- paths:['行列化と境界ランク','Cuts and border rank'],
+ paths:['行列化と border rank','Cuts and border rank'],
  minima:['基底の選択確率と復元','Recovery from basis probabilities'],
  digits:['射影4点のテンソル変換','Four-point tensor maps'],
  error:['調和テンソルの近似誤差','Harmonic tensor error'],
  nodes:['多項式の根と傾き','Roots and derivatives'],
  symmetry:['係数制約と分解の一意性','Uniqueness under a cap'],
  breaking:['3項近似の対称性の破れ','Symmetry breaking at rank three'],
- joint:['全行列化の同時近似','Joint low-rank approximation'],
+ joint:['各行列化の同時近似','Joint low-rank approximation'],
  cycles:['誘導閉路とクリーク被覆','Induced cycles and clique covers'],
  arrays:['置換の一致と占有数','Overlap of permutations'],
  signs:['符号行列の整数リフト','Integer lifts of sign matrices'],
  degree:['整数値多項式の次数','Degrees of integer-valued polynomials'],
  floors:['有理数のべきと合成数','Composite floors of powers'],
- pisot:['ピゾ数と合成数','Pisot powers and composites'],
+ pisot:['Pisot 数と合成数','Pisot powers and composites'],
  mills:['ミルズ数を保つ解析関数','Maps preserving Mills numbers'],
  fourier:['ミルズ集合の測度と次元','Size of the Mills set'],
  transfer:['整数部分の合同と等式','Floor congruences and identities'],
@@ -33,15 +33,15 @@ const ResearchAtlas=(()=>{
  };
  Object.assign(names,{
   "hilbert":["丸めとヒルベルト集合","Rounded powers and Hilbert sets"],
-  "specht":["Specht不変形式の相殺","Cancellation in Specht invariants"],
-  "generator":["共通生成費用の跳び","Jumps in generator cost"],
+  "specht":["Specht 加群と相殺","Cancellation in Specht invariants"],
+  "generator":["生成元の個数と閾値","Jumps in generator cost"],
   "invariant":["不変テンソルの共通基底","A common rank-one basis"],
-  "flags":["Specht加群のランク差","Rank gaps in Specht modules"],
-  "osculating":["低ランク合同とジェット","Jets and low-rank congruences"],
+  "flags":["Specht 加群のランク差","Rank gaps in Specht modules"],
+  "osculating":["行列の合同とジェット","Jets and low-rank congruences"],
   "centers":["差から復元する共通中心","A center from differences"],
   "zeros":["零点分布と四次振動子","Zeros and the quartic oscillator"],
   "prices":["二部グラフと情報量","Graph prices and entropy"],
-  "cancel":["GHZ触媒の整除条件","Divisibility of GHZ catalysts"]
+  "cancel":["GHZ 触媒の整除条件","Divisibility of GHZ catalysts"]
  });
  const layouts={
   5:'. osculating invariant flags specht centers minima generator prices zeros cancel digits arrays cycles nodes fields tests tt error symmetry gaps paths joint . breaking degree signs floors pisot hilbert champer fourier mills transfer products tails relative cantor series returns',

@@ -2,6 +2,10 @@ const fs=require("fs"),assert=require('assert'),vm=require("vm")
 const path=require('node:path');
 process.chdir(path.join(__dirname, '..'));
 const src=f=>fs.readFileSync(f,"utf8");
+// Check the terminology in the source the reader sees, including proof statements and figures.
+for(const dir of ['.', 'proofs']) for(const file of fs.readdirSync(dir).filter(f=>f.endsWith('.js'))){
+  assert.doesNotMatch(src(path.join(dir,file)),/シャンパーノウン|連結定数|ピゾ数|サレム数|境界階数|検出切断|ブール格子/,file);
+}
 // Keep the Japanese translation policy ahead of language detection on every entry point.
 for(const file of ['index.html','tools/list.tpl','tools/paper.tpl']){
   const head=src(file).split('</head>')[0];
@@ -30,7 +34,7 @@ const stale=vm.createContext({
   location:{href:'https://ixixi.github.io/?lang=ja&guide=returns&step=3#figures',replace:u=>redirected=u}
 });
 vm.runInContext(src('paper-core.js')+'\n'+src('app.js'),stale);
-assert.equal(redirected,'https://ixixi.github.io/?lang=ja&guide=returns&step=3&edition=33#figures');
+assert.equal(redirected,'https://ixixi.github.io/?lang=ja&guide=returns&step=3&edition=36#figures');
 const linkContext=vm.createContext({URL,tr:(en,ja)=>ja,location:new URL(redirected)});
 vm.runInContext(src('player.js'),linkContext);
 assert.equal(linkContext.lessonUrl('returns',6,'0.34'),'https://ixixi.github.io/?lang=ja&guide=returns&scene=6&epsilon=0.34#figures');
@@ -41,6 +45,15 @@ vm.runInContext(['math/temml.min.js','typeset.js','ink.js','tensor.js','atlas.js
 vm.runInContext(`
 assert.equal(new Set(papers.map(p=>p.doi).filter(Boolean)).size,38);
 assert.equal(papers[0].id,'champer');
+const constantJA='チャンパーノウン定数';
+assert(notes.champer[0][0].includes(constantJA));
+assert(ResearchAtlas.names.champer[0].includes(constantJA));
+assert(selectedResults.find(([id])=>id==='champer')[2][0].includes(constantJA));
+assert(readingTerms.champer.some(key=>lexicon[key][0]===constantJA));
+assert(get('champer').keywords.includes(constantJA));
+for(const key of Object.values(readingTerms).flat()){
+ assert(vocabulary[key]&&lexicon[key]?.every(Boolean),key);
+}
 assert.equal(get('specht').doi,'25794959');
 assert.equal(picks[0],'hilbert');
 assert(!papers.some(p=>p.repo==='mcc-theory'));

@@ -65,12 +65,12 @@
  });
  Figures.splitCounts=countSplits;
  add('cancel',()=>[
-  t('30点の配置で回路の長さを揃える','Matching circuit lengths on 30 points'),
-  t('各行のブロックを二通りに分けられます。右側の選択肢は、不等分割を使うコピーの数です。五種類の回路を一つも余らせずにすべて揃えられるか試してください。','Each row has two allowed splits. Choose how many copies use the unequal split in each row. Can you match all five target counts with no surplus?'),
+  t('30点の配置で極小従属集合の大きさを揃える','Matching circuit lengths on 30 points'),
+  t('各行のブロックを二通りに分けられます。右側の選択肢は、不等分割を使うコピーの数です。大きさが異なる5種類の極小従属集合を余らせずにすべて揃えられるか試してください。','Each row has two allowed splits. Choose how many copies use the unequal split in each row. Can you match all five target counts with no surplus?'),
   t('これは退化の存在と同値な分割問題です。長さ四の個数に注目すれば、全ての奇数次元を一度に除外できます。偶数次元では二コピーの構成を繰り返せます。','This matching problem is equivalent to existence of a degeneration. The count of fours excludes every odd dimension. Repeating the two-copy solution covers every even dimension.')
  ],[[[1,0,0,0],'一コピー','One copy'],[[2,0,0,0],'等分割のみ','All equal'],[[2,1,1,1],'全て一致','Exact match'],[[3,1,1,1],'奇数の障害','Odd obstruction']],([q,...raw])=>{
   const c=raw.map(n=>Math.min(n,q)),rows=countSplits(q,c),ok=rows.every(([a,b])=>a===b);
-  const bands=label(t('回路の長さ','Circuit length'))+grid(5,A(5,i=>cell(F(i+3),i===1?'gold':'')))+
+  const bands=label(t('集合の大きさ','Circuit length'))+grid(5,A(5,i=>cell(F(i+3),i===1?'gold':'')))+
    label(t('分割後の個数 / 目標個数','Supplied / required'))+grid(5,rows.map(([a,b])=>cell(F(a+'/'+b),a===b?'sea':'rose')).join(''))+
    fig(A(5,i=>{
      const [a,b]=rows[i],x=50+i*100;
@@ -89,9 +89,9 @@
  }
  Figures.missingCorners=corners;
  add('prices',()=>[
-  t('完全二部成分を壊す一辺','A single edge can break equality'),
+  t('完全二部グラフをなす連結成分を壊す一辺','A single edge can break equality'),
   t('左と右の各三頂点の間にある辺を、下の隣接行列で追加・削除できます。赤の破線を補うか、青緑の道の一辺を消して、長さ三の誘導道が残るか見てください。','Toggle entries of the adjacency matrix below the diagram. Fill the dashed corner or remove an edge of the highlighted path. Does another induced three-edge path remain?'),
-  t('全ての二行二列を走査し、等号を妨げる具体的な四頂点を探します。価格そのものの数値計算は行いません。','The figure searches every two-by-two submatrix for a four-vertex obstruction to equality. It does not estimate the spectral price.')
+  t('全ての二行二列を走査し、等号を妨げる具体的な四頂点を探します。tensor price そのものの数値計算は行いません。','The figure searches every two-by-two submatrix for a four-vertex obstruction to equality. It does not estimate the spectral price.')
  ],[[[283],'二つの成分','Two components'],[[315],'橋を加える','Join them'],[[511],'全て補う','Fill all edges'],[[495],'一辺を除く','Delete one edge']],([mask])=>{
   const paths=corners(mask),w=paths[0],focus=w?[3*w[0]+w[3],3*w[2]+w[3],3*w[2]+w[1]]:[],hole=w?3*w[0]+w[1]:-1;
   const y=i=>32+77*i;
@@ -107,24 +107,24 @@
  // Hamming-weight rows and columns have been removed without changing rank.
  add('centers',()=>[
   t('個々の差にない第三の方向','A third direction in the span of differences'),
-  t('五つの脚をもつ $x(t)=D+(1,t)^{\\otimes5}$ の三点を取ります。まず一つの差、次に二つの差の結合を選び、同じテンソルを異なる位置で行列化してください。','Take three points of $x(t)=D+(1,t)^{\\otimes5}$. Compare one difference with a combination of two, then flatten the same tensor at a different cut.'),
-  t('行と列の添字をそれぞれ $1$ の個数でまとめ、重複を除いた行列を示します。この族では一本の脚で切ると、中心が実際に存在しても検出できません。','Rows and columns with the same number of ones coincide, so only one of each is shown. A singleton cut misses the center even though it exists.')
- ],[[[0,2,2],'二点差','One difference'],[[1,2,2],'二つの差','Combine'],[[1,1,2],'一脚で切る','Singleton cut'],[[1,2,1],'点を重ねる','Coincide']],([mode,k,b])=>{
+  t('5本の軸をもつ $x(t)=D+(1,t)^{\\otimes5}$ の三点を取ります。まず一つの差、次に二つの差の結合を選び、同じテンソルを異なる位置で行列化してください。','Take three points of $x(t)=D+(1,t)^{\\otimes5}$. Compare one difference with a combination of two, then flatten the same tensor at a different cut.'),
+  t('行と列の添字をそれぞれ $1$ の個数でまとめ、重複を除いた行列を示します。この族では1本の軸で切ると、中心が実際に存在しても検出できません。','Rows and columns with the same number of ones coincide, so only one of each is shown. A singleton cut misses the center even though it exists.')
+ ],[[[0,2,2],'二点差','One difference'],[[1,2,2],'二つの差','Combine'],[[1,1,2],'1軸を分ける','Singleton cut'],[[1,2,1],'点を重ねる','Coincide']],([mode,k,b])=>{
   const xs=[0,1,b],weights=mode?[1,-2,1]:[1,-1,0];
   const a=range(k+1).map(i=>range(6-k).map(j=>sum(xs.map((x,l)=>weights[l]*x**(i+j)))));
   const r=rank(a);
   return [eq(mode?'x(0)-2x(1)+x('+b+')':'x(0)-x(1)')+
    fig(A(3,i=>{const x=95+i*155;return L(x,42,250,126,weights[i]?i===1?gold:sea:fog,Math.abs(weights[i])*2+1)+dot(x,42,7,weights[i]?ice:fog)+at(x,17,'t='+xs[i],weights[i]?ice:dim,17)+at(x,81,weights[i],weights[i]?ice:dim,20)})+dot(250,126,7,ice),146)+mat(a)+eq(R`\operatorname{rank} F_A=${r}`),
-  choose(0,mode,t('差の取り方','Combination'),[t('二点','Pair'),t('三点','Triple')])+nth(1,k,t('行に置く脚数','Legs on the row side'),[1,2,3,4])+nth(2,b,t('第三点の $t$','Third parameter $t$'),[1,2,3]),
+  choose(0,mode,t('差の取り方','Combination'),[t('二点','Pair'),t('三点','Triple')])+nth(1,k,t('行に置く軸の数','Legs on the row side'),[1,2,3,4])+nth(2,b,t('第三点の $t$','Third parameter $t$'),[1,2,3]),
   r===3?t('両側に三つの独立な列が残る','Three independent vectors survive on each side'):t('この選択では検出できない','This choice cannot detect the center'),
-  !mode?t('差は二つの外積だけなのでランク三に達しません。','One difference contains only two outer products.'):b===1?t('二つの点が同じになり、三点結合が二点差に戻ります。','Two points coincide, reducing the combination to a single difference.'):r<3?t('一脚側の空間は二次元です。二脚対三脚に切り替えると検出できます。','A singleton side has dimension two. Switch to a two-versus-three cut.'):t('異なる三つの値に対して両側のべきベクトルは独立です。係数の和は零で未知の中心 $D$ が消え、ランク三が残ります。','Distinct parameters give independent power vectors on both sides. The coefficients sum to zero, canceling the unknown center $D$ while retaining rank three.')]
+  !mode?t('差は二つの外積だけなのでランク三に達しません。','One difference contains only two outer products.'):b===1?t('二つの点が同じになり、三点結合が二点差に戻ります。','Two points coincide, reducing the combination to a single difference.'):r<3?t('1軸側の空間は二次元です。2軸と3軸に切り替えると検出できます。','A singleton side has dimension two. Switch to a two-versus-three cut.'):t('異なる三つの値に対して両側のべきベクトルは独立です。係数の和は零で未知の中心 $D$ が消え、ランク三が残ります。','Distinct parameters give independent power vectors on both sides. The coefficients sum to zero, canceling the unknown center $D$ while retaining rank three.')]
  });
 // Orbit sums on words with a single one. Restricting all positions
  // simultaneously leaves exactly two orbits: equal and distinct positions.
  add('invariant',()=>[
   t('同じ積をどの入力まで共有できるか','Which product terms can be shared?'),
   t('二文字の語のうち $1$ をちょうど一つ含むものを、行と列の添字にします。同じ位置に $1$ がある成分だけを変えると、全成分一定の行列から対角行列まで動かせます。','Rows and columns are binary words with a single one. Changing entries where the ones occupy the same position moves from a constant matrix to a diagonal matrix.'),
-  t('固定した出現回数をもつ有限行列の例です。不変空間の次元と、必要なランク一生成元の数を区別できます。論文は多脚での一様な接頭部分評価を与えます。','This fixed-content matrix example separates the dimension of the invariant space from the cost in rank-one terms. The paper gives a uniform prefix estimate for many legs.')
+  t('固定した出現回数をもつ有限行列の例です。不変空間の次元と、必要なランク一生成元の数を区別できます。論文は多軸での一様な接頭部分評価を与えます。','This fixed-content matrix example separates the dimension of the invariant space from the cost in rank-one terms. The paper gives a uniform prefix estimate for many legs.')
  ],[[[0,0,5],'定数行列','Constant'],[[1,0,5],'対角を加える','Add diagonal'],[[1,1,5],'一項を抜く','Omit one term'],[[2,0,5],'対角のみ','Diagonal only']],([mode,omit,n])=>{
   const a=+(mode!==2),b=+(mode!==0);
   const matrix=range(n).map(i=>range(n).map(j=>a+b*(i===j))),right=matrix.map(r=>r.slice());
@@ -154,8 +154,8 @@
  Figures.triangles=triangles;
  add('generator',()=>[
   t('整数の基準値を超える三角形を探す','Which triangle beats the integer baseline?'),
-  t('三つの二文字アルファベットで、各対が共有する添字の個数を辺の本数で示します。候補を選び、費用の上限をまたいだとき、既存の最大値 $6$ を改善するものを探してください。','Each edge counts an index shared by a pair of binary legs. Choose a candidate and move across the input budget. Which triangle can improve the existing exponent of six?'),
-  t('三脚の有限最大化公式で $4\\le s<5$ を調べます。辺のない退化した型は整数の基準値に含め、正の三辺は全列挙します。','This enumerates all positive triples relevant on $4\\le s<5$ in the finite maximum theorem. The integer baseline covers boundary types.')
+  t('各軸で使える文字は2種類です。三角形の各頂点が一つの軸に対応し、二つの軸が共有する添字の個数を辺の本数で示します。候補を選び、費用の上限をまたいだとき、既存の最大値 $6$ を改善するものを探してください。','Each edge counts an index shared by a pair of binary legs. Choose a candidate and move across the input budget. Which triangle can improve the existing exponent of six?'),
+  t('3軸の場合の有限集合上での最大化公式で $4\\le s<5$ を調べます。辺のない退化した型は整数の基準値に含め、正の三辺は全列挙します。','This enumerates all positive triples relevant on $4\\le s<5$ in the finite maximum theorem. The integer baseline covers boundary types.')
  ],[[[16,0],'一重の辺','Single edges'],[[16,3],'予算の外','Over budget'],[[18,3],'新しい最大値','New optimum']],([s,pick])=>{
   const list=triangles(s/4),w=list[pick],P=i=>circle(250,135,108,3,i);
   const graph=A(3,i=>{const a=P(i),b=P((i+1)%3),n=[w.x,w.y,w.z][i];return A(n,j=>{const offset=(j-(n-1)/2)*19;return curve([a,[(a[0]+b[0])/2+offset*(a[1]-b[1])/180,(a[1]+b[1])/2+offset*(b[0]-a[0])/180],b],w.ok?sea:rose,3)})})+
@@ -172,7 +172,7 @@
  add('flags',()=>[
   t('交差の型を見分ける三つの集合','Reading intersection types from three sets'),
   t('$N=12,t=4$ で各列が一点、各行が一つの集合です。三集合の交差を変え、どの基底形式に対応するかを確認してから、その点のラベルを一斉に置換してください。','For $N=12,t=4$, each column is a point and each row a set. Change the intersection pattern, then permute the labels simultaneously. Which basis form sees the same triple?'),
-  t('図は調和空間へ制限する前の基底の和に含まれる項を示します。制限後の各非零形式では一脚の行列化はすべて同じランク $275$ です。','The diagram shows a summand before harmonic restriction. After restriction every nonzero invariant has the same one-leg flattening rank of $275$.')
+  t('図は調和空間へ制限する前の基底の和に含まれる項を示します。制限後の各非零形式では1軸の行列化はすべて同じランク $275$ です。','The diagram shows a summand before harmonic restriction. After restriction every nonzero invariant has the same one-leg flattening rank of $275$.')
  ],[[[0,0],'三重の交差','Triple overlap'],[[1,0],'対ごとに共有','Pairwise sharing'],[[1,1],'同時置換','Permute together'],[[2,1],'最後の層','Last layer']],([j,mix])=>{
    const cols=[...Array(4-2*j).fill(7),...Array(j).fill(3),...Array(j).fill(6),...Array(j).fill(5),...Array(8-j).fill(0)];
    const data=range(12).map(i=>cols[mix?(i*5+3)%12:i]);
@@ -276,8 +276,8 @@ add('osculating',()=>[
  const spectra=[[[2.8177246, 4.4475424, 9.8095271, 42.5103264, 524.4148796], [195.4968843, 0.041314, 5.2753824, 25.0671102, 358.1193091], [304.2693502, 0.0272995, 0.7506603, 14.9291289, 264.0235611], [398.72432, 0.0210957, 0.4815655, 2.8129517, 181.9600672], [578.6917209, 0.0147252, 0.289075, 1.4614157, 3.5430632]], [[223.2385624, 15.1668839, 60.7534886, 311.3210598, 3909.5200053], [815.8225541, 3.4791289, 45.1078398, 257.3157057, 3398.2747715], [1785.9060473, 2.4039348, 3.7801507, 167.4479664, 2560.4619009], [3025.931031, 1.7505915, 2.9961651, 3.8737024, 1485.44851], [4509.1018053, 1.3344474, 2.3416017, 3.3058285, 3.9163171]], [[203.4505161, 16.73763, 65.5626383, 332.1630232, 4142.0861923], [885.7138058, 3.1679275, 47.5952692, 270.0176437, 3553.5053537], [1912.5912252, 2.211406, 3.6059553, 174.9171701, 2666.6742433], [3208.7176699, 1.6287064, 2.8263858, 3.7639099, 1543.0633279], [4749.5267829, 1.2519166, 2.2126063, 3.1685042, 3.84019]]];
  Figures.spectra=spectra;
  add('zeros',()=>[
-  t('五つの固有多項式を零点の位置で比較する','Locate the roots of five eigenpolynomials'),
-  t('次数 $D=4$、$e=0$ に固定します。各行は一つの固有多項式です。行を選んで実際の零点を読み、作用素の係数を変えても、中央の $4$ より左の個数がどう保たれるか見てください。','Fix degree $D=4$ and $e=0$. Each row is an eigenpolynomial. Select one to read its roots, then change the operator parameters. Watch the count to the left of four stay fixed.'),
+  t('五つの多項式固有関数を零点の位置で比較する','Locate the roots of five eigenpolynomials'),
+  t('次数 $D=4$、$e=0$ に固定します。各行は一つの多項式固有関数です。行を選んで実際の零点を読み、作用素の係数を変えても、中央の $4$ より左の個数がどう保たれるか見てください。','Fix degree $D=4$ and $e=0$. Each row is an eigenpolynomial. Select one to read its roots, then change the operator parameters. Watch the count to the left of four stay fixed.'),
   t('論文の式 (1) を五次元の多項式空間で対角化した数値例です。有限次数の個数定理を図示しています。臨界領域の極限は下の証明で扱います。','The data come from numerical diagonalization of equation (1) on a five-dimensional polynomial space. The figure illustrates the finite count theorem. The proof below treats the critical limit.')
  ],[[[0,2],'中央の固有値','Middle level'],[[1,2],'係数を変更','Change parameters'],[[2,2],'変形を加える','Deform'],[[2,4],'最大固有値','Highest level']],([which,j])=>{
   const rows=spectra[which],r=rows[j],x=v=>65+408*v/(v+4);
@@ -296,8 +296,8 @@ add('osculating',()=>[
 (()=>{
  const {add,t,F,A,note,eq,label,choose,sea,gold,rose,ice,dim,fog,rect,L,dot,fig,at,ring}=Figures;
  add('champer',()=>[
-  t('減衰率が一致しても、極がずれる','Equal decay rates, different poles'),
-  t('二進と四進の桁の区間を比較します。まず両方が同じ整数で終わることを確認し、次に四進の項と同じ分母を持つ二進の項を探します。','Compare binary and base-four blocks. Start at their common final integer, then find the first binary term whose denominator matches the base-four one.'),
+  t('チャンパーノウン定数の級数展開で、減衰率が一致しても極がずれる理由','Equal decay rates, different poles'),
+  t('チャンパーノウン定数を作るときの、2進法と4進法の桁の区間を比較します。まず両方が同じ整数で終わることを確認し、次に四進の項と同じ分母を持つ二進の項を探します。','Compare binary and base-four blocks. Start at their common final integer, then find the first binary term whose denominator matches the base-four one.'),
   t('論文第4節の二つの底の例です。大きい重みの項ほど速く減衰します。実際の証明では、他の底が同じ極に到達する前に主部を取り出し、仮定した多項式関係を排除します。','This is the two-base calculation in Section 4. Larger weights mean faster decay. In the proof the principal part can be extracted before contributions from smaller bases reach the same pole.')
  ],[[[0],'桁の区間','Blocks'],[[1],'同じ重み','Equal weight'],[[2],'最初の一致','First match'],[[3],'もう一つの一致','Second match']],([m])=>{
    const buttons=choose(0,m,t('比較する箇所','Compare'),[t('桁数','Digits'),'$s=2t$','$s=2t+1$','$s=2t+2$']);

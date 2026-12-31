@@ -4,7 +4,7 @@ const ResearchGallery=(()=>{
  const labels={
    hilbert:['ガロア群','Galois'],
    returns:['結び目','Knot'],error:['調和曲面','Harmonic'],cycles:['誘導閉路','Cycle'],
-   pisot:['ピゾ数','Pisot'],tt:['TTの幅','TT width'],nodes:['根の配置','Roots']
+   pisot:['Pisot 数','Pisot'],tt:['TTの幅','TT width'],nodes:['根の配置','Roots']
  };
  const ids=Object.keys(labels);
  const choices=id=>id==='returns'?Studio.bases.map(([a,b])=>a+'/'+b):Forms.params[id].map(String);
@@ -51,7 +51,7 @@ const ResearchGallery=(()=>{
       '$d$ 個のベクトルを受け取る調和テンソルに、同じベクトル $(x,y)$ を $d$ 回入れ、その値を高さにしました。$x+iy=re^{i\\theta}$ と書くと、金の線は角度 $\\theta$ を固定して半径 $r$ を変えたときの断面です。外周では正負が交互に現れ、山と谷がそれぞれ $'+value+'$ 個できます。この曲面は近似したい対象を表します。論文では、ランク1のテンソルを足し合わせる項数を制限したとき、誤差をどこまで小さくできるかを求めました。')
    };
    if(id==='cycles')return {
-     kind:example,title:tr('An induced cycle in a Boolean lattice','ブール格子の誘導閉路'),
+     kind:example,title:tr('An induced cycle in a Boolean lattice','ブール束の誘導閉路'),
      symbol:'\\{i\\}\\to\\{i,i+1\\}\\to\\{i+1\\}',
      legend:tr('The gold cycle visits $'+2*value+'$ of $'+2**value+'$ subsets. Only consecutive vertices on it share an edge.','部分集合 $'+2**value+'$ 個のうち、金色の閉路が通るのは $'+2*value+'$ 個。閉路上の点同士を直接結ぶ辺は隣り合う点の間に限られます。'),
      control:tr('Size of the ground set','全体集合の要素数'),buttons:settings.map(n=>'n='+n),
@@ -60,7 +60,7 @@ const ResearchGallery=(()=>{
       '$'+value+'$ 元集合の部分集合は $2^{'+value+'}='+2**value+'$ 個あります。各点は部分集合を表し、要素を一つ加えると移れる点同士を辺で結びます。金色の線は上の規則を繰り返し、$'+value+'$ の次を $1$ として一周します。選んだ2元集合に含まれる1元集合は両隣だけです。したがって長さ $'+value*2+'$ の閉路に近道となる辺がなく、誘導閉路になります。論文では大きな格子の中に長い誘導路を構成します。')
    };
    if(id==='pisot')return {
-     kind:example,title:tr('Powers of conjugate roots','ピゾ数の共役のべき'),
+     kind:example,title:tr('Powers of conjugate roots','Pisot 数の共役のべき'),
      symbol:'\\alpha^n+2\\operatorname{Re}(z^n)\\in\\mathbb{Z}',
      legend:tr('At height $n$, the points $z^n$ and $\\bar z^n$ lie at distance $\\alpha^{-n/2}$ from the axis.','高さ $n$ にある2点 $z^n,\\bar z^n$ と中心軸の距離は $\\alpha^{-n/2}$ です。'),
      control:tr('Largest exponent shown','表示する指数の上限'),buttons:settings.map(n=>'n\\le '+n),

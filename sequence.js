@@ -363,7 +363,7 @@ function drawScene(c,index,t,lang,dx=0,dy=0,quiet=false){
      })
    });label('k',36,153);
    label(say('達成','Attained'),112,349,mint);label(say('下限だけ','Infimum only'),356,349,amber);label(say('達成','Attained'),609,349,mint);
-   foot('零でない実二元調和テンソル','Nonzero real binary harmonic tensor',steel);break;
+   foot('非零の実調和テンソル','Nonzero real binary harmonic tensor',steel);break;
 
 
  case 'forbidden':

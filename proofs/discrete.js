@@ -99,7 +99,7 @@ Fix an invertible two-dimensional block and flatten its difference with a simple
 二つの単純項からなる差の非零切片を基底切片から適当な倍率で引けば、一項を必ず消せる。そのためにはある $\ell$ について次の式が零にならなければならない。
 Subtract a suitable multiple of a nonzero slice from the base slice of a two-term decomposition. One term cancels, so for some $\ell$ we need
 =\det(M-\ell xy^{\mathsf T})||=\det M-\ell y^{\mathsf T}\operatorname{adj}(M)x.
-逆に一次係数が非零なら、基礎体内で $\ell$ を選べる。残った階数一行列と $xy^{\mathsf T}$ にそれぞれ残りの因子を付ければ分解になる。
+逆に一次係数が非零なら、基礎体内で $\ell$ を選べる。残ったランク1の行列と $xy^{\mathsf T}$ にそれぞれ残りの因子を付ければ分解になる。
 Conversely, a nonzero linear coefficient determines $\ell$ in the ground field. Attach the remaining factors to the residual rank-one matrix and to $xy^{\mathsf T}$ to recover the decomposition.
 
 3:6,4 646 禁止セルからテンソル族を復元する / Recovering tensor families from forbidden cells
@@ -130,29 +130,29 @@ Proofs.add('signs','269a1188291952941327b063b30d6e4db5afec4a',{"signs": "paper/m
 For even length, unrestricted lifts save one dimension at each interior even weight. To see why invariance can remove this saving, track the constant and first harmonic components simultaneously.
 
 1 589 交差数に関するアフィン表示 / Affine dependence on intersection size
-$a=|X|$, $b=|Z|$, $u=|X\cap Z|$ とする。二階差分条件により、固定した重み対の符号列は法四で $p_{ab}+q_{ab}u$ と書け、傾きは偶数である。$u$ を平均 $ab/N$ と中心化した内積に分けると、定数成分の重み表は高々 $N+1$ 次、残りは $N-1$ 次の表の $N-1$ 重複となる。
+$a=|X|$, $b=|Z|$, $u=|X\cap Z|$ とする。二階差分条件により、固定した重み対の符号列は法 4 で $p_{ab}+q_{ab}u$ と書け、傾きは偶数である。$u$ を平均 $ab/N$ と中心化した内積に分けると、定数成分の重み表は高々 $N+1$ 次、残りは $N-1$ 次の表の $N-1$ 重複となる。
 Write $a=|X|$, $b=|Z|$, $u=|X\cap Z|$. The second-difference condition gives an affine lift $p_{ab}+q_{ab}u$ modulo four at fixed weights, with even slope. Splitting $u$ into its mean $ab/N$ and a centered inner product leaves a constant table of size at most $N+1$ and $N-1$ copies of a table of size $N-1$.
 =M_N=(N+1)+(N-1)^2||=N(N-1)+2.
 各重み対で交差数の取り得る範囲は整数区間である。その左端でニュートン展開すると、法の下で $m$ 階以上の差分が消える場合は二項係数基底の最初の $m$ 項で表せる。二項係数を使うため、法の下で階乗を割る必要がない。
 For a fixed weight pair the attainable intersections form an integer interval. Newton expansion at its left endpoint uses only the first $m$ binomial terms modulo the modulus once the $m$th differences vanish. This basis avoids dividing by factorials in the residue ring.
 
-5 711 法二の小行列を有理ランクに移す / Lift a binary minor to rational rank
-すべてが法四で一になる行を基準にし、他の行から引いて二で割る。こうして得た整数行列の法二での値は、各成分にどの四の倍数を加えたかに依存しない。二進の行列を左右から掛けて単位行列を得られれば、同じ積を整数で取った行列式は奇数である。
+5 711 法 2 の小行列を有理ランクに移す / Lift a binary minor to rational rank
+すべてが法 4 で一になる行を基準にし、他の行から引いて二で割る。こうして得た整数行列の法 2 での値は、各成分にどの四の倍数を加えたかに依存しない。二進の行列を左右から掛けて単位行列を得られれば、同じ積を整数で取った行列式は奇数である。
 Subtract a reference row congruent to one modulo four from the other rows and halve them. The resulting integer rows modulo two are independent of every choice of lift. If binary left and right multipliers give an identity, the determinant of the corresponding integer product is odd.
 従って層ごとの独立性をすべての整数持ち上げに共通する有理ランクの下界にできる。
 Thus independence on each layer gives a rational rank bound uniform over integer lifts.
-二で割る前の差は法二では零になる。符号が一致する剰余構造を先に取り除けば、法四で変えられない情報が二元体の小行列式として残る。その行列式が奇数なら、どの整数代表でも有理数上で消えない。
+二で割る前の差は法 2 では零になる。符号が一致する剰余構造を先に取り除けば、法 4 で変えられない情報が二元体の小行列式として残る。その行列式が奇数なら、どの整数代表でも有理数上で消えない。
 Before halving, the differences vanish modulo two. Removing that common factor exposes the information fixed modulo four as a binary minor. An odd determinant is nonzero over the rationals for every integral representative.
 
 2:5 785 偶数層で失う一次元 / One dimension lost on even layers
-下界の例は同じ正の重みの対で $(-1)^{a-1+u}$、他で一とする。空集合の行を引いて二で割ると法二で各層を独立に読める。一点交換で $z_i-z_j$ が得られ、元の行から $a-1+az_j$ も得る。定数と座標差を圧縮して各内部層から $N$ 次、$N,a$ がともに偶数のときだけ $N-1$ 次の単位行列を取り出す。両端を加えれば任意の持ち上げへの下界になる。
+下界の例は同じ正の重みの対で $(-1)^{a-1+u}$、他で一とする。空集合の行を引いて二で割ると法 2 で各層を独立に読める。一点交換で $z_i-z_j$ が得られ、元の行から $a-1+az_j$ も得る。定数と座標差を圧縮して各内部層から $N$ 次、$N,a$ がともに偶数のときだけ $N-1$ 次の単位行列を取り出す。両端を加えれば任意の持ち上げへの下界になる。
 Use $(-1)^{a-1+u}$ on equal positive weights and one elsewhere. Subtract the empty row and divide by two to read the layers independently modulo two. Exchanging one element gives $z_i-z_j$, and an original row then supplies $a-1+az_j$. Compression extracts an identity of size $N$ on each interior layer, reduced to $N-1$ only when both $N$ and $a$ are even. Adding the endpoints gives a bound for every lift.
 
 3:1 864 二座標を特別扱いする構成 / Singling out two coordinates
 偶数の $N$ で異なる $k,l$ を選び、次の恒等式を傾きに掛ける。
 For even $N$ distinguish $k\ne l$ and multiply the slope by the identity
 =u=az_l+x_kb-Nx_kz_l||+\sum_{i\ne k,l}(x_i-x_k)(z_i-z_l).
-法四では第三項を捨て、第二項の $b$ を偶奇だけにできる。必要な階数は合計 $(N+1)+(N-1)(N-2)+N/2$ で先の下界に一致する。
+法 4 では第三項を捨て、第二項の $b$ を偶奇だけにできる。必要な階数は合計 $(N+1)+(N-1)(N-2)+N/2$ で先の下界に一致する。
 Modulo four the third term drops out and only the parity of $b$ matters in the second. The cost $(N+1)+(N-1)(N-2)+N/2$ matches the preceding lower bound.
 
 6:2,3 866 対称性を課さない最適値 / The unrestricted optimum
@@ -168,15 +168,15 @@ Write $r_j$ for harmonic block ranks and $g_j$ for their multiplicities. Truncat
 It suffices in this range to force both affine blocks at once.
 
 4:7,1 925 不変な持ち上げの障害 / The obstruction for invariant lifts
-別の符号表で一次係数を二で割った表と平均成分 $C_0+(ab/N)C_1$ の双方を正則にする。分母 $N$ の二冪を行と列に分配し、空集合に対応する行を利用して差を二で割ると、法二で正則性が見える。高次調和成分で低次の階数を減らしても重複度の費用で相殺される。$N=4,6$ は各ブロックを直接比較する。
+別の符号表で一次係数を二で割った表と平均成分 $C_0+(ab/N)C_1$ の双方を正則にする。分母 $N$ の二冪を行と列に分配し、空集合に対応する行を利用して差を二で割ると、法 2 で正則性が見える。高次調和成分で低次の階数を減らしても重複度の費用で相殺される。$N=4,6$ は各ブロックを直接比較する。
 A second sign pattern forces full rank simultaneously in the halved slope table and the mean component $C_0+(ab/N)C_1$. Split the powers of two in the denominator between rows and columns, subtract multiples of the weight-zero row and halve to detect invertibility modulo two. Higher harmonic blocks cost enough in multiplicity to offset any lower-block saving. The cases $N=4,6$ require direct block comparisons.
 
 8:4,2 945 不変な持ち上げの最適値 / The invariant optimum
 偶数長の例では定数部分が $N+1$、一次部分が重複度込みで $(N-1)^2$ を要する。小さい偶数長では重複度の一律な評価が使えず、$N=4$ では二次ブロックを、$N=6$ では二次と三次を分けて損失を補う。奇数長では自由な持ち上げへの下界が既に $M_N$ である。
 The even witness costs $N+1$ in the constant block and $(N-1)^2$ with multiplicity in the linear block. Small even lengths require separate accounting, using degree two for $N=4$ and degrees two and three for $N=6$. At odd length the unrestricted lower bound already gives $M_N$.
 `,{
-  "1":["二階差分条件から法四で交差サイズのアフィン表示が得られ、そのランクは高々 $N(N-1)+2$ である。","The second-difference condition gives a lift affine in the intersection size modulo four with rank at most $N(N-1)+2$.",[["affine_lift_reduction","https://github.com/ixixi/sign-matrix-thresholds/blob/269a1188291952941327b063b30d6e4db5afec4a/SignMatrixThresholds/Interpolation.lean#L156"],["shared_affine_rank","https://github.com/ixixi/sign-matrix-thresholds/blob/269a1188291952941327b063b30d6e4db5afec4a/SignMatrixThresholds/FreeLift.lean#L46"]]],
-  "5":["行差を二で割った行列の法二での独立性は、すべての整数持ち上げに共通の有理ランク下界を与える。","Binary independence of the halved row differences gives a rational rank lower bound valid for every integral lift.",[["extend_lower","https://github.com/ixixi/sign-matrix-thresholds/blob/269a1188291952941327b063b30d6e4db5afec4a/SignMatrixThresholds/Packing.lean#L66"],["identity_obstruction","https://github.com/ixixi/sign-matrix-thresholds/blob/269a1188291952941327b063b30d6e4db5afec4a/SignMatrixThresholds/Diagonal.lean#L14"]]],
+  "1":["二階差分条件から法 4 で交差サイズのアフィン表示が得られ、そのランクは高々 $N(N-1)+2$ である。","The second-difference condition gives a lift affine in the intersection size modulo four with rank at most $N(N-1)+2$.",[["affine_lift_reduction","https://github.com/ixixi/sign-matrix-thresholds/blob/269a1188291952941327b063b30d6e4db5afec4a/SignMatrixThresholds/Interpolation.lean#L156"],["shared_affine_rank","https://github.com/ixixi/sign-matrix-thresholds/blob/269a1188291952941327b063b30d6e4db5afec4a/SignMatrixThresholds/FreeLift.lean#L46"]]],
+  "5":["行差を二で割った行列の法 2 での独立性は、すべての整数持ち上げに共通の有理ランク下界を与える。","Binary independence of the halved row differences gives a rational rank lower bound valid for every integral lift.",[["extend_lower","https://github.com/ixixi/sign-matrix-thresholds/blob/269a1188291952941327b063b30d6e4db5afec4a/SignMatrixThresholds/Packing.lean#L66"],["identity_obstruction","https://github.com/ixixi/sign-matrix-thresholds/blob/269a1188291952941327b063b30d6e4db5afec4a/SignMatrixThresholds/Diagonal.lean#L14"]]],
   "2":["各内部重み層 $a$ から得る次元は通常 $N$ で、$N$ と $a$ がともに偶数のときだけ $N-1$ になる。","Each interior weight layer $a$ supplies $N$ dimensions except when both $N$ and $a$ are even, when it supplies $N-1$.",[["augmented_rank","https://github.com/ixixi/sign-matrix-thresholds/blob/269a1188291952941327b063b30d6e4db5afec4a/SignMatrixThresholds/BinaryRank.lean#L102"],["layer_sum","https://github.com/ixixi/sign-matrix-thresholds/blob/269a1188291952941327b063b30d6e4db5afec4a/SignMatrixThresholds/Packing.lean#L121"]]],
   "3":["偶数長では二座標を区別すると、第一成分の残りを $N-2$ 個の座標差と偶奇の項で表せる。","For even length, distinguishing two coordinates reduces the interaction modulo four to $N-2$ coordinate differences and lower-rank parity terms.",[["centered_product","https://github.com/ixixi/sign-matrix-thresholds/blob/269a1188291952941327b063b30d6e4db5afec4a/SignMatrixThresholds/FreeLift.lean#L19"],["free_affine_lift","https://github.com/ixixi/sign-matrix-thresholds/blob/269a1188291952941327b063b30d6e4db5afec4a/SignMatrixThresholds/FreeLift.lean#L104"]]],
   "6":["$N\\ge4$ で自由な持ち上げの最適ランクは、奇数長で $M_N$、偶数長で $M_N-N/2+1$ になる。","For $N\\ge4$, the optimal unrestricted rank is $M_N$ at odd lengths and $M_N-N/2+1$ at even lengths.",[["packed_staircase","https://github.com/ixixi/sign-matrix-thresholds/blob/269a1188291952941327b063b30d6e4db5afec4a/SignMatrixThresholds/Packing.lean#L132"],["order_two_exact","https://github.com/ixixi/sign-matrix-thresholds/blob/269a1188291952941327b063b30d6e4db5afec4a/SignMatrixThresholds/SymmetryCost.lean#L48"]]],
@@ -243,7 +243,7 @@ Proofs.add('prices','2efa9519bdd411ab9e2cef5069eada4f02934ca4',{"prices":"papers
 等号判定では最適分布で三辺の寄与を拾います。一方、最良係数の証明は一側の情報開示と型クラスを経て、全分布を同じ三辺の極限へ帰着します。
 For equality, expose three edges under the optimizing law. For the sharp coefficient, one-sided disclosure and type classes reduce arbitrary laws to the same three-edge limit.
 
-1 769 完全二部成分 / Complete bipartite components
+1 769 完全二部グラフをなす連結成分 / Complete bipartite components
 同じ成分内の隣接しない左右の頂点を結ぶ最短路を取る。先頭三辺に短絡があれば最短性に反する。完全な成分では積分布と成分の混合で等号を実現する。
 Take a shortest path between nonadjacent opposite vertices of one component. A shortcut across its first three edges contradicts minimality. Products within complete components and a mixture across them attain equality.
 
