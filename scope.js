@@ -68,4 +68,4 @@ Object.assign(plates,{
   "tails":["各点は対数、各辺は隣接差。各辺から異なる端点を選ぶ組合せ構造を描いています。","Points are logarithms and edges are differences. The drawing shows distinct choices of endpoints along each row."],
   "relative":["実平面上の回転と拡大。複素数に拡張すると、二つの共通固有方向に分かれます。","A rotation and dilation on a real plane. Over the complex numbers two common eigendirections appear."]
 });
-
+descriptions.hst={"kind":"theorem","tex":"\\mu_n\\Rightarrow\\mu_Q,\\qquad d_{\\rm H}(\\operatorname{Spec} B_n,T_Q)\\to0"};

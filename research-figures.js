@@ -271,6 +271,36 @@ add('osculating',()=>[
    t('剪断上では各小行列式が高々一次で、最高の有効幅は六です。対角上では行列式も変化します。分割 $(7,2,1)$ が与える $(1+z)^7$ を試すと差が現れます。','On a shear each minor is at most linear and the largest effective width is six. Along the diagonal the determinant varies too. The test $(1+z)^7$ from partition $(7,2,1)$ exposes the difference.')]
  });
 
+
+ // Count the images of the kth roots of unity under z -> z^m.
+ // Coincident powers share one marker whose size reflects multiplicity.
+ const starPowers=(k,m)=>{
+   const counts=range(k).map(()=>0);
+   for(let j=0;j<k;j++)counts[j*m%k]++;
+   return counts
+ };
+ Figures.starPowers=starPowers;
+ add('hst',()=>[
+   t('星形の枝と複素数のべき平均','Star-shaped spectra and averages of powers'),
+   t('左は最高次係数が $Q(z)=z^{k+1}-z$ のときの極限の木です。各枝の先端を $m$ 乗した位置を右に示します。枝の本数と指数を変えて、方向の平均が残る場合を調べてください。','On the left is the limiting tree for $Q(z)=z^{k+1}-z$. The right panel raises each tip to the power $m$. Change the number of arms and the exponent to see when the directions cancel.'),
+   t('極限測度では各枝の質量が同じで、半径の分布も共通です。図の平均は方向だけの平均です。正則モーメントはこれに半径の $m$ 乗の平均を掛けた値です。','Each arm has the same mass and radial law. The figure averages directions alone. Multiply by the mean of the radius to the power $m$ to recover the holomorphic moment.')
+ ],[[[3,1],'三方向の平均','Three directions'],[[3,3],'三乗で重なる','Cube the tips'],[[6,2],'二つずつ重なる','Directions in pairs'],[[6,6],'全て一致する','All tips coincide']],([k,m])=>{
+   const counts=starPowers(k,m),n=counts.filter(Boolean).length,avg=n===1?1:0;
+   const pt=(x,j)=>circle(x,108,81,k,-j,0);
+   const plane=x=>L(x-103,108,x+103,108,fog)+L(x,8,x,208,fog)+ring(x,108,81,fog,1.6);
+   const star=A(k,j=>L(118,108,...pt(118,j),sea,3.3))+dot(118,108,4,ice)+A(k,j=>dot(...pt(118,j),5.7,sea));
+   const powers=A(k,j=>counts[j]?L(382,108,...pt(382,j),gold,1.6,'4 3')+dot(...pt(382,j),5+Math.sqrt(counts[j])*2,gold):'');
+   const picture=plane(118)+plane(382)+star+powers+ring(382+81*avg,108,13,rose,3)+
+     at(118,225,'T_Q',sea,19,106)+at(382,225,R`\zeta\mapsto\zeta^{${m}}`,gold,18,130)+
+     L(230,108,264,108,dim,2)+L(254,99,264,108,dim,2)+L(254,117,264,108,dim,2);
+   return [fig(picture,248)+note(t('左は極限の木。右はべき乗した先端の位置で、赤い輪がその平均です。','The left shows the tree. On the right, the red ring marks the mean of the powered tips.'))+
+      eq(R`\frac{1}{${k}}\sum_{\zeta^{${k}}=1}\zeta^{${m}}=${avg}`),
+     nth(0,k,t('枝の本数 $k$','Arms $k$'),[3,4,5,6,7,8])+nth(1,m,t('指数 $m$','Power $m$'),[1,2,3,4,5,6,7,8]),
+     t('$'+n+'$ 方向に各 $'+k/n+'$ 点、平均は $'+avg+'$。',n===1?'All $'+k+'$ tips land at $1$.':'There are $'+n+'$ directions with $'+k/n+'$ tips each. Their mean is zero.'),
+     avg?t('$m$ が $k$ の倍数なので、各先端の $m$ 乗は全て $1$ になります。極限分布の正則モーメントには半径の寄与が残ります。','Since $k$ divides $m$, every powered tip equals one. The holomorphic moment of the limiting law is the radial moment.'):
+        t('等比数列の和が $0$ になります。半径が各枝にどう分布していても、各枝で同じ分布ならこの次数の正則モーメントは消えます。','The geometric sum is zero. This moment vanishes for any common radial law with equal mass on the arms.')];
+ });
+
  // D = 4 and e = 0. Rows are [eigenvalue, sorted zeros]. Obtained by
  // diagonalizing equation (1) on 1,X,…,X^4 and solving the monic eigenvectors.
  const spectra=[[[2.8177246, 4.4475424, 9.8095271, 42.5103264, 524.4148796], [195.4968843, 0.041314, 5.2753824, 25.0671102, 358.1193091], [304.2693502, 0.0272995, 0.7506603, 14.9291289, 264.0235611], [398.72432, 0.0210957, 0.4815655, 2.8129517, 181.9600672], [578.6917209, 0.0147252, 0.289075, 1.4614157, 3.5430632]], [[223.2385624, 15.1668839, 60.7534886, 311.3210598, 3909.5200053], [815.8225541, 3.4791289, 45.1078398, 257.3157057, 3398.2747715], [1785.9060473, 2.4039348, 3.7801507, 167.4479664, 2560.4619009], [3025.931031, 1.7505915, 2.9961651, 3.8737024, 1485.44851], [4509.1018053, 1.3344474, 2.3416017, 3.3058285, 3.9163171]], [[203.4505161, 16.73763, 65.5626383, 332.1630232, 4142.0861923], [885.7138058, 3.1679275, 47.5952692, 270.0176437, 3553.5053537], [1912.5912252, 2.211406, 3.6059553, 174.9171701, 2666.6742433], [3208.7176699, 1.6287064, 2.8263858, 3.7639099, 1543.0633279], [4749.5267829, 1.2519166, 2.2126063, 3.1685042, 3.84019]]];

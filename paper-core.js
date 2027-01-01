@@ -2,15 +2,16 @@
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s));
 const ic=name=>'<svg class="icon" aria-hidden="true"><use href="#i-'+name+'"/></svg>';
 const num=i=>String(i).padStart(2,'0');
+const publicationDate=date=>new Date(date+'T12:00:00Z').toLocaleDateString(tr('en-GB','ja-JP'),{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'});
 const buildPapers=()=>records.map((r,i)=>{
  const root='https://github.com/ixixi/'+r.repo,editions=publicationLinks(r);
  const [title,q,why,result,math,value]=notes[r.id],f=formalization[r.id];
- const proof=r.lean.startsWith('https://')?r.lean:root+'/blob/main/'+r.lean;
+ const proof=r.lean.startsWith('https://')?r.lean:root+'/blob/'+r.revision+'/'+r.lean;
  return {...r,editions,n:num(i+1),root,title:title[lang],q:q[lang],why:why[lang],result:result[lang],math:lang?math:math.replace('　or　','　または　'),full:titles[r.id],
-   url:r.doi?'https://zenodo.org/records/'+r.doi:root,source:root+'/blob/main/'+r.pdf,
-   proof,decl:f.key,statement:(f.file?root+'/blob/main/'+f.file:proof)+'#L'+f.line,
+   url:r.doi?'https://zenodo.org/records/'+r.doi:root,source:root+'/blob/'+r.revision+'/'+r.pdf,
+   proof,decl:f.key,statement:(f.file?root+'/blob/'+r.revision+'/'+f.file:proof)+'#L'+f.line,
    scope:f.scope[lang],value:value[lang],
-   dateStr:new Date(r.date+'T12:00:00Z').toLocaleDateString(tr('en-GB','ja-JP'),{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'}),
+   dateStr:publicationDate(r.date),revisedStr:r.revised?publicationDate(r.revised):'',
    keywords:[...Object.keys(editions),...Object.values(publicationIds[r.id]),f.key,...f.scope,...notes[r.id].flat(),...readingTerms[r.id],...readingTerms[r.id].map(k=>lexicon[k][0]),...groups[r.group].slice(0,2),titles[r.id],...(comparisons[r.id]?.context||[]),...ResearchAtlas.names[r.id],r.repo,r.id,r.doi,r.doi?'10.5281/zenodo.'+r.doi:'GitHub',groups[r.group][lang]].join(' ').toLowerCase()}
 });
 let papers=[];
@@ -24,15 +25,16 @@ const links=p=>'<a class="resource" href="'+p.source+'" target="_blank" rel="noo
 const more={
  floors:['Watch the animated proof','https://ixixi.github.io/rational-floor-certificates/en/one-step/'],
  cycles:['Bo Ning’s original questions · §6','https://arxiv.org/pdf/2608.11132#page=14'],
- joint:['Supplement on logarithmic tests','https://github.com/ixixi/simultaneous-flattening-approximation/blob/main/paper/supplement.pdf'],
- fields:['Supplement on quadratic extensions','https://github.com/ixixi/quadratic-multiplication-rank/blob/main/paper/supplement.pdf'],
+ joint:['Supplement on logarithmic tests','https://github.com/ixixi/simultaneous-flattening-approximation/blob/8dce1acab9a455847afd8ee81f9fe86d419912d6/paper/supplement.pdf'],
+ fields:['Supplement on quadratic extensions','https://github.com/ixixi/quadratic-multiplication-rank/blob/6b2c45cecfb71a55528dbf92656bd296eb4e3332/paper/supplement.pdf'],
 };
 
 function publicationLinks(r){
  const {hex,pal,rg}=publicationIds[r.id];
- const urls={Hexagon:'https://hexagonmath.org/abs/'+hex};
+ const urls={};
+ if(hex)urls.Hexagon='https://hexagonmath.org/abs/'+hex;
  if(pal)urls.Palomar='https://palomar-registry.org/entry.html?id='+pal;
- urls.Zenodo='https://zenodo.org/records/'+r.doi;
+ if(r.doi)urls.Zenodo='https://zenodo.org/records/'+r.doi;
  if(rg)urls.ResearchGate='https://www.researchgate.net/publication/'+rg;
  return urls
 }

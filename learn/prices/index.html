@@ -15,19 +15,19 @@
 <meta property="og:image" content="https://ixixi.github.io/cover.png">
 <link rel="icon" href="/mark.svg" type="image/svg+xml">
 <link rel="preload" href="/math/latinmodernmath.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/math/temml.css?v=37">
-<link rel="stylesheet" href="/style.css?v=37">
-<link rel="stylesheet" href="/reading.css?v=37">
-<link rel="stylesheet" href="/inquiry.css?v=37">
+<link rel="stylesheet" href="/math/temml.css?v=39">
+<link rel="stylesheet" href="/style.css?v=39">
+<link rel="stylesheet" href="/reading.css?v=39">
+<link rel="stylesheet" href="/inquiry.css?v=39">
 <link rel="stylesheet" href="/learn/reader.css?v=183d883587">
-<script defer src="/math/temml.min.js?v=37"></script>
-<script defer src="/typeset.js?v=37"></script>
-<script defer src="/ink.js?v=37"></script>
-<script defer src="/illustrations.js?v=37"></script>
-<script defer src="/paper-core.js?v=37"></script>
-<script defer src="/examples.js?v=37"></script>
-<script defer src="/research-figures.js?v=37"></script>
-<script defer src="/learn/reader.js?v=37"></script>
+<script defer src="/math/temml.min.js?v=39"></script>
+<script defer src="/typeset.js?v=39"></script>
+<script defer src="/ink.js?v=39"></script>
+<script defer src="/illustrations.js?v=39"></script>
+<script defer src="/paper-core.js?v=39"></script>
+<script defer src="/examples.js?v=39"></script>
+<script defer src="/research-figures.js?v=39"></script>
+<script defer src="/learn/reader.js?v=39"></script>
 </head>
 <body class="study" id="top">
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true"><symbol id="i-right" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
@@ -69,7 +69,7 @@
 <h2>情報量と、線形変換から定まる価格</h2><p>辺を確率分布 <math><semantics><mi>P</mi><annotation encoding="application/x-tex">P</annotation></semantics></math> に従って選び、両端の行と列を <math><semantics><mrow><mi>X</mi><mo separator="true">,</mo><mi>Z</mi></mrow><annotation encoding="application/x-tex">X,Z</annotation></semantics></math> とします。各値をとる確率が <math><semantics><msub><mi>p</mi><mi>i</mi></msub><annotation encoding="application/x-tex">p_i</annotation></semantics></math> の変数の情報量を、エントロピー <math><semantics><mrow><mi>S</mi><mo>=</mo><mo form="prefix" stretchy="false">−</mo><msub><mo movablelimits="false">∑</mo><mrow><msub><mi>p</mi><mi>i</mi></msub><mo>&gt;</mo><mn>0</mn></mrow></msub><msub><mi>p</mi><mi>i</mi></msub><mrow><mspace width="0.1667em"></mspace><mi>ln</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><msub><mi>p</mi><mi>i</mi></msub></mrow><annotation encoding="application/x-tex">S=-\sum_{p_i&gt;0}p_i\ln p_i</annotation></semantics></math> で測ります。値が一定なら <span class="math-end"><math><semantics><mn>0</mn><annotation encoding="application/x-tex">0</annotation></semantics></math>、</span>等確率で <math><semantics><mi>k</mi><annotation encoding="application/x-tex">k</annotation></semantics></math> 種類なら <span class="math-end"><math><semantics><mrow><mrow><mi>ln</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">\ln k</annotation></semantics></math> です。</span></p>
 <p>辺は両端から一意に決まるので、そのエントロピーは組の情報量 <span class="math-end"><math><semantics><mrow><mi>S</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>X</mi><mo separator="true">,</mo><mi>Z</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">S(X,Z)</annotation></semantics></math> です。</span>三つの軸の情報量の合計を半分にして、最大値を取ります。</p>
 <div class="display-math" tabindex="0"><math display="block" class="tml-display" style="display:block math;"><semantics><mrow><msub><mi>D</mi><mi>G</mi></msub><mo>=</mo><munder><mi>max</mi><mi>P</mi></munder><mo>⁡</mo><mspace width="0.1667em"></mspace><mfrac><mrow><mi>S</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>X</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>+</mo><mi>S</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>Z</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>+</mo><mi>S</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>X</mi><mo separator="true">,</mo><mi>Z</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><mn>2</mn></mfrac></mrow><annotation encoding="application/x-tex">D_G=\max_P\frac{S(X)+S(Z)+S(X,Z)}2</annotation></semantics></math></div>
-<p>比較するのは、テンソルに実数の「価格」<math><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> を割り当てる理論です。各軸に別々に行列を掛けて作れるテンソルの価格は元以下、独立な二つのテンソルを掛け合わせると価格は和、といった規則に従います。論文は三軸を正三角形の頂点に対応させ、平面上の他の点配置とも整合する所定の価格体系を仮定します。</p></section>
+<p>比較するのは、テンソルに実数の「価格」<math><semantics><mi>H</mi><annotation encoding="application/x-tex">H</annotation></semantics></math> を割り当てる理論です。各軸に別々に行列を掛けて作れるテンソルの価格は元以下、独立な二つのテンソルを掛け合わせると価格は和、といった規則に従います。三軸は単位正三角形の頂点に対応させます。平面上の他の点配置とも整合する価格体系が存在します。価格体系と三角形の配置をどれか一つずつ選んで固定すると、以下の結果はそのどの選び方でも成り立ちます。</p></section>
 <section id="theorem" class="chapter"><p class="overline">03<i></i>主定理</p>
 <h2>等号を壊すのは、一隅だけ欠けた長方形</h2><p><math><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> が少なくとも一つある有限行列では常に <span class="math-end"><math><semantics><mrow><mi>H</mi><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>T</mi><mi>G</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mo>≥</mo><msub><mi>D</mi><mi>G</mi></msub></mrow><annotation encoding="application/x-tex">H(T_G)\ge D_G</annotation></semantics></math> です。</span>等号が成り立つのは、どの二行・二列を抜き出しても <math><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> がちょうど三つという部分行列が現れないときに限ります。行と列を並べ替えると、<math><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> が長方形のブロックに分かれ、異なるブロックが行も列も共有しないことと同値です。</p>
 <p>全体で <math><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math> が <math><semantics><mi>M</mi><annotation encoding="application/x-tex">M</annotation></semantics></math> 個あり、一隅だけ欠けた長方形が一つでもあれば、次の差が残ります。</p>
@@ -85,7 +85,7 @@
 <p class="hint">「完全」を選び、中央の成分を一つ消してください。赤の破線は欠けた一隅、青緑は残った三隅です。もう一度押すと等号が戻ります。</p>
 <div id="demo" data-study="prices" class="inquiry"><a href="/papers/prices/?lang=ja#illustration">論文詳細の図を開く <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></div></section>
 <section id="source"><h2>原論文と証明</h2><p lang="en">Equality and sharp information bounds for bipartite graph tensor prices</p>
-<div class="destinations"><a href="/papers/prices/?lang=ja#result">主張と仮定 <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a><a href="/papers/prices/?lang=ja#proof">証明の流れ <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a><a href="https://github.com/ixixi/atg-papers/blob/2efa9519bdd411ab9e2cef5069eada4f02934ca4/papers/Graphs/graph-prices.tex#L81">原文の該当箇所 <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><a href="https://github.com/ixixi/atg-papers/blob/main/papers/Graphs/graph-prices.pdf">論文 PDF <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div></section>
+<div class="destinations"><a href="/papers/prices/?lang=ja#result">主張と仮定 <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a><a href="/papers/prices/?lang=ja#proof">証明の流れ <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a><a href="https://github.com/ixixi/atg-papers/blob/f60347423bb98d2a23165f07a0997c9caa6f720b/papers/Graphs/graph-prices.tex#L94">原文の該当箇所 <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a><a href="https://github.com/ixixi/atg-papers/blob/f60347423bb98d2a23165f07a0997c9caa6f720b/papers/Graphs/graph-prices.pdf">論文 PDF <svg class="icon" aria-hidden="true"><use href="#i-out"/></svg></a></div></section>
 </article>
 <div class="continue"><a href="/learn/#topic-5"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg> 同じテーマの解説</a><a href="/learn/arrays/"><span>次に読む</span>置換行列を重ねると、いくつのマスが埋まるか <svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></a></div>
 </main>

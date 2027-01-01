@@ -40,7 +40,7 @@ function reasoning(i){
    }
    html+='</div><p>'+prose(tr('Each entry gives the term farthest from an integer and its distance, rounded here to four decimals. At 45 the maximum is 1,602/6,561. This calculation settles one tolerance. The theorem describes how the minimum grows as the tolerance tends to zero.','各候補で整数から最も遠い項と、その距離を小数第4位まで示しています。q = 45 の最大誤差は正確には 1602/6561 です。ここまでで一つの許容誤差に対する最小値が分かりました。論文が扱うのは、許容誤差を0に近づけたときの最小値の増え方です。'))+'</p>';
  }else if(i===1){
-   html+='<a class="text-link" target="_blank" rel="noopener" href="'+get('tests').root+'/blob/main/TensorFlatteningTests/Construction.lean#L33">'+tr('Lean 4 construction','Lean 4 での構成')+' · exampleCode '+ic('out')+'</a>'
+   html+='<a class="text-link" target="_blank" rel="noopener" href="'+get('tests').root+'/blob/'+get('tests').revision+'/TensorFlatteningTests/Construction.lean#L33">'+tr('Lean 4 construction','Lean 4 での構成')+' · exampleCode '+ic('out')+'</a>'
  }
  const a=lessons[i].essay;
  return html+'<div class="bridge"><h3>'+a.title[lang]+'</h3><p>'+mathText(a.first[lang])+'</p><p>'+mathText(a.next[lang])+'</p><div class="derivation">'+a.derivation.map(mathBlock).join('')+'</div><p>'+mathText(a.last[lang])+'</p></div>'

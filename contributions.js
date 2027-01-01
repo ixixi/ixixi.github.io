@@ -1,6 +1,7 @@
 // [Japanese, English]. Lines in the pinned manuscript for the result,
 // optional supporting passage, then the example. Step is a stable proof key.
 const contributions={
+  hst:{"lines":[222,1248,5916],"step":"3","companion":["周期と一意性","Periods and uniqueness"],"novelty":["Shapiro が求めた正則モーメントは極限の候補を一つには絞れません。最高次係数の根が非共線の場合に、極限測度を決定し、さらにその台が有限の木になることと、外れた固有値が残らないことを示します。","The holomorphic moments found by Shapiro admit several candidate measures. For noncollinear leading roots the paper identifies the selected measure, proves its support is a finite tree and shows that no spectral outliers persist."],"interest":["$Q(z)=z^{k+1}-z$ では原点と $1$ の各 $k$ 乗根を結ぶ線分が極限の木です。原点は $Q$ の単根でありながら、ここで $k$ 本の枝が合流します。対称性を壊す下位係数を固定しても、この極限は変わりません。","For $Q(z)=z^{k+1}-z$ the tree joins the origin to each $k$th root of unity. The simple root at the origin has degree $k$ in the tree. The same limit persists even when the fixed lower coefficients break rotational symmetry."],"technique":["最高次係数 $Q$ とパラメータ $t$ を同時に動かし、最短の半直線が一意な領域で無限遠のデータを伝えます。極限を先に決め、次に辺の質量と分岐の向きから閉路を排除します。","Vary the leading polynomial $Q$ and the parameter $t$ together to continue the exterior data through the domain of unique shortest rays. Identify the limit first, then use edge masses and the orientation at branch points to exclude cycles."]},
   champer:{
     lines:[119,1440,128],
     step:"6",
@@ -57,7 +58,7 @@ const contributions={
     technique:["ある位置に特定の文字を要求する場合としない場合の差を取ります。必要な条件を一つでも欠く項は対になって消えるので、展開中で重なっていた最大の共有添字パターンを元のテンソルから回収できます。","At each requested position subtract the evaluation without a letter constraint from the one with it. Terms missing even one request cancel in pairs, exposing a maximal shared-index pattern inside the original tensor."]
   },
   flags:{
-    lines:[108,1289,947],
+    lines:[108,1362,1003],
     step:"2",
     novelty:["従来の固定密度での $o(N)$ の誤差は、最後の非零位置 $J$ が小さいとランクの増分を覆い隠します。本稿は $1\\le t\\le N/3$ の全域で、ランクと加群の次元の比の対数を $J\\log_2(N/t)$ の定数倍で上下から挟み、加法誤差を有界にします。さらに係数の線形従属を取り除いて $J$ を定め直すと、$t/N\\le17/50$ まで同型の評価が成り立ちます。","At fixed density an $o(N)$ error can absorb the entire rank gain for small last index $J$. Throughout $1\\le t\\le N/3$, the log ratio of rank to module dimension is bounded above and below by constant multiples of $J\\log_2(N/t)$ up to bounded additive errors. Eliminating dependent coefficients before defining $J$ extends this comparison to $t/N\\le17/50$."],
     interest:["零でない不変形式はどの軸から行列化してもランクが同じです。それでも $N=6J,\\ t=2J$ では、最初と最後の層でテンソルランクの指数が異なり、比は指数的に開きます。","Every nonzero invariant form has the same three flattening ranks. Yet at $N=6J,\\ t=2J$, the first and last layers have different tensor rank exponents. The ratio grows exponentially despite identical matrix tests."],
@@ -88,7 +89,7 @@ const contributions={
     companion:["臨界域の極限","Critical limit"]
   },
   prices:{
-    lines:[81,150,1889],
+    lines:[94,163,1930],
     step:"4",
     novelty:["平面上のスペクトル点の系を固定し、二部グラフの tensor price がエントロピー下界に一致する条件を決定しました。各連結成分が完全二部グラフか孤立点のときに限って等号が成り立ち、それ以外では辺数だけで正の差を保証できます。","For a fixed planar spectral system, the paper characterizes equality in the optimized entropy bound for bipartite graph tensor prices. Every component must be complete bipartite or isolated. Otherwise the number of edges alone gives a positive lower bound on the gap."],
     interest:["辺をわずかに取り除く場合でも、取り除く場所が効きます。欠けた辺を分散させた場合と一行に集中させた場合では、欠損密度が零に近づいても tensor price の減少量の一次の係数が異なります。","The location of missing edges matters even at vanishing density. Spreading the omissions out and concentrating them in one row give different first-order coefficients for the loss in price."],
@@ -142,7 +143,7 @@ const contributions={
     technique:["行列積を経路ごとに展開し、長さ $h$ の経路に必要な項を $2^h$ 個の差分で抽出します。経路の両端を結ぶ係数がランク1なので、二つの端の展開を独立に数えられます。","Expand the matrix product by paths and isolate a length-$h$ contribution with a $2^h$-term difference. Its endpoint coefficient has rank one, so the two boundary expansions can be counted independently."]
   },
   minima:{
-    lines:[115,146,916],
+    lines:[122,153,936],
     step:"4",
     novelty:["一方のラベルの重みが零の場合に知られていた量子評価を、重みのあらゆる分け方に拡張し、対象とする局所評価全体での最小値を決定しました。さらに、正の principal block が高々 $k$ 個なら、任意の相異なる $2k$ 点での値から各ブロックの大きさとランク増分を復元できます。","Earlier quantum formulas covered a vanishing label weight. Here every split of the shared weight attains the minimum over the full class of local evaluations. With at most $k$ positive principal blocks, values at any $2k$ distinct interior positions recover their sizes and rank increments."],
     interest:["$\\alpha=2/3$ の一点だけでも、列が7本までは異なるブロック構造を区別できます。8本で初めて衝突します。一方、論文で指定する無理数の一点なら、列数に上限がなくても区別できます。","At $\\alpha=2/3$ one measurement separates all block data through seven columns. The first collision occurs at eight. A single explicitly chosen irrational position, by contrast, suffices for every finite list."],

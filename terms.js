@@ -92,4 +92,5 @@ Object.assign(readingTerms,{
   "tails":["Floor","Algebraic independence","Linearly disjoint"],
   "relative":["Degree","Irrationality exponent","Linearly disjoint"]
 });
-
+Object.assign(vocabulary,{"Van Vleck parameter":"A value $t$ for which $DS=\\lambda_n(z-t)S$ has a polynomial solution of degree $n$ in the variable $z$.","Holomorphic moment":"The average of $z^m$ under a planar law. Even all these averages together can fail to distinguish two measures.","Spectral tree":"A finite connected graph without cycles supporting the limiting law of Van Vleck parameters. Its open edges are real analytic and can be curved."});
+readingTerms.hst=["Van Vleck parameter","Holomorphic moment","Spectral tree"];

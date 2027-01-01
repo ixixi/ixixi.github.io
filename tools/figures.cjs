@@ -2,6 +2,18 @@
 (()=>{
  const {all,partition,classify,witness,children,section,scan,enumerateOrders}=Figures;
  assert.deepStrictEqual(Object.keys(all).sort(),papers.map(p=>p.id).sort());
+ // Check the powered tips directly against complex multiplication.
+ for(let k=3;k<=8;k++)for(let m=1;m<=8;m++){
+   const counts=Figures.starPowers(k,m);
+   assert.equal(counts.reduce((a,b)=>a+b,0),k);
+   for(let j=0;j<k;j++){
+     const angle=2*Math.PI*j/k;
+     let x=1,y=0;
+     for(let e=0;e<m;e++)[x,y]=[x*Math.cos(angle)-y*Math.sin(angle),x*Math.sin(angle)+y*Math.cos(angle)];
+     const b=(Math.round(k*Math.atan2(y,x)/(2*Math.PI))+k)%k;
+     assert(counts[b]-- > 0)
+   }
+ }
  const {orders,trainRanks}=enumerateOrders();
  assert.equal(new Set(orders).size,90);
  for(const [i,word] of orders.entries()){
@@ -208,6 +220,7 @@
     }
    }
    for(const [state,j,e] of tour){mathText(j);mathText(e);check(state,1)}
+   if(id==='hst')for(let k=3;k<=8;k++)for(let m=1;m<=8;m++)check([k,m],0);
    if(id==='tt')for(let i=0;i<90;i++)for(let c=1;c<=5;c++)check([i,c],0);
    if(id==='returns')for(const tol of [34,33,24,22])for(const k of [0,2,3,4])check([tol,k,ReturnModel.first(22).q],1);
    if(id==='cantor')for(let m=0;m<6;m++)for(let j=0;j<24;j++)check([m,j,1<<j],0);
@@ -217,6 +230,6 @@
   }
  }
  lang=original;
- console.log('38 interactive figures in both languages · '+checked+' rendered states, '+actions+' control transitions and 65,535 decomposition steps checked')
+ console.log('39 interactive figures in both languages · '+checked+' rendered states, '+actions+' control transitions and 65,535 decomposition steps checked')
 })();
 

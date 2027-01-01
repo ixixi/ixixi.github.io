@@ -85,4 +85,17 @@ module.exports = ({add,line,dot,box,label,path,ring,each,math,ink,teal,rust,gray
       return (i?'L':'M')+(42+90*x)+' '+(137-97*x*(x-1)*(x-2)/6)
     }),teal,2.8)+each(4,i=>dot(42+90*i,i===3?40:137,6,i===3?rust:teal)+label(42+90*i,181,i))+
     label(20,137,0)+label(20,40,1)+line(42,40,304,40,gray,1,'3 5')+label(155,79,'三次の曲線',teal));
+  // The two supports for the cubic-order example have the same holomorphic moments.
+  const spoke=(cx,j)=>[cx+65*Math.cos(2*Math.PI*j/3),98-65*Math.sin(2*Math.PI*j/3)];
+  const triangle=(x,filled)=>{
+    const pts=[0,1,2].map(j=>spoke(x,j));
+    const outline='M'+pts.map(v=>v.join(' ')).join('L')+'Z';
+    return path(outline,filled?teal:gray,1.2,filled?mint:'none')+
+      (filled?'':each(3,j=>line(x,98,...pts[j],teal,3)))+
+      dot(x,98,3.6,rust)+each(3,j=>dot(...pts[j],3.6,rust))
+  };
+  add('hst','最高次係数が $z^4-z$ の場合。左の三角形の内部に密度をもつ分布と、右の三本の線分上の極限分布は、全ての正則モーメントが一致します。赤い点は多項式の根です。',
+    triangle(65,true)+triangle(248,false)+line(180,29,180,161,gray,1,'2 4')+
+    label(87,18,'面積をもつ台',ink,14)+label(270,18,'スペクトルの極限',ink,14)+
+    label(87,181,'三角形全体',teal,14)+label(270,181,'三本の線分',teal,14));
 };

@@ -4,7 +4,7 @@
 // the shared paper, locale, guide, and step.
 const compatible=!!(typeof buildPapers==='function'&&typeof renderResults==='function'&&$('#resultList')&&$('#artList')&&typeof Forms!=='undefined'&&typeof ResearchGallery!=='undefined'&&$('#equation')&&$('#guideReason')&&$('#traceToggle')&&
  typeof ResearchAtlas!=='undefined'&&typeof TensorStudy!=='undefined'&&typeof comparisons!=='undefined'&&typeof MathInk!=='undefined'&&typeof temml!=='undefined'&&typeof drawScene==='function'&&typeof formalization!=='undefined'&&typeof reasoning==='function'&&
- typeof ReturnModel!=='undefined'&&typeof Figures!=='undefined'&&$('#workbench')&&$('#figurePick')&&Object.keys(Figures.all).length===38);
+ typeof ReturnModel!=='undefined'&&typeof Figures!=='undefined'&&$('#workbench')&&$('#figurePick')&&typeof records!=='undefined'&&records.length===39&&records.every(r=>Figures.all[r.id]));
 if(compatible)papers=buildPapers();
 languageUI();
 if(compatible){
@@ -12,8 +12,8 @@ if(compatible){
 }
 else {
  const destination=new URL(location.href);
- if(destination.searchParams.get('edition')!=='37'){
-   destination.searchParams.set('edition','37');
+ if(destination.searchParams.get('edition')!=='39'){
+   destination.searchParams.set('edition','39');
    location.replace(destination.href)
  }else{
    const status=document.createElement('p');

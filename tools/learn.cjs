@@ -6,7 +6,7 @@ const readerVersion = require('node:crypto').createHash('sha256').update(fs.read
 const topics = [
   ['数列と整数への近似', 'returns relative series cantor products'],
   ['切り捨てと素数', 'floors transfer pisot mills fourier tails'],
-  ['多項式と数の独立性', 'degree zeros hilbert champer'],
+  ['多項式と数の独立性', 'degree zeros hst hilbert champer'],
   ['行列から多次元配列へ', 'tt tests gaps fields paths minima centers'],
   ['近似誤差と対称性', 'error nodes symmetry breaking joint'],
   ['集合・置換・グラフ', 'arrays cycles signs prices'],

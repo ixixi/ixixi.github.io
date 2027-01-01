@@ -38,7 +38,7 @@ const stale=vm.createContext({
   location:{href:'https://ixixi.github.io/?lang=ja&guide=returns&step=3#figures',replace:u=>redirected=u}
 });
 vm.runInContext(src('paper-core.js')+'\n'+src('app.js'),stale);
-assert.equal(redirected,'https://ixixi.github.io/?lang=ja&guide=returns&step=3&edition=37#figures');
+assert.equal(redirected,'https://ixixi.github.io/?lang=ja&guide=returns&step=3&edition=39#figures');
 const linkContext=vm.createContext({URL,tr:(en,ja)=>ja,location:new URL(redirected)});
 vm.runInContext(src('player.js'),linkContext);
 assert.equal(linkContext.lessonUrl('returns',6,'0.34'),'https://ixixi.github.io/?lang=ja&guide=returns&scene=6&epsilon=0.34#figures');
@@ -48,7 +48,14 @@ const context=vm.createContext({console,assert,readTemplate:()=>src('tools/list.
 vm.runInContext(['math/temml.min.js','typeset.js','ink.js','tensor.js','atlas.js','comparisons.js','scope.js','returns.js','locale.js','catalog.js','notebook.js','translations.js','terms.js','trails.js','illustrations.js','examples.js','expansions.js','algebra.js','geometry.js','discrete.js','orbits.js','research-figures.js','quintic.js','studio.js','forms.js','gallery.js','results.js','methodology.js','contributions.js','lessons.js','projection.js','sequence.js'].map(src).join('\n')+'\n'+prep,context);
 vm.runInContext(`
 assert.equal(new Set(papers.map(p=>p.doi).filter(Boolean)).size,38);
-assert.equal(papers[0].id,'champer');
+assert.equal(papers[0].id,'hst');
+assert.equal(get('hst').date,'2026-12-31');
+assert.equal(get('hst').doi,null);
+assert.equal(Object.keys(get('hst').editions).length,0);
+assert.equal(papers.filter(p=>p.revised==='2026-12-31').length,3);
+assert(papers.every(p=>/^[a-f0-9]{40}$/.test(p.revision)&&p.source.includes(p.revision)));
+assert(papers.every(p=>p.statement.includes(p.lean.split('/blob/')[1].split('/')[0])));
+assert(papers.every(p=>!p.statement.includes('/main/')));
 const constantJA='チャンパーノウン定数';
 assert(notes.champer[0][0].includes(constantJA));
 assert(ResearchAtlas.names.champer[0].includes(constantJA));
@@ -62,7 +69,7 @@ assert.equal(get('specht').doi,'25794959');
 assert.equal(picks[0],'hilbert');
 assert(!papers.some(p=>p.repo==='mcc-theory'));
 assert.deepEqual(['Hexagon','Palomar','Zenodo','ResearchGate'].map(name=>papers.filter(p=>p.editions[name]).length),[38,9,38,29]);
-assert.equal(selectedResults[0][0],'hilbert');
+assert.equal(selectedResults[0][0],'hst');
 assert.equal(new Set(picks).size,12);
 assert(picks.every(id=>get(id)&&plates[id]?.length===2));
 assert.equal(new Set(papers.map(p=>p.id)).size,papers.length);
@@ -142,7 +149,7 @@ for(let w of [290,690,1150]){
 for(let i=0;i<2;i++){
  lang=i;
  const labels=Object.values(ResearchAtlas.names).map(o=>o[i]);
- assert.equal(new Set(labels).size,38);
+ assert.equal(new Set(labels).size,papers.length);
  assert(labels.every(s=>s.length>4&&!/^\\d+$/.test(s)));
  assert(TensorStudy.structure().includes('class="tt-bits"'));
  for(let m=0;m<8;m++){
@@ -166,7 +173,7 @@ for(let i=0;i<2;i++){
    }
  })
 }
-console.log('38 named nodes, three layouts, 8 tensor entries and 15 flattenings checked in both languages');
+console.log('39 named nodes, three layouts, 8 tensor entries and 15 flattenings checked in both languages');
 const digits=s=>!/(NaN|undefined|Infinity)/.test(s);
 for(lang of [0,1]){
  papers=buildPapers();
@@ -416,8 +423,8 @@ vm.runInContext(src('paper.js'),context);
 vm.runInContext(String.raw`
 assert.deepStrictEqual(Object.keys(Proofs.entries).sort(),records.map(p=>p.id).sort());
 assert.deepStrictEqual(Object.keys(methods).sort(),records.map(p=>p.id).sort());
-assert.equal(new Set(selectedResults.map(row=>row[0])).size,13);
-assert.equal(new Set(records.map(r=>r.id)).size,38);
+assert.equal(new Set(selectedResults.map(row=>row[0])).size,14);
+assert.equal(new Set(records.map(r=>r.id)).size,39);
 for(lang of [0,1]){
  papers=buildPapers();
  for(const [id,tex,title,note] of selectedResults){
@@ -430,7 +437,12 @@ for(lang of [0,1]){
     const proof=Proofs.render(p), {steps,lead,roots,byKey}=Proofs.entries[p.id];
     assert(html.includes('href="/learn/'+p.id+'/"'),p.id);
     assert(html.includes('Quot.sound')&&html.includes('Classical.choice')&&html.includes('propext'));
-    assert(p.editions.Zenodo===p.url&&p.editions.Hexagon.startsWith('https://hexagonmath.org/abs/'));
+    if(p.id==='hst'){
+      assert(p.url===p.root&&steps.length===8&&steps.every(s=>s.lean.length));
+      assert(!html.includes('zenodo.org/records/')&&!html.includes('/abs/undefined'));
+      assert(bib(p).includes(p.root)&&!bib(p).includes('doi ='));
+    }else assert(p.editions.Zenodo===p.url&&p.editions.Hexagon.startsWith('https://hexagonmath.org/abs/'));
+    assert(steps.every(s=>s.path.split('/')[2]===p.revision),p.id);
     for(const url of Object.values(p.editions))assert(html.includes('href="'+url.replaceAll('&','&amp;')+'"'));
     if(['champer','relative','tails'].includes(p.id)){
       assert(picks.includes(p.id)&&selectedResults.some(row=>row[0]===p.id));
@@ -526,7 +538,7 @@ for(lang of [0,1]){
     for(const id of ['methodology','publication','formal','assumptions','contributions','novelty','interest','proof-idea','result','proof','illustration','related']){
       assert.equal(html.split('id="'+id+'"').length,2,p.id+' '+id)
     }
-    for(const value of [p.statement,p.source,p.doi?'10.5281/zenodo.'+p.doi:p.url,lang?'no plans to submit':'投稿する予定はありません',lang?'Research methodology':'研究方法と検証範囲'])assert(html.includes(value),p.id+' '+value);
+    for(const value of [p.statement,p.source,p.doi?'10.5281/zenodo.'+p.doi:p.url,p.id==='hst'?'s06':lang?'no plans to submit':'投稿する予定はありません',lang?'Research methodology':'研究方法と検証範囲'])assert(html.includes(value),p.id+' '+value);
     assert(!html.includes('zenodo.null')&&!html.includes('records/null')&&!bib(p).includes('zenodo.null'));
     assert(!html.includes('undefined')&&!html.includes('NaN'),p.id);
     for(const [x] of linked(p.id))assert(html.includes(anchor(x)));

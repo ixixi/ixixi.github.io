@@ -29,13 +29,13 @@ const PaperPage=(()=>{
  }
  function method(p){
    const m=methods[p.id],reference=p.root+'/blob/'+(m.revision||'main')+'/'+m.source;
-   const badges=editionLinks(p,outside);
+   const badges=editionLinks(p,outside)||outside(p.root,tr('GitHub preprint','GitHub 公開稿'));
    const info=t=>mathText(t[lang]).replace('native_decide','<code>native_decide</code>').replace('gap_three_break','<code>gap_three_break</code>');
-   const policy=tr('I have no plans to submit this preprint to a journal.','この論文を自分から学術誌に投稿する予定はありません。');
+   const policy=p.id==='hst'?tr('Version s06 has not been peer reviewed.','s06 版は査読前の原稿です。'):tr('I have no plans to submit this preprint to a journal.','この論文を自分から学術誌に投稿する予定はありません。');
    const note=tr('The scope below follows the linked Lean 4 sources and proof notes. External assumptions distinguish mathematical hypotheses from imported proofs.','形式化の範囲は、公開されているLean 4の宣言と対応資料に基づきます。外部仮定の欄では、仮定として置いた命題と、ライブラリから読み込む証明を区別します。');
    return '<section class="method" id="methodology" aria-labelledby="methodTitle"><div class="section-intro"><h2 id="methodTitle">'+tr('Research methodology','研究方法と検証範囲')+'</h2><p>'+note+'</p></div>'+
     '<div class="method-grid">'+
-    '<section id="publication"><h3>'+tr('Publication status','公開状況')+'</h3><p>'+(p.doi?tr('Preprint archived on Zenodo on '+p.dateStr+'. ',p.dateStr+'にZenodoで公開したプレプリントです。'):tr('Preprint available on GitHub, dated '+p.dateStr+'. ',p.dateStr+'付のプレプリントをGitHubで公開しています。'))+policy+'</p><div class="method-links">'+badges+'</div></section>'+
+    '<section id="publication"><h3>'+tr('Publication status','公開状況')+'</h3><p>'+(p.doi?tr('Preprint archived on Zenodo on '+p.dateStr+'. ',p.dateStr+'にZenodoで公開したプレプリントです。'):tr('Preprint available on GitHub, dated '+p.dateStr+'. ',p.dateStr+'付のプレプリントをGitHubで公開しています。'))+(p.revised?tr('The PDF and proofs refer to the revision of '+p.revisedStr+'. ','論文 PDF と証明は'+p.revisedStr+'改訂版です。'):'')+policy+'</p><div class="method-links">'+badges+'</div></section>'+
     '<section id="formal"><h3>'+tr('Formal verification','主要定理の形式化範囲')+'</h3><p>'+info(m.formal)+'</p>'+axiomScope(p)+'<div class="method-links">'+outside(p.statement,'Lean 4 <code>'+p.decl+'</code>')+outside(reference,tr('Proof notes','形式化の資料'))+'</div></section>'+
     '<section id="assumptions"><h3>'+tr('External assumptions','外部仮定と依存関係')+'</h3><p>'+info(m.external)+'</p><div class="method-links">'+outside(m.extra||reference,tr('Check dependencies','依存関係を確認'))+'</div></section>'+
     '</div></section>'

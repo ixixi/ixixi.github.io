@@ -39,14 +39,15 @@ const ResearchAtlas=(()=>{
   "flags":["Specht 加群のランク差","Rank gaps in Specht modules"],
   "osculating":["行列の合同とジェット","Jets and low-rank congruences"],
   "centers":["差から復元する共通中心","A center from differences"],
+  "hst":["Heun 作用素のスペクトル木","Heun spectral trees"],
   "zeros":["零点分布と四次振動子","Zeros and the quartic oscillator"],
   "prices":["二部グラフと情報量","Graph prices and entropy"],
   "cancel":["GHZ 触媒の整除条件","Divisibility of GHZ catalysts"]
  });
  const layouts={
-  5:'. osculating invariant flags specht centers minima generator prices zeros cancel digits arrays cycles nodes fields tests tt error symmetry gaps paths joint . breaking degree signs floors pisot hilbert champer fourier mills transfer products tails relative cantor series returns',
-  3:'cancel digits fields centers minima gaps arrays tests osculating paths tt invariant joint . generator error symmetry prices nodes breaking flags zeros specht cycles transfer degree signs products hilbert floors returns mills pisot series cantor fourier champer relative tails',
-  2:'digits cancel fields centers gaps minima tests arrays paths joint tt . osculating invariant prices generator cycles flags signs specht degree zeros symmetry nodes breaking error hilbert floors transfer pisot products mills returns fourier series cantor champer relative tails .'
+  5:'hst osculating invariant flags specht centers minima generator prices zeros cancel digits arrays cycles nodes fields tests tt error symmetry gaps paths joint . breaking degree signs floors pisot hilbert champer fourier mills transfer products tails relative cantor series returns',
+  3:'cancel digits fields centers minima gaps arrays tests osculating paths tt invariant joint hst generator error symmetry prices nodes breaking flags zeros specht cycles transfer degree signs products hilbert floors returns mills pisot series cantor fourier champer relative tails',
+  2:'digits cancel fields centers gaps minima tests arrays paths joint tt hst osculating invariant prices generator cycles flags signs specht degree zeros symmetry nodes breaking error hilbert floors transfer pisot products mills returns fourier series cantor champer relative tails .'
  };
  function positions(width){
    const cols=width<555?2:width<900?3:5;
